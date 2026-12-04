@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { isPractice } from '../lib/ielts/session';
 import { describeBand, gapToTarget, standingForBand } from '../lib/ielts/band-descriptors';
 import { bandLevel, cefrForBand } from '../lib/engine/ielts';
-import { ALL_BOOKS, BOOKS, getTest } from '../lib/ielts/content/index';
+import { ALL_BOOKS, BOOKS, CAMBRIDGE_BOOKS, getTest } from '../lib/ielts/content/index';
 import {
   analyseTests, answeredNumbers, countWords, createSession, expandAccepted, isPublishable, normalise, questionSlots, rawToBand,
   remainingSeconds, scoreSection, setAnswer, submit, tick, toggleFlag, validateBook, validateTest, withinLimit,
@@ -32,7 +32,7 @@ const KEY: Record<string, string | string[]> = {
 };
 
 test('all library content validates', () => {
-  for (const book of ALL_BOOKS) assert.deepEqual(validateBook(book), []);
+  for (const book of [...ALL_BOOKS, ...CAMBRIDGE_BOOKS]) assert.deepEqual(validateBook(book), []);
 });
 
 test('validator catches broken content', () => {

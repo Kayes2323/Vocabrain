@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 780" width="820" height="780" font-family="Arial, Helvetica, sans-serif">
+  <rect width="820" height="780" fill="#ffffff"/>
+
+  <!-- TOP MAP: Porth Harbour (in 2000) -->
+  <g transform="translate(0,0)">
+    <rect x="20" y="15" width="780" height="360" rx="8" fill="#e0f2fe" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- Landmass on west and south-west -->
+    <path d="M 20 15 L 270 15 L 270 100 L 210 100 L 210 120 L 270 120 L 270 190 L 210 190 L 210 210 L 270 210 L 270 290 L 420 290 L 420 265 L 445 265 L 445 290 L 555 290 L 580 315 L 700 315 L 720 345 L 720 375 L 20 375 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <!-- NE Public Beach -->
+    <path d="M 620 15 L 800 15 L 800 175 L 740 160 C 690 140, 660 80, 620 15 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="728" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">Public beach</text>
+
+    <!-- Main road on west + Road branching ENE -->
+    <rect x="48" y="15" width="22" height="360" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+    <text x="59" y="195" transform="rotate(-90 59 195)" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">Main road</text>
+    <path d="M 70 302 L 560 302 L 620 335" fill="none" stroke="#cbd5e1" stroke-width="14"/>
+    <path d="M 70 302 L 560 302 L 620 335" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6,4"/>
+    <text x="340" y="306" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Road</text>
+
+    <!-- Title + Compass -->
+    <text x="410" y="44" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Porth Harbour (in 2000)</text>
+    <g transform="translate(755,52)" stroke="#1f2937" stroke-width="1.3" fill="#1f2937">
+      <line x1="0" y1="-16" x2="0" y2="16"/><line x1="-16" y1="0" x2="16" y2="0"/>
+      <polygon points="0,-18 -3,-11 3,-11"/>
+      <text x="0" y="-21" text-anchor="middle" font-size="10" font-weight="bold" stroke="none">N</text>
+      <text x="0" y="27" text-anchor="middle" font-size="10" stroke="none">S</text>
+      <text x="-23" y="3" text-anchor="middle" font-size="10" stroke="none">W</text>
+      <text x="23" y="3" text-anchor="middle" font-size="10" stroke="none">E</text>
+    </g>
+
+    <!-- Upper-west Showers & toilets + Car park -->
+    <rect x="90" y="55" width="120" height="32" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <text x="150" y="75" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Showers &amp; toilets</text>
+    <rect x="90" y="96" width="105" height="44" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <text x="142" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Car park</text>
+
+    <!-- Upper bay: Marina (private yachts) -->
+    <text x="360" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Marina</text>
+    <text x="360" y="105" text-anchor="middle" font-size="12" fill="#0369a1">(private yachts)</text>
+
+    <!-- Middle bay: Fishing boats -->
+    <text x="355" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Fishing boats</text>
+
+    <!-- Bottom-left larger Car park -->
+    <rect x="90" y="218" width="135" height="62" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <text x="157" y="253" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Car park</text>
+
+    <!-- Inner Dock with 1 Passenger ferries -->
+    <rect x="330" y="232" width="100" height="14" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+    <rect x="424" y="215" width="14" height="50" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+    <text x="375" y="226" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Dock</text>
+    <rect x="444" y="216" width="105" height="24" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="496" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">Passenger ferries</text>
+
+    <!-- Lifeboat -->
+    <rect x="462" y="314" width="84" height="28" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+    <text x="504" y="332" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">Lifeboat</text>
+
+    <!-- Southern Public beach & SE Castle (disused) -->
+    <path d="M 555 290 C 570 250, 625 250, 665 280 L 675 315 L 575 315 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="618" y="294" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Public beach</text>
+    <rect x="655" y="320" width="115" height="38" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <text x="712" y="337" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Castle</text>
+    <text x="712" y="352" text-anchor="middle" font-size="11" fill="#475569">(disused)</text>
+  </g>
+
+  <!-- BOTTOM MAP: Porth Harbour (today) -->
+  <g transform="translate(0,390)">
+    <rect x="20" y="15" width="780" height="360" rx="8" fill="#e0f2fe" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- Landmass -->
+    <path d="M 20 15 L 270 15 L 270 100 L 210 100 L 210 120 L 270 120 L 270 190 L 210 190 L 210 210 L 270 210 L 270 290 L 420 290 L 420 265 L 445 265 L 445 290 L 555 290 L 580 315 L 700 315 L 720 345 L 720 375 L 20 375 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <!-- NE Public Beach -->
+    <path d="M 620 15 L 800 15 L 800 175 L 740 160 C 690 140, 660 80, 620 15 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="728" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">Public beach</text>
+
+    <!-- Roads -->
+    <rect x="48" y="15" width="22" height="360" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+    <text x="59" y="195" transform="rotate(-90 59 195)" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">Main road</text>
+    <path d="M 70 302 L 560 302 L 620 335" fill="none" stroke="#cbd5e1" stroke-width="14"/>
+    <path d="M 70 302 L 560 302 L 620 335" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6,4"/>
+    <text x="340" y="306" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Road</text>
+
+    <!-- Title + Compass -->
+    <text x="410" y="44" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Porth Harbour (today)</text>
+    <g transform="translate(755,52)" stroke="#1f2937" stroke-width="1.3" fill="#1f2937">
+      <line x1="0" y1="-16" x2="0" y2="16"/><line x1="-16" y1="0" x2="16" y2="0"/>
+      <polygon points="0,-18 -3,-11 3,-11"/>
+      <text x="0" y="-21" text-anchor="middle" font-size="10" font-weight="bold" stroke="none">N</text>
+      <text x="0" y="27" text-anchor="middle" font-size="10" stroke="none">S</text>
+      <text x="-23" y="3" text-anchor="middle" font-size="10" stroke="none">W</text>
+      <text x="23" y="3" text-anchor="middle" font-size="10" stroke="none">E</text>
+    </g>
+
+    <!-- Upper-west Showers & toilets + Car park -->
+    <rect x="90" y="55" width="120" height="32" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <text x="150" y="75" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Showers &amp; toilets</text>
+    <rect x="90" y="96" width="105" height="44" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <text x="142" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Car park</text>
+
+    <!-- Upper bay NOW Fishing boats -->
+    <text x="355" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Fishing boats</text>
+
+    <!-- Middle-west added second Showers & toilets above Car park -->
+    <rect x="90" y="178" width="120" height="32" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <text x="150" y="198" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Showers &amp; toilets</text>
+    <rect x="90" y="218" width="135" height="62" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <text x="157" y="253" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Car park</text>
+
+    <!-- Lower bay NOW Marina (private yachts) -->
+    <text x="355" y="156" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Marina</text>
+    <text x="355" y="173" text-anchor="middle" font-size="12" fill="#0369a1">(private yachts)</text>
+
+    <!-- Dock with TWO Passenger ferries -->
+    <rect x="330" y="232" width="100" height="14" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+    <rect x="424" y="205" width="14" height="62" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+    <text x="375" y="226" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Dock</text>
+    <rect x="444" y="204" width="105" height="22" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="496" y="219" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">Passenger ferries</text>
+    <rect x="444" y="232" width="105" height="22" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="496" y="247" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">Passenger ferries</text>
+
+    <!-- Cafés & shops west of Lifeboat -->
+    <rect x="338" y="314" width="106" height="28" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <text x="391" y="332" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Cafés &amp; shops</text>
+
+    <!-- Lifeboat -->
+    <rect x="462" y="314" width="84" height="28" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+    <text x="504" y="332" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">Lifeboat</text>
+
+    <!-- Private beach (for the hotel) & Hotel -->
+    <path d="M 555 290 C 570 250, 625 250, 665 280 L 675 315 L 575 315 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="618" y="287" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">Private beach</text>
+    <text x="618" y="300" text-anchor="middle" font-size="9.5" fill="#92400e">(for the hotel)</text>
+    <rect x="655" y="320" width="115" height="38" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <text x="712" y="344" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Hotel</text>
+  </g>
+</svg>

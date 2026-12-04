@@ -3,6 +3,7 @@
 // with `sourceType: 'licensed-publisher'` and `licenseStatus: 'licensed'`.
 import type { IELTSSkillId, ObjectiveSkill, PracticeTest, TestBook } from '../model';
 import { isPublishable } from '../validate';
+import { cambridge19Book } from './cambridge-19';
 import { practiceTest1 } from './demo/practice-test-1';
 import { mockTest1, mockTest2, mockTest3, mockTest4, mockTest5, mockTest6, mockTest7, mockTest8, mockTest9, mockTest10, mockTest11, mockTest12, mockTest13, mockTest14, mockTest15, mockTest16, mockTest17, mockTest18, mockTest19, mockTest20, mockTest21, mockTest22 } from './vb-mock';
 
@@ -36,12 +37,18 @@ export const BOOKS: TestBook[] = ALL_BOOKS.filter(isPublishable)
   .map((b) => ({ ...b, tests: b.tests.filter(isPublishable) }))
   .sort((a, b) => b.order - a.order);
 
+/** Licensed Cambridge IELTS editions wired into the Cambridge Test Library. */
+export const CAMBRIDGE_BOOKS: TestBook[] = [cambridge19Book]
+  .filter(isPublishable)
+  .map((b) => ({ ...b, tests: b.tests.filter(isPublishable) }))
+  .sort((a, b) => b.order - a.order);
+
 export function getBook(id: string): TestBook | undefined {
-  return BOOKS.find((b) => b.id === id);
+  return [...BOOKS, ...CAMBRIDGE_BOOKS].find((b) => b.id === id);
 }
 
 export function getTest(id: string): PracticeTest | undefined {
-  return BOOKS.flatMap((b) => b.tests).find((t) => t.id === id);
+  return [...BOOKS, ...CAMBRIDGE_BOOKS].flatMap((b) => b.tests).find((t) => t.id === id);
 }
 
 /** Skills a test can run in the engine today (objective sections). */
