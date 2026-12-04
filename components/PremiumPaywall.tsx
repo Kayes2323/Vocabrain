@@ -5,7 +5,7 @@ import type { AppUser } from '@/components/providers/AuthProvider';
 import { UserSubscription } from '@/lib/subscription-service';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { X, Check, Sparkles, Zap, TrendingUp } from 'lucide-react';
+import { X, Check, Sparkles, TrendingUp } from 'lucide-react';
 
 interface PremiumPaywallProps {
   user: AppUser | null;
@@ -58,12 +58,9 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
   };
 
   const features = [
-    { icon: BookOpen, label: 'Unlimited Lessons', included: true },
-    { icon: TrendingUp, label: 'Advanced Analytics', included: true },
-    { icon: Zap, label: 'AI Practice Tests', included: true },
-    { icon: Sparkles, label: 'Personalized Paths', included: true },
-    { icon: Check, label: 'Certificates', included: true },
-    { icon: Check, label: 'Priority Support', included: true },
+    // Only what Premium unlocks today (see FREE_* limits in lib/constants.ts): every topic lesson and word-bank Bands 7-9.
+    { icon: BookOpen, label: 'Every vocabulary topic lesson', included: true },
+    { icon: TrendingUp, label: 'Word bank Bands 7–9', included: true },
   ];
 
   return (
@@ -123,7 +120,7 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
               onClick={() => setSelectedPlan('yearly')}
             >
               <div className="absolute top-2 right-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-semibold">
-                Save 40%
+                Save 33%
               </div>
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-lg font-semibold text-gray-800">Yearly</h3>
@@ -190,7 +187,7 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
 
           {/* Trust Info */}
           <p className="text-xs text-gray-500 text-center mt-4">
-            ✓ Secure payment with Stripe • Cancel anytime • 30-day money-back guarantee
+            ✓ Secure payment with Stripe
           </p>
         </div>
       </Card>
