@@ -49,7 +49,7 @@ export function ResultSheet({ testTitle, date, scores, className }: { testTitle:
           <BrandMark />
           <p className="text-right text-xs font-semibold tracking-wide uppercase">{t('sheet.title')}</p>
         </header>
-        <p className="bg-destructive/10 px-5 py-1.5 text-center text-[11px] font-semibold tracking-wide text-destructive uppercase">{t('sheet.badge')}</p>
+        <p className="bg-destructive/10 px-5 py-1.5 text-center text-xs font-semibold tracking-wide text-destructive uppercase">{t('sheet.badge')}</p>
 
         <div className="space-y-6 px-4 py-6 sm:px-6">
           <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
@@ -129,7 +129,7 @@ export function ResultSheet({ testTitle, date, scores, className }: { testTitle:
           )}
 
           <Divider />
-          <p className="text-[11px] leading-relaxed text-muted-foreground">{t('sheet.footer')}</p>
+          <p className="text-xs leading-relaxed text-muted-foreground">{t('sheet.footer')}</p>
         </div>
       </article>
       <Button variant="outline" size="sm" className="print:hidden" onClick={() => window.print()}>

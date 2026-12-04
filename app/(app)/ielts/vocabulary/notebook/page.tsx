@@ -61,7 +61,7 @@ export default function NotebookPage() {
         {stats.map(([key, value, id]) => (
           <div key={key} className="rounded-2xl border bg-card px-2 py-3 text-center" data-testid={id}>
             <dd className="text-xl font-semibold tabular-nums">{n(value)}</dd>
-            <dt className="mt-0.5 text-[11px] leading-tight text-muted-foreground">{t(`brain.page.stats.${key}`)}</dt>
+            <dt className="mt-0.5 text-xs leading-tight text-muted-foreground">{t(`brain.page.stats.${key}`)}</dt>
           </div>
         ))}
       </dl>

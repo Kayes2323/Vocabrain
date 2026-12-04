@@ -346,16 +346,16 @@ export function MinoChat({ context, actions, greeting }: { context: MinoContext;
             <button
               type="button"
               onClick={() => setSheet('today')}
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border bg-card px-3 text-xs font-semibold transition-colors hover:bg-muted xl:hidden"
+              className="relative inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border bg-card px-3 text-xs font-semibold transition-colors after:absolute after:-inset-y-1 after:inset-x-0 hover:bg-muted xl:hidden"
             >
               <span className="size-1.5 rounded-full bg-brand" aria-hidden />
               {t('mino.todayPill', { n: actions.length })}
             </button>
           )}
-          <Button type="button" variant="ghost" size="icon" onClick={newChat} disabled={pending || messages.length === 0} aria-label={t('mino.newChat')} title={t('mino.newChat')}>
+          <Button type="button" variant="ghost" size="icon" className="relative after:absolute after:-inset-0.5" onClick={newChat} disabled={pending || messages.length === 0} aria-label={t('mino.newChat')} title={t('mino.newChat')}>
             <SquarePen />
           </Button>
-          <Button type="button" variant="ghost" size="icon" onClick={() => setSheet('about')} aria-label={t('mino.knows')} title={t('mino.knows')}>
+          <Button type="button" variant="ghost" size="icon" className="relative after:absolute after:-inset-0.5" onClick={() => setSheet('about')} aria-label={t('mino.knows')} title={t('mino.knows')}>
             <UserRound />
           </Button>
         </header>
@@ -379,11 +379,12 @@ export function MinoChat({ context, actions, greeting }: { context: MinoContext;
                 <section className="space-y-2.5 xl:hidden" aria-label={t('mino.focusTitle')}>
                   <div className="flex items-center justify-between px-1">
                     <h2 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t('mino.focusTitle')}</h2>
-                    <button type="button" onClick={() => setSheet('today')} className="text-sm font-medium text-brand">
+                    <button type="button" onClick={() => setSheet('today')} className="relative text-sm font-medium text-brand after:absolute after:-inset-x-2 after:-inset-y-3">
                       {t('mino.seeAll')}
                     </button>
                   </div>
-                  <div className="-mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+                  {/* scroll-px-4: snapping aligns a card to the scrollport edge, so without it the first card slides under the page gutter. */}
+                  <div className="-mx-4 flex scroll-px-4 snap-x gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
                     {actions.slice(0, 3).map((a, i) => {
                       const { icon: Icon, tint } = PILLAR_STYLE[a.pillar];
                       return (
@@ -478,7 +479,7 @@ export function MinoChat({ context, actions, greeting }: { context: MinoContext;
         </div>
 
         {/* The composer never moves: docked above the tab bar. */}
-        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 -mx-4 bg-gradient-to-t from-background from-70% to-transparent px-4 pt-3 pb-2 md:bottom-0 md:pb-6">
+        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 -mx-4 bg-gradient-to-t from-background from-70% to-transparent px-4 pt-3 pb-6 md:bottom-0 md:pb-6">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -523,7 +524,7 @@ export function MinoChat({ context, actions, greeting }: { context: MinoContext;
               <ArrowUp />
             </Button>
           </form>
-          <p className="mt-1.5 text-center text-[11px] text-muted-foreground">{t('mino.hint')}</p>
+          <p className="mt-1.5 text-center text-xs text-muted-foreground">{t('mino.hint')}</p>
         </div>
       </div>
 

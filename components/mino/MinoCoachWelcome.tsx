@@ -56,7 +56,7 @@ export function MinoCoachWelcome({ area, onDismiss }: { area: MinoCoachArea; onD
           <Button variant="outline" onClick={() => setReplayKey((k) => k + 1)}>
             {locale === 'bn' ? 'আবার শুনি' : 'Replay welcome'}
           </Button>
-          <button type="button" className="text-sm text-muted-foreground underline-offset-2 hover:underline" onClick={dismiss}>
+          <button type="button" className="inline-flex min-h-10 items-center rounded-lg px-3 text-sm text-muted-foreground underline-offset-2 hover:underline" onClick={dismiss}>
             {locale === 'bn' ? 'এড়িয়ে যান' : 'Skip'}
           </button>
         </div>
