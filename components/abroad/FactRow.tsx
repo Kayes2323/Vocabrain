@@ -8,12 +8,20 @@ import { useBilingual } from './useBilingual';
 
 export const formatMoney = (m: Money) => `${m.currency} ${m.amount.toLocaleString('en-US')}`;
 
+/**
+ * Formats an ISO date for the student. Some official facts are not a single date ("1 December each year",
+ * "Varies by programme"), so anything that is not a valid date is shown exactly as written instead of
+ * throwing (an invalid date used to crash the whole Scholarships page with a RangeError).
+ */
 export function useFormatDate() {
   const { locale } = useLocale();
-  return (iso: string) =>
-    new Intl.DateTimeFormat(locale === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(
-      new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T00:00:00` : iso),
-    );
+  return (iso: string) => {
+    // Only real ISO dates/timestamps are formatted; JavaScript's lenient parser would turn some prose into a made-up date.
+    if (!/^\d{4}-\d{2}-\d{2}(T|$)/.test(iso)) return iso;
+    const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T00:00:00` : iso);
+    if (Number.isNaN(date.getTime())) return iso;
+    return new Intl.DateTimeFormat(locale === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+  };
 }
 
 /**

@@ -25,7 +25,7 @@ const fmt = (amount: number, currency: string) => `${currency} ${Math.round(amou
 function Tag({ kind }: { kind: 'official' | 'estimate' | 'mine' }) {
   const { t } = useLocale();
   const tone = { official: 'bg-success-soft text-success', estimate: 'bg-warning-soft text-warning', mine: 'bg-brand-soft text-brand' }[kind];
-  return <span className={cn('inline-flex rounded-md px-2 py-0.5 text-[11px] font-semibold tracking-wider uppercase', tone)}>{t(`sa.cost.${kind}`)}</span>;
+  return <span className={cn('inline-flex rounded-md px-2 py-0.5 text-xs font-semibold tracking-wider uppercase', tone)}>{t(`sa.cost.${kind}`)}</span>;
 }
 
 function GroupRow({ plan, open, onToggle }: { plan: GroupPlan; open: boolean; onToggle: () => void }) {

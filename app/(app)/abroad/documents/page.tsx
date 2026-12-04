@@ -133,7 +133,7 @@ function Documents() {
             </dl>
 
             <div className="space-y-1.5" data-testid="doc-official">
-              <p className="inline-flex rounded-md bg-success-soft px-2 py-0.5 text-[11px] font-semibold tracking-wider text-success uppercase">{t('sa.docs2.official')}</p>
+              <p className="inline-flex rounded-md bg-success-soft px-2 py-0.5 text-xs font-semibold tracking-wider text-success uppercase">{t('sa.docs2.official')}</p>
               {ex?.requirements.length ? (
                 ex.requirements.map((r, i) => (
                   <div key={i} className="space-y-0.5 text-sm">

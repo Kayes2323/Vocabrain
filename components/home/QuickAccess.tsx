@@ -59,7 +59,8 @@ export function QuickAccess({ profile }: { profile: UserProfile }) {
         <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
       </Link>
 
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {/* Two columns at every width: the column beside Mino's card is ~580px on desktop and ~530px on a tablet, too narrow for four tiles (titles broke onto three lines). */}
+      <ul className="grid grid-cols-2 gap-3">
         {rest.map(({ id, href, icon: Icon, tint }) => (
           <li key={id}>
             <Link

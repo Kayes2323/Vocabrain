@@ -44,7 +44,8 @@ export default function IELTSPage() {
       </section>
 
       <Section title={t('ielts.groups.learning')} variant="label" id="hub-learn">
-        <CardGrid className="xl:grid-cols-2">
+        {/* Three learning cards: one column until there is room for all three in one row (two columns left the third card alone). */}
+        <CardGrid className="sm:grid-cols-1 lg:grid-cols-3">
           {learn.map((c) => (
             <ModuleCard key={c.id} href={c.href} icon={c.icon} tint={c.tint} title={t(`ielts.learnCards.${c.key}.title`)} subtitle={t(`ielts.learnCards.${c.key}.subtitle`)} wrapSubtitle />
           ))}
