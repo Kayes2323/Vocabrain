@@ -32,18 +32,32 @@ Read `docs/DESIGN_SYSTEM.md` and `docs/MINO_MOTION.md` first. Tokens live in `ap
   It never proves an app secure; it reports what was and was not checked.
 - Payment / auth / Firestore-rules changes always get an adversarial re-read and a rules test (`pnpm test:rules`) before PR.
 
-## Known launch blockers (keep this list current)
-- `app/api/stripe/webhook/route.ts` still has TODOs: a paying user is **not** upgraded to premium. Premium must be written
-  server-side only (rules forbid client writes to `subscriptions` upgrade/update). Needs server credentials in Vercel env.
-- Payment provider fit for Bangladesh-based sellers is unverified (Stripe availability must be checked on Stripe's own site).
-- No landing page / pricing page yet. No error tracking or product analytics beyond `@vercel/analytics`.
-- Gemini cost per student is unmeasured.
+## Known launch blockers (keep this list current; found by the review-an-app audit)
+- `app/api/stripe/webhook/route.ts` still has TODOs: a paying user is **not** upgraded to premium (and a cancelled one is not
+  downgraded). Premium must be written server-side only (rules forbid client writes); that needs server credentials in Vercel env.
+  Until it is done, do not set a live `STRIPE_SECRET_KEY` in production: people would be charged and stay on Free.
+- `app/api/stripe/checkout/route.ts` is unauthenticated and trusts `userId`/`email` from the request body. Require the Firebase ID token
+  (see `lib/ai/server/auth.ts`) and derive the uid from it before payments go live.
+- Payment provider fit for Bangladesh-based sellers is unverified (check Stripe's own supported-countries page).
+- Premium and the admin plan are enforced in the browser only; admin is granted by an email string match
+  (`lib/subscription-service.ts`) and email/password sign-up has no email verification.
+- Gemini cost: the rate limit is per server instance and sign-up is free, so cost abuse is possible; per-student cost is unmeasured.
+- No privacy policy or terms pages (`/privacy`, `/terms` are 404) while chat, writing and speech transcripts go to Gemini; speaking copy says
+  "never uploaded" but the browser speech service may send audio to its vendor.
+- Cambridge IELTS 19 content is marked "licensed" in code; confirm the licence. Country photos in `lib/content/country-photos.ts` have no
+  licence/source metadata.
+- `pnpm lint` does not run (there is no ESLint config); there is no CI (`.github/` is absent); `next.config.mjs` has `ignoreBuildErrors: true`.
+- The study-plan "Listening" block still says "Listening in Mino is coming" and has no link, but Listening exists (pinned by
+  `scripts/test-study-plan.ts`; change both together).
+- The only remaining `pnpm audit --prod` finding is zod (its fix is a 3 -> 4 major upgrade).
 
 ## Commands
 - Dev: `pnpm dev` | Build: `pnpm build` | Lint: `pnpm lint`
-- Unit/engine tests: `pnpm test:ielts`, `test:answers`, `test:paths`, `test:curriculum`, `test:mino-knowledge` (see `package.json`)
+- Unit/engine tests: `pnpm test:ielts`, `test:answers`, `test:curriculum`, `test:mino-knowledge`, `test:plan` (see `package.json` for the full list)
 - Firestore rules: `pnpm test:rules` | Mino API: `pnpm test:mino`
-- E2E (Playwright, per area): `pnpm test:e2e:<area>` or `pnpm test:e2e`
+- E2E (Playwright, per area): `pnpm test:e2e:<area>` or `pnpm test:e2e`. Needs `CHROMIUM_PATH` if Chromium is not under /opt/pw-browsers/chromium-*/chrome-linux/.
+- UI audit (phone/tablet/desktop screenshots + checks): `E2E_SHOTS=<dir> bash scripts/e2e/run.sh ui-audit` (on branch claude/ui-polish-and-fixes)
+- Known pre-existing failures on main: e2e `home` (expects `/ielts/vocabulary/reading`), e2e `abroad` (`hub-sections` timeout), `test:plan` (Quick access count)
 - Env vars: see `.env.example` (Firebase public keys, `GEMINI_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MINO_*`)
 
 ## Docs map
