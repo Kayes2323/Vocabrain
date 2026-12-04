@@ -129,7 +129,7 @@ export const APP_GUIDES: AppGuide[] = [
     steps: [
       'Writing: write one sentence using a saved word; the app checks the word is used and the sentence is complete.',
       'Speaking: say a sentence with the word (voice or typed), with a prompt to answer.',
-      'This is word-usage practice, not full IELTS Writing/Speaking tasks or band feedback (those are planned).',
+      'This is word-usage practice, not full IELTS Writing/Speaking tasks. Full Writing and Speaking tasks are in Practice Tests and Full Mock Test, and the Writing Studio gives estimated band feedback (an estimate, never an official IELTS score).',
     ],
   },
   {
@@ -143,7 +143,7 @@ export const APP_GUIDES: AppGuide[] = [
       'Answers save automatically; after a refresh you continue where you were. The timer pauses when you leave the page.',
       'Results: score, per passage, per question type, where to focus, and every answer with an explanation and the evidence sentence.',
     ],
-    notes: ['Currently one original Reading practice test (24 questions). Listening, Writing and Speaking tests are planned. Not an official IELTS test.'],
+    notes: ['The library has Mino practice tests with all four skills (Listening, Reading, Writing and Speaking); see also Full Mock Test. Scores and feedback are estimates. Not an official IELTS test.'],
   },
   {
     id: 'ielts-foundation',
