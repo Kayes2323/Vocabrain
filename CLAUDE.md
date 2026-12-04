@@ -17,6 +17,14 @@ Goal: a premium, trustworthy, sellable learning app. Quality bar = production-re
 4. Ship through a PR into `main`. Never push to `main`. Never manually promote a non-main deployment to production.
 5. Never commit secrets. `.env.example` lists variable names only. Never print key values.
 
+## Reply style (saves tokens)
+- Chat replies follow the `caveman` skill (`.claude/skills/caveman/`): answer first, no greeting/recap/closer, every fact kept. It
+  compresses style, not language: reply in the language the owner writes in (often Bangla), clearly.
+- Always full, plain sentences for: security or payment warnings, anything irreversible, questions and options for the owner, and
+  the final report of a task (what was done, what was checked, what was NOT checked, what needs the owner's decision).
+- Anything stored outside chat (code, comments, commits, PR text, docs, this file) is written normally, never in caveman style.
+- Output is only part of the cost. Also: read only the files you need, search before opening, and keep tool output short.
+
 ## Design: Mino design system is the source of truth
 Read `docs/DESIGN_SYSTEM.md` and `docs/MINO_MOTION.md` first. Tokens live in `app/globals.css`.
 - Bind to semantic tokens (`bg-card`, `text-muted-foreground`, `brand`), never raw hex or `gray-200`.
