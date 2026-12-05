@@ -56,6 +56,8 @@ export interface AIRunRequest {
   maxToolRounds?: number;
   /** Ask for a JSON object reply (structured assessment). */
   json?: boolean;
+  /** Latency over depth: ask the model to think as little as possible (short, simple judgements). Safe to ignore. */
+  minimalThinking?: boolean;
   /** Per-call timeout; defaults to LIMITS.timeoutMs. */
   timeoutMs?: number;
   /** Total time allowed including fallbacks to other models. */

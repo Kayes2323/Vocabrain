@@ -58,6 +58,18 @@ http
           exampleBn: `${word} দিয়ে একটা উদাহরণ।`,
         }) }]);
       }
+      if (b.generationConfig?.responseMimeType === 'application/json' && /Recall answer check/.test(system)) {
+        // My Brain answer check (lib/ai/server/assess/recall.ts): "correct" when the answer says the same thing as the reference
+        // (shares an idea word or is a listed paraphrase), "close" for a hedge, "wrong" otherwise. Deterministic.
+        const text = b.contents?.[0]?.parts?.[0]?.text ?? '';
+        const ref = ((text.match(/<reference>([\s\S]*?)<\/reference>/) ?? [])[1] ?? '').toLowerCase();
+        const ans = ((text.match(/<answer>([\s\S]*?)<\/answer>/) ?? [])[1] ?? '').toLowerCase();
+        const same = /\b(bigger|larger|greater|grow|rise|more)\b/.test(ans) && /larger|grow|rise/.test(ref);
+        const smaller = /\b(smaller|less|decrease|fewer|shrink)\b/.test(ans);
+        const verdict = smaller ? 'wrong' : same ? 'correct' : /something|thing|maybe/.test(ans) ? 'close' : 'wrong';
+        const note = verdict === 'correct' ? 'Yes: that means the same.' : verdict === 'close' ? 'Nearly: be a little more exact.' : 'Not quite: it means to become larger.';
+        return reply([{ text: JSON.stringify({ verdict, note }) }]);
+      }
       if (b.generationConfig?.responseMimeType === 'application/json' && /checking one student's answer to one guided chart-reading or chart-writing question/.test(system)) {
         // Writing Studio chart-board answer evaluation (lib/ai/server/assess/chart-answer.ts).
         // A simple, deterministic keyword-overlap judge: the reference
