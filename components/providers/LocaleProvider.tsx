@@ -28,6 +28,19 @@ function readStored(): Locale | undefined {
   }
 }
 
+/**
+ * A first visit from Bangladesh opens in Bangla: the browser prefers Bangla, or the device clock is in the Dhaka time
+ * zone. Anyone else keeps the default, and a choice the student makes always wins (it is stored).
+ */
+function detectBangla(): boolean {
+  try {
+    if ((navigator.languages ?? [navigator.language]).some((l) => l?.toLowerCase().startsWith('bn'))) return true;
+    return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Dhaka';
+  } catch {
+    return false;
+  }
+}
+
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
   const [hasChosen, setHasChosen] = useState(false);
@@ -37,6 +50,9 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     if (stored) {
       setLocaleState(stored);
       setHasChosen(true);
+    } else if (detectBangla()) {
+      // Not a choice yet: the language toggle stays available and nothing is stored until the student picks.
+      setLocaleState('bn');
     }
   }, []);
 
