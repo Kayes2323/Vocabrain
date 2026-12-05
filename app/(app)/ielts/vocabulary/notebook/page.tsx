@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, BookOpenText, BookText, BrainCircuit, CheckCircle2, ChevronRight, Search } from 'lucide-react';
+import { ArrowRight, BookOpenText, BookText, BrainCircuit, CheckCircle2, ChevronRight, PenLine, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { EmptyState, PageHeader, Panel, ScreenSkeleton } from '@/components/ds';
@@ -13,7 +13,7 @@ import { useWhen } from '@/components/brain/useWhen';
 import { MinoCoachMascot } from '@/components/mino/MinoCoachMascot';
 import { useBrain } from '@/components/providers/BrainProvider';
 import { useLocale } from '@/components/providers/LocaleProvider';
-import { brainMastery, brainSummary, isDue, journeyCounts, journeyStage, JOURNEY_STAGES, recallMinutes, sortForNotebook, type JourneyStage } from '@/lib/engine';
+import { brainMastery, brainSummary, isDue, journeyCounts, journeyStage, JOURNEY_STAGES, MISSION_MIN_WORDS, recallMinutes, sortForNotebook, type JourneyStage } from '@/lib/engine';
 import type { BrainWord } from '@/lib/models';
 import { cn } from '@/lib/utils';
 
@@ -99,6 +99,17 @@ export default function NotebookPage() {
                   {t('brain.page.recallStart')} <ArrowRight />
                 </Link>
               </Button>
+            )}
+            {/* Word Mission: use the words in Writing and Speaking with Mino. Primary once today's recall is done. */}
+            {brain.words.length >= MISSION_MIN_WORDS && (
+              <div className="space-y-1.5">
+                <Button asChild size="lg" variant={allDone ? 'default' : 'outline'} className={allDone ? 'w-full' : 'w-full bg-card'}>
+                  <Link href="/ielts/vocabulary/mission" data-testid="start-mission">
+                    <PenLine /> {t('mission.start')} {allDone && <ArrowRight />}
+                  </Link>
+                </Button>
+                <p className="text-center text-xs text-muted-foreground">{t('mission.startHint')}</p>
+              </div>
             )}
           </Panel>
 

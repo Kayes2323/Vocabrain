@@ -96,7 +96,9 @@
     "test:brain-recall": "npx -y tsx scripts/test-brain-recall.ts",
     "test:e2e:first-entry": "bash scripts/e2e/run.sh first-entry",
     "test:e2e:brain-mino-check": "bash scripts/e2e/run.sh brain-mino-check",
-    "test:mastery": "npx -y tsx scripts/test-mastery.ts"
+    "test:mastery": "npx -y tsx scripts/test-mastery.ts",
+    "test:word-mission": "npx -y tsx scripts/test-word-mission.ts",
+    "test:e2e:brain-mission": "bash scripts/e2e/run.sh brain-mission"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

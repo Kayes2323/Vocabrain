@@ -57,3 +57,27 @@ export function checkRecallLimit(uid: string, now = Date.now()) {
   recallMinute.set(uid, [...recent, now]);
   recallDay.set(uid, { date: today, count: count + 1 });
 }
+
+/**
+ * Word Mission: one task (fast, small) and one check (long, costly) per mission. The check is the expensive call, so it has
+ * the tighter limit; neither uses up the student's chat allowance.
+ */
+const missionMinute = new Map<string, number[]>();
+const missionDay = new Map<string, { date: string; count: number }>();
+export const MISSION_LIMITS = {
+  task: { perMinute: 8, perDay: 80 },
+  assess: { perMinute: 3, perDay: 30 },
+} as const;
+
+export function checkMissionLimit(uid: string, kind: 'task' | 'assess', now = Date.now()) {
+  const limit = MISSION_LIMITS[kind];
+  const key = `${uid}:${kind}`;
+  const recent = (missionMinute.get(key) ?? []).filter((t) => now - t < 60_000);
+  if (recent.length >= limit.perMinute) throw new MinoError('rate_limited', `mission ${kind} per-minute`);
+  const today = new Date(now).toISOString().slice(0, 10);
+  const d = missionDay.get(key);
+  const count = d?.date === today ? d.count : 0;
+  if (count >= limit.perDay) throw new MinoError('rate_limited', `mission ${kind} per-day`);
+  missionMinute.set(key, [...recent, now]);
+  missionDay.set(key, { date: today, count: count + 1 });
+}

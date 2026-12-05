@@ -190,3 +190,30 @@ export async function recallCheck(
     clearTimeout(timer);
   }
 }
+
+/** Word Mission (signed-in students only): Mino sets a short task for the words, or checks how they were used. */
+export async function wordMission<K extends 'task' | 'assess'>(
+  body: K extends 'task'
+    ? { kind: 'task'; skill: import('@/lib/mission/types').MissionSkill; words: import('@/lib/mission/types').MissionWordInput[]; language: 'en' | 'bn' }
+    : { kind: 'assess'; skill: import('@/lib/mission/types').MissionSkill; words: import('@/lib/mission/types').MissionWordInput[]; task: import('@/lib/mission/types').MissionTask; text: string; seconds?: number; language: 'en' | 'bn' },
+  waitMs: number,
+): Promise<{ ok: true; kind: 'task'; task: import('@/lib/mission/types').MissionTask } | { ok: true; kind: 'assess'; feedback: import('@/lib/mission/types').MissionFeedback } | { ok: false; error: import('./types').MinoErrorCode }> {
+  const user = auth?.currentUser;
+  if (!user) return { ok: false, error: 'unauthenticated' };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), waitMs);
+  try {
+    const token = await user.getIdToken();
+    const res = await fetch('/api/mino/word-mission', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    return (await res.json().catch(() => ({ ok: false, error: 'unavailable' }))) as never;
+  } catch {
+    return { ok: false, error: 'timeout' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
