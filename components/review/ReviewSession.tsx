@@ -24,6 +24,7 @@ import {
   evaluateRecall,
   makeCloze,
   markActivityDone,
+  MISSION_MIN_WORDS,
   nextExercise,
   recallMinutes,
   type RecallVerdict,
@@ -187,7 +188,7 @@ export function ReviewSession() {
             <div className="flex flex-col gap-2 sm:flex-row">
               <Button onClick={() => router.push('/ielts/vocabulary/notebook')}>{t('review.backToBrain')}</Button>
               <Button asChild variant="outline">
-                <Link href="/practice/writing">{t('review.nextWriting')}</Link>
+                <Link href={brain.words.length >= MISSION_MIN_WORDS ? '/ielts/vocabulary/mission' : '/practice/writing'}>{brain.words.length >= MISSION_MIN_WORDS ? t('mission.start') : t('review.nextWriting')}</Link>
               </Button>
             </div>
           }
