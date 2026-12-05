@@ -25,6 +25,7 @@ import {
   makeCloze,
   markActivityDone,
   nextExercise,
+  recallMinutes,
   type RecallVerdict,
 } from '@/lib/engine';
 import type { BrainWord, Locale, RecallExercise, RecallRating } from '@/lib/models';
@@ -151,9 +152,12 @@ export function ReviewSession() {
   if (!started) {
     return (
       <div className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center gap-8 px-4 py-10" data-testid="recall-intro">
-        <div className="space-y-3">
+        <div className="space-y-4">
+          {/* Mino opens the session: the same mascot as in the questions. */}
+          <MinoCoachMascot size="md" pose="greeting" />
           <h1 className="text-2xl font-semibold tracking-tight">{t('review.title')}</h1>
           <p className="text-lg">{failedCount > 0 ? t('review.introFailed', { n: n(queue.length), failed: n(failedCount) }) : t('review.intro', { n: n(queue.length) })}</p>
+          <p className="text-sm font-medium text-brand tabular-nums">{t('review.introTime', { min: n(recallMinutes(queue.length)) })}</p>
           <p className="text-[15px] text-muted-foreground">{t('review.how')}</p>
         </div>
         <div className="space-y-2">
@@ -173,7 +177,8 @@ export function ReviewSession() {
     const correct = ids.filter((id) => results[id]).length;
     const next = brainSummary(brain.words).nextDueAt;
     return (
-      <div className="mx-auto max-w-lg px-4 py-10" data-testid="recall-done-screen">
+      <div className="mx-auto max-w-lg space-y-4 px-4 py-10" data-testid="recall-done-screen">
+        <MinoCoachMascot size="md" pose={correct === ids.length ? 'success' : 'encouraging'} />
         <EmptyState
           icon={CheckCircle2}
           title={t('review.doneTitle')}

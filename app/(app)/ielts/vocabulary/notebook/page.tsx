@@ -6,29 +6,33 @@ import { ArrowRight, BookOpenText, BookText, BrainCircuit, CheckCircle2, Chevron
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { EmptyState, PageHeader, Panel, ScreenSkeleton } from '@/components/ds';
-import { WordStatusChip } from '@/components/brain/WordStatusChip';
-import { MinoCoach } from '@/components/mino/MinoCoach';
+import { MasteryPillars } from '@/components/brain/MasteryPillars';
+import { StageChip } from '@/components/brain/StageChip';
 import { meanings } from '@/components/brain/meaning';
 import { useWhen } from '@/components/brain/useWhen';
+import { MinoCoachMascot } from '@/components/mino/MinoCoachMascot';
 import { useBrain } from '@/components/providers/BrainProvider';
 import { useLocale } from '@/components/providers/LocaleProvider';
-import { brainGroup, brainSummary, isDue } from '@/lib/engine';
+import { brainMastery, brainSummary, isDue, journeyCounts, journeyStage, JOURNEY_STAGES, recallMinutes, sortForNotebook, type JourneyStage } from '@/lib/engine';
 import type { BrainWord } from '@/lib/models';
 import { cn } from '@/lib/utils';
 
-type Filter = 'all' | 'learning' | 'review' | 'mastered';
-const FILTERS: Filter[] = ['all', 'learning', 'review', 'mastered'];
+type Filter = 'all' | 'review' | JourneyStage;
+const FILTERS: Filter[] = ['all', 'review', 'new', 'learning', 'strong', 'mastered'];
+const SEGMENT: Record<JourneyStage, string> = { new: 'bg-border', learning: 'bg-brand/40', strong: 'bg-brand', mastered: 'bg-success' };
 
 function matches(w: BrainWord, filter: Filter) {
+  if (filter === 'all') return true;
   if (filter === 'review') return isDue(w);
-  if (filter === 'learning') return brainGroup(w) !== 'mastered';
-  if (filter === 'mastered') return brainGroup(w) === 'mastered';
-  return true;
+  return journeyStage(w) === filter;
 }
 
 /**
- * My Brain: the student's own vocabulary. Two clear parts — Today's Recall
- * (train memory) comes first, then My Vocabulary (the collected words).
+ * My Brain: the student's own vocabulary, in three parts.
+ *   1. Today: one clear action (review what is due, or "all done").
+ *   2. Your words: one bar for the whole journey (New → Learning → Strong → Mastered) that also filters the list.
+ *   3. The list: words to review first, each showing its stage, its three mastery pillars and when it comes back.
+ * Every number comes from the same two functions (brainSummary, journeyCounts), so no two numbers on this page disagree.
  */
 export default function NotebookPage() {
   const { t, locale, n } = useLocale();
@@ -38,39 +42,18 @@ export default function NotebookPage() {
   const [query, setQuery] = useState('');
 
   const summary = brainSummary(brain.words);
-  const counts = useMemo(() => Object.fromEntries(FILTERS.map((f) => [f, brain.words.filter((w) => matches(w, f)).length])) as Record<Filter, number>, [brain.words]);
-  const list = brain.words
-    .filter((w) => matches(w, filter))
-    .filter((w) => !query.trim() || w.word.toLowerCase().includes(query.trim().toLowerCase()))
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const counts = useMemo(() => journeyCounts(brain.words), [brain.words]);
+  const mastery = brainMastery(brain.words);
+  const filterCount = (f: Filter) => (f === 'all' ? brain.words.length : f === 'review' ? summary.due : counts[f]);
+  const list = sortForNotebook(brain.words.filter((w) => matches(w, filter)).filter((w) => !query.trim() || w.word.toLowerCase().includes(query.trim().toLowerCase())));
   const onlyNewDue = summary.due > 0 && brain.words.filter((w) => isDue(w)).every((w) => w.recallCount === 0);
+  const allDone = summary.due === 0;
 
   if (brain.loading) return <ScreenSkeleton />;
-
-  const stats: [string, number, string][] = [
-    ['words', summary.total, 'stat-words'],
-    ['due', summary.due, 'stat-due'],
-    ['learning', summary.learning, 'stat-learning'],
-    ['mastered', summary.mastered, 'stat-mastered'],
-  ];
 
   return (
     <div className="max-w-2xl space-y-6" data-testid="my-brain">
       <PageHeader title={t('brain.title')} subtitle={t('brain.page.subtitle')} backHref="/ielts/vocabulary" backLabel={t('skills.vocabulary')} />
-
-      {/* Mino is with the student in My Brain: the same mascot as everywhere else, with a line about this area. */}
-      <Panel className="py-3" data-testid="brain-mino">
-        <MinoCoach area="my-brain" event="explaining" size="sm" />
-      </Panel>
-
-      <dl className="grid grid-cols-4 gap-2" data-testid="brain-stats">
-        {stats.map(([key, value, id]) => (
-          <div key={key} className="rounded-2xl border bg-card px-2 py-3 text-center" data-testid={id}>
-            <dd className="text-xl font-semibold tabular-nums">{n(value)}</dd>
-            <dt className="mt-0.5 text-xs leading-tight text-muted-foreground">{t(`brain.page.stats.${key}`)}</dt>
-          </div>
-        ))}
-      </dl>
 
       {brain.words.length === 0 ? (
         <EmptyState
@@ -87,32 +70,57 @@ export default function NotebookPage() {
         />
       ) : (
         <>
-          {/* Today's Recall: memory training, before the list. */}
-          <Panel variant="brand" className="space-y-3" data-testid="today-recall">
-            <div className="space-y-1">
-              <h2 className="text-lg font-semibold">{t('brain.page.recallTitle')}</h2>
-              <p className="text-[15px] text-foreground/80">{t('brain.page.recallBody')}</p>
-            </div>
-            {summary.due > 0 ? (
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="font-medium tabular-nums" data-testid="recall-ready">
-                  {t('brain.page.recallReady', { n: n(summary.due) })}
-                  {onlyNewDue && <span className="block text-sm font-normal text-muted-foreground">{t('brain.page.recallNew')}</span>}
-                </p>
-                <Button asChild size="lg" className="w-full sm:w-auto">
-                  <Link href="/review" data-testid="start-recall">
-                    {t('brain.page.recallStart')} <ArrowRight />
-                  </Link>
-                </Button>
+          {/* 1. Today: Mino and the one action. */}
+          <Panel variant="brand" className="space-y-4" data-testid="today-recall">
+            <div className="flex items-center gap-3">
+              <MinoCoachMascot size="sm" pose={allDone ? 'success' : 'idle'} className="shrink-0" />
+              <div className="min-w-0 space-y-1">
+                <h2 className="text-lg font-semibold">{t('brain.page.recallTitle')}</h2>
+                {allDone ? (
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-medium" data-testid="recall-done">
+                    <CheckCircle2 className="size-5 text-success" aria-hidden /> {t('brain.page.todayAllDone')}
+                    {summary.nextDueAt && <span className="text-sm font-normal text-muted-foreground">{t('brain.page.recallNext', { when: when(summary.nextDueAt) })}</span>}
+                  </p>
+                ) : (
+                  <p className="text-[15px] text-foreground/85 tabular-nums" data-testid="recall-ready">
+                    {t('brain.page.todayReady', { n: n(summary.due), min: n(recallMinutes(summary.due)) })}
+                    {summary.failedLastTime > 0 ? (
+                      <span className="block text-sm text-muted-foreground">{t('brain.page.todayMissed', { failed: n(summary.failedLastTime) })}</span>
+                    ) : (
+                      onlyNewDue && <span className="block text-sm text-muted-foreground">{t('brain.page.recallNew')}</span>
+                    )}
+                  </p>
+                )}
               </div>
-            ) : (
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium" data-testid="recall-done">
-                <CheckCircle2 className="size-5 text-success" aria-hidden /> {t('brain.page.recallDone')}
-                {summary.nextDueAt && <span className="text-sm font-normal text-muted-foreground">{t('brain.page.recallNext', { when: when(summary.nextDueAt) })}</span>}
-              </p>
+            </div>
+            {!allDone && (
+              <Button asChild size="lg" className="w-full">
+                <Link href="/review" data-testid="start-recall">
+                  {t('brain.page.recallStart')} <ArrowRight />
+                </Link>
+              </Button>
             )}
           </Panel>
 
+          {/* 2. Your words: one bar, one set of numbers. */}
+          <section aria-labelledby="journey-title" className="space-y-3" data-testid="brain-journey">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 id="journey-title" className="text-lg font-semibold">
+                {t('brain.page.yourWords')} <span className="tabular-nums text-muted-foreground">{n(brain.words.length)}</span>
+              </h2>
+              <p className="text-sm font-medium text-brand tabular-nums" data-testid="brain-mastery">
+                {t('brain.page.masteryValue', { percent: n(mastery) })}
+              </p>
+            </div>
+            <div className="flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full" role="img" aria-label={JOURNEY_STAGES.map((s) => `${t(`brain.page.stages.${s}`)} ${n(counts[s])}`).join(', ')}>
+              {JOURNEY_STAGES.filter((s) => counts[s] > 0).map((s) => (
+                <span key={s} className={SEGMENT[s]} style={{ flexGrow: counts[s] }} />
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground">{t('brain.page.masteryHelp')}</p>
+          </section>
+
+          {/* 3. The list. The filter chips double as the legend of the bar above. */}
           <section className="space-y-3" aria-labelledby="notebook-title" data-testid="notebook">
             <div className="flex items-center justify-between gap-3">
               <h2 id="notebook-title" className="text-lg font-semibold">
@@ -123,7 +131,7 @@ export default function NotebookPage() {
               </Link>
             </div>
 
-            <div role="tablist" aria-label={t('brain.page.notebook')} className="grid grid-cols-4 gap-1 rounded-xl bg-muted p-1">
+            <div role="tablist" aria-label={t('brain.page.notebook')} className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
               {FILTERS.map((f) => (
                 <button
                   key={f}
@@ -132,15 +140,17 @@ export default function NotebookPage() {
                   aria-selected={filter === f}
                   onClick={() => setFilter(f)}
                   data-filter={f}
+                  data-count={filterCount(f)}
                   className={cn(
-                    'h-10 rounded-lg px-1 text-[13px] font-medium whitespace-nowrap transition-colors',
-                    filter === f ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
+                    'h-10 shrink-0 rounded-full border px-3.5 text-[13px] font-medium whitespace-nowrap transition-colors',
+                    filter === f ? 'border-transparent bg-foreground text-background' : 'bg-card text-muted-foreground hover:text-foreground',
                   )}
                 >
-                  {t(`brain.page.filters.${f}`)} <span className="tabular-nums opacity-70">{n(counts[f])}</span>
+                  {f === 'review' ? t('brain.page.reviewFilter') : f === 'all' ? t('brain.page.filters.all') : t(`brain.page.stages.${f}`)} <span className="tabular-nums opacity-70">{n(filterCount(f))}</span>
                 </button>
               ))}
             </div>
+            {filter !== 'all' && filter !== 'review' && <p className="px-1 text-xs text-muted-foreground">{t(`brain.page.stageHelp.${filter}`)}</p>}
 
             {brain.words.length > 8 && (
               <div className="relative">
@@ -151,20 +161,22 @@ export default function NotebookPage() {
 
             {list.length === 0 ? (
               <p className="px-1 py-4 text-[15px] text-muted-foreground" data-testid="filter-empty">
-                {t(`brain.page.filterEmpty.${filter}`)}
+                {filter === 'all' ? t('brain.page.filterEmpty.all') : filter === 'review' ? t('brain.page.filterEmpty.review') : t(`brain.page.filterEmptyStage.${filter}`)}
               </p>
             ) : (
               <ul className="space-y-2">
                 {list.map((w) => {
                   const { primary } = meanings(w, locale);
+                  const due = isDue(w);
                   return (
                     <li key={w.id}>
                       <Link
                         href={`/ielts/vocabulary/notebook/${w.id}`}
                         className="flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 transition-colors hover:bg-muted/50"
                         data-word={w.id}
+                        data-due={due ? '1' : '0'}
                       >
-                        <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="min-w-0 flex-1 space-y-1.5">
                           <p className="flex flex-wrap items-baseline gap-x-2">
                             <span className="text-[17px] font-semibold" lang="en">
                               {w.word}
@@ -172,13 +184,15 @@ export default function NotebookPage() {
                             {w.partOfSpeech && <span className="text-xs text-muted-foreground italic">{w.partOfSpeech}</span>}
                           </p>
                           {primary && <p className="line-clamp-1 text-[15px] text-foreground/85">{primary}</p>}
-                          <p className="flex items-center gap-1 truncate text-xs text-muted-foreground" data-source={w.source.type}>
-                            {w.source.type === 'reading-passage' ? <BookOpenText className="size-3.5 shrink-0" aria-hidden /> : null}
-                            <span className="truncate">{w.source.type === 'reading-passage' ? w.source.title : t(`brain.page.source.${w.source.type}`)}</span>
-                          </p>
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <MasteryPillars word={w} />
+                            <span className={cn('text-xs', due ? (w.consecutiveFailures > 0 ? 'font-medium text-warning' : 'font-medium text-brand') : 'text-muted-foreground')} data-testid="word-due">
+                              {due ? (w.consecutiveFailures > 0 ? t('brain.page.missedLast') : t('brain.page.reviewFilter')) : t('brain.page.reviewWhen', { when: when(w.nextReviewAt) })}
+                            </span>
+                          </div>
                         </div>
                         <div className="flex shrink-0 flex-col items-end gap-1.5">
-                          <WordStatusChip status={w.status} />
+                          <StageChip word={w} />
                           <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
                         </div>
                       </Link>
