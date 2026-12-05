@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { EmptyState, PageHeader, Panel, ScreenSkeleton } from '@/components/ds';
 import { WordStatusChip } from '@/components/brain/WordStatusChip';
+import { MinoCoach } from '@/components/mino/MinoCoach';
 import { meanings } from '@/components/brain/meaning';
 import { useWhen } from '@/components/brain/useWhen';
 import { useBrain } from '@/components/providers/BrainProvider';
@@ -56,6 +57,11 @@ export default function NotebookPage() {
   return (
     <div className="max-w-2xl space-y-6" data-testid="my-brain">
       <PageHeader title={t('brain.title')} subtitle={t('brain.page.subtitle')} backHref="/ielts/vocabulary" backLabel={t('skills.vocabulary')} />
+
+      {/* Mino is with the student in My Brain: the same mascot as everywhere else, with a line about this area. */}
+      <Panel className="py-3" data-testid="brain-mino">
+        <MinoCoach area="my-brain" event="explaining" size="sm" />
+      </Panel>
 
       <dl className="grid grid-cols-4 gap-2" data-testid="brain-stats">
         {stats.map(([key, value, id]) => (

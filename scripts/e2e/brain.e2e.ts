@@ -182,11 +182,12 @@ async function main() {
     const second = await answerRecall(p, uid, 'dontknow');
     const w2 = await waitWord(uid, second.id, (w) => w.recallCount === 1);
     check('"I don’t know": not recalled → step 0, due again tomorrow', w2.stage === 0 && w2.consecutiveFailures === 1 && daysFromNow(w2.nextReviewAt) > 0 && daysFromNow(w2.nextReviewAt) <= 1.01);
-    const third = await answerRecall(p, uid, 'easy');
+    // The right-answer question is now plain: "Was this hard?" → "No, it was easy" (data-rating=good) / "Yes, it was hard".
+    const third = await answerRecall(p, uid, 'good');
     const fourth = await answerRecall(p, uid, 'hard');
     const w3 = await waitWord(uid, third.id, (w) => w.recallCount === 1);
     const w4 = await waitWord(uid, fourth.id, (w) => w.recallCount === 1);
-    check('right + Easy is scheduled later than right + Hard', new Date(w3.nextReviewAt).getTime() > new Date(w4.nextReviewAt).getTime() && w4.stage === 1, `${w3.nextReviewAt} vs ${w4.nextReviewAt}`);
+    check('right + "it was easy" is scheduled later than right + "it was hard"', new Date(w3.nextReviewAt).getTime() > new Date(w4.nextReviewAt).getTime() && w4.stage === 1, `${w3.nextReviewAt} vs ${w4.nextReviewAt}`);
     // The missed word comes back once in the same session.
     const retry = await answerRecall(p, uid, 'good');
     check('the missed word comes back once at the end of the session', retry.id === second.id, `${retry.id} vs ${second.id}`);

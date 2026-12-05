@@ -156,3 +156,37 @@ export async function wordMeaning(
     return { ok: false, error: 'unavailable' };
   }
 }
+
+/**
+ * Mino checks a My Brain answer (a word's meaning or a synonym). Built to be quick: the page waits at most
+ * `waitMs`, then falls back to the student's own check, so a slow reply never blocks the review.
+ */
+export async function recallCheck(
+  input: {
+    word: string;
+    exercise: 'meaning' | 'synonym';
+    answer: string;
+    expected: { en?: string; bn?: string; synonyms: string[] };
+    language: 'en' | 'bn';
+  },
+  waitMs = 6500,
+): Promise<{ ok: true; verdict: 'correct' | 'close' | 'wrong'; note: string } | { ok: false; error: import('./types').MinoErrorCode }> {
+  const user = auth?.currentUser;
+  if (!user) return { ok: false, error: 'unauthenticated' };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), waitMs);
+  try {
+    const token = await user.getIdToken();
+    const res = await fetch('/api/mino/recall-check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(input),
+      signal: controller.signal,
+    });
+    return (await res.json().catch(() => ({ ok: false, error: 'unavailable' }))) as never;
+  } catch {
+    return { ok: false, error: 'timeout' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
