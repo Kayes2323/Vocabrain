@@ -1,16 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BookOpen, GraduationCap, MailCheck, Plane } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Callout } from '@/components/ds';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { BrandMark } from '@/components/shell/BrandMark';
-import { MinoMark } from '@/components/shell/MinoMark';
+import { MinoCoachMascot } from '@/components/mino/MinoCoachMascot';
 import { authErrorKey } from '@/lib/auth-errors';
 import { cn } from '@/lib/utils';
 
@@ -40,10 +39,25 @@ function LanguageToggle() {
 
 type Mode = 'signin' | 'signup' | 'reset';
 
+/** True from tablet width up. Starts false so the server and first client render agree (the phone layout). */
+function useWide() {
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 768px)');
+    const update = () => setWide(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return wide;
+}
+
 export default function LoginView() {
   const { signIn, signUp, signInWithGoogle, resetPassword, continueAsGuest, canSignIn } = useAuth();
   const { t, list } = useLocale();
-  const [mode, setMode] = useState<Mode>('signin');
+  // A first visit is most likely a new student: the sign-up form comes first, sign in is one tap away.
+  const [mode, setMode] = useState<Mode>('signup');
+  const wide = useWide();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -145,117 +159,129 @@ export default function LoginView() {
     </div>
   );
 
+  const signup = mode === 'signup';
+
   const mainView = (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="space-y-1">
         <h2 className="text-2xl font-semibold tracking-tight">{t('login.welcome')}</h2>
-        <p className="text-muted-foreground">{t('login.subtitle')}</p>
+        <p className="text-muted-foreground">{canSignIn ? t(signup ? 'login.subtitleSignup' : 'login.subtitleSignin') : t('login.guestNote')}</p>
       </div>
 
       {canSignIn && (
         <>
-          <Tabs value={mode} onValueChange={(v) => switchMode(v as Mode)}>
-            <TabsList className="grid h-11 w-full grid-cols-2">
-              <TabsTrigger value="signin">{t('login.signIn')}</TabsTrigger>
-              <TabsTrigger value="signup">{t('login.createAccount')}</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="signin">
-              <form
-                className="space-y-4 pt-2"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  run(() => signIn(email, password));
-                }}
-              >
-                {emailField('signin-email')}
-                {passwordField('signin-password', false)}
-                <div className="-mt-1 text-right">
-                  <button type="button" onClick={() => switchMode('reset')} className="text-sm font-medium text-brand hover:underline">
-                    {t('auth.forgot')}
-                  </button>
-                </div>
-                <Button type="submit" size="lg" className="w-full" disabled={loading}>
-                  {loading ? t('login.signingIn') : t('login.signIn')}
-                </Button>
-              </form>
-            </TabsContent>
-
-            <TabsContent value="signup">
-              <form
-                className="space-y-4 pt-2"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  run(() => signUp(name, email, password));
-                }}
-              >
-                <div className="space-y-2">
-                  <Label htmlFor="signup-name">{t('auth.name')}</Label>
-                  <Input
-                    id="signup-name"
-                    autoComplete="name"
-                    placeholder={t('auth.namePlaceholder')}
-                    className="h-11"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    disabled={loading}
-                  />
-                </div>
-                {emailField('signup-email')}
-                {passwordField('signup-password', true)}
-                <Button type="submit" size="lg" className="w-full" disabled={loading}>
-                  {loading ? t('login.creating') : t('login.createAccount')}
-                </Button>
-              </form>
-            </TabsContent>
-          </Tabs>
-
-          {errorBox}
-
-          <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            <span className="h-px flex-1 bg-border" />
-            {t('login.or')}
-            <span className="h-px flex-1 bg-border" />
-          </div>
-
           <Button onClick={() => run(signInWithGoogle)} variant="outline" size="lg" className="w-full" disabled={loading}>
             {t('login.google')}
           </Button>
+
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            {t('login.orEmail')}
+            <span className="h-px flex-1 bg-border" />
+          </div>
+
+          {signup ? (
+            <form
+              className="space-y-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                run(() => signUp(name, email, password));
+              }}
+            >
+              <div className="space-y-2">
+                <Label htmlFor="signup-name">{t('auth.name')}</Label>
+                <Input
+                  id="signup-name"
+                  autoComplete="name"
+                  placeholder={t('auth.namePlaceholder')}
+                  className="h-11"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  disabled={loading}
+                />
+              </div>
+              {emailField('signup-email')}
+              {passwordField('signup-password', true)}
+              <Button type="submit" size="lg" className="w-full" disabled={loading}>
+                {loading ? t('login.starting') : t('login.startFree')}
+              </Button>
+            </form>
+          ) : (
+            <form
+              className="space-y-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                run(() => signIn(email, password));
+              }}
+            >
+              {emailField('signin-email')}
+              {passwordField('signin-password', false)}
+              <div className="-mt-1 text-right">
+                <button type="button" onClick={() => switchMode('reset')} className="text-sm font-medium text-brand hover:underline">
+                  {t('auth.forgot')}
+                </button>
+              </div>
+              <Button type="submit" size="lg" className="w-full" disabled={loading}>
+                {loading ? t('login.signingIn') : t('login.signIn')}
+              </Button>
+            </form>
+          )}
+
+          {errorBox}
+
+          <p className="text-center text-sm text-muted-foreground">
+            {t(signup ? 'login.haveAccount' : 'login.noAccount')}{' '}
+            <button type="button" onClick={() => switchMode(signup ? 'signin' : 'signup')} className="font-medium text-brand hover:underline">
+              {t(signup ? 'login.signIn' : 'login.createFree')}
+            </button>
+          </p>
         </>
       )}
 
-      <Button onClick={continueAsGuest} variant="secondary" size="lg" className="w-full" disabled={loading}>
-        {t('login.guest')}
-      </Button>
-      <p className="text-center text-xs text-muted-foreground">{t('login.guestNote')}</p>
+      <div className="space-y-2 border-t pt-4">
+        <Button onClick={continueAsGuest} variant="secondary" size="lg" className="w-full" disabled={loading}>
+          {t('login.guestTry')}
+        </Button>
+        <p className="text-center text-xs text-muted-foreground">{t('login.guestNote')}</p>
+      </div>
     </div>
   );
 
   return (
     <div className="flex min-h-dvh flex-col bg-background md:flex-row">
-      <section className="flex flex-col justify-between gap-5 bg-primary px-6 py-6 text-primary-foreground md:w-1/2 md:gap-10 md:px-12 md:py-12">
+      <section className="flex flex-col justify-between gap-5 bg-primary px-6 py-5 text-primary-foreground md:w-1/2 md:gap-10 md:px-12 md:py-12">
         <div className="flex items-center justify-between gap-3">
           <BrandMark />
           <LanguageToggle />
         </div>
-        <div className="max-w-md space-y-6">
-          <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-4xl">{t('login.hero')}</h1>
-          <ul className="hidden space-y-3 md:block">
-            {list('login.pillars').map((text, i) => {
-              const Icon = PILLAR_ICONS[i];
-              return (
-                <li key={text} className="flex items-start gap-3 text-primary-foreground/80">
-                  <Icon className="mt-0.5 size-5 shrink-0" aria-hidden />
-                  <span>{text}</span>
-                </li>
-              );
-            })}
-          </ul>
+        <div className="flex items-center gap-4 md:max-w-lg md:flex-col md:items-start md:gap-6">
+          {/* Mino greets first: the exact approved mascot, never a substitute. */}
+          <MinoCoachMascot pose="welcome" size={wide ? 'lg' : 'sm'} className="shrink-0" />
+          <div className="min-w-0 space-y-3">
+            <h1 className="text-xl leading-snug font-semibold tracking-tight text-balance md:text-4xl">{t('login.hero')}</h1>
+            <p className="hidden text-primary-foreground/80 md:block">{t('login.heroSub')}</p>
+          </div>
         </div>
-        <div className="hidden items-center gap-3 text-sm text-primary-foreground/70 md:flex">
-          <MinoMark size="sm" />
-          <span>{t('login.guided')}</span>
-        </div>
+        {/* Phone: three short chips (the full list needs room). Tablet and up: the full list. */}
+        <ul className="flex flex-wrap gap-2 md:hidden" aria-label={t('login.hero')}>
+          {list('login.chips').map((text) => (
+            <li key={text} className="rounded-full bg-primary-foreground/10 px-3 py-1 text-xs font-medium">
+              {text}
+            </li>
+          ))}
+        </ul>
+        <ul className="hidden space-y-3 md:block">
+          {list('login.pillars').map((text, i) => {
+            const Icon = PILLAR_ICONS[i];
+            return (
+              <li key={text} className="flex items-start gap-3 text-primary-foreground/80">
+                <Icon className="mt-0.5 size-5 shrink-0" aria-hidden />
+                <span>{text}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="hidden text-sm text-primary-foreground/70 md:block">{t('login.trust')}</p>
       </section>
 
       <section className="flex flex-1 items-center justify-center px-6 py-8 md:py-10">
