@@ -907,3 +907,616 @@ export const AL_WRITING_TASKS: ChartBoardTask[] = [
     belongsIn: 'body',
   },
 ];
+
+// ====================================================================
+// Lesson 04 — Cambridge IELTS 11 Academic, Test 1, Writing Task 1
+// (printed page 30). Six pie charts, three categories each, six world
+// regions, one point in time. The skill here is different again: there is
+// no "before/after" or cross-year comparison at all — the task is purely
+// grouping SIX regions by which category dominates their water use, then
+// comparing the outliers. Figures are each region's OWN percentage split
+// (e.g. "88% of Central Asia's water use was agricultural"), never a share
+// of total world water use — the single most important interpretation
+// rule for this lesson.
+// ====================================================================
+
+export const CAMBRIDGE_11_T1_WATER_USE_REGIONS: ChartDataset = {
+  id: 'cambridge-11-t1-water-use-regions',
+  kind: 'pie',
+  title: 'Percentage of water used for different purposes in six areas of the world',
+  unit: '%',
+  categories: ['Industrial use', 'Agricultural use', 'Domestic use'],
+  series: [
+    { name: 'North America', color: 'var(--chart-1)', values: [48, 39, 13] },
+    { name: 'South America', color: 'var(--chart-2)', values: [10, 71, 19] },
+    { name: 'Europe', color: 'var(--chart-3)', values: [53, 32, 15] },
+    { name: 'Africa', color: 'var(--chart-4)', values: [7, 84, 9] },
+    { name: 'Central Asia', color: 'var(--chart-5)', values: [5, 88, 7] },
+    { name: 'South East Asia', color: 'var(--chart-1)', values: [12, 81, 7] },
+  ],
+  note: 'Source: Cambridge IELTS 11 Academic, Test 1, Writing Task 1 (printed page 30). Each region\'s three figures are a percentage split of THAT region\'s OWN water use — never a share of the world\'s total water use. "88% agricultural in Central Asia" means 88% of Central Asia\'s water went to agriculture, not that Central Asia used 88% of the world\'s agricultural water.',
+};
+
+/** Stage 1 — understand the task (concept, Mode 1). */
+export const WU_INTRO_TASKS: ChartBoardTask[] = [
+  {
+    id: 'wu-s1-what-shows', order: 1,
+    prompt: 'What do these six charts show?',
+    modelAnswer: 'How each region\'s own water use is divided among three purposes: industrial, agricultural and domestic.',
+    acceptableAlternatives: ['How water is split between industry, agriculture and domestic use, within each region.', 'প্রতিটা region-এর নিজের water use কীভাবে তিনটা purpose-এ ভাগ হয়েছে।'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'wu-s1-not-global-share', order: 2,
+    prompt: 'Is "88% agricultural use in Central Asia" the same as "Central Asia uses 88% of the world\'s agricultural water"?',
+    modelAnswer: 'No — the 88% is Central Asia\'s own water split (88% of ITS water went to agriculture), not a share of the world\'s total agricultural water.',
+    acceptableAlternatives: ['No, it\'s a percentage within that region only, not a world share.', 'না, এটা ওই region-এর নিজের মধ্যে percentage, world-এর share না।'],
+    evaluationCriteria: ['Clearly says no and explains the within-region vs world-share distinction'],
+    belongsIn: 'introduction',
+  },
+];
+
+/** Stage 2 — read the six pie charts (Mode 1, the explicit questions from the spec). */
+export const WU_READ_CHART_TASKS: ChartBoardTask[] = [
+  {
+    id: 'wu-s2-q1-highest-industrial', order: 1,
+    prompt: 'Which region has the highest industrial-use proportion?',
+    modelAnswer: 'Europe, at 53%.',
+    acceptableAlternatives: ['Europe', 'Europe, 53%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-s2-q2-highest-agricultural', order: 2,
+    prompt: 'Which region has the highest agricultural-use proportion?',
+    modelAnswer: 'Central Asia, at 88%.',
+    acceptableAlternatives: ['Central Asia', 'Central Asia, 88%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-s2-q3-highest-domestic', order: 3,
+    prompt: 'Which region has the highest domestic-use proportion?',
+    modelAnswer: 'South America, at 19%.',
+    acceptableAlternatives: ['South America', 'South America, 19%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-s2-q4-agriculture-dominant', order: 4,
+    prompt: 'Which regions have agriculture as their largest category?',
+    modelAnswer: 'South America, Africa, Central Asia and South East Asia.',
+    acceptableAlternatives: ['South America, Africa, Central Asia, South East Asia.'],
+    evaluationCriteria: ['Names all four agriculture-dominant regions, not just one'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-s2-q5-industry-dominant', order: 5,
+    prompt: 'Which regions have industry as their largest category?',
+    modelAnswer: 'North America and Europe.',
+    acceptableAlternatives: ['Europe and North America.'],
+    evaluationCriteria: ['Names both industry-dominant regions'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-s2-q6-same-domestic', order: 6,
+    prompt: 'Which regions share the same domestic-use percentage?',
+    modelAnswer: 'Central Asia and South East Asia, both at 7%.',
+    acceptableAlternatives: ['Central Asia and South East Asia.'],
+    belongsIn: 'body',
+  },
+];
+
+/** Stage 3 — find the dominant patterns (grouping, Mode 1). */
+export const WU_DOMINANT_PATTERN_TASKS: ChartBoardTask[] = [
+  {
+    id: 'wu-s3-why-group', order: 1,
+    prompt: 'Why is grouping regions by their dominant purpose more effective than writing six separate, disconnected descriptions?',
+    modelAnswer: 'Because grouping by dominant purpose (agriculture-dominant vs industry-dominant) reveals the real pattern across regions, while six separate descriptions just repeat the same three categories six times with no comparison.',
+    acceptableAlternatives: ['Because it shows the actual pattern instead of just listing the same three numbers six times.', 'কারণ এটা আসল pattern দেখায়, ছয়বার একই তিনটা সংখ্যা তালিকা না করে।'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Stage 4 — extremes and outliers (Mode 1). */
+export const WU_OUTLIER_TASKS: ChartBoardTask[] = [
+  {
+    id: 'wu-s4-lowest-industrial', order: 1,
+    prompt: 'Which region has the lowest industrial-use share?',
+    modelAnswer: 'Central Asia, at 5%.',
+    acceptableAlternatives: ['Central Asia', 'Central Asia, 5%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-s4-highest-vs-largest', order: 2,
+    prompt: 'Explain the difference between "the highest value across all regions" and "the largest category within one region\'s own chart".',
+    modelAnswer: '"Highest value across regions" compares the same category between regions (e.g. Central Asia\'s 88% is the highest agricultural figure of all six); "largest category within a region" compares the three categories inside one region\'s own chart (e.g. agriculture is Central Asia\'s own largest category).',
+    acceptableAlternatives: ['One compares across regions, the other compares within one region\'s own three categories.', 'একটা region-এর মধ্যে তুলনা, আরেকটা region-এর মধ্যে তুলনা।'],
+    evaluationCriteria: ['Distinguishes a cross-region comparison from a within-region comparison, with an example'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Formative/guided practice — 14 questions across the ten types the spec lists (Stage 10). */
+export const WU_GUIDED_PRACTICE: ChartBoardTask[] = [
+  {
+    id: 'wu-gp-q1-dominant-category-europe', order: 1,
+    prompt: 'What is the dominant (largest) category in Europe?',
+    modelAnswer: 'Industrial use, at 53%.',
+    acceptableAlternatives: ['Industrial use', 'Industry.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q2-highest-industrial', order: 2,
+    prompt: 'Which region has the highest industrial share, and what is it?',
+    modelAnswer: 'Europe, at 53%.',
+    acceptableAlternatives: ['Europe, 53%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q3-highest-agricultural', order: 3,
+    prompt: 'Which region has the highest agricultural share, and what is it?',
+    modelAnswer: 'Central Asia, at 88%.',
+    acceptableAlternatives: ['Central Asia, 88%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q4-highest-domestic', order: 4,
+    prompt: 'Which region has the highest domestic share, and what is it?',
+    modelAnswer: 'South America, at 19%.',
+    acceptableAlternatives: ['South America, 19%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q5-lowest-industrial', order: 5,
+    prompt: 'Which region has the lowest industrial share, and what is it?',
+    modelAnswer: 'Central Asia, at 5%.',
+    acceptableAlternatives: ['Central Asia, 5%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q6-compare-two-regions', order: 6,
+    prompt: 'Compare the agricultural-use share of Africa and South America.',
+    modelAnswer: 'Africa\'s agricultural share (84%) was higher than South America\'s (71%), a difference of 13 percentage points.',
+    acceptableAlternatives: ['Africa was higher — 84% vs 71%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q7-agriculture-dominant-list', order: 7,
+    prompt: 'List all the agriculture-dominant regions.',
+    modelAnswer: 'South America, Africa, Central Asia and South East Asia.',
+    acceptableAlternatives: ['South America, Africa, Central Asia, South East Asia.'],
+    evaluationCriteria: ['Names all four'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-gp-q8-industry-dominant-list', order: 8,
+    prompt: 'List all the industry-dominant regions.',
+    modelAnswer: 'North America and Europe.',
+    acceptableAlternatives: ['Europe and North America.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-gp-q9-find-incorrect', order: 9,
+    prompt: 'Is this statement correct? "South America had the highest agricultural proportion of all six regions." Explain.',
+    modelAnswer: 'Incorrect — Central Asia has the highest agricultural proportion, at 88%, higher than South America\'s 71%.',
+    acceptableAlternatives: ['No, Central Asia (88%) is higher than South America (71%).'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q10-strongest-overview', order: 10,
+    prompt: 'Which overview is strongest: (A) "The charts show percentages for six regions." or (B) "Agriculture dominated water use in four regions, while industry was the largest category in Europe and North America, with domestic use generally smallest."? Explain.',
+    modelAnswer: 'B is stronger — it identifies the real pattern (agriculture vs industry dominance, domestic generally smallest) instead of just restating the topic.',
+    acceptableAlternatives: ['B, because it names the actual pattern instead of just describing the topic.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-gp-q11-correct-comparison', order: 11,
+    prompt: 'Correct this inaccurate comparison: "Domestic use was highest in Central Asia."',
+    modelAnswer: 'Incorrect — domestic use was highest in South America (19%); Central Asia\'s domestic share was only 7%, among the lowest.',
+    acceptableAlternatives: ['Wrong — South America (19%) had the highest domestic share, not Central Asia (7%).'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q12-unsupported-claim', order: 12,
+    prompt: 'Is this claim supported by the chart? "Central Asia consumes the largest total volume of water in the world." Explain.',
+    modelAnswer: 'No — the chart gives percentages within each region, never absolute water volumes, so no claim about total world water consumption can be made from it.',
+    acceptableAlternatives: ['No, there\'s no volume data at all, only percentage splits.', 'না, chart-এ কোনো volume data নেই, শুধু percentage split।'],
+    evaluationCriteria: ['Clearly says the claim is unsupported and explains the chart has no absolute volume data'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-gp-q13-best-grouping', order: 13,
+    prompt: 'Which body-paragraph grouping makes more sense: grouping by dominant purpose (industry-dominant vs agriculture-dominant), or describing the six regions in alphabetical order? Explain.',
+    modelAnswer: 'Grouping by dominant purpose, because it connects regions that share a real pattern, while alphabetical order is arbitrary and groups together regions with nothing in common.',
+    acceptableAlternatives: ['By dominant purpose — alphabetical order has no connection to the actual data pattern.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-gp-q14-regional-vs-global', order: 14,
+    prompt: 'Does "88% agricultural use in Central Asia" tell you Central Asia\'s share of the world\'s total agricultural water? Explain.',
+    modelAnswer: 'No — it only tells you how Central Asia\'s own water is split; the chart gives no information about global water-use shares at all.',
+    acceptableAlternatives: ['No, it\'s only about that region\'s own water split, not a world share.', 'না, এটা শুধু ওই region-এর নিজের water split, world share না।'],
+    evaluationCriteria: ['Clearly says no and reaffirms the regional-vs-global distinction'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Writing practice (English only). */
+export const WU_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'wu-w-introduction', order: 1,
+    prompt: 'Write your own introduction for these six charts (1-2 sentences). Paraphrase — do not copy the model sentence.',
+    modelAnswer: 'The six pie charts illustrate how water was allocated to industrial, agricultural and domestic purposes across six regions of the world.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Names the three purposes (industrial, agricultural, domestic)',
+      'Mentions six regions',
+      'Does not add any data, trend or opinion — that belongs later',
+      'Does not claim the charts show global/world shares',
+      'Grammatically correct, natural paraphrasing',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'wu-w-overview', order: 2,
+    prompt: 'Write a two-to-three sentence overview: which regions are agriculture-dominant, which are industry-dominant, and the general pattern for domestic use — not every figure.',
+    modelAnswer: 'Agriculture is the dominant purpose of water use in four regions: South America, Africa, Central Asia and South East Asia. By contrast, industrial use accounts for the largest share in Europe and North America. Domestic use represents the smallest proportion in most regions, although South America\'s domestic share is comparatively higher.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'States agriculture as dominant in four named or described regions',
+      'States industry as dominant in Europe and North America',
+      'Mentions domestic use generally being smallest, with South America as an exception',
+      'Does not list every individual figure',
+      'Grammatically correct English',
+    ],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-w-body1', order: 3,
+    prompt: 'Body Paragraph 1 — the two industry-dominant regions (Europe, North America): report all three categories for both.',
+    modelAnswer: 'Looking first at the two regions where industry was the leading category, Europe allocated 53% of its water to industrial activities, compared with 48% in North America. Agricultural use represented 32% and 39% in these regions respectively, while domestic consumption accounted for relatively small shares of 15% and 13%.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports Europe: industrial 53%, agricultural 32%, domestic 15%',
+      'Reports North America: industrial 48%, agricultural 39%, domestic 13%',
+      'Groups the two regions together as sharing industrial dominance',
+    ],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-w-body2', order: 4,
+    prompt: 'Body Paragraph 2 — the four agriculture-dominant regions (South America, Africa, Central Asia, South East Asia): report the agricultural shares and the notable outliers.',
+    modelAnswer: 'In the remaining four regions, agriculture was by far the largest category. The proportion reached 88% in Central Asia and 84% in Africa, compared with 81% in South East Asia and 71% in South America. Industrial use was particularly low in Central Asia, at just 5%, while South America had the highest domestic share among all six regions, at 19%. The corresponding figures for domestic use in Africa and South East Asia were 9% and 7% respectively.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports agricultural shares: Central Asia 88%, Africa 84%, South East Asia 81%, South America 71%',
+      'Notes Central Asia\'s low industrial share (5%) as an outlier',
+      'Notes South America\'s high domestic share (19%) as an outlier',
+    ],
+    belongsIn: 'body',
+  },
+];
+
+/** Pie Chart Mastery — Lesson 05 dataset: UK school spending, three years, five categories. */
+export const CAMBRIDGE_8_T2_UK_SCHOOL_SPENDING: ChartDataset = {
+  id: 'cambridge-8-t2-uk-school-spending',
+  kind: 'pie',
+  title: 'Changes in annual spending by a particular UK school in 1981, 1991 and 2001',
+  unit: '%',
+  categories: ['Teachers\' salaries', 'Other workers\' salaries', 'Resources (e.g. books)', 'Furniture and equipment', 'Insurance'],
+  series: [
+    { name: '1981', color: 'var(--chart-1)', values: [40, 28, 15, 15, 2] },
+    { name: '1991', color: 'var(--chart-2)', values: [50, 22, 20, 5, 3] },
+    { name: '2001', color: 'var(--chart-3)', values: [45, 15, 9, 23, 8] },
+  ],
+  note: 'Source: Cambridge IELTS 8 Academic, Test 2, Writing Task 1 (printed page 53). Each pie shows the percentage split of that year\'s TOTAL annual spending — the charts give no total budget figure, so no actual amount of money can be calculated from them.',
+};
+
+/** Stage 1 — understand the task (concept, Mode 1). */
+export const SS_INTRO_TASKS: ChartBoardTask[] = [
+  {
+    id: 'ss-s1-what-shows', order: 1,
+    prompt: 'What do these three pie charts show?',
+    modelAnswer: 'How a UK school\'s annual spending was split among five categories in 1981, 1991 and 2001.',
+    acceptableAlternatives: ['How the school divided its yearly spending across five categories, in three different years.', 'একটা UK school-এর annual spending কীভাবে পাঁচটা category-তে ভাগ হয়েছে, ১৯৮১, ১৯৯১ আর ২০০১ সালে।'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'ss-s1-not-money', order: 2,
+    prompt: 'Can you calculate the actual amount of money spent on teachers\' salaries from these charts?',
+    modelAnswer: 'No — the charts only show percentages of each year\'s total spending; no total budget figure is given, so no actual amount of money can be calculated.',
+    acceptableAlternatives: ['No, there\'s no total budget figure, only percentages.', 'না, কোনো total budget figure নেই, শুধু percentage।'],
+    evaluationCriteria: ['Clearly says no and explains that no total budget figure is given'],
+    belongsIn: 'introduction',
+  },
+];
+
+/** Stage 2 — read the three pie charts (Mode 1, the explicit questions from the spec). */
+export const SS_READ_CHART_TASKS: ChartBoardTask[] = [
+  {
+    id: 'ss-s2-q1-largest-1981', order: 1,
+    prompt: 'Which category accounted for the largest share in 1981?',
+    modelAnswer: 'Teachers\' salaries, at 40%.',
+    acceptableAlternatives: ['Teachers\' salaries', 'Teachers\' salaries, 40%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s2-q2-largest-1991', order: 2,
+    prompt: 'Which category was largest in 1991?',
+    modelAnswer: 'Teachers\' salaries, at 50%.',
+    acceptableAlternatives: ['Teachers\' salaries', 'Teachers\' salaries, 50%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s2-q3-largest-2001', order: 3,
+    prompt: 'Which category was largest in 2001?',
+    modelAnswer: 'Teachers\' salaries, at 45%.',
+    acceptableAlternatives: ['Teachers\' salaries', 'Teachers\' salaries, 45%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s2-q4-smallest-throughout', order: 4,
+    prompt: 'Which category remained the smallest throughout all three years?',
+    modelAnswer: 'Insurance — 2% in 1981, 3% in 1991 and 8% in 2001.',
+    acceptableAlternatives: ['Insurance', 'Insurance, the whole time.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-s2-q5-highest-1991', order: 5,
+    prompt: 'Which category had the highest proportion in 1991?',
+    modelAnswer: 'Teachers\' salaries, at 50% — the highest figure of any category in any of the three years.',
+    acceptableAlternatives: ['Teachers\' salaries, 50%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s2-q6-largest-increase', order: 6,
+    prompt: 'Which category experienced the largest overall increase from 1981 to 2001?',
+    modelAnswer: 'Furniture and equipment, rising from 15% to 23%, an increase of 8 percentage points.',
+    acceptableAlternatives: ['Furniture and equipment, up 8 percentage points.'],
+    evaluationCriteria: ['Names furniture and equipment, not insurance (6 points) or teachers\' salaries (5 points)'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-s2-q7-largest-decrease', order: 7,
+    prompt: 'Which category experienced the largest overall decrease?',
+    modelAnswer: 'Other workers\' salaries, falling from 28% to 15%, a decrease of 13 percentage points.',
+    acceptableAlternatives: ['Other workers\' salaries, down 13 percentage points.'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Stage 4 — fluctuations and reversals (Mode 1). */
+export const SS_FLUCTUATION_TASKS: ChartBoardTask[] = [
+  {
+    id: 'ss-s4-teachers-pattern', order: 1,
+    prompt: 'Describe the pattern teachers\' salaries followed across the three years.',
+    modelAnswer: 'Teachers\' salaries increased from 40% in 1981 to a peak of 50% in 1991, then fell slightly to 45% in 2001.',
+    acceptableAlternatives: ['Rose to a peak in 1991, then fell slightly by 2001.', '১৯৯১ সালে peak-এ পৌঁছে, তারপর ২০০১ সালে একটু কমে গেছে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s4-resources-pattern', order: 2,
+    prompt: 'Describe the pattern resources followed across the three years.',
+    modelAnswer: 'Resources increased from 15% in 1981 to a peak of 20% in 1991, then fell considerably to 9% in 2001.',
+    acceptableAlternatives: ['Rose to a peak in 1991, then fell considerably by 2001.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s4-furniture-pattern', order: 3,
+    prompt: 'Describe the pattern furniture and equipment followed across the three years.',
+    modelAnswer: 'Furniture and equipment fell sharply from 15% in 1981 to a low of 5% in 1991, then rose substantially to 23% in 2001.',
+    acceptableAlternatives: ['Fell sharply to a low point in 1991, then rose substantially by 2001.'],
+    belongsIn: 'body',
+  },
+];
+
+/** Stage 6 — percentage-point calculations (Mode 1). */
+export const SS_PERCENTAGE_POINT_TASKS: ChartBoardTask[] = [
+  {
+    id: 'ss-s6-teachers-pp', order: 1,
+    prompt: 'By how many percentage points did teachers\' salaries change overall, from 1981 to 2001?',
+    modelAnswer: 'An increase of 5 percentage points (40% to 45%).',
+    acceptableAlternatives: ['Up 5 percentage points.'],
+    evaluationCriteria: ['Says "percentage points", not "percent"'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s6-other-workers-pp', order: 2,
+    prompt: 'By how many percentage points did other workers\' salaries change overall, from 1981 to 2001?',
+    modelAnswer: 'A decrease of 13 percentage points (28% to 15%).',
+    acceptableAlternatives: ['Down 13 percentage points.'],
+    evaluationCriteria: ['Says "percentage points", not "percent"'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s6-insurance-pp', order: 3,
+    prompt: 'By how many percentage points did insurance change overall, from 1981 to 2001?',
+    modelAnswer: 'An increase of 6 percentage points (2% to 8%).',
+    acceptableAlternatives: ['Up 6 percentage points.'],
+    evaluationCriteria: ['Says "percentage points", not "percent"'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s6-furniture-pp', order: 4,
+    prompt: 'By how many percentage points did furniture and equipment change overall, from 1981 to 2001?',
+    modelAnswer: 'An increase of 8 percentage points (15% to 23%).',
+    acceptableAlternatives: ['Up 8 percentage points.'],
+    evaluationCriteria: ['Says "percentage points", not "percent"'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s6-percent-vs-point', order: 5,
+    prompt: 'Explain why "increased by 8%" and "increased by 8 percentage points" are not interchangeable for furniture and equipment (15% to 23%).',
+    modelAnswer: 'An increase of 8 percentage points (15% to 23%) is a direct subtraction; "increased by 8%" could be misread as a relative increase of 8% of the original 15%, which would be a much smaller change.',
+    acceptableAlternatives: ['One is a direct subtraction, the other is a relative increase — they give very different numbers here.', 'একটা direct subtraction, আরেকটা relative increase — দুটো আলাদা সংখ্যা।'],
+    evaluationCriteria: ['Clearly distinguishes a direct point subtraction from a relative percent increase'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Formative/guided practice — 15 questions across the ten types the spec lists (Stage 11). */
+export const SS_GUIDED_PRACTICE: ChartBoardTask[] = [
+  {
+    id: 'ss-gp-q1-largest-1981', order: 1,
+    prompt: 'Identify the largest category in 1981.',
+    modelAnswer: 'Teachers\' salaries, at 40%.',
+    acceptableAlternatives: ['Teachers\' salaries, 40%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q2-largest-1991', order: 2,
+    prompt: 'Identify the largest category in 1991.',
+    modelAnswer: 'Teachers\' salaries, at 50%.',
+    acceptableAlternatives: ['Teachers\' salaries, 50%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q3-smallest-2001', order: 3,
+    prompt: 'Identify the smallest category in 2001.',
+    modelAnswer: 'Insurance, at 8% — slightly below resources at 9%.',
+    acceptableAlternatives: ['Insurance, 8%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q4-continuous-increase', order: 4,
+    prompt: 'Identify the continuously increasing category.',
+    modelAnswer: 'Insurance — 2% to 3% to 8%.',
+    acceptableAlternatives: ['Insurance.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q5-continuous-decrease', order: 5,
+    prompt: 'Identify the continuously decreasing category.',
+    modelAnswer: 'Other workers\' salaries — 28% to 22% to 15%.',
+    acceptableAlternatives: ['Other workers\' salaries.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q6-peaked-1991', order: 6,
+    prompt: 'Name the two categories that peaked in 1991 (their highest value of all three years).',
+    modelAnswer: 'Teachers\' salaries (50%) and resources (20%) both peaked in 1991.',
+    acceptableAlternatives: ['Teachers\' salaries and resources.'],
+    evaluationCriteria: ['Names both categories, not just one'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q7-low-1991', order: 7,
+    prompt: 'Identify the category that reached its lowest point in 1991.',
+    modelAnswer: 'Furniture and equipment, at 5%.',
+    acceptableAlternatives: ['Furniture and equipment, 5%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q8-calc-increase', order: 8,
+    prompt: 'Calculate the overall percentage-point increase for furniture and equipment, 1981 to 2001.',
+    modelAnswer: '8 percentage points (15% to 23%).',
+    acceptableAlternatives: ['Up 8 percentage points.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q9-calc-decrease', order: 9,
+    prompt: 'Calculate the overall percentage-point decrease for other workers\' salaries, 1981 to 2001.',
+    modelAnswer: '13 percentage points (28% to 15%).',
+    acceptableAlternatives: ['Down 13 percentage points.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q10-choose-trend', order: 10,
+    prompt: 'Which best describes insurance\'s trend across the three years: continuous increase, continuous decrease, or fluctuation?',
+    modelAnswer: 'Continuous increase — 2% to 3% to 8%.',
+    acceptableAlternatives: ['Continuous increase.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q11-find-inaccurate', order: 11,
+    prompt: 'Is this statement accurate? "Furniture and equipment increased continuously from 1981 to 2001." Explain.',
+    modelAnswer: 'No — it fell first, from 15% to 5% in 1991, then rose to 23% in 2001; that is a reversal, not a continuous increase.',
+    acceptableAlternatives: ['No, it fell then rose — that\'s a fluctuation, not a continuous increase.', 'না, এটা প্রথমে কমে তারপর বেড়েছে — fluctuation, continuous increase না।'],
+    evaluationCriteria: ['Clearly says no and explains the fall-then-rise pattern'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q12-correct-misleading', order: 12,
+    prompt: 'Correct this misleading sentence: "Teachers\' salaries were highest in 2001 at 50%."',
+    modelAnswer: 'Incorrect — teachers\' salaries peaked at 50% in 1991, not 2001; the 2001 figure was 45%.',
+    acceptableAlternatives: ['Wrong — the 50% peak was in 1991; 2001 was only 45%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q13-strongest-overview', order: 13,
+    prompt: 'Which overview is strongest: (A) "The charts show percentages for three years." or (B) "Teachers\' salaries remained the largest category throughout, while insurance stayed the smallest and other workers\' salaries declined steadily."? Explain.',
+    modelAnswer: 'B is stronger — it identifies the real patterns (largest/smallest categories, steady decline) instead of just restating the topic.',
+    acceptableAlternatives: ['B, because it names the actual patterns instead of just describing the topic.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q14-unsupported-money', order: 14,
+    prompt: 'Is this claim supported by the chart? "The school spent £50,000 on teachers in 1991." Explain.',
+    modelAnswer: 'No — the charts show percentages of total spending only; no absolute budget figures are given, so no actual amount of money can be calculated from them.',
+    acceptableAlternatives: ['No, there\'s no money figure at all, only percentage splits.', 'না, chart-এ কোনো money figure নেই, শুধু percentage split।'],
+    evaluationCriteria: ['Clearly says the claim is unsupported and explains the chart has no absolute budget data'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q15-best-grouping', order: 15,
+    prompt: 'Which body-paragraph grouping makes more sense: salaries together (teachers\' + other workers\') and non-salary spending together (resources, furniture, insurance), or listing all five categories in a fixed arbitrary order? Explain.',
+    modelAnswer: 'Grouping by salaries vs non-salary spending, because it connects categories that share a logical relationship, while an arbitrary order has no connection to the actual data pattern.',
+    acceptableAlternatives: ['By salaries vs non-salary spending — arbitrary order has no connection to the data.'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Writing practice (English only). */
+export const SS_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'ss-w-introduction', order: 1,
+    prompt: 'Write your own introduction for these three charts (1-2 sentences). Paraphrase — do not copy the model sentence.',
+    modelAnswer: 'The three pie charts illustrate how a particular school in the UK distributed its annual expenditure among five categories in 1981, 1991 and 2001.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Names the five categories or "five categories"',
+      'Mentions all three years (1981, 1991, 2001)',
+      'Does not add any data, trend or opinion — that belongs later',
+      'Does not claim the charts show actual money amounts',
+      'Grammatically correct, natural paraphrasing',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'ss-w-overview', order: 2,
+    prompt: 'Write a two-to-three sentence overview: the category that was largest throughout, the one that was smallest throughout, and the general pattern of change for the rest — not every figure.',
+    modelAnswer: 'Teachers\' salaries accounted for the largest proportion of spending in all three years, whereas insurance consistently represented the smallest share. Other workers\' salaries declined steadily, while furniture and equipment experienced a considerable fall followed by a sharp increase.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'States teachers\' salaries as largest throughout',
+      'States insurance as smallest throughout',
+      'Mentions other workers\' salaries declining steadily',
+      'Mentions furniture and equipment\'s fall-then-rise reversal',
+      'Does not list every individual figure',
+      'Grammatically correct English',
+    ],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-w-body1', order: 3,
+    prompt: 'Body Paragraph 1 — the two salary categories (teachers\' salaries, other workers\' salaries): report all three years for both.',
+    modelAnswer: 'In 1981, teachers\' salaries made up 40% of the school\'s budget, compared with 28% for other workers\' salaries. The proportion allocated to teachers rose to 50% in 1991 before falling slightly to 45% in 2001. By contrast, spending on other workers\' salaries decreased continuously, from 28% to 22% and then to 15%.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports teachers\' salaries: 40%, 50%, 45%',
+      'Reports other workers\' salaries: 28%, 22%, 15%',
+      'Groups the two salary categories together',
+    ],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-w-body2', order: 4,
+    prompt: 'Body Paragraph 2 — the three non-salary categories (resources, furniture and equipment, insurance): report all three years and the notable reversal.',
+    modelAnswer: 'Among the remaining categories, resources accounted for 15% of expenditure in 1981 and increased to 20% in 1991, before dropping to 9% in 2001. Furniture and equipment followed the opposite pattern, falling from 15% to just 5% in 1991, then rising markedly to 23% by 2001. Finally, insurance expenditure increased steadily, from 2% in the first year to 3% in 1991 and 8% in the final year.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports resources: 15%, 20%, 9%',
+      'Reports furniture and equipment: 15%, 5%, 23%, and notes the reversal',
+      'Reports insurance: 2%, 3%, 8%, and notes the continuous increase',
+    ],
+    belongsIn: 'body',
+  },
+];
