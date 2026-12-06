@@ -39,14 +39,14 @@ async function main() {
     watchErrors(page, 'pie-mastery', errors);
     await signUp(page, 'Rafi', `pie-mastery-${stamp}@test.dev`, 'en');
 
-    // ---------------------------------------------------------------- Pie Charts offers its own dedicated course
+    // ---------------------------------------------------------------- Pie Charts offers its own dedicated course (now a two-lesson list; Lesson 01 is the first card)
     await page.goto(BASE + '/ielts/writing-studio/task1/learn/visual-information/pie-charts', { waitUntil: 'load' });
-    const courseLink = page.getByTestId('ws-chart-course-link');
-    await courseLink.waitFor({ timeout: 30_000 });
-    check('Pie Charts now offers its own course (not stuck on the generic preview)', (await page.getByTestId('ws-chart-type').getAttribute('data-state')) === 'course');
-    await courseLink.click();
+    const lessonCards = page.getByTestId('ws-chart-course-lesson');
+    await lessonCards.first().waitFor({ timeout: 30_000 });
+    check('Pie Charts now offers its own course lessons (not stuck on the generic preview)', (await lessonCards.count()) >= 1);
+    await lessonCards.first().click();
     await page.waitForURL('**/lesson/pie-chart-nutrients-cambridge-14-t1*', { timeout: 15_000 });
-    check('opening the course link goes to the dedicated Pie Chart Mastery lesson', page.url().includes('/lesson/pie-chart-nutrients-cambridge-14-t1'), page.url());
+    check('opening the first lesson card goes to the dedicated Lesson 01 lesson', page.url().includes('/lesson/pie-chart-nutrients-cambridge-14-t1'), page.url());
 
     await page.getByText('Meet the Pie Chart').first().waitFor({ timeout: 30_000 });
     const next = () => page.getByRole('button', { name: /^(Continue|Start writing)$/ });
