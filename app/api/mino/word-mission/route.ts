@@ -6,7 +6,7 @@ import { HTTP_STATUS, MinoError } from '@/lib/ai/server/errors';
 import { getProvider } from '@/lib/ai/server/providers';
 import { checkMissionLimit } from '@/lib/ai/server/rate-limit';
 import type { MinoErrorCode } from '@/lib/ai/types';
-import { MISSION_MIN_WORDS, MISSION_SIZE, MISSION_SPEAKING_MIN_WORDS, MISSION_WRITING_MIN_WORDS } from '@/lib/engine/mission';
+import { MISSION_MIN_WORDS, MISSION_SIZE, MISSION_SPEAKING_MIN_CHECK, MISSION_WRITING_MIN_CHECK } from '@/lib/engine/mission';
 import type { MissionFeedback, MissionTask } from '@/lib/mission/types';
 
 export const dynamic = 'force-dynamic';
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     if (body.kind === 'assess') {
       // Too little to assess is a request error, not a made-up score.
       const count = body.text.split(/\s+/).filter(Boolean).length;
-      if (count < (body.skill === 'writing' ? MISSION_WRITING_MIN_WORDS / 2 : MISSION_SPEAKING_MIN_WORDS / 2)) return fail('invalid_request');
+      if (count < (body.skill === 'writing' ? MISSION_WRITING_MIN_CHECK : MISSION_SPEAKING_MIN_CHECK)) return fail('invalid_request');
     }
     checkMissionLimit(student.uid, body.kind);
     const provider = getProvider();

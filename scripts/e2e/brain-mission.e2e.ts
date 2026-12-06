@@ -36,6 +36,8 @@ const SPOKEN =
   'The mayor decided to allocate some money to build a new pipe, and many neighbours helped to sustain the work for several months. ' +
   'In the end I felt proud because everyone worked together and the problem was solved.';
 
+const SPOKEN_END = 'And finally the whole town celebrated the new water supply together.';
+
 async function main() {
   const browser = await launch();
   try {
@@ -44,10 +46,14 @@ async function main() {
     await ctx.addInitScript(`
       window.__name = (f) => f;
       window.__SPOKEN = ${JSON.stringify(SPOKEN)};
+      window.__SPOKEN_END = ${JSON.stringify(SPOKEN_END)};
+      window.__MODE = 'full';
       class FakeRecognition {
         constructor() { this.lang = ''; this.continuous = false; this.interimResults = false; this.onresult = null; this.onerror = null; this.onend = null; }
-        start() { setTimeout(() => this.onresult && this.onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: window.__SPOKEN } }] }), 400); }
-        stop() { this.onend && this.onend(); }
+        emit(text) { this.onresult && this.onresult({ resultIndex: this.idx || 0, results: Object.assign([], { [this.idx || 0]: { isFinal: true, 0: { transcript: text } }, length: (this.idx || 0) + 1 }) }); this.idx = (this.idx || 0) + 1; }
+        start() { this.idx = 0; setTimeout(() => this.emit(window.__MODE === 'short' ? 'the item is about the significant many' : window.__SPOKEN), 400); }
+        // Real speech services deliver the last words a moment AFTER stop(), then end.
+        stop() { setTimeout(() => { if (window.__MODE !== 'short') this.emit(window.__SPOKEN_END); this.onend && this.onend(); }, 350); }
       }
       window.SpeechRecognition = FakeRecognition; window.webkitSpeechRecognition = FakeRecognition;
     `);
@@ -144,10 +150,13 @@ async function main() {
     await shot(p, 'brain-mission-speaking-live', false);
     await p.waitForTimeout(9500); // long enough that a pace can be measured (10 s)
     await p.getByTestId('mission-stop').click();
-    await p.getByTestId('mission-review').waitFor();
-    check('what Mino heard is shown and can be fixed before checking', (await p.getByTestId('mission-text').inputValue()).includes('mitigate the damage'));
-    await p.getByTestId('mission-submit').click();
+    await p.getByTestId('mission-finishing').waitFor({ timeout: 5000 });
+    check('after "finish", Mino listens for the last words and then checks by itself (no review step)', true);
     await p.getByTestId('mission-result').waitFor({ timeout: 60_000 });
+    check('there is no "fix before checking" step any more', (await p.getByTestId('mission-review').count()) === 0 && (await p.getByTestId('mission-edit').count()) === 0);
+    const heard = await p.getByTestId('mission-heard-text').innerText();
+    check('the words that arrive late (after Finish) are kept, not lost', /celebrated the new water supply/.test(heard), heard);
+    check('after the result: "What Mino heard", with a note that Mino can mishear, and a way to fix it', /Mino can mishear you/.test(await p.getByTestId('mission-heard').innerText()) && (await p.getByTestId('mission-fix-check').isVisible()));
     await p.waitForTimeout(1500);
     await shot(p, 'brain-mission-result-speaking', true);
     const crit = await p.locator('[data-testid="mission-result"] h2:has-text("How you did") + ul > li').count();
@@ -159,6 +168,46 @@ async function main() {
     const spokenDocs = await Promise.all(['mitigate', 'allocate', 'sustain'].map((l) => getDoc(`users/${uid}/vocabulary/${l}`)));
     check('used words are recorded as used in Speaking too', spokenDocs.every((d) => d.speakingUsageCount === 1), JSON.stringify(spokenDocs.map((d) => d.speakingUsageCount)));
     check('a word used in both skills reaches 70% (stage 2: 20% + 25% + 25%)', wordMastery(spokenDocs[0]).percent === 70);
+
+    // ---- Fix what Mino heard and check again: the result updates, a word is never counted twice
+    await p.getByTestId('mission-fix-check').click();
+    await p.getByTestId('mission-edit').waitFor({ timeout: 10_000 });
+    const edited = (await p.getByTestId('mission-text').inputValue()) + ' I also had to fluctuate between many options and that was hard.';
+    await p.getByTestId('mission-text').fill(edited);
+    await p.getByTestId('mission-submit').click();
+    await p.getByTestId('mission-result').waitFor({ timeout: 60_000 });
+    check('after fixing, Mino checks again and shows what it checked', /fluctuate between many options/.test(await p.getByTestId('mission-heard-text').innerText()));
+    await p.waitForTimeout(1200);
+    const afterFix = await Promise.all(['mitigate', 'allocate', 'sustain', 'fluctuate'].map((l) => getDoc(`users/${uid}/vocabulary/${l}`)));
+    check('a word already counted is not counted twice (still 1)', afterFix.slice(0, 3).every((d) => d.speakingUsageCount === 1), JSON.stringify(afterFix.map((d) => d.speakingUsageCount)));
+    check('a word that became natural after the fix is counted once', afterFix[3].speakingUsageCount === 1, `${afterFix[3].speakingUsageCount}`);
+
+    // ---- Mino caught only a few words: no silent dead end, and it never blames the student
+    await p.evaluate(() => { (window as unknown as { __MODE: string }).__MODE = 'short'; });
+    await p.getByRole('button', { name: /Record again/ }).first().click();
+    await p.getByTestId('mission-prep').waitFor({ timeout: 10_000 });
+    await p.getByTestId('mission-speak-now').click();
+    await p.getByTestId('mission-speaking').waitFor();
+    await p.waitForTimeout(1200);
+    await p.getByTestId('mission-stop').click();
+    await p.getByTestId('mission-little').waitFor({ timeout: 10_000 });
+    const little = await p.getByTestId('mission-little').innerText();
+    await shot(p, 'brain-mission-heard-little', false);
+    check('too few words heard: Mino says how many and that it may have missed the voice (not that the student spoke too little)', /heard only \d+ words/.test(little) && /may not have caught your voice/.test(little) && /does not mean you spoke too little/.test(little), little.replace(/\n+/g, ' | '));
+    check('and offers to record again or to fix what Mino heard', (await p.getByTestId('mission-record-again').isVisible()) && (await p.getByTestId('mission-fix').isVisible()));
+    await p.getByTestId('mission-fix').click();
+    await p.getByTestId('mission-edit').waitFor();
+    check('the check button waits until there is enough to check', await p.getByTestId('mission-submit').isDisabled());
+    await p.getByTestId('mission-text').fill(SPOKEN);
+    await p.getByTestId('mission-submit').click();
+    // This is the fourth check within a minute: the server's per-minute limit (3) answers honestly and the text is kept.
+    await p.getByTestId('mission-error').waitFor({ timeout: 30_000 });
+    check('a fourth check within a minute is limited with an honest message, and the answer is kept', /a lot of missions/.test(await p.getByTestId('mission-error').innerText()) && (await p.getByTestId('mission-text').inputValue()) === SPOKEN);
+    await p.waitForTimeout(62_000);
+    await p.getByTestId('mission-submit').click();
+    await p.getByTestId('mission-result').waitFor({ timeout: 60_000 });
+    check('after the limit passes, the retry works and the result comes', /^\d\.\d$/.test((await p.getByTestId('mission-band').innerText()).trim()));
+    await p.evaluate(() => { (window as unknown as { __MODE: string }).__MODE = 'full'; });
 
     // ---- My Brain shows the mastery pillars moving
     await p.goto(BASE + '/ielts/vocabulary/notebook?tab=words', { waitUntil: 'load' });

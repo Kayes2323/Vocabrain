@@ -2127,7 +2127,14 @@ export const en = {
       speaking: 'Speaking',
       stop: 'Finish speaking',
       tap: 'Speak clearly. Tap the button when you finish.',
-      transcript: 'What Mino heard. You can fix any mistakes before checking.',
+      transcript: 'What Mino heard.',
+      finishing: 'Mino is finishing listening…',
+      little: {
+        title: 'Mino heard only {n} words',
+        body: 'That is too little to check. Mino may not have caught your voice: this can happen in a noisy room, with a far microphone or a weak connection. It does not mean you spoke too little. Record again, or fix what Mino heard.',
+        edit: 'Fix what Mino heard',
+      },
+      editHint: 'Fix any words Mino got wrong or missed, then check again.',
       noMic: 'Voice input is not available in this browser, so type what you would say. Mino can check your words, but not how you sound.',
       minHint: 'Say a little more so Mino has enough to check (about {n} words).',
       again: 'Record again',
@@ -2144,6 +2151,11 @@ export const en = {
     },
     result: {
       title: 'Mino’s check',
+      heard: {
+        title: 'What Mino heard',
+        body: 'Mino can mishear you, and your band depends on what it heard. If this is not what you said, fix it and check again.',
+        edit: 'Fix and check again',
+      },
       estimate: 'Practice estimate, not an official IELTS score',
       overall: 'Estimated band',
       criteria: 'How you did',

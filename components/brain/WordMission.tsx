@@ -18,6 +18,7 @@ import type { MinoErrorCode } from '@/lib/ai/types';
 import {
   MISSION_MIN_WORDS,
   MISSION_PREP_SECONDS,
+  MISSION_SPEAKING_MIN_CHECK,
   MISSION_SPEAKING_MIN_WORDS,
   MISSION_SPEAK_SECONDS,
   MISSION_WRITING_MIN_WORDS,
@@ -32,7 +33,7 @@ import type { MissionFeedback, MissionSkill, MissionTask, MissionWordInput, Word
 import { cn } from '@/lib/utils';
 
 type Phase = 'choose' | 'task' | 'do' | 'checking' | 'result';
-type SpeakStep = 'ready' | 'prep' | 'speak' | 'review';
+type SpeakStep = 'ready' | 'prep' | 'speak' | 'finishing' | 'little' | 'edit';
 
 const VERDICT_TONE: Record<WordVerdict, Tone> = { natural: 'success', slip: 'warning', wrong: 'danger', missing: 'neutral' };
 const clock = (s: number) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
@@ -64,7 +65,10 @@ export function WordMission() {
   const [step, setStep] = useState<SpeakStep>('ready');
   const [seconds, setSeconds] = useState(0);
   const spokenSeconds = useRef(0);
-  const recorded = useRef(false);
+  // Which words were already counted in this mission: checking again after a fix never counts a word twice.
+  const countedLemmas = useRef(new Set<string>());
+  const triedLemmas = useRef(new Set<string>());
+  const transcriptRef = useRef('');
 
   const focusId = params.get('word');
   const wanted = params.get('skill');
@@ -92,10 +96,23 @@ export function WordMission() {
     if (step === 'speak' && seconds >= MISSION_SPEAK_SECONDS) finishSpeaking();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seconds, step]);
-  // Speech-to-text feeds the answer while the student speaks.
+  // Speech-to-text feeds the answer while the student speaks, and for a moment after they stop (the last words arrive late).
   useEffect(() => {
-    if (skill === 'speaking' && step === 'speak') setText(speech.transcript);
+    transcriptRef.current = speech.transcript;
+    if (skill === 'speaking' && (step === 'speak' || step === 'finishing')) setText(speech.transcript);
   }, [speech.transcript, skill, step]);
+  // After "finish", give the speech service a moment to deliver the last words, then check automatically.
+  useEffect(() => {
+    if (phase !== 'do' || skill !== 'speaking' || step !== 'finishing') return;
+    const id = window.setTimeout(() => {
+      const heard = (transcriptRef.current || text).trim();
+      setText(heard);
+      if (wordCount(heard) >= MISSION_SPEAKING_MIN_CHECK) void submit(heard);
+      else setStep('little');
+    }, 1500);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, skill, step]);
   // "Checking" can take a while: say so after a few seconds.
   useEffect(() => {
     if (phase !== 'checking') return setSlow(false);
@@ -155,7 +172,8 @@ export function WordMission() {
     setResult(null);
     setStep('ready');
     setSeconds(0);
-    recorded.current = false;
+    countedLemmas.current = new Set();
+    triedLemmas.current = new Set();
   };
 
   async function start(chosen: MissionSkill) {
@@ -167,7 +185,8 @@ export function WordMission() {
     setResult(null);
     setStep('ready');
     setSeconds(0);
-    recorded.current = false;
+    countedLemmas.current = new Set();
+    triedLemmas.current = new Set();
     setPhase('task');
     // Mino writes the task in one small, fast call. If it cannot, a fixed exam-style task is used, so the student is never stuck.
     const res = await wordMission<'task'>({ kind: 'task', skill: chosen, words: picked, language: locale }, 9000);
@@ -183,40 +202,58 @@ export function WordMission() {
   function finishSpeaking() {
     speech.stop();
     spokenSeconds.current = Math.min(MISSION_SPEAK_SECONDS, seconds);
-    setText((cur) => speech.transcript || cur);
-    setStep('review');
+    // Mino checks automatically once the last words have arrived (see the effect above).
+    setStep('finishing');
+  }
+  function recordAgain() {
+    speech.stop();
+    speech.setTranscript('');
+    setText('');
+    setError(null);
+    setResult(null);
+    setSeconds(0);
+    setStep('prep');
+    setPhase('do');
+  }
+  function fixAndCheckAgain() {
+    setError(null);
+    setStep('edit');
+    setPhase('do');
   }
 
   const minWords = skill === 'writing' ? MISSION_WRITING_MIN_WORDS : MISSION_SPEAKING_MIN_WORDS;
   const enough = wordCount(text) >= minWords;
 
-  async function submit() {
+  async function submit(answer: string = text) {
     if (!task) return;
     setError(null);
     setPhase('checking');
     const res = await wordMission<'assess'>(
-      { kind: 'assess', skill, words, task, text, seconds: skill === 'speaking' ? Math.max(spokenSeconds.current, 1) : undefined, language: locale },
+      { kind: 'assess', skill, words, task, text: answer, seconds: skill === 'speaking' ? Math.max(spokenSeconds.current, 1) : undefined, language: locale },
       50_000,
     );
     if (!res.ok || res.kind !== 'assess') {
       setError(res.ok ? 'unavailable' : res.error);
+      // Speaking: back to the answer (never to "finishing", which would check again by itself), with a retry button.
+      if (skill === 'speaking') setStep('edit');
       setPhase('do');
       return;
     }
     setResult(res.feedback);
     setPhase('result');
-    if (recorded.current) return;
-    recorded.current = true;
-    // Each word used is recorded in the Brain: only a natural use counts towards mastery.
-    let counted = 0;
+    // Each word used is recorded in the Brain: only a natural use counts towards mastery, and a word counts once per mission.
+    const counted = countedLemmas.current;
+    const tried = triedLemmas.current;
     for (const w of res.feedback.words) {
       const id = brain.words.find((b) => b.lemma === w.lemma)?.id;
       if (!id || w.verdict === 'missing') continue;
       const natural = w.verdict === 'natural';
-      if (natural) counted += 1;
-      await brain.recordUsage(id, { mode: skill, text: (w.quote ?? text).slice(0, 600), correct: natural, feedback: [] });
+      if (natural ? counted.has(w.lemma) : tried.has(w.lemma) || counted.has(w.lemma)) continue;
+      tried.add(w.lemma);
+      if (natural) counted.add(w.lemma);
+      await brain.recordUsage(id, { mode: skill, text: (w.quote ?? answer).slice(0, 600), correct: natural, feedback: [] });
     }
-    setSavedCount(counted);
+    setSavedCount(counted.size);
     updateProfile((p) => markActivityDone(p, skill));
   }
 
@@ -331,6 +368,24 @@ export function WordMission() {
             </p>
           </div>
         </Panel>
+
+        {skill === 'speaking' && (
+          <Panel className="space-y-3" data-testid="mission-heard">
+            <h2 className="text-base font-semibold">{t('mission.result.heard.title')}</h2>
+            <p className="text-[15px] text-muted-foreground" lang="en" data-testid="mission-heard-text">
+              “{text}”
+            </p>
+            <p className="text-sm text-muted-foreground">{t('mission.result.heard.body')}</p>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Button variant="outline" onClick={fixAndCheckAgain} data-testid="mission-fix-check">
+                {t('mission.result.heard.edit')}
+              </Button>
+              <Button variant="outline" onClick={recordAgain}>
+                <Mic /> {t('mission.speak.again')}
+              </Button>
+            </div>
+          </Panel>
+        )}
 
         <section className="space-y-3" data-testid="mission-word-results">
           <h2 className="text-lg font-semibold">{t('mission.result.words')}</h2>
@@ -551,19 +606,50 @@ export function WordMission() {
             </div>
           )}
 
-          {step === 'review' && (
-            <div className="space-y-3" data-testid="mission-review">
-              <p className="text-sm text-muted-foreground">{t('mission.speak.transcript')}</p>
-              <Textarea rows={7} lang="en" value={text} onChange={(e) => setText(e.target.value)} aria-label={t('mission.speak.transcript')} className="rounded-xl bg-card text-base" data-testid="mission-text" />
+          {step === 'finishing' && (
+            <div className="flex flex-col items-center gap-3 py-6 text-center" role="status" data-testid="mission-finishing">
+              <MinoCoachMascot size="md" pose="thinking" />
+              <p className="text-[15px] text-muted-foreground">{t('mission.speak.finishing')}</p>
+            </div>
+          )}
+
+          {step === 'little' && (
+            <div className="space-y-4" data-testid="mission-little">
+              <Callout tone="warning" icon={TriangleAlert}>
+                <span className="space-y-1">
+                  <span className="block font-medium">{t('mission.speak.little.title', { n: n(wordCount(text)) })}</span>
+                  <span className="block">{t('mission.speak.little.body')}</span>
+                </span>
+              </Callout>
+              {text.trim() && (
+                <p className="rounded-xl border bg-card px-4 py-3 text-[15px] text-muted-foreground" lang="en">
+                  “{text}”
+                </p>
+              )}
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <Button size="lg" className="flex-1" onClick={recordAgain} data-testid="mission-record-again">
+                  <Mic /> {t('mission.speak.again')}
+                </Button>
+                <Button size="lg" variant="outline" className="flex-1" onClick={() => setStep('edit')} data-testid="mission-fix">
+                  {t('mission.speak.little.edit')}
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {step === 'edit' && (
+            <div className="space-y-3" data-testid="mission-edit">
+              <p className="text-sm text-muted-foreground">{t('mission.speak.editHint')}</p>
+              <Textarea rows={7} lang="en" value={text} onChange={(e) => setText(e.target.value)} aria-label={t('mission.speak.editHint')} className="rounded-xl bg-card text-base" data-testid="mission-text" />
               <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
                 <span className="tabular-nums">{t('mission.wordCount', { n: n(wordCount(text)) })}</span>
-                {!enough && <span>{t('mission.speak.minHint', { n: n(minWords) })}</span>}
+                {wordCount(text) < MISSION_SPEAKING_MIN_CHECK && <span>{t('mission.speak.minHint', { n: n(MISSION_SPEAKING_MIN_CHECK) })}</span>}
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <Button size="lg" className="flex-1" disabled={!enough} onClick={() => void submit()} data-testid="mission-submit">
+                <Button size="lg" className="flex-1" disabled={wordCount(text) < MISSION_SPEAKING_MIN_CHECK} onClick={() => void submit(text)} data-testid="mission-submit">
                   {error ? t('mission.error.retry') : t('mission.speak.submit')}
                 </Button>
-                <Button size="lg" variant="outline" onClick={() => { speech.setTranscript(''); setText(''); setSeconds(0); setStep('prep'); }}>
+                <Button size="lg" variant="outline" onClick={recordAgain}>
                   <Mic /> {t('mission.speak.again')}
                 </Button>
               </div>
