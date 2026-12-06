@@ -86,7 +86,7 @@ export interface ChartSeries {
 
 export interface ChartDataset {
   id: string;
-  kind: 'line' | 'bar';
+  kind: 'line' | 'bar' | 'pie';
   title: string;
   unit: string;
   categories: string[];

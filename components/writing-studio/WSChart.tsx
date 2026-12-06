@@ -1,11 +1,19 @@
 'use client';
 
-import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAxis, YAxis } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
 import type { ChartDataset } from '@/lib/writing-studio/types';
 
-/** Renders a Task 1 chart dataset as a line or bar chart, for the Chart Analysis Board and the exam/material panels. */
+// Okabe-Ito: a colour-blind-accessible categorical palette. Indexed by
+// category (not series), so the same meal/segment keeps the same colour
+// across every pie in a multi-pie dataset (Pie Chart Mastery's own
+// requirement) — unlike bar/line charts, which colour by series.
+const CATEGORY_PALETTE = ['#E69F00', '#56B4E9', '#009E73', '#CC79A7', '#0072B2', '#D55E00', '#999999'];
+
+/** Renders a Task 1 chart dataset as a line, bar or (one-per-series) pie chart, for the Chart Analysis Board and the exam/material panels. */
 export function WSChart({ dataset, height }: { dataset: ChartDataset; height?: number }) {
+  if (dataset.kind === 'pie') return <WSPieCharts dataset={dataset} />;
+
   const rows = dataset.categories.map((cat, i) => {
     const row: Record<string, string | number> = { category: cat };
     dataset.series.forEach((s) => { row[s.name] = s.values[i]; });
@@ -70,5 +78,58 @@ export function WSChart({ dataset, height }: { dataset: ChartDataset; height?: n
         </BarChart>
       )}
     </ChartContainer>
+  );
+}
+
+/**
+ * One small pie per series, sharing one category→colour mapping and one
+ * legend (Pie Chart Mastery Part 4: "do not create three charts with
+ * different category colour mappings"). Each pie's own slice values are
+ * read straight off its series — never recomputed — so a dataset whose
+ * per-pie total isn't exactly 100 (a data error) is never silently
+ * renormalised into looking correct.
+ */
+function WSPieCharts({ dataset }: { dataset: ChartDataset }) {
+  const config: ChartConfig = Object.fromEntries(
+    dataset.categories.map((cat, i) => [cat, { label: cat, color: CATEGORY_PALETTE[i % CATEGORY_PALETTE.length] }]),
+  );
+  return (
+    <div className="w-full space-y-3">
+      <div className="grid gap-3 sm:grid-cols-3">
+        {dataset.series.map((s) => {
+          const rows = dataset.categories.map((cat, i) => ({ category: cat, value: s.values[i] }));
+          return (
+            <div key={s.name} className="space-y-1.5">
+              <p className="text-center text-sm font-medium">{s.name}</p>
+              <ChartContainer config={config} className="mx-auto aspect-square w-full max-w-[220px]">
+                <PieChart>
+                  <ChartTooltip content={<ChartTooltipContent nameKey="category" />} />
+                  <Pie data={rows} dataKey="value" nameKey="category" outerRadius="85%" label={({ value }: { value: number }) => `${value}%`}>
+                    {rows.map((r, i) => (
+                      <Cell key={r.category} fill={CATEGORY_PALETTE[i % CATEGORY_PALETTE.length]} />
+                    ))}
+                  </Pie>
+                </PieChart>
+              </ChartContainer>
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5" role="list" aria-label="Legend">
+        {dataset.categories.map((cat, i) => (
+          <span key={cat} role="listitem" className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: CATEGORY_PALETTE[i % CATEGORY_PALETTE.length] }} aria-hidden />
+            {cat}
+          </span>
+        ))}
+      </div>
+      {/* Accessible text description: the same figures as the visual, for screen readers and the colour-independent record. */}
+      <p className="sr-only">
+        {dataset.title}.{' '}
+        {dataset.series
+          .map((s) => `${s.name}: ${dataset.categories.map((cat, i) => `${cat} ${s.values[i]}%`).join(', ')}.`)
+          .join(' ')}
+      </p>
+    </div>
   );
 }

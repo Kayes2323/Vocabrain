@@ -80,9 +80,9 @@ test('continue: nothing for a new learner; the started lesson first; otherwise t
   assert.equal(continueHref('task1', TASK1_MODULES[1]), '/ielts/writing-studio/task1/lesson/visual-information?from=visual');
 });
 
-test('Line Graphs and Bar Charts are courses today; every other chart type is an honest preview', () => {
+test('Line Graphs, Bar Charts and Pie Charts are courses today; every other chart type is an honest preview', () => {
   assert.equal(TASK1_VISUALS.length, 7);
-  const COURSES = new Set(['line-graphs', 'bar-charts']);
+  const COURSES = new Set(['line-graphs', 'bar-charts', 'pie-charts']);
   for (const v of TASK1_VISUALS) assert.equal(chartTypeState(v), COURSES.has(v.id) ? 'course' : 'preview', v.id);
   const lg = TASK1_VISUALS.find((v) => v.id === 'line-graphs')!;
   assert.equal(lg.courseLessonId, 'line-graph-mastery');
@@ -102,6 +102,11 @@ test('Line Graphs and Bar Charts are courses today; every other chart type is an
   // for a third list entry.
   assert.equal(resolveLessonBack('task1', 'bar-chart-mastery-2', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/bar-charts');
   assert.equal(resolveLessonBack('task1', 'bar-chart-family-expenditure-cambridge-17-t3', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/bar-charts');
+  const pc = TASK1_VISUALS.find((v) => v.id === 'pie-charts')!;
+  assert.equal(pc.courseLessonId, 'pie-chart-nutrients-cambridge-14-t1');
+  assert.deepEqual(pc.courseLessonIds, ['pie-chart-nutrients-cambridge-14-t1']);
+  assert.ok(getLesson('pie-chart-nutrients-cambridge-14-t1'));
+  assert.equal(resolveLessonBack('task1', 'pie-chart-nutrients-cambridge-14-t1', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/pie-charts');
 });
 
 test('a chart type becomes a course only through its own registered lesson id', () => {

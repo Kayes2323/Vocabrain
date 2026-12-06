@@ -200,6 +200,24 @@ void (async () => {
     assert.match(seen!.system!, /percentage points, not a currency fall/);
   });
 
+  // ---------------------------------------------------------------- Pie Chart Mastery Lesson 01: "percent higher" for a percentage-point fact
+
+  await test('REGRESSION (Pie Chart Mastery): "14 percent higher" is rejected when the fact is a percentage-point difference, not a relative percentage change', async () => {
+    const provider = fakeOk({ verdict: 'incorrect', incorrectClaims: ['"14 percent higher" confuses a percentage-point difference with a relative percentage change; the correct phrasing is "14 percentage points higher".'] });
+    const res = await assessChartAnswer(provider, {
+      chartTitle: 'Average percentages of nutrients in typical American meals',
+      chartUnit: '%',
+      requiredLanguage: 'bn-or-en',
+      acceptableAlternatives: ['14 points', '১৪ percentage points।'],
+      evaluationCriteria: ['States 14 and uses "percentage points", not "percent" or "%"'],
+      question: 'What is the difference in percentage points between dinner and lunch for sodium?',
+      referenceAnswer: '14 percentage points.',
+      learnerAnswer: 'Dinner was 14 percent higher than lunch.',
+    });
+    assert.equal(res.verdict, 'incorrect');
+    assert.match(seen!.system!, /This answer must ALSO satisfy: States 14 and uses "percentage points"/);
+  });
+
   // ---------------------------------------------------------------- provider failures never produce a correct verdict
 
   await test('a provider that returns non-JSON text fails safely (unavailable), never a correct/partial/incorrect verdict', async () => {
