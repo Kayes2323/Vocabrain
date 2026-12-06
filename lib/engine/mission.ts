@@ -7,6 +7,9 @@ export const MISSION_SIZE = 5;
 export const MISSION_MIN_WORDS = 3;
 export const MISSION_WRITING_MIN_WORDS = 40;
 export const MISSION_SPEAKING_MIN_WORDS = 40;
+/** The least Mino needs to check an answer at all (below this, the student is asked to record again or fix what Mino heard). */
+export const MISSION_WRITING_MIN_CHECK = 20;
+export const MISSION_SPEAKING_MIN_CHECK = 20;
 /** Part 2 style timing: one minute to prepare, up to two minutes to speak. */
 export const MISSION_PREP_SECONDS = 60;
 export const MISSION_SPEAK_SECONDS = 120;
