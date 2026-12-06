@@ -907,3 +907,290 @@ export const AL_WRITING_TASKS: ChartBoardTask[] = [
     belongsIn: 'body',
   },
 ];
+
+// ====================================================================
+// Lesson 04 — Cambridge IELTS 11 Academic, Test 1, Writing Task 1
+// (printed page 30). Six pie charts, three categories each, six world
+// regions, one point in time. The skill here is different again: there is
+// no "before/after" or cross-year comparison at all — the task is purely
+// grouping SIX regions by which category dominates their water use, then
+// comparing the outliers. Figures are each region's OWN percentage split
+// (e.g. "88% of Central Asia's water use was agricultural"), never a share
+// of total world water use — the single most important interpretation
+// rule for this lesson.
+// ====================================================================
+
+export const CAMBRIDGE_11_T1_WATER_USE_REGIONS: ChartDataset = {
+  id: 'cambridge-11-t1-water-use-regions',
+  kind: 'pie',
+  title: 'Percentage of water used for different purposes in six areas of the world',
+  unit: '%',
+  categories: ['Industrial use', 'Agricultural use', 'Domestic use'],
+  series: [
+    { name: 'North America', color: 'var(--chart-1)', values: [48, 39, 13] },
+    { name: 'South America', color: 'var(--chart-2)', values: [10, 71, 19] },
+    { name: 'Europe', color: 'var(--chart-3)', values: [53, 32, 15] },
+    { name: 'Africa', color: 'var(--chart-4)', values: [7, 84, 9] },
+    { name: 'Central Asia', color: 'var(--chart-5)', values: [5, 88, 7] },
+    { name: 'South East Asia', color: 'var(--chart-1)', values: [12, 81, 7] },
+  ],
+  note: 'Source: Cambridge IELTS 11 Academic, Test 1, Writing Task 1 (printed page 30). Each region\'s three figures are a percentage split of THAT region\'s OWN water use — never a share of the world\'s total water use. "88% agricultural in Central Asia" means 88% of Central Asia\'s water went to agriculture, not that Central Asia used 88% of the world\'s agricultural water.',
+};
+
+/** Stage 1 — understand the task (concept, Mode 1). */
+export const WU_INTRO_TASKS: ChartBoardTask[] = [
+  {
+    id: 'wu-s1-what-shows', order: 1,
+    prompt: 'What do these six charts show?',
+    modelAnswer: 'How each region\'s own water use is divided among three purposes: industrial, agricultural and domestic.',
+    acceptableAlternatives: ['How water is split between industry, agriculture and domestic use, within each region.', 'প্রতিটা region-এর নিজের water use কীভাবে তিনটা purpose-এ ভাগ হয়েছে।'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'wu-s1-not-global-share', order: 2,
+    prompt: 'Is "88% agricultural use in Central Asia" the same as "Central Asia uses 88% of the world\'s agricultural water"?',
+    modelAnswer: 'No — the 88% is Central Asia\'s own water split (88% of ITS water went to agriculture), not a share of the world\'s total agricultural water.',
+    acceptableAlternatives: ['No, it\'s a percentage within that region only, not a world share.', 'না, এটা ওই region-এর নিজের মধ্যে percentage, world-এর share না।'],
+    evaluationCriteria: ['Clearly says no and explains the within-region vs world-share distinction'],
+    belongsIn: 'introduction',
+  },
+];
+
+/** Stage 2 — read the six pie charts (Mode 1, the explicit questions from the spec). */
+export const WU_READ_CHART_TASKS: ChartBoardTask[] = [
+  {
+    id: 'wu-s2-q1-highest-industrial', order: 1,
+    prompt: 'Which region has the highest industrial-use proportion?',
+    modelAnswer: 'Europe, at 53%.',
+    acceptableAlternatives: ['Europe', 'Europe, 53%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-s2-q2-highest-agricultural', order: 2,
+    prompt: 'Which region has the highest agricultural-use proportion?',
+    modelAnswer: 'Central Asia, at 88%.',
+    acceptableAlternatives: ['Central Asia', 'Central Asia, 88%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-s2-q3-highest-domestic', order: 3,
+    prompt: 'Which region has the highest domestic-use proportion?',
+    modelAnswer: 'South America, at 19%.',
+    acceptableAlternatives: ['South America', 'South America, 19%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-s2-q4-agriculture-dominant', order: 4,
+    prompt: 'Which regions have agriculture as their largest category?',
+    modelAnswer: 'South America, Africa, Central Asia and South East Asia.',
+    acceptableAlternatives: ['South America, Africa, Central Asia, South East Asia.'],
+    evaluationCriteria: ['Names all four agriculture-dominant regions, not just one'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-s2-q5-industry-dominant', order: 5,
+    prompt: 'Which regions have industry as their largest category?',
+    modelAnswer: 'North America and Europe.',
+    acceptableAlternatives: ['Europe and North America.'],
+    evaluationCriteria: ['Names both industry-dominant regions'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-s2-q6-same-domestic', order: 6,
+    prompt: 'Which regions share the same domestic-use percentage?',
+    modelAnswer: 'Central Asia and South East Asia, both at 7%.',
+    acceptableAlternatives: ['Central Asia and South East Asia.'],
+    belongsIn: 'body',
+  },
+];
+
+/** Stage 3 — find the dominant patterns (grouping, Mode 1). */
+export const WU_DOMINANT_PATTERN_TASKS: ChartBoardTask[] = [
+  {
+    id: 'wu-s3-why-group', order: 1,
+    prompt: 'Why is grouping regions by their dominant purpose more effective than writing six separate, disconnected descriptions?',
+    modelAnswer: 'Because grouping by dominant purpose (agriculture-dominant vs industry-dominant) reveals the real pattern across regions, while six separate descriptions just repeat the same three categories six times with no comparison.',
+    acceptableAlternatives: ['Because it shows the actual pattern instead of just listing the same three numbers six times.', 'কারণ এটা আসল pattern দেখায়, ছয়বার একই তিনটা সংখ্যা তালিকা না করে।'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Stage 4 — extremes and outliers (Mode 1). */
+export const WU_OUTLIER_TASKS: ChartBoardTask[] = [
+  {
+    id: 'wu-s4-lowest-industrial', order: 1,
+    prompt: 'Which region has the lowest industrial-use share?',
+    modelAnswer: 'Central Asia, at 5%.',
+    acceptableAlternatives: ['Central Asia', 'Central Asia, 5%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-s4-highest-vs-largest', order: 2,
+    prompt: 'Explain the difference between "the highest value across all regions" and "the largest category within one region\'s own chart".',
+    modelAnswer: '"Highest value across regions" compares the same category between regions (e.g. Central Asia\'s 88% is the highest agricultural figure of all six); "largest category within a region" compares the three categories inside one region\'s own chart (e.g. agriculture is Central Asia\'s own largest category).',
+    acceptableAlternatives: ['One compares across regions, the other compares within one region\'s own three categories.', 'একটা region-এর মধ্যে তুলনা, আরেকটা region-এর মধ্যে তুলনা।'],
+    evaluationCriteria: ['Distinguishes a cross-region comparison from a within-region comparison, with an example'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Formative/guided practice — 14 questions across the ten types the spec lists (Stage 10). */
+export const WU_GUIDED_PRACTICE: ChartBoardTask[] = [
+  {
+    id: 'wu-gp-q1-dominant-category-europe', order: 1,
+    prompt: 'What is the dominant (largest) category in Europe?',
+    modelAnswer: 'Industrial use, at 53%.',
+    acceptableAlternatives: ['Industrial use', 'Industry.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q2-highest-industrial', order: 2,
+    prompt: 'Which region has the highest industrial share, and what is it?',
+    modelAnswer: 'Europe, at 53%.',
+    acceptableAlternatives: ['Europe, 53%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q3-highest-agricultural', order: 3,
+    prompt: 'Which region has the highest agricultural share, and what is it?',
+    modelAnswer: 'Central Asia, at 88%.',
+    acceptableAlternatives: ['Central Asia, 88%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q4-highest-domestic', order: 4,
+    prompt: 'Which region has the highest domestic share, and what is it?',
+    modelAnswer: 'South America, at 19%.',
+    acceptableAlternatives: ['South America, 19%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q5-lowest-industrial', order: 5,
+    prompt: 'Which region has the lowest industrial share, and what is it?',
+    modelAnswer: 'Central Asia, at 5%.',
+    acceptableAlternatives: ['Central Asia, 5%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q6-compare-two-regions', order: 6,
+    prompt: 'Compare the agricultural-use share of Africa and South America.',
+    modelAnswer: 'Africa\'s agricultural share (84%) was higher than South America\'s (71%), a difference of 13 percentage points.',
+    acceptableAlternatives: ['Africa was higher — 84% vs 71%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q7-agriculture-dominant-list', order: 7,
+    prompt: 'List all the agriculture-dominant regions.',
+    modelAnswer: 'South America, Africa, Central Asia and South East Asia.',
+    acceptableAlternatives: ['South America, Africa, Central Asia, South East Asia.'],
+    evaluationCriteria: ['Names all four'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-gp-q8-industry-dominant-list', order: 8,
+    prompt: 'List all the industry-dominant regions.',
+    modelAnswer: 'North America and Europe.',
+    acceptableAlternatives: ['Europe and North America.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-gp-q9-find-incorrect', order: 9,
+    prompt: 'Is this statement correct? "South America had the highest agricultural proportion of all six regions." Explain.',
+    modelAnswer: 'Incorrect — Central Asia has the highest agricultural proportion, at 88%, higher than South America\'s 71%.',
+    acceptableAlternatives: ['No, Central Asia (88%) is higher than South America (71%).'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q10-strongest-overview', order: 10,
+    prompt: 'Which overview is strongest: (A) "The charts show percentages for six regions." or (B) "Agriculture dominated water use in four regions, while industry was the largest category in Europe and North America, with domestic use generally smallest."? Explain.',
+    modelAnswer: 'B is stronger — it identifies the real pattern (agriculture vs industry dominance, domestic generally smallest) instead of just restating the topic.',
+    acceptableAlternatives: ['B, because it names the actual pattern instead of just describing the topic.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-gp-q11-correct-comparison', order: 11,
+    prompt: 'Correct this inaccurate comparison: "Domestic use was highest in Central Asia."',
+    modelAnswer: 'Incorrect — domestic use was highest in South America (19%); Central Asia\'s domestic share was only 7%, among the lowest.',
+    acceptableAlternatives: ['Wrong — South America (19%) had the highest domestic share, not Central Asia (7%).'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-gp-q12-unsupported-claim', order: 12,
+    prompt: 'Is this claim supported by the chart? "Central Asia consumes the largest total volume of water in the world." Explain.',
+    modelAnswer: 'No — the chart gives percentages within each region, never absolute water volumes, so no claim about total world water consumption can be made from it.',
+    acceptableAlternatives: ['No, there\'s no volume data at all, only percentage splits.', 'না, chart-এ কোনো volume data নেই, শুধু percentage split।'],
+    evaluationCriteria: ['Clearly says the claim is unsupported and explains the chart has no absolute volume data'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-gp-q13-best-grouping', order: 13,
+    prompt: 'Which body-paragraph grouping makes more sense: grouping by dominant purpose (industry-dominant vs agriculture-dominant), or describing the six regions in alphabetical order? Explain.',
+    modelAnswer: 'Grouping by dominant purpose, because it connects regions that share a real pattern, while alphabetical order is arbitrary and groups together regions with nothing in common.',
+    acceptableAlternatives: ['By dominant purpose — alphabetical order has no connection to the actual data pattern.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-gp-q14-regional-vs-global', order: 14,
+    prompt: 'Does "88% agricultural use in Central Asia" tell you Central Asia\'s share of the world\'s total agricultural water? Explain.',
+    modelAnswer: 'No — it only tells you how Central Asia\'s own water is split; the chart gives no information about global water-use shares at all.',
+    acceptableAlternatives: ['No, it\'s only about that region\'s own water split, not a world share.', 'না, এটা শুধু ওই region-এর নিজের water split, world share না।'],
+    evaluationCriteria: ['Clearly says no and reaffirms the regional-vs-global distinction'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Writing practice (English only). */
+export const WU_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'wu-w-introduction', order: 1,
+    prompt: 'Write your own introduction for these six charts (1-2 sentences). Paraphrase — do not copy the model sentence.',
+    modelAnswer: 'The six pie charts illustrate how water was allocated to industrial, agricultural and domestic purposes across six regions of the world.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Names the three purposes (industrial, agricultural, domestic)',
+      'Mentions six regions',
+      'Does not add any data, trend or opinion — that belongs later',
+      'Does not claim the charts show global/world shares',
+      'Grammatically correct, natural paraphrasing',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'wu-w-overview', order: 2,
+    prompt: 'Write a two-to-three sentence overview: which regions are agriculture-dominant, which are industry-dominant, and the general pattern for domestic use — not every figure.',
+    modelAnswer: 'Agriculture is the dominant purpose of water use in four regions: South America, Africa, Central Asia and South East Asia. By contrast, industrial use accounts for the largest share in Europe and North America. Domestic use represents the smallest proportion in most regions, although South America\'s domestic share is comparatively higher.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'States agriculture as dominant in four named or described regions',
+      'States industry as dominant in Europe and North America',
+      'Mentions domestic use generally being smallest, with South America as an exception',
+      'Does not list every individual figure',
+      'Grammatically correct English',
+    ],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'wu-w-body1', order: 3,
+    prompt: 'Body Paragraph 1 — the two industry-dominant regions (Europe, North America): report all three categories for both.',
+    modelAnswer: 'Looking first at the two regions where industry was the leading category, Europe allocated 53% of its water to industrial activities, compared with 48% in North America. Agricultural use represented 32% and 39% in these regions respectively, while domestic consumption accounted for relatively small shares of 15% and 13%.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports Europe: industrial 53%, agricultural 32%, domestic 15%',
+      'Reports North America: industrial 48%, agricultural 39%, domestic 13%',
+      'Groups the two regions together as sharing industrial dominance',
+    ],
+    belongsIn: 'body',
+  },
+  {
+    id: 'wu-w-body2', order: 4,
+    prompt: 'Body Paragraph 2 — the four agriculture-dominant regions (South America, Africa, Central Asia, South East Asia): report the agricultural shares and the notable outliers.',
+    modelAnswer: 'In the remaining four regions, agriculture was by far the largest category. The proportion reached 88% in Central Asia and 84% in Africa, compared with 81% in South East Asia and 71% in South America. Industrial use was particularly low in Central Asia, at just 5%, while South America had the highest domestic share among all six regions, at 19%. The corresponding figures for domestic use in Africa and South East Asia were 9% and 7% respectively.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports agricultural shares: Central Asia 88%, Africa 84%, South East Asia 81%, South America 71%',
+      'Notes Central Asia\'s low industrial share (5%) as an outlier',
+      'Notes South America\'s high domestic share (19%) as an outlier',
+    ],
+    belongsIn: 'body',
+  },
+];

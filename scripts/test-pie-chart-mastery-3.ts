@@ -170,9 +170,10 @@ test('the model answer step quotes the real, byte-accurate word count rather tha
 
 // ---------------------------------------------------------------- Pie Charts course routing (three lessons now)
 
-test('the Pie Charts course now lists all three lessons, in order, via courseLessonIds', () => {
+test('the Pie Charts course lists this lesson third, after Lessons 01-02 (a later lesson may extend, not shrink, this list)', () => {
   const visual = TASK1_VISUALS.find((v) => v.id === 'pie-charts');
-  assert.deepEqual(visual?.courseLessonIds, ['pie-chart-nutrients-cambridge-14-t1', 'pie-chart-yemen-italy-cambridge-9-t3', 'pie-chart-additional-languages-cambridge-11-t2']);
+  const ids = visual?.courseLessonIds ?? [];
+  assert.deepEqual(ids.slice(0, 3), ['pie-chart-nutrients-cambridge-14-t1', 'pie-chart-yemen-italy-cambridge-9-t3', 'pie-chart-additional-languages-cambridge-11-t2']);
   assert.equal(visual?.courseLessonId, 'pie-chart-nutrients-cambridge-14-t1', 'the legacy single-id field still points at Lesson 01, unchanged');
 });
 
