@@ -86,10 +86,12 @@ export interface ChartSeries {
 
 export interface ChartDataset {
   id: string;
-  kind: 'line' | 'bar' | 'pie';
+  kind: 'line' | 'bar' | 'pie' | 'table';
   title: string;
   unit: string;
+  /** For 'table': the column headers (the categories/variables measured). */
   categories: string[];
+  /** For 'table': one series per ROW of the table (e.g. one per country) — series.name is the row label, series.values line up with `categories` as the columns. */
   series: ChartSeries[];
   /** One honest line of context a student would be given with the real chart. */
   note?: string;

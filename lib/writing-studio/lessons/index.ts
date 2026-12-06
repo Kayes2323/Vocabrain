@@ -23,6 +23,7 @@ import { barChartMasteryLesson3 } from './bar-chart-mastery-3';
 import { pieChartMasteryLesson } from './pie-chart-mastery';
 import { pieChartMasteryLesson2 } from './pie-chart-mastery-2';
 import { pieChartMasteryLesson3 } from './pie-chart-mastery-3';
+import { tableMasteryLesson } from './table-mastery';
 import { pieChartMasteryLesson4 } from './pie-chart-mastery-4';
 import { pieChartMasteryLesson5 } from './pie-chart-mastery-5';
 
@@ -51,6 +52,7 @@ export const LESSONS: Record<string, Lesson> = {
   [pieChartMasteryLesson.id]: pieChartMasteryLesson,
   [pieChartMasteryLesson2.id]: pieChartMasteryLesson2,
   [pieChartMasteryLesson3.id]: pieChartMasteryLesson3,
+  [tableMasteryLesson.id]: tableMasteryLesson,
   [pieChartMasteryLesson4.id]: pieChartMasteryLesson4,
   [pieChartMasteryLesson5.id]: pieChartMasteryLesson5,
 };
