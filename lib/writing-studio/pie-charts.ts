@@ -1194,3 +1194,329 @@ export const WU_WRITING_TASKS: ChartBoardTask[] = [
     belongsIn: 'body',
   },
 ];
+
+/** Pie Chart Mastery — Lesson 05 dataset: UK school spending, three years, five categories. */
+export const CAMBRIDGE_8_T2_UK_SCHOOL_SPENDING: ChartDataset = {
+  id: 'cambridge-8-t2-uk-school-spending',
+  kind: 'pie',
+  title: 'Changes in annual spending by a particular UK school in 1981, 1991 and 2001',
+  unit: '%',
+  categories: ['Teachers\' salaries', 'Other workers\' salaries', 'Resources (e.g. books)', 'Furniture and equipment', 'Insurance'],
+  series: [
+    { name: '1981', color: 'var(--chart-1)', values: [40, 28, 15, 15, 2] },
+    { name: '1991', color: 'var(--chart-2)', values: [50, 22, 20, 5, 3] },
+    { name: '2001', color: 'var(--chart-3)', values: [45, 15, 9, 23, 8] },
+  ],
+  note: 'Source: Cambridge IELTS 8 Academic, Test 2, Writing Task 1 (printed page 53). Each pie shows the percentage split of that year\'s TOTAL annual spending — the charts give no total budget figure, so no actual amount of money can be calculated from them.',
+};
+
+/** Stage 1 — understand the task (concept, Mode 1). */
+export const SS_INTRO_TASKS: ChartBoardTask[] = [
+  {
+    id: 'ss-s1-what-shows', order: 1,
+    prompt: 'What do these three pie charts show?',
+    modelAnswer: 'How a UK school\'s annual spending was split among five categories in 1981, 1991 and 2001.',
+    acceptableAlternatives: ['How the school divided its yearly spending across five categories, in three different years.', 'একটা UK school-এর annual spending কীভাবে পাঁচটা category-তে ভাগ হয়েছে, ১৯৮১, ১৯৯১ আর ২০০১ সালে।'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'ss-s1-not-money', order: 2,
+    prompt: 'Can you calculate the actual amount of money spent on teachers\' salaries from these charts?',
+    modelAnswer: 'No — the charts only show percentages of each year\'s total spending; no total budget figure is given, so no actual amount of money can be calculated.',
+    acceptableAlternatives: ['No, there\'s no total budget figure, only percentages.', 'না, কোনো total budget figure নেই, শুধু percentage।'],
+    evaluationCriteria: ['Clearly says no and explains that no total budget figure is given'],
+    belongsIn: 'introduction',
+  },
+];
+
+/** Stage 2 — read the three pie charts (Mode 1, the explicit questions from the spec). */
+export const SS_READ_CHART_TASKS: ChartBoardTask[] = [
+  {
+    id: 'ss-s2-q1-largest-1981', order: 1,
+    prompt: 'Which category accounted for the largest share in 1981?',
+    modelAnswer: 'Teachers\' salaries, at 40%.',
+    acceptableAlternatives: ['Teachers\' salaries', 'Teachers\' salaries, 40%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s2-q2-largest-1991', order: 2,
+    prompt: 'Which category was largest in 1991?',
+    modelAnswer: 'Teachers\' salaries, at 50%.',
+    acceptableAlternatives: ['Teachers\' salaries', 'Teachers\' salaries, 50%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s2-q3-largest-2001', order: 3,
+    prompt: 'Which category was largest in 2001?',
+    modelAnswer: 'Teachers\' salaries, at 45%.',
+    acceptableAlternatives: ['Teachers\' salaries', 'Teachers\' salaries, 45%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s2-q4-smallest-throughout', order: 4,
+    prompt: 'Which category remained the smallest throughout all three years?',
+    modelAnswer: 'Insurance — 2% in 1981, 3% in 1991 and 8% in 2001.',
+    acceptableAlternatives: ['Insurance', 'Insurance, the whole time.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-s2-q5-highest-1991', order: 5,
+    prompt: 'Which category had the highest proportion in 1991?',
+    modelAnswer: 'Teachers\' salaries, at 50% — the highest figure of any category in any of the three years.',
+    acceptableAlternatives: ['Teachers\' salaries, 50%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s2-q6-largest-increase', order: 6,
+    prompt: 'Which category experienced the largest overall increase from 1981 to 2001?',
+    modelAnswer: 'Furniture and equipment, rising from 15% to 23%, an increase of 8 percentage points.',
+    acceptableAlternatives: ['Furniture and equipment, up 8 percentage points.'],
+    evaluationCriteria: ['Names furniture and equipment, not insurance (6 points) or teachers\' salaries (5 points)'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-s2-q7-largest-decrease', order: 7,
+    prompt: 'Which category experienced the largest overall decrease?',
+    modelAnswer: 'Other workers\' salaries, falling from 28% to 15%, a decrease of 13 percentage points.',
+    acceptableAlternatives: ['Other workers\' salaries, down 13 percentage points.'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Stage 4 — fluctuations and reversals (Mode 1). */
+export const SS_FLUCTUATION_TASKS: ChartBoardTask[] = [
+  {
+    id: 'ss-s4-teachers-pattern', order: 1,
+    prompt: 'Describe the pattern teachers\' salaries followed across the three years.',
+    modelAnswer: 'Teachers\' salaries increased from 40% in 1981 to a peak of 50% in 1991, then fell slightly to 45% in 2001.',
+    acceptableAlternatives: ['Rose to a peak in 1991, then fell slightly by 2001.', '১৯৯১ সালে peak-এ পৌঁছে, তারপর ২০০১ সালে একটু কমে গেছে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s4-resources-pattern', order: 2,
+    prompt: 'Describe the pattern resources followed across the three years.',
+    modelAnswer: 'Resources increased from 15% in 1981 to a peak of 20% in 1991, then fell considerably to 9% in 2001.',
+    acceptableAlternatives: ['Rose to a peak in 1991, then fell considerably by 2001.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s4-furniture-pattern', order: 3,
+    prompt: 'Describe the pattern furniture and equipment followed across the three years.',
+    modelAnswer: 'Furniture and equipment fell sharply from 15% in 1981 to a low of 5% in 1991, then rose substantially to 23% in 2001.',
+    acceptableAlternatives: ['Fell sharply to a low point in 1991, then rose substantially by 2001.'],
+    belongsIn: 'body',
+  },
+];
+
+/** Stage 6 — percentage-point calculations (Mode 1). */
+export const SS_PERCENTAGE_POINT_TASKS: ChartBoardTask[] = [
+  {
+    id: 'ss-s6-teachers-pp', order: 1,
+    prompt: 'By how many percentage points did teachers\' salaries change overall, from 1981 to 2001?',
+    modelAnswer: 'An increase of 5 percentage points (40% to 45%).',
+    acceptableAlternatives: ['Up 5 percentage points.'],
+    evaluationCriteria: ['Says "percentage points", not "percent"'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s6-other-workers-pp', order: 2,
+    prompt: 'By how many percentage points did other workers\' salaries change overall, from 1981 to 2001?',
+    modelAnswer: 'A decrease of 13 percentage points (28% to 15%).',
+    acceptableAlternatives: ['Down 13 percentage points.'],
+    evaluationCriteria: ['Says "percentage points", not "percent"'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s6-insurance-pp', order: 3,
+    prompt: 'By how many percentage points did insurance change overall, from 1981 to 2001?',
+    modelAnswer: 'An increase of 6 percentage points (2% to 8%).',
+    acceptableAlternatives: ['Up 6 percentage points.'],
+    evaluationCriteria: ['Says "percentage points", not "percent"'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s6-furniture-pp', order: 4,
+    prompt: 'By how many percentage points did furniture and equipment change overall, from 1981 to 2001?',
+    modelAnswer: 'An increase of 8 percentage points (15% to 23%).',
+    acceptableAlternatives: ['Up 8 percentage points.'],
+    evaluationCriteria: ['Says "percentage points", not "percent"'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-s6-percent-vs-point', order: 5,
+    prompt: 'Explain why "increased by 8%" and "increased by 8 percentage points" are not interchangeable for furniture and equipment (15% to 23%).',
+    modelAnswer: 'An increase of 8 percentage points (15% to 23%) is a direct subtraction; "increased by 8%" could be misread as a relative increase of 8% of the original 15%, which would be a much smaller change.',
+    acceptableAlternatives: ['One is a direct subtraction, the other is a relative increase — they give very different numbers here.', 'একটা direct subtraction, আরেকটা relative increase — দুটো আলাদা সংখ্যা।'],
+    evaluationCriteria: ['Clearly distinguishes a direct point subtraction from a relative percent increase'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Formative/guided practice — 15 questions across the ten types the spec lists (Stage 11). */
+export const SS_GUIDED_PRACTICE: ChartBoardTask[] = [
+  {
+    id: 'ss-gp-q1-largest-1981', order: 1,
+    prompt: 'Identify the largest category in 1981.',
+    modelAnswer: 'Teachers\' salaries, at 40%.',
+    acceptableAlternatives: ['Teachers\' salaries, 40%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q2-largest-1991', order: 2,
+    prompt: 'Identify the largest category in 1991.',
+    modelAnswer: 'Teachers\' salaries, at 50%.',
+    acceptableAlternatives: ['Teachers\' salaries, 50%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q3-smallest-2001', order: 3,
+    prompt: 'Identify the smallest category in 2001.',
+    modelAnswer: 'Insurance, at 8% — slightly below resources at 9%.',
+    acceptableAlternatives: ['Insurance, 8%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q4-continuous-increase', order: 4,
+    prompt: 'Identify the continuously increasing category.',
+    modelAnswer: 'Insurance — 2% to 3% to 8%.',
+    acceptableAlternatives: ['Insurance.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q5-continuous-decrease', order: 5,
+    prompt: 'Identify the continuously decreasing category.',
+    modelAnswer: 'Other workers\' salaries — 28% to 22% to 15%.',
+    acceptableAlternatives: ['Other workers\' salaries.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q6-peaked-1991', order: 6,
+    prompt: 'Name the two categories that peaked in 1991 (their highest value of all three years).',
+    modelAnswer: 'Teachers\' salaries (50%) and resources (20%) both peaked in 1991.',
+    acceptableAlternatives: ['Teachers\' salaries and resources.'],
+    evaluationCriteria: ['Names both categories, not just one'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q7-low-1991', order: 7,
+    prompt: 'Identify the category that reached its lowest point in 1991.',
+    modelAnswer: 'Furniture and equipment, at 5%.',
+    acceptableAlternatives: ['Furniture and equipment, 5%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q8-calc-increase', order: 8,
+    prompt: 'Calculate the overall percentage-point increase for furniture and equipment, 1981 to 2001.',
+    modelAnswer: '8 percentage points (15% to 23%).',
+    acceptableAlternatives: ['Up 8 percentage points.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q9-calc-decrease', order: 9,
+    prompt: 'Calculate the overall percentage-point decrease for other workers\' salaries, 1981 to 2001.',
+    modelAnswer: '13 percentage points (28% to 15%).',
+    acceptableAlternatives: ['Down 13 percentage points.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q10-choose-trend', order: 10,
+    prompt: 'Which best describes insurance\'s trend across the three years: continuous increase, continuous decrease, or fluctuation?',
+    modelAnswer: 'Continuous increase — 2% to 3% to 8%.',
+    acceptableAlternatives: ['Continuous increase.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q11-find-inaccurate', order: 11,
+    prompt: 'Is this statement accurate? "Furniture and equipment increased continuously from 1981 to 2001." Explain.',
+    modelAnswer: 'No — it fell first, from 15% to 5% in 1991, then rose to 23% in 2001; that is a reversal, not a continuous increase.',
+    acceptableAlternatives: ['No, it fell then rose — that\'s a fluctuation, not a continuous increase.', 'না, এটা প্রথমে কমে তারপর বেড়েছে — fluctuation, continuous increase না।'],
+    evaluationCriteria: ['Clearly says no and explains the fall-then-rise pattern'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q12-correct-misleading', order: 12,
+    prompt: 'Correct this misleading sentence: "Teachers\' salaries were highest in 2001 at 50%."',
+    modelAnswer: 'Incorrect — teachers\' salaries peaked at 50% in 1991, not 2001; the 2001 figure was 45%.',
+    acceptableAlternatives: ['Wrong — the 50% peak was in 1991; 2001 was only 45%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-gp-q13-strongest-overview', order: 13,
+    prompt: 'Which overview is strongest: (A) "The charts show percentages for three years." or (B) "Teachers\' salaries remained the largest category throughout, while insurance stayed the smallest and other workers\' salaries declined steadily."? Explain.',
+    modelAnswer: 'B is stronger — it identifies the real patterns (largest/smallest categories, steady decline) instead of just restating the topic.',
+    acceptableAlternatives: ['B, because it names the actual patterns instead of just describing the topic.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q14-unsupported-money', order: 14,
+    prompt: 'Is this claim supported by the chart? "The school spent £50,000 on teachers in 1991." Explain.',
+    modelAnswer: 'No — the charts show percentages of total spending only; no absolute budget figures are given, so no actual amount of money can be calculated from them.',
+    acceptableAlternatives: ['No, there\'s no money figure at all, only percentage splits.', 'না, chart-এ কোনো money figure নেই, শুধু percentage split।'],
+    evaluationCriteria: ['Clearly says the claim is unsupported and explains the chart has no absolute budget data'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-gp-q15-best-grouping', order: 15,
+    prompt: 'Which body-paragraph grouping makes more sense: salaries together (teachers\' + other workers\') and non-salary spending together (resources, furniture, insurance), or listing all five categories in a fixed arbitrary order? Explain.',
+    modelAnswer: 'Grouping by salaries vs non-salary spending, because it connects categories that share a logical relationship, while an arbitrary order has no connection to the actual data pattern.',
+    acceptableAlternatives: ['By salaries vs non-salary spending — arbitrary order has no connection to the data.'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Writing practice (English only). */
+export const SS_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'ss-w-introduction', order: 1,
+    prompt: 'Write your own introduction for these three charts (1-2 sentences). Paraphrase — do not copy the model sentence.',
+    modelAnswer: 'The three pie charts illustrate how a particular school in the UK distributed its annual expenditure among five categories in 1981, 1991 and 2001.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Names the five categories or "five categories"',
+      'Mentions all three years (1981, 1991, 2001)',
+      'Does not add any data, trend or opinion — that belongs later',
+      'Does not claim the charts show actual money amounts',
+      'Grammatically correct, natural paraphrasing',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'ss-w-overview', order: 2,
+    prompt: 'Write a two-to-three sentence overview: the category that was largest throughout, the one that was smallest throughout, and the general pattern of change for the rest — not every figure.',
+    modelAnswer: 'Teachers\' salaries accounted for the largest proportion of spending in all three years, whereas insurance consistently represented the smallest share. Other workers\' salaries declined steadily, while furniture and equipment experienced a considerable fall followed by a sharp increase.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'States teachers\' salaries as largest throughout',
+      'States insurance as smallest throughout',
+      'Mentions other workers\' salaries declining steadily',
+      'Mentions furniture and equipment\'s fall-then-rise reversal',
+      'Does not list every individual figure',
+      'Grammatically correct English',
+    ],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'ss-w-body1', order: 3,
+    prompt: 'Body Paragraph 1 — the two salary categories (teachers\' salaries, other workers\' salaries): report all three years for both.',
+    modelAnswer: 'In 1981, teachers\' salaries made up 40% of the school\'s budget, compared with 28% for other workers\' salaries. The proportion allocated to teachers rose to 50% in 1991 before falling slightly to 45% in 2001. By contrast, spending on other workers\' salaries decreased continuously, from 28% to 22% and then to 15%.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports teachers\' salaries: 40%, 50%, 45%',
+      'Reports other workers\' salaries: 28%, 22%, 15%',
+      'Groups the two salary categories together',
+    ],
+    belongsIn: 'body',
+  },
+  {
+    id: 'ss-w-body2', order: 4,
+    prompt: 'Body Paragraph 2 — the three non-salary categories (resources, furniture and equipment, insurance): report all three years and the notable reversal.',
+    modelAnswer: 'Among the remaining categories, resources accounted for 15% of expenditure in 1981 and increased to 20% in 1991, before dropping to 9% in 2001. Furniture and equipment followed the opposite pattern, falling from 15% to just 5% in 1991, then rising markedly to 23% by 2001. Finally, insurance expenditure increased steadily, from 2% in the first year to 3% in 1991 and 8% in the final year.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports resources: 15%, 20%, 9%',
+      'Reports furniture and equipment: 15%, 5%, 23%, and notes the reversal',
+      'Reports insurance: 2%, 3%, 8%, and notes the continuous increase',
+    ],
+    belongsIn: 'body',
+  },
+];
