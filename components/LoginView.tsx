@@ -64,14 +64,20 @@ export default function LoginView() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [resetSentTo, setResetSentTo] = useState('');
+  // Set when Firebase says the email/password method is switched off for this project: the email forms would only fail, so they step aside.
+  const [emailOff, setEmailOff] = useState(false);
 
-  const run = async (action: () => Promise<unknown>) => {
+  const run = async (action: () => Promise<unknown>, { email = false }: { email?: boolean } = {}) => {
     setLoading(true);
     setError('');
     try {
       await action();
     } catch (err) {
-      setError(authErrorKey(err));
+      const key = authErrorKey(err);
+      if (email && key === 'auth.errors.notEnabled') {
+        setEmailOff(true);
+        setError('login.emailOff');
+      } else setError(key);
     } finally {
       setLoading(false);
     }
@@ -143,7 +149,7 @@ export default function LoginView() {
             run(async () => {
               await resetPassword(email);
               setResetSentTo(email.trim());
-            });
+            }, { email: true });
           }}
         >
           {emailField('reset-email')}
@@ -170,10 +176,12 @@ export default function LoginView() {
 
       {canSignIn && (
         <>
-          <Button onClick={() => run(signInWithGoogle)} variant="outline" size="lg" className="w-full" disabled={loading}>
+          <Button onClick={() => run(signInWithGoogle)} variant={emailOff ? 'default' : 'outline'} size="lg" className="w-full" disabled={loading} data-testid="google-signin">
             {t('login.google')}
           </Button>
 
+          {!emailOff && (
+            <>
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
             <span className="h-px flex-1 bg-border" />
             {t('login.orEmail')}
@@ -185,7 +193,7 @@ export default function LoginView() {
               className="space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
-                run(() => signUp(name, email, password));
+                run(() => signUp(name, email, password), { email: true });
               }}
             >
               <div className="space-y-2">
@@ -211,7 +219,7 @@ export default function LoginView() {
               className="space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
-                run(() => signIn(email, password));
+                run(() => signIn(email, password), { email: true });
               }}
             >
               {emailField('signin-email')}
@@ -227,14 +235,19 @@ export default function LoginView() {
             </form>
           )}
 
+            </>
+          )}
+
           {errorBox}
 
+          {!emailOff && (
           <p className="text-center text-sm text-muted-foreground">
             {t(signup ? 'login.haveAccount' : 'login.noAccount')}{' '}
             <button type="button" onClick={() => switchMode(signup ? 'signin' : 'signup')} className="font-medium text-brand hover:underline">
               {t(signup ? 'login.signIn' : 'login.createFree')}
             </button>
           </p>
+          )}
         </>
       )}
 
