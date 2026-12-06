@@ -2003,6 +2003,22 @@ export const en = {
   brain: {
     page: {
       subtitle: 'The words you have learned are kept here.',
+      nav: { label: 'My Brain sections', review: 'Review', mission: 'Mission', practice: 'Practice', words: 'Words' },
+      upNext: 'Up next',
+      seeAll: 'See all words',
+      overviewTitle: 'Your progress',
+      missionTab: {
+        title: 'Word Mission',
+        body: 'Mino makes a fresh Writing or Speaking task from your own saved words, every time. Then Mino checks how you used each word.',
+        refresh: 'Different words next time, as your Brain changes.',
+      },
+      practiceTab: {
+        title: 'Practise one word',
+        body: 'Pick a word and practise only that one. Words that need work come first.',
+        recall: 'Recall',
+        write: 'Write',
+        speak: 'Speak',
+      },
       stats: { words: 'Words', due: 'Review today', learning: 'Learning', mastered: 'Mastered' },
       recallTitle: 'Today’s Recall',
       recallBody: 'Let’s see which words you still remember.',
@@ -2027,7 +2043,7 @@ export const en = {
       pillarTodo: '{name}: not yet',
       nextStep: { recall: 'Next: recall it', writing: 'Next: use it in Writing', speaking: 'Next: say it in Speaking' },
       filterEmptyStage: { new: 'No new words. Everything saved has been recalled at least once.', learning: 'No words in progress.', strong: 'No strong words yet. They appear once you remember a word and use it.', mastered: 'No mastered words yet. Mastered means recalled over weeks and used in your own Writing and Speaking.' },
-      notebook: 'My Vocabulary',
+      notebook: 'My Word Library',
       filters: { all: 'All', learning: 'Learning', review: 'Review', mastered: 'Mastered' },
       filterEmpty: { all: 'No words yet.', learning: 'No words in progress.', review: 'Nothing to review right now.', mastered: 'No mastered words yet. Mastered means recalled many times over weeks and used in your own writing and speaking.' },
       emptyTitle: 'My Brain is empty for now.',

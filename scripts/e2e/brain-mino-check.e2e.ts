@@ -34,7 +34,11 @@ async function main() {
     const open = async (id: string) => {
       await p.goto(`${BASE}/review?word=${id}&focus=meaning`, { waitUntil: 'load' });
       try {
-        await p.getByTestId('recall-check').waitFor({ timeout: 30_000 });
+        // A word written straight into Firestore by the test can miss the browser's first (cached) snapshot; one reload settles it.
+        await p.getByTestId('recall-check').waitFor({ timeout: 12_000 }).catch(async () => {
+          await p.reload({ waitUntil: 'load' });
+          await p.getByTestId('recall-check').waitFor({ timeout: 30_000 });
+        });
       } catch (err) {
         await shot(p, 'brain-mino-open-failed', false);
         throw new Error(`review did not open for ${id}: ${(await p.locator('body').innerText()).slice(0, 300).replace(/\n+/g, ' | ')}`);

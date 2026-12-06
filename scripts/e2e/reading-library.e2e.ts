@@ -190,7 +190,7 @@ async function main() {
     await m.getByTestId('meaning-close').click();
 
     // Notebook shows the saved word (existing vocabulary system, no parallel list)
-    await m.goto(BASE + '/ielts/vocabulary/notebook', { waitUntil: 'load' });
+    await m.goto(BASE + '/ielts/vocabulary/notebook?tab=words', { waitUntil: 'load' });
     await m.getByText('female', { exact: true }).first().waitFor({ timeout: 30_000 }).then(() => check('notebook: Mino word appears in My Brain', true)).catch((e) => check('notebook: Mino word appears in My Brain', false, e));
     await m.getByText(v.lemma, { exact: true }).first().waitFor({ timeout: 30_000 }).then(() => check('notebook: saved word appears in My Brain', true)).catch((e) => check('notebook: saved word appears in My Brain', false, e));
 
