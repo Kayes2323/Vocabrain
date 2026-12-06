@@ -104,15 +104,17 @@ test('Line Graphs, Bar Charts and Pie Charts are courses today; every other char
   assert.equal(resolveLessonBack('task1', 'bar-chart-family-expenditure-cambridge-17-t3', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/bar-charts');
   const pc = TASK1_VISUALS.find((v) => v.id === 'pie-charts')!;
   assert.equal(pc.courseLessonId, 'pie-chart-nutrients-cambridge-14-t1');
-  assert.deepEqual(pc.courseLessonIds, ['pie-chart-nutrients-cambridge-14-t1', 'pie-chart-yemen-italy-cambridge-9-t3', 'pie-chart-additional-languages-cambridge-11-t2', 'pie-chart-water-use-cambridge-11-t1']);
+  assert.deepEqual(pc.courseLessonIds, ['pie-chart-nutrients-cambridge-14-t1', 'pie-chart-yemen-italy-cambridge-9-t3', 'pie-chart-additional-languages-cambridge-11-t2', 'pie-chart-water-use-cambridge-11-t1', 'pie-chart-school-spending-cambridge-8-t2']);
   assert.ok(getLesson('pie-chart-nutrients-cambridge-14-t1'));
   assert.ok(getLesson('pie-chart-yemen-italy-cambridge-9-t3'));
   assert.ok(getLesson('pie-chart-additional-languages-cambridge-11-t2'));
   assert.ok(getLesson('pie-chart-water-use-cambridge-11-t1'));
+  assert.ok(getLesson('pie-chart-school-spending-cambridge-8-t2'));
   assert.equal(resolveLessonBack('task1', 'pie-chart-nutrients-cambridge-14-t1', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/pie-charts');
   assert.equal(resolveLessonBack('task1', 'pie-chart-yemen-italy-cambridge-9-t3', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/pie-charts');
   assert.equal(resolveLessonBack('task1', 'pie-chart-additional-languages-cambridge-11-t2', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/pie-charts');
   assert.equal(resolveLessonBack('task1', 'pie-chart-water-use-cambridge-11-t1', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/pie-charts');
+  assert.equal(resolveLessonBack('task1', 'pie-chart-school-spending-cambridge-8-t2', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/pie-charts');
 });
 
 test('a chart type becomes a course only through its own registered lesson id', () => {
