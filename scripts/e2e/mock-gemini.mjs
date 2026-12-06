@@ -58,6 +58,9 @@ http
           exampleBn: `${word} দিয়ে একটা উদাহরণ।`,
         }) }]);
       }
+      if (b.generationConfig?.responseMimeType === 'application/json' && /Reply with ONLY this JSON: \{"ok":true\}/.test(system)) {
+        return reply([{ text: '{"ok":true}' }]);
+      }
       if (b.generationConfig?.responseMimeType === 'application/json' && /Set ONE short/.test(system)) {
         // Word Mission task (lib/ai/server/assess/mission.ts). Never names a target word.
         const speaking = /Speaking Part 2 cue card/.test(system);

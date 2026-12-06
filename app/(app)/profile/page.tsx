@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Calculator, Compass, Crown, GraduationCap, LogIn, LogOut, Plane } from 'lucide-react';
+import { Calculator, Compass, Crown, GraduationCap, LogIn, LogOut, Plane, Wrench } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/components/providers/AuthProvider';
@@ -9,12 +9,15 @@ import { useLocale } from '@/components/providers/LocaleProvider';
 import { useProfile } from '@/components/providers/ProfileProvider';
 import { useSetLanguage } from '@/components/providers/useSetLanguage';
 import { useUpgrade } from '@/components/providers/UpgradeProvider';
+import { useDevAccess } from '@/components/dev/useDevAccess';
 import { Callout, ChoiceGrid, ListRow, PageHeader, Panel, RowGroup, ScreenSkeleton, Section, StatusChip } from '@/components/ds';
 import { formatBand, formatIntake, overallBand } from '@/lib/engine';
 
 export default function ProfilePage() {
   const { t, locale } = useLocale();
   const { user, isGuest, canSignIn, isPremium, subscription, signOut } = useAuth();
+  // Only the owner's verified account sees this (the server decides; the button is just a shortcut).
+  const dev = useDevAccess();
   const { profile, updateProfile } = useProfile();
   const { openUpgrade } = useUpgrade();
   const setLanguage = useSetLanguage();
@@ -130,6 +133,7 @@ export default function ProfilePage() {
       <Section title={t('profile.tools')}>
         <RowGroup>
           <ListRow href="/ielts/band-calculator" icon={Calculator} title={t('sections.band-calculator.title')} />
+          {dev.status === 'allowed' && <ListRow href="/developer" icon={Wrench} iconTone="brand" title="Developer check" description="Run every AI feature automatically and see the content" />}
         </RowGroup>
       </Section>
 
