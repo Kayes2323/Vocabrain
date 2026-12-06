@@ -14,6 +14,8 @@ const GOOGLE_KEYS = createRemoteJWKSet(
 export interface AuthenticatedStudent {
   uid: string;
   email?: string;
+  /** Whether the sign-in provider verified the email (Google does; an unverified email/password sign-up does not). */
+  emailVerified?: boolean;
   /** The raw token, used to read the student's own data under Firestore rules. */
   idToken: string;
 }
@@ -28,14 +30,14 @@ export async function authenticate(authorization: string | null): Promise<Authen
       // Emulator tokens are unsigned; only accepted in local development.
       const payload = decodeJwt(token);
       if (!payload.sub) throw new Error('no sub');
-      return { uid: payload.sub, email: payload.email as string | undefined, idToken: token };
+      return { uid: payload.sub, email: payload.email as string | undefined, emailVerified: payload.email_verified === true, idToken: token };
     }
     const { payload } = await jwtVerify(token, GOOGLE_KEYS, {
       issuer: `https://securetoken.google.com/${projectId}`,
       audience: projectId,
     });
     if (!payload.sub) throw new Error('no sub');
-    return { uid: payload.sub, email: payload.email as string | undefined, idToken: token };
+    return { uid: payload.sub, email: payload.email as string | undefined, emailVerified: payload.email_verified === true, idToken: token };
   } catch (error) {
     throw new MinoError('unauthenticated', (error as Error).message);
   }

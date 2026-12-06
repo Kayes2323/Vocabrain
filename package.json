@@ -104,7 +104,9 @@
     "test:e2e:brain-mino-check": "bash scripts/e2e/run.sh brain-mino-check",
     "test:mastery": "npx -y tsx scripts/test-mastery.ts",
     "test:word-mission": "npx -y tsx scripts/test-word-mission.ts",
-    "test:e2e:brain-mission": "bash scripts/e2e/run.sh brain-mission"
+    "test:e2e:brain-mission": "bash scripts/e2e/run.sh brain-mission",
+    "test:dev-check": "npx -y tsx scripts/test-dev-check.ts",
+    "test:e2e:dev-check": "bash scripts/e2e/run.sh dev-check"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
