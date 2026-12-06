@@ -42,7 +42,7 @@ async function main() {
     await page.goto(BASE + '/ielts/writing-studio/task1/learn/visual-information/pie-charts', { waitUntil: 'load' });
     const lessonCards = page.getByTestId('ws-chart-course-lesson');
     await lessonCards.first().waitFor({ timeout: 30_000 });
-    check('the Pie Charts area now lists exactly three lessons', (await lessonCards.count()) === 3);
+    check('the Pie Charts area lists at least three lessons (Lesson 03 present; a later lesson may extend the list further)', (await lessonCards.count()) >= 3);
     await lessonCards.nth(2).click();
     await page.waitForURL('**/lesson/pie-chart-additional-languages-cambridge-11-t2**', { timeout: 15_000 });
     check('opening the third card goes to the dedicated Lesson 03 lesson', page.url().includes('/lesson/pie-chart-additional-languages-cambridge-11-t2'), page.url());
