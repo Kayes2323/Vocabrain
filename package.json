@@ -108,7 +108,8 @@
     "test:word-mission": "npx -y tsx scripts/test-word-mission.ts",
     "test:e2e:brain-mission": "bash scripts/e2e/run.sh brain-mission",
     "test:dev-check": "npx -y tsx scripts/test-dev-check.ts",
-    "test:e2e:dev-check": "bash scripts/e2e/run.sh dev-check"
+    "test:e2e:dev-check": "bash scripts/e2e/run.sh dev-check",
+    "test:auth-errors": "npx -y tsx scripts/test-auth-errors.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
