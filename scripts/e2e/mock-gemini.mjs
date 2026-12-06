@@ -135,7 +135,17 @@ http
         // the unit word separately: a currency word the reference never uses
         // disqualifies the answer regardless of number/word overlap.
         const currencyWord = /\b(taka|rupees?|dollars?|pounds?|euros?)\b/i;
-        const hasWrongUnit = currencyWord.test(student) && !currencyWord.test(reference) && !currencyWord.test(alternatives);
+        const hasCurrencyUnit = currencyWord.test(student) && !currencyWord.test(reference) && !currencyWord.test(alternatives);
+        // Same class of mistake, Pie Chart Mastery's own version: the reference
+        // fact is a percentage-POINT difference, but the student describes it
+        // as a plain percentage increase (e.g. "14 percent higher" instead of
+        // "14 percentage points higher") — numerically identical-looking,
+        // semantically wrong, and the word-overlap check above cannot catch it
+        // since "percent"/"percentage" both match loosely.
+        const targetIsPercentagePoints = /percentage points?/i.test(`${reference} ${alternatives}`);
+        const studentSaysPlainPercent = /\bpercent\b(?!age)/i.test(student) && !/percentage points?/i.test(student);
+        const hasPercentPointConfusion = targetIsPercentagePoints && studentSaysPlainPercent;
+        const hasWrongUnit = hasCurrencyUnit || hasPercentPointConfusion;
         const meaningMatches = meaningfulLength && overlap >= 1 && !hasForeignNumber && !hasWrongUnit;
         let verdict;
         if (isEnglishProduction && hasBangla) verdict = meaningMatches ? 'partially_correct' : 'incorrect';
