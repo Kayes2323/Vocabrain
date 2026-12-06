@@ -93,9 +93,12 @@ function WSPieCharts({ dataset }: { dataset: ChartDataset }) {
   const config: ChartConfig = Object.fromEntries(
     dataset.categories.map((cat, i) => [cat, { label: cat, color: CATEGORY_PALETTE[i % CATEGORY_PALETTE.length] }]),
   );
+  // Up to 3 pies sit in one row; 4 or more go 2-per-row (a 2x2 grid for the
+  // 4-pie case this lesson introduces) rather than squeezing into one row.
+  const gridCols = dataset.series.length >= 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3';
   return (
     <div className="w-full space-y-3">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className={`grid gap-3 ${gridCols}`}>
         {dataset.series.map((s) => {
           const rows = dataset.categories.map((cat, i) => ({ category: cat, value: s.values[i] }));
           return (

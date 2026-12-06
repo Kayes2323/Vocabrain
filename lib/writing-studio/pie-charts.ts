@@ -326,3 +326,379 @@ export const PIE_WRITING_TASKS: ChartBoardTask[] = [
     belongsIn: 'body',
   },
 ];
+
+// ====================================================================
+// Lesson 02 — Cambridge IELTS 9 Academic, Test 3, Writing Task 1 (printed
+// page 76). Four pie charts: two countries (Yemen, Italy) x two years (an
+// actual 2000 and a PROJECTED 2050), each over the same three age groups.
+// Unlike Lesson 01's single-year, four-category comparison, this lesson's
+// core skill is cross-country AND historical-vs-projected comparison at
+// once, so its data policy has an extra rule: 2050 is a projection, never
+// reported as settled fact, and the two countries' patterns are not
+// assumed to move the same way (Yemen's elderly share also rises, even
+// though its story is "getting younger" overall).
+// ====================================================================
+
+export const CAMBRIDGE_9_T3_YEMEN_ITALY_POPULATION: ChartDataset = {
+  id: 'cambridge-9-t3-yemen-italy-population',
+  kind: 'pie',
+  title: 'Population age distribution: Yemen and Italy, 2000 and 2050 (projected)',
+  unit: '%',
+  categories: ['0-14 years', '15-59 years', '60 years and over'],
+  series: [
+    { name: 'Yemen 2000', color: 'var(--chart-1)', values: [50.1, 46.3, 3.6] },
+    { name: 'Yemen 2050 (projected)', color: 'var(--chart-2)', values: [37.0, 57.3, 5.7] },
+    { name: 'Italy 2000', color: 'var(--chart-3)', values: [14.3, 61.6, 24.1] },
+    { name: 'Italy 2050 (projected)', color: 'var(--chart-4)', values: [11.5, 46.2, 42.3] },
+  ],
+  note: 'Source: Cambridge IELTS 9 Academic, Test 3, Writing Task 1 (printed page 76). The 2000 figures are historical; the 2050 figures are projections and must never be described as settled fact. Each pie is its own 100% whole — the figures are a percentage SHARE of each country\'s population, not an absolute population count.',
+};
+
+// ---------------------------------------------------------------- Stage 1: understand the visual (Mode 1)
+export const YI_INTRO_TASKS: ChartBoardTask[] = [
+  {
+    id: 'yi-s1-represents', order: 1,
+    prompt: 'What does each pie chart represent?',
+    modelAnswer: 'The percentage distribution of a country\'s population across three age groups, in one year.',
+    acceptableAlternatives: ['The age breakdown of one country\'s population as a percentage, for one year.', 'একটা দেশের জনসংখ্যা তিনটা age group-এ কীভাবে ভাগ হয়েছে, percentage-এ, এক বছরের জন্য।'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'yi-s1-elderly-count', order: 2,
+    prompt: 'Does the chart show the actual number of elderly people in Italy?',
+    modelAnswer: 'No. It shows their percentage share of the total population, not an absolute count.',
+    acceptableAlternatives: ['No, it\'s a percentage share, not a headcount.', 'না, এটা percentage share দেখায়, সংখ্যা না।'],
+    evaluationCriteria: ['Clearly says no and distinguishes percentage share from an absolute population count'],
+    belongsIn: 'introduction',
+  },
+];
+
+// ---------------------------------------------------------------- Stage 2: read each country (Mode 1)
+export const YI_READ_COUNTRY_TASKS: ChartBoardTask[] = [
+  {
+    id: 'yi-s2-yemen-largest-2000', order: 1,
+    prompt: 'In Yemen in 2000, which age group was largest?',
+    modelAnswer: 'Children (0-14), at 50.1%.',
+    acceptableAlternatives: ['0-14 years', 'Children, 50.1%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-s2-yemen-largest-2050', order: 2,
+    prompt: 'In Yemen\'s 2050 projection, which age group is largest?',
+    modelAnswer: 'The working-age group (15-59), at 57.3%.',
+    acceptableAlternatives: ['15-59 years', 'Working-age adults, 57.3%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-s2-italy-largest-2000', order: 3,
+    prompt: 'In Italy in 2000, which age group was largest?',
+    modelAnswer: 'The working-age group (15-59), at 61.6%.',
+    acceptableAlternatives: ['15-59 years', 'Working-age adults, 61.6%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-s2-italy-elderly-2050', order: 4,
+    prompt: 'What is Italy\'s projected elderly (60+) share in 2050?',
+    modelAnswer: '42.3%.',
+    acceptableAlternatives: ['42.3', '42.3 percent'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-s2-yemen-not-younger-everywhere', order: 5,
+    prompt: 'True or false: Yemen\'s population becomes younger in every respect by 2050. Explain.',
+    modelAnswer: 'False — Yemen\'s elderly share also rises, from 3.6% to 5.7%, even though its child share falls and its working-age share becomes the largest.',
+    acceptableAlternatives: ['False, because the elderly share increases too, just by a small amount.', 'ভুল, কারণ elderly share-ও বাড়ে, 3.6% থেকে 5.7%-এ।'],
+    evaluationCriteria: ['Says false/no and specifically names the elderly share rising as the reason, not just a vague "it\'s more complex"'],
+    belongsIn: 'overview',
+  },
+];
+
+// ---------------------------------------------------------------- Stage 3: main features (Mode 1)
+export const YI_MAIN_FEATURE_TASKS: ChartBoardTask[] = [
+  {
+    id: 'yi-s3-f1-yemen-youthful', order: 1,
+    prompt: 'What was distinctive about Yemen\'s population in 2000?',
+    modelAnswer: 'It was youthful — children (0-14) made up the largest share, at 50.1%.',
+    acceptableAlternatives: ['It was young, with children as the biggest group at 50.1%.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'yi-s3-f3-italy-older', order: 2,
+    prompt: 'How did Italy\'s 2000 age profile compare with Yemen\'s?',
+    modelAnswer: 'Italy had a much older population profile than Yemen in 2000 — its elderly share (24.1%) was far higher than Yemen\'s (3.6%).',
+    acceptableAlternatives: ['Italy was much older — far more elderly people proportionally than Yemen.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'yi-s3-f6-opposite-working-age', order: 3,
+    prompt: 'How does the working-age share change differently in the two countries?',
+    modelAnswer: 'It increases in Yemen (46.3% to 57.3%) but decreases in Italy (61.6% to 46.2%) — the two countries move in opposite directions.',
+    acceptableAlternatives: ['It goes up in Yemen and down in Italy — opposite trends.', 'Yemen-এ বাড়ে, Italy-তে কমে — বিপরীত দিকে।'],
+    evaluationCriteria: ['States both directions correctly (Yemen up, Italy down) — stating only one direction is incomplete'],
+    belongsIn: 'overview',
+  },
+];
+
+// ---------------------------------------------------------------- Stage 4: cross-country comparison (Mode 1)
+export const YI_CROSS_COUNTRY_TASKS: ChartBoardTask[] = [
+  {
+    id: 'yi-s4-children-compare', order: 1,
+    prompt: 'Compare the child share between Yemen and Italy, in both years.',
+    modelAnswer: 'Children were a much larger share in Yemen than in Italy in both years: 50.1% vs 14.3% in 2000, and a projected 37.0% vs 11.5% in 2050.',
+    acceptableAlternatives: ['Yemen has far more children proportionally than Italy, in both 2000 and 2050.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-s4-elderly-compare', order: 2,
+    prompt: 'Compare the elderly share growth between Yemen and Italy.',
+    modelAnswer: 'The elderly population is projected to grow in both countries, but the increase is far more pronounced in Italy (24.1% to 42.3%) than in Yemen (3.6% to 5.7%).',
+    acceptableAlternatives: ['Both increase, but Italy\'s rise is much bigger than Yemen\'s.'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Stage 5: percentage points (critical skill)
+export const YI_PERCENTAGE_POINT_TASKS: ChartBoardTask[] = [
+  {
+    id: 'yi-s5-italy-elderly-points', order: 1,
+    prompt: 'What is the percentage-point increase in Italy\'s elderly share, from 2000 to 2050?',
+    modelAnswer: '18.2 percentage points (42.3 minus 24.1).',
+    acceptableAlternatives: ['18.2 points', '১৮.২ percentage points।'],
+    evaluationCriteria: ['States 18.2 and uses "percentage points", not "percent" or "%"'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-s5-not-millions', order: 2,
+    prompt: 'Does an 18.2 percentage-point rise mean the elderly population increased by 18.2 million people?',
+    modelAnswer: 'No. Percentages, percentage points and absolute population numbers are different measurements — the chart gives no population counts at all.',
+    acceptableAlternatives: ['No, the chart doesn\'t give any absolute numbers, only percentage shares.', 'না, chart-এ কোনো absolute number নেই, শুধু percentage share।'],
+    evaluationCriteria: ['Clearly says no and explains that percentage points and absolute counts are different measurements'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-s5-yemen-children-points', order: 3,
+    prompt: 'What is the percentage-point change in Yemen\'s child share, from 2000 to 2050?',
+    modelAnswer: 'A fall of 13.1 percentage points (50.1 minus 37.0).',
+    acceptableAlternatives: ['13.1 points, a decrease.', '১৩.১ percentage points কমে।'],
+    evaluationCriteria: ['States 13.1 in percentage points and the correct direction (a fall)'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Stage 6: actual data vs projections (Mode 1 concept check)
+export const YI_PROJECTION_LANGUAGE_TASKS: ChartBoardTask[] = [
+  {
+    id: 'yi-s6-2050-is-projection', order: 1,
+    prompt: 'Are the 2050 figures historical facts?',
+    modelAnswer: 'No, they are projections — forecasts, not observed historical data.',
+    acceptableAlternatives: ['No, they\'re a forecast, not confirmed fact.', 'না, এগুলো projection, confirmed fact না।'],
+    evaluationCriteria: ['Clearly says no and uses "projection"/"forecast" rather than treating 2050 as settled'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Formative test: 14 questions (Part 17)
+export const YI_FORMATIVE_TEST: ChartBoardTask[] = [
+  {
+    id: 'yi-f-q1-age-groups', order: 1,
+    prompt: 'How many age groups are shown?',
+    modelAnswer: 'Three.',
+    acceptableAlternatives: ['3'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'yi-f-q2-youngest-group', order: 2,
+    prompt: 'What is the youngest age group?',
+    modelAnswer: '0-14 years.',
+    acceptableAlternatives: ['0 to 14', 'Children.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-f-q3-more-children-2000', order: 3,
+    prompt: 'Which country had the larger proportion of children in 2000?',
+    modelAnswer: 'Yemen.',
+    acceptableAlternatives: ['Yemen'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-f-q4-yemen-elderly-2000', order: 4,
+    prompt: 'What percentage of Yemen\'s population was aged 60 or over in 2000?',
+    modelAnswer: '3.6%.',
+    acceptableAlternatives: ['3.6', '3.6 percent'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-f-q5-italy-largest-2000', order: 5,
+    prompt: 'Which age group was largest in Italy in 2000?',
+    modelAnswer: '15-59 years.',
+    acceptableAlternatives: ['15 to 59', 'Working-age adults.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-f-q6-yemen-largest-2050', order: 6,
+    prompt: 'Which age group is projected to be largest in Yemen in 2050?',
+    modelAnswer: '15-59 years.',
+    acceptableAlternatives: ['15 to 59', 'Working-age adults.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-f-q7-italy-elderly-2050', order: 7,
+    prompt: 'What is the projected elderly share in Italy in 2050?',
+    modelAnswer: '42.3%.',
+    acceptableAlternatives: ['42.3', '42.3 percent'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-f-q8-higher-elderly-2050', order: 8,
+    prompt: 'Which country has the higher elderly share in 2050?',
+    modelAnswer: 'Italy.',
+    acceptableAlternatives: ['Italy'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-f-q9-children-both-countries', order: 9,
+    prompt: 'What happens to the proportion of children in both countries?',
+    modelAnswer: 'It declines.',
+    acceptableAlternatives: ['It falls/decreases in both.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'yi-f-q10-yemen-working-age', order: 10,
+    prompt: 'What happens to Yemen\'s working-age share?',
+    modelAnswer: 'It increases.',
+    acceptableAlternatives: ['It rises.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'yi-f-q11-italy-working-age', order: 11,
+    prompt: 'What happens to Italy\'s working-age share?',
+    modelAnswer: 'It decreases.',
+    acceptableAlternatives: ['It falls.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'yi-f-q12-italy-elderly-points', order: 12,
+    prompt: 'What is the percentage-point increase in Italy\'s elderly share?',
+    modelAnswer: '18.2 percentage points.',
+    acceptableAlternatives: ['18.2 points'],
+    evaluationCriteria: ['States the figure in percentage points, not percent'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-f-q13-2050-historical', order: 13,
+    prompt: 'Are the 2050 figures historical facts?',
+    modelAnswer: 'No, they are projections.',
+    acceptableAlternatives: ['No, they\'re forecasts.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-f-q14-higher-percent-proves-count', order: 14,
+    prompt: 'Does a higher elderly percentage necessarily prove that the absolute number of elderly people is higher?',
+    modelAnswer: 'No. The chart gives percentages, not absolute population counts.',
+    acceptableAlternatives: ['No, it\'s a share, not a headcount — the two countries could have very different total populations.'],
+    evaluationCriteria: ['Clearly says no and distinguishes percentage share from absolute population count'],
+    belongsIn: 'overview',
+  },
+];
+
+// ---------------------------------------------------------------- Data interpretation challenge: 6 short-answer (Part 18)
+export const YI_INTERPRETATION_CHALLENGE: ChartBoardTask[] = [
+  {
+    id: 'yi-i1-why-yemen-younger', order: 1,
+    prompt: 'Why can Yemen be described as having a younger population profile?',
+    modelAnswer: 'Because children made up over half (50.1%) of its population in 2000, far more than Italy\'s 14.3%, and its elderly share was tiny at 3.6%.',
+    acceptableAlternatives: ['Because its child share is much bigger and its elderly share much smaller than Italy\'s.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'yi-i2-why-italy-ages-more', order: 2,
+    prompt: 'Why is Italy expected to experience a more pronounced ageing pattern?',
+    modelAnswer: 'Because Italy\'s elderly share is projected to rise by 18.2 percentage points (24.1% to 42.3%), far more than Yemen\'s 2.1-point rise (3.6% to 5.7%).',
+    acceptableAlternatives: ['Italy\'s elderly share grows much faster and much further than Yemen\'s.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'yi-i3-working-age-compare', order: 3,
+    prompt: 'Compare the working-age group in the two countries.',
+    modelAnswer: 'Yemen\'s working-age share is projected to rise (46.3% to 57.3%), while Italy\'s is projected to fall (61.6% to 46.2%) — opposite directions.',
+    acceptableAlternatives: ['Yemen\'s goes up, Italy\'s goes down.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-i4-yemen-largest-group-change', order: 4,
+    prompt: 'Explain the change in Yemen\'s largest age group.',
+    modelAnswer: 'In 2000, children were Yemen\'s largest group (50.1%); by 2050, the working-age group is projected to overtake them, becoming largest at 57.3% as the child share falls to 37%.',
+    acceptableAlternatives: ['It shifts from children being largest to working-age adults being largest.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-i5-calculate-italy-elderly-points', order: 5,
+    prompt: 'Calculate the percentage-point increase in Italy\'s elderly share.',
+    modelAnswer: '42.3 minus 24.1 equals 18.2 percentage points.',
+    acceptableAlternatives: ['18.2 percentage points (42.3 - 24.1).'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-i6-why-projection', order: 6,
+    prompt: 'Why should the 2050 figures be described as projections?',
+    modelAnswer: 'Because 2050 has not happened yet — the figures are a forecast, not data that has actually been observed.',
+    acceptableAlternatives: ['Because it\'s in the future, so it\'s a forecast, not a measured fact.'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Writing practice (Part 19, English only)
+export const YI_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'yi-w-introduction', order: 1,
+    prompt: 'Write your own introduction for these four charts (1-2 sentences). Paraphrase — do not copy the model sentence.',
+    modelAnswer: 'The pie charts compare the age distribution of the populations of Yemen and Italy in 2000 and provide projections for 2050.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Names both countries (Yemen and Italy)',
+      'Names both years (2000 and 2050)',
+      'Signals that 2050 is a projection, not confirmed data',
+      'Does not add any data, trend or opinion — that belongs later',
+      'Grammatically correct, natural paraphrasing',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'yi-w-overview', order: 2,
+    prompt: 'Write a two-sentence overview: the Yemen/Italy age contrast, and the opposite working-age trend or Italy\'s ageing pattern — not every figure.',
+    modelAnswer: 'Overall, Yemen had a considerably younger population than Italy in 2000, and this contrast is expected to remain in 2050. While the proportion of working-age people is projected to increase in Yemen, Italy is expected to experience a marked rise in its elderly population.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'States Yemen as younger than Italy',
+      'States the contrast persists into 2050',
+      'Mentions the opposite working-age trend or Italy\'s elderly rise',
+      'Does not list every individual figure',
+      'Grammatically correct English, using projection language for 2050',
+    ],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'yi-w-body-yemen', order: 3,
+    prompt: 'Body Paragraph — Yemen: report all three age groups for both 2000 and 2050.',
+    modelAnswer: 'In Yemen, children aged 0-14 accounted for the largest share in 2000, at 50.1%, followed closely by those aged 15-59, at 46.3%. Only 3.6% of the population were aged 60 or over. By 2050, however, the working-age group is projected to become the largest category, rising to 57.3%, while the proportion of children is expected to fall to 37%. The elderly share is also forecast to increase slightly, to 5.7%.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports Yemen 2000: children 50.1%, working-age 46.3%, elderly 3.6%',
+      'Reports Yemen 2050 projection: working-age 57.3%, children 37%, elderly 5.7%',
+      'Uses past tense for 2000 and projection language ("is projected to", "is expected to") for 2050',
+    ],
+    belongsIn: 'body',
+  },
+  {
+    id: 'yi-w-body-italy', order: 4,
+    prompt: 'Body Paragraph — Italy: report all three age groups for both 2000 and 2050.',
+    modelAnswer: 'Italy had a very different age profile. In 2000, the 15-59 group represented 61.6% of the population, compared with 24.1% for those aged 60 and above and 14.3% for children. By 2050, the elderly proportion is projected to rise substantially to 42.3%, while the working-age share is expected to decline to 46.2%. The proportion of children is also forecast to fall slightly, to 11.5%.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports Italy 2000: working-age 61.6%, elderly 24.1%, children 14.3%',
+      'Reports Italy 2050 projection: elderly 42.3%, working-age 46.2%, children 11.5%',
+      'Uses past tense for 2000 and projection language for 2050',
+    ],
+    belongsIn: 'body',
+  },
+];

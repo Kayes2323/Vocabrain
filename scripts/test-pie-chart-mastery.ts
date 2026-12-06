@@ -182,10 +182,11 @@ test('the model answer step quotes the real, byte-accurate word count rather tha
 
 // ---------------------------------------------------------------- Pie Charts course routing (Part 19)
 
-test('Pie Charts now has a registered course lesson, exactly one (Lesson 02-04 are roadmap entries only, not implemented)', () => {
+test('Pie Charts lists this lesson in its courseLessonIds (a later lesson may extend, not shrink, this list)', () => {
   const visual = TASK1_VISUALS.find((v) => v.id === 'pie-charts');
   assert.equal(visual?.courseLessonId, 'pie-chart-nutrients-cambridge-14-t1');
-  assert.deepEqual(visual?.courseLessonIds, ['pie-chart-nutrients-cambridge-14-t1']);
+  assert.ok(visual?.courseLessonIds?.includes('pie-chart-nutrients-cambridge-14-t1'));
+  assert.equal(visual?.courseLessonIds?.indexOf('pie-chart-nutrients-cambridge-14-t1'), 0, 'Lesson 01 stays first');
 });
 
 test('Bar Chart Mastery and Line Graph Mastery are completely untouched by this addition', () => {

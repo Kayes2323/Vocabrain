@@ -133,19 +133,28 @@ async function run(p: Page, lang: Lang, tag: string, mobile: boolean) {
   check(`${tag}: Bar Chart Mastery Lesson 03 opens and its Back returns to the Bar Charts area`, (await p.getByTestId('ws-back').getAttribute('href')) === `${WS}/task1/learn/visual-information/bar-charts`);
   await p.goto(BASE + `${WS}/task1/learn/visual-information/bar-charts`, { waitUntil: 'load' });
 
-  // Pie Charts: a one-lesson course, never the generic overview lesson or chart-analysis board
+  // Pie Charts: a TWO-lesson course (Lesson 01 + Lesson 02), never the generic overview lesson or chart-analysis board
   await p.goto(BASE + `${WS}/task1/learn/visual-information/pie-charts`, { waitUntil: 'load' });
   await p.getByTestId('ws-chart-type').waitFor({ timeout: 60_000 });
   const pcLinks = await hrefs(p, 'main a');
+  const pcLessonCards = await p.getByTestId('ws-chart-course-lesson').evaluateAll((els) => els.map((e) => ({ id: e.getAttribute('data-module-id'), href: e.getAttribute('href') })));
   check(
-    `${tag}: Pie Charts opens its own area with its dedicated course`,
+    `${tag}: Pie Charts opens its own area with TWO lessons listed, in order`,
     (await p.getByTestId('ws-chart-type').getAttribute('data-state')) === 'course' &&
-      (await p.getByTestId('ws-chart-course-link').getAttribute('href')) === `${WS}/task1/lesson/pie-chart-nutrients-cambridge-14-t1?from=visual`,
+      JSON.stringify(pcLessonCards) === JSON.stringify([
+        { id: 'pie-chart-nutrients-cambridge-14-t1', href: `${WS}/task1/lesson/pie-chart-nutrients-cambridge-14-t1?from=visual` },
+        { id: 'pie-chart-yemen-italy-cambridge-9-t3', href: `${WS}/task1/lesson/pie-chart-yemen-italy-cambridge-9-t3?from=visual` },
+      ]),
+    JSON.stringify(pcLessonCards),
   );
   check(`${tag}: Pie Charts does NOT route to the generic overview lesson or the chart-analysis board`, !pcLinks.some((h) => /overview-writing|chart-analysis-board/.test(h ?? '')), JSON.stringify(pcLinks));
-  await p.getByTestId('ws-chart-course-link').click();
+  await p.getByTestId('ws-chart-course-lesson').first().click();
   await p.waitForURL(`**${WS}/task1/lesson/pie-chart-nutrients-cambridge-14-t1*`, { timeout: 30_000 });
-  check(`${tag}: the Pie Chart lesson's Back returns to the Pie Charts area`, (await p.getByTestId('ws-back').getAttribute('href')) === `${WS}/task1/learn/visual-information/pie-charts`);
+  check(`${tag}: the Pie Chart Lesson 01 Back returns to the Pie Charts area`, (await p.getByTestId('ws-back').getAttribute('href')) === `${WS}/task1/learn/visual-information/pie-charts`);
+  await p.goto(BASE + `${WS}/task1/learn/visual-information/pie-charts`, { waitUntil: 'load' });
+  await p.getByTestId('ws-chart-course-lesson').nth(1).click();
+  await p.waitForURL(`**${WS}/task1/lesson/pie-chart-yemen-italy-cambridge-9-t3*`, { timeout: 30_000 });
+  check(`${tag}: the Pie Chart Lesson 02 Back returns to the Pie Charts area`, (await p.getByTestId('ws-back').getAttribute('href')) === `${WS}/task1/learn/visual-information/pie-charts`);
 
   check(`${tag}: an unknown chart type is a 404`, (await (await p.goto(BASE + `${WS}/task1/learn/visual-information/not-a-chart`))!.status()) === 404);
 
