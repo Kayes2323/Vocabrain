@@ -2002,6 +2002,22 @@ export const bn: LocaleDictionary = {
   brain: {
     page: {
       subtitle: 'আপনার শেখা শব্দগুলো এখানে জমা থাকবে।',
+      nav: { label: 'My Brain-এর অংশ', review: 'রিভিউ', mission: 'মিশন', practice: 'অনুশীলন', words: 'শব্দভাণ্ডার' },
+      upNext: 'এরপর',
+      seeAll: 'সব শব্দ দেখুন',
+      overviewTitle: 'আপনার অগ্রগতি',
+      missionTab: {
+        title: 'Word Mission',
+        body: 'প্রতিবার Mino আপনার নিজের save করা শব্দ থেকে নতুন Writing বা Speaking task বানায়। তারপর প্রতিটি শব্দ কেমন ব্যবহার করলেন, তা যাচাই করে।',
+        refresh: 'আপনার Brain বদলালে পরেরবার অন্য শব্দ আসবে।',
+      },
+      practiceTab: {
+        title: 'একটি শব্দ অনুশীলন',
+        body: 'একটি শব্দ বেছে শুধু সেটাই অনুশীলন করুন। যে শব্দে কাজ দরকার, সেগুলো আগে আসে।',
+        recall: 'Recall',
+        write: 'লিখুন',
+        speak: 'বলুন',
+      },
       stats: { words: 'শব্দ', due: 'আজ review', learning: 'শিখছেন', mastered: 'আয়ত্তে' },
       recallTitle: 'আজকের Recall',
       recallBody: 'আপনার শেখা শব্দগুলো মনে আছে কি না দেখি।',
@@ -2026,7 +2042,7 @@ export const bn: LocaleDictionary = {
       pillarTodo: '{name}: এখনো হয়নি',
       nextStep: { recall: 'এরপর: মনে করার চেষ্টা', writing: 'এরপর: Writing-এ ব্যবহার করুন', speaking: 'এরপর: Speaking-এ বলুন' },
       filterEmptyStage: { new: 'কোনো নতুন শব্দ নেই। Save করা সব শব্দ অন্তত একবার recall হয়েছে।', learning: 'এখন শিখছেন, এমন কোনো শব্দ নেই।', strong: 'এখনো কোনো শক্ত শব্দ নেই। শব্দ মনে রাখলে আর ব্যবহার করলে এখানে আসবে।', mastered: 'এখনো কোনো আয়ত্ত শব্দ নেই। আয়ত্ত মানে সপ্তাহ ধরে মনে থাকা এবং নিজের Writing ও Speaking-এ ব্যবহার করা।' },
-      notebook: 'আমার Vocabulary',
+      notebook: 'আমার শব্দভাণ্ডার',
       filters: { all: 'সব', learning: 'শিখছেন', review: 'Review', mastered: 'আয়ত্তে' },
       filterEmpty: { all: 'এখনো কোনো শব্দ নেই।', learning: 'শেখার মধ্যে কোনো শব্দ নেই।', review: 'এখন review করার কিছু নেই।', mastered: 'এখনো কোনো শব্দ আয়ত্তে আসেনি। আয়ত্তে মানে কয়েক সপ্তাহ ধরে বারবার মনে করতে পারা, আর নিজের writing ও speaking-এ ব্যবহার করা।' },
       emptyTitle: 'My Brain এখনও খালি।',

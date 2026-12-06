@@ -62,11 +62,14 @@ async function main() {
     check('with fewer than 3 words: an honest message and a way to save words', true);
 
     await seed(uid);
-    await p.goto(BASE + '/ielts/vocabulary/notebook', { waitUntil: 'load' });
-    await p.getByTestId('start-mission').waitFor({ timeout: 60_000 });
-    check('My Brain offers the Word Mission', true);
-    await p.getByTestId('start-mission').click();
-    await p.waitForURL('**/ielts/vocabulary/mission', { timeout: 30_000 });
+    await p.goto(BASE + '/ielts/vocabulary/notebook?tab=mission', { waitUntil: 'load' });
+    await p.getByTestId('mission-tab').waitFor({ timeout: 60_000 });
+    check('My Brain has a Mission section with a Writing and a Speaking mission', (await p.getByTestId('mission-card-writing').isVisible()) && (await p.getByTestId('mission-card-speaking').isVisible()));
+    check('the cards open straight into the task (?skill=)', (await p.getByTestId('mission-card-writing').getAttribute('href')) === '/ielts/vocabulary/mission?skill=writing');
+    await p.getByTestId('mission-card-speaking').click();
+    await p.getByTestId('mission-do').waitFor({ timeout: 45_000 });
+    check('the Speaking card opens the Speaking mission directly', (await p.getByTestId('mission-do').getAttribute('data-skill')) === 'speaking');
+    await p.goto(BASE + '/ielts/vocabulary/mission', { waitUntil: 'load' });
     await p.getByTestId('mission-choose').waitFor({ timeout: 30_000 });
     await p.waitForTimeout(1500);
     await shot(p, 'brain-mission-choose', false);
@@ -158,7 +161,7 @@ async function main() {
     check('a word used in both skills reaches 70% (stage 2: 20% + 25% + 25%)', wordMastery(spokenDocs[0]).percent === 70);
 
     // ---- My Brain shows the mastery pillars moving
-    await p.goto(BASE + '/ielts/vocabulary/notebook', { waitUntil: 'load' });
+    await p.goto(BASE + '/ielts/vocabulary/notebook?tab=words', { waitUntil: 'load' });
     await p.getByTestId('notebook').waitFor({ timeout: 60_000 });
     const pillars = await p.locator('[data-word="mitigate"] [data-mastery]').getAttribute('aria-label');
     check('the word list now shows Writing and Speaking as done for a mission word', /Writing: done/.test(pillars ?? '') && /Speaking: done/.test(pillars ?? ''), pillars);
