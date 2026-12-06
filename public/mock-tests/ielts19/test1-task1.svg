@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 490" width="820" height="490" font-family="Arial, Helvetica, sans-serif">
+  <rect width="820" height="490" fill="#ffffff"/>
+  <text x="410" y="32" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a">Number of participants, by activity 2000–2020</text>
+
+  <!-- Chart area: x from 95 to 575 (width 480 -> 120 per 5 yrs), y from 390 (0) to 75 (70) -> 4.5 px per unit -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="95" y1="390" x2="575" y2="390" stroke="#334155" stroke-width="1.5"/>
+    <line x1="95" y1="345" x2="575" y2="345"/>
+    <line x1="95" y1="300" x2="575" y2="300"/>
+    <line x1="95" y1="255" x2="575" y2="255"/>
+    <line x1="95" y1="210" x2="575" y2="210"/>
+    <line x1="95" y1="165" x2="575" y2="165"/>
+    <line x1="95" y1="120" x2="575" y2="120"/>
+    <line x1="95" y1="75"  x2="575" y2="75"/>
+    <line x1="95" y1="75" x2="95" y2="390" stroke="#334155" stroke-width="1.5"/>
+  </g>
+
+  <!-- Y axis labels -->
+  <g font-size="13" fill="#334155" text-anchor="end">
+    <text x="85" y="394">0</text>
+    <text x="85" y="349">10</text>
+    <text x="85" y="304">20</text>
+    <text x="85" y="259">30</text>
+    <text x="85" y="214">40</text>
+    <text x="85" y="169">50</text>
+    <text x="85" y="124">60</text>
+    <text x="85" y="79">70</text>
+  </g>
+  <text x="28" y="232" transform="rotate(-90 28 232)" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Number of participants</text>
+
+  <!-- X axis labels -->
+  <g font-size="13" fill="#334155" text-anchor="middle">
+    <text x="95" y="414">2000</text>
+    <text x="215" y="414">2005</text>
+    <text x="335" y="414">2010</text>
+    <text x="455" y="414">2015</text>
+    <text x="575" y="414">2020</text>
+  </g>
+  <text x="335" y="446" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Year</text>
+
+  <!-- Series 1: Film club (solid #0f172a, circles): 64->102, 62->111, 60->120, 64->102, 66->93 -->
+  <polyline points="95,102 215,111 335,120 455,102 575,93" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+  <g fill="#ffffff" stroke="#0f172a" stroke-width="2">
+    <circle cx="95" cy="102" r="4.5"/><circle cx="215" cy="111" r="4.5"/><circle cx="335" cy="120" r="4.5"/><circle cx="455" cy="102" r="4.5"/><circle cx="575" cy="93" r="4.5"/>
+  </g>
+
+  <!-- Series 2: Martial arts (dashed #2563eb, triangles): 36->228, 32->246, 38->219, 34->237, 36->228 -->
+  <polyline points="95,228 215,246 335,219 455,237 575,228" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8,5"/>
+  <g fill="#2563eb">
+    <polygon points="95,222 90,232 100,232"/>
+    <polygon points="215,240 210,250 220,250"/>
+    <polygon points="335,213 330,223 340,223"/>
+    <polygon points="455,231 450,241 460,241"/>
+    <polygon points="575,222 570,232 580,232"/>
+  </g>
+
+  <!-- Series 3: Amateur dramatics (dotted #dc2626, filled diamonds): 26->273, 28->264, 20->300, 14->327, 6->363 -->
+  <polyline points="95,273 215,264 335,300 455,327 575,363" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3,4"/>
+  <g fill="#dc2626">
+    <polygon points="95,267 101,273 95,279 89,273"/>
+    <polygon points="215,258 221,264 215,270 209,264"/>
+    <polygon points="335,294 341,300 335,306 329,300"/>
+    <polygon points="455,321 461,327 455,333 449,327"/>
+    <polygon points="575,357 581,363 575,369 569,363"/>
+  </g>
+
+  <!-- Series 4: Table tennis (dash-dot #059669, squares): 16->318, 20->300, 20->300, 36->228, 54->147 -->
+  <polyline points="95,318 215,300 335,300 455,228 575,147" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="10,4,2,4"/>
+  <g fill="#059669">
+    <rect x="91" y="314" width="8" height="8"/><rect x="211" y="296" width="8" height="8"/><rect x="331" y="296" width="8" height="8"/><rect x="451" y="224" width="8" height="8"/><rect x="571" y="143" width="8" height="8"/>
+  </g>
+
+  <!-- Series 5: Musical performances (grey solid #64748b, stars): 0->390, 0->390, 12->336, 16->318, 18->309 -->
+  <polyline points="95,390 215,390 335,336 455,318 575,309" fill="none" stroke="#64748b" stroke-width="2.5"/>
+  <g fill="#64748b" font-size="14" text-anchor="middle" dominant-baseline="central">
+    <text x="95" y="390">&#9733;</text>
+    <text x="215" y="390">&#9733;</text>
+    <text x="335" y="336">&#9733;</text>
+    <text x="455" y="318">&#9733;</text>
+    <text x="575" y="309">&#9733;</text>
+  </g>
+
+  <!-- Legend box -->
+  <rect x="600" y="135" width="200" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-size="13" fill="#1e293b">
+    <line x1="615" y1="162" x2="650" y2="162" stroke="#0f172a" stroke-width="2.5"/>
+    <circle cx="632.5" cy="162" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="660" y="166">Film club</text>
+
+    <line x1="615" y1="194" x2="650" y2="194" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8,5"/>
+    <polygon points="632.5,188 627.5,198 637.5,198" fill="#2563eb"/>
+    <text x="660" y="198">Martial arts</text>
+
+    <line x1="615" y1="226" x2="650" y2="226" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3,4"/>
+    <polygon points="632.5,220 638.5,226 632.5,232 626.5,226" fill="#dc2626"/>
+    <text x="660" y="230">Amateur dramatics</text>
+
+    <line x1="615" y1="258" x2="650" y2="258" stroke="#059669" stroke-width="2.5" stroke-dasharray="10,4,2,4"/>
+    <rect x="628.5" y="254" width="8" height="8" fill="#059669"/>
+    <text x="660" y="262">Table tennis</text>
+
+    <line x1="615" y1="290" x2="650" y2="290" stroke="#64748b" stroke-width="2.5"/>
+    <text x="632.5" y="290" fill="#64748b" font-size="13" text-anchor="middle" dominant-baseline="central">&#9733;</text>
+    <text x="660" y="294">Musical performances</text>
+  </g>
+</svg>

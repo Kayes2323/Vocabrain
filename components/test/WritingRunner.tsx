@@ -179,6 +179,11 @@ function ActiveWriting({
           <p className="leading-7 whitespace-pre-line" lang="en">
             {task.prompt}
           </p>
+          {task.image && (
+            <figure className="overflow-hidden rounded-xl border bg-white p-3">
+              <img src={task.image.src} alt={task.image.alt} className="mx-auto max-h-[460px] w-auto object-contain" />
+            </figure>
+          )}
           {task.data && (
             <figure className="space-y-2">
               <figcaption className="text-sm font-medium" lang="en">

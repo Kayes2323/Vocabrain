@@ -59,28 +59,26 @@ export const noHorizontalScroll = (p: Page) => p.evaluate(() => document.documen
 export async function signUp(p: Page, name: string, email: string, lang: Lang) {
   await p.goto(BASE + '/', { waitUntil: 'load' });
   await p.getByText('Welcome to Mino').waitFor({ timeout: 90_000 });
-  await p.getByRole('tab', { name: 'Create account' }).click();
+  // The sign-up form is the default view of the login screen.
   await p.fill('#signup-name', name);
   await p.fill('#signup-email', email);
   await p.fill('#signup-password', 'secret123');
-  await p.getByRole('button', { name: 'Create account', exact: true }).click();
+  await p.getByRole('button', { name: 'Start free', exact: true }).click();
   // A new student lands on Home (no forced redirect) and opts in from the welcome card.
+  if (lang === 'bn') await p.locator('[data-language="bn"]').first().click({ timeout: 60_000 }); // the welcome card's language switch
   await p.getByTestId('welcome-start').click({ timeout: 60_000 });
   await p.waitForURL('**/onboarding', { timeout: 60_000 });
+  // Onboarding is three questions: goal, target band, weekly time. The language was chosen on the login screen.
   if (lang === 'en') {
     const c = (n: string, role: 'button' | 'radio' = 'button') => p.getByRole(role, { name: n, exact: true }).click();
-    await c('English', 'radio'); await c('Continue');
     await c('IELTS', 'radio'); await c('Continue');
     await c('7.0', 'radio'); await c('Continue');
-    await c('No', 'radio'); await c('Continue');
     await p.getByRole('radio', { name: /5 hours/ }).click(); await c('Continue');
     await c('Later, take me Home');
   } else {
     const go = () => p.getByRole('button', { name: 'এগিয়ে যান', exact: true }).click();
-    await p.getByRole('radio', { name: 'বাংলা' }).click(); await go();
     await p.getByRole('radio', { name: 'IELTS' }).click(); await go();
     await p.getByRole('radio', { name: '7.0' }).click(); await go();
-    await p.getByRole('radio', { name: 'না', exact: true }).click(); await go();
     await p.getByRole('radio').nth(1).click(); await go();
     await p.getByRole('button', { name: /পরে করবো/ }).click();
   }
@@ -90,6 +88,7 @@ export async function signUp(p: Page, name: string, email: string, lang: Lang) {
 export async function signIn(p: Page, email: string) {
   await p.goto(BASE + '/', { waitUntil: 'load' });
   await p.getByText('Welcome to Mino').waitFor({ timeout: 90_000 });
+  await p.getByRole('button', { name: 'Sign in', exact: true }).click(); // switch from the sign-up form
   await p.fill('#signin-email', email);
   await p.fill('#signin-password', 'secret123');
   await p.getByRole('button', { name: 'Sign in', exact: true }).click();

@@ -8,11 +8,14 @@ import { Button } from '@/components/ui/button';
 import { EmptyState, ProgressBar, ScreenSkeleton } from '@/components/ds';
 import { meanings } from '@/components/brain/meaning';
 import { useWhen } from '@/components/brain/useWhen';
+import { MinoCoachMascot } from '@/components/mino/MinoCoachMascot';
+import { useMinoCoach } from '@/components/mino/MinoCoach';
 import { MinoSays } from '@/components/mino/MinoSays';
 import { useBrain } from '@/components/providers/BrainProvider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { useProfile } from '@/components/providers/ProfileProvider';
 import { useLeave } from '@/components/setup/useLeave';
+import { recallCheck } from '@/lib/ai/client';
 import {
   brainSummary,
   choiceOptions,
@@ -21,7 +24,9 @@ import {
   evaluateRecall,
   makeCloze,
   markActivityDone,
+  MISSION_MIN_WORDS,
   nextExercise,
+  recallMinutes,
   type RecallVerdict,
 } from '@/lib/engine';
 import type { BrainWord, Locale, RecallExercise, RecallRating } from '@/lib/models';
@@ -69,6 +74,9 @@ export function ReviewSession() {
   const [answer, setAnswer] = useState('');
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [hint, setHint] = useState(false);
+  /** Mino is judging the answer (a short wait), and the one sentence Mino said about it. */
+  const [checking, setChecking] = useState(false);
+  const [minoNote, setMinoNote] = useState<string | null>(null);
   const [results, setResults] = useState<Record<string, boolean>>({});
   const [started, setStarted] = useState(false);
   const inputRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
@@ -93,6 +101,13 @@ export function ReviewSession() {
   useEffect(() => {
     if (started && verdict === null) inputRef.current?.focus();
   }, [started, index, verdict]);
+
+  // Mino's face for this moment: thinking while judging, happy when right, encouraging when not.
+  const minoEvent = checking ? 'thinking' : verdict === 'correct' || verdict === 'close' ? 'success' : verdict === 'wrong' || verdict === 'dontknow' ? 'struggle' : verdict === 'check' ? 'explaining' : 'idle';
+  const coach = useMinoCoach('my-brain', minoEvent);
+  const { resetSettle } = coach;
+  useEffect(() => resetSettle(), [minoEvent, index, resetSettle]);
+  // (hooks stay above every early return)
 
   if (brain.loading || queue === null || !profile) return <ScreenSkeleton />;
 
@@ -138,9 +153,12 @@ export function ReviewSession() {
   if (!started) {
     return (
       <div className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center gap-8 px-4 py-10" data-testid="recall-intro">
-        <div className="space-y-3">
+        <div className="space-y-4">
+          {/* Mino opens the session: the same mascot as in the questions. */}
+          <MinoCoachMascot size="md" pose="greeting" />
           <h1 className="text-2xl font-semibold tracking-tight">{t('review.title')}</h1>
           <p className="text-lg">{failedCount > 0 ? t('review.introFailed', { n: n(queue.length), failed: n(failedCount) }) : t('review.intro', { n: n(queue.length) })}</p>
+          <p className="text-sm font-medium text-brand tabular-nums">{t('review.introTime', { min: n(recallMinutes(queue.length)) })}</p>
           <p className="text-[15px] text-muted-foreground">{t('review.how')}</p>
         </div>
         <div className="space-y-2">
@@ -160,7 +178,8 @@ export function ReviewSession() {
     const correct = ids.filter((id) => results[id]).length;
     const next = brainSummary(brain.words).nextDueAt;
     return (
-      <div className="mx-auto max-w-lg px-4 py-10" data-testid="recall-done-screen">
+      <div className="mx-auto max-w-lg space-y-4 px-4 py-10" data-testid="recall-done-screen">
+        <MinoCoachMascot size="md" pose={correct === ids.length ? 'success' : 'encouraging'} />
         <EmptyState
           icon={CheckCircle2}
           title={t('review.doneTitle')}
@@ -169,7 +188,7 @@ export function ReviewSession() {
             <div className="flex flex-col gap-2 sm:flex-row">
               <Button onClick={() => router.push('/ielts/vocabulary/notebook')}>{t('review.backToBrain')}</Button>
               <Button asChild variant="outline">
-                <Link href="/practice/writing">{t('review.nextWriting')}</Link>
+                <Link href={brain.words.length >= MISSION_MIN_WORDS ? '/ielts/vocabulary/mission' : '/practice/writing'}>{brain.words.length >= MISSION_MIN_WORDS ? t('mission.start') : t('review.nextWriting')}</Link>
               </Button>
             </div>
           }
@@ -205,6 +224,7 @@ export function ReviewSession() {
     setAnswer('');
     setVerdict(null);
     setHint(false);
+    setMinoNote(null);
     setIndex(index + 1);
   };
 
@@ -214,6 +234,25 @@ export function ReviewSession() {
     if (card.exercise === 'sentence' && v === 'wrong') {
       setHint(true);
       return;
+    }
+    // A clear match is graded on the spot (no waiting). Only a meaning or synonym the app cannot match for sure goes to
+    // Mino, who judges it in one short call. If Mino cannot answer in time, the student checks it herself as before.
+    if (v === 'check' && (card.exercise === 'meaning' || card.exercise === 'synonym')) {
+      setChecking(true);
+      const res = await recallCheck({
+        word: word.word,
+        exercise: card.exercise,
+        answer: answer.trim(),
+        expected: { en: word.meaning, bn: word.meaningBn, synonyms: word.synonyms.slice(0, 8) },
+        language: locale === 'bn' ? 'bn' : 'en',
+      });
+      setChecking(false);
+      if (res.ok) {
+        setMinoNote(res.note);
+        setVerdict(res.verdict);
+        if (res.verdict === 'wrong') await record(false);
+        return;
+      }
     }
     setVerdict(v);
     if (v === 'wrong') await record(false);
@@ -254,7 +293,11 @@ export function ReviewSession() {
     </div>
   );
 
-  const ratings: RecallRating[] = verdict === 'check' ? ['again', 'hard', 'good', 'easy'] : ['hard', 'good', 'easy'];
+
+  const showMino = checking || verdict !== null;
+  const minoLine = checking ? t('review.minoChecking') : (minoNote ?? coach.line);
+
+  const ratings: RecallRating[] = ['again', 'hard', 'good', 'easy'];
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-lg flex-col px-4" data-testid="recall-session">
@@ -381,13 +424,20 @@ export function ReviewSession() {
             </>
           )}
 
+          {showMino && (
+            <div className="flex items-center gap-3" data-testid="recall-mino" aria-live="polite">
+              <MinoCoachMascot pose={coach.pose} size="xs" onPoseSettle={coach.onPoseSettle} className="shrink-0" />
+              {minoLine && <p className="rounded-2xl rounded-tl-md bg-brand-soft px-4 py-2.5 text-[15px] text-foreground/90 text-pretty">{minoLine}</p>}
+            </div>
+          )}
+
           {/* Then the action. */}
           {verdict === null ? (
             <div className="grid grid-cols-[1fr_auto] gap-2">
-              <Button type="submit" size="lg" disabled={!answer.trim()} data-testid="recall-check">
-                {t('review.check')}
+              <Button type="submit" size="lg" disabled={!answer.trim() || checking} data-testid="recall-check">
+                {checking ? t('review.minoChecking') : t('review.check')}
               </Button>
-              <Button type="button" variant="ghost" size="lg" onClick={dontKnow}>
+              <Button type="button" variant="ghost" size="lg" onClick={dontKnow} disabled={checking}>
                 {t('review.dontKnow')}
               </Button>
             </div>
@@ -419,24 +469,32 @@ export function ReviewSession() {
                   {last ? t('review.finish') : t('review.next')}
                 </Button>
               ) : (
-                <div className="space-y-1.5">
-                  <p className="text-xs text-muted-foreground">{t('review.rateHint')}</p>
-                  <div className={cn('grid gap-2', ratings.length === 4 ? 'grid-cols-4' : 'grid-cols-3')} data-testid="recall-ratings">
-                    {ratings.map((r) => (
-                      <Button
-                        key={r}
-                        type="button"
-                        size="lg"
-                        variant={r === 'good' ? 'default' : 'outline'}
-                        className="px-1"
-                        onClick={() => void rate(r)}
-                        data-rating={r}
-                      >
-                        {t(`review.rate.${r}`)}
-                      </Button>
-                    ))}
+                verdict === 'check' ? (
+                  // Mino could not judge it (offline, guest): the student compares with the answer, as before.
+                  <div className="space-y-1.5">
+                    <p className="text-xs text-muted-foreground">{t('review.rateHint')}</p>
+                    <div className="grid grid-cols-4 gap-2" data-testid="recall-ratings">
+                      {ratings.map((r) => (
+                        <Button key={r} type="button" size="lg" variant={r === 'good' ? 'default' : 'outline'} className="px-1" onClick={() => void rate(r)} data-rating={r}>
+                          {t(`review.rate.${r}`)}
+                        </Button>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  // Right answer: one plain question, two big buttons.
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium">{t('review.hardQ')}</p>
+                    <div className="grid grid-cols-2 gap-2" data-testid="recall-ratings">
+                      <Button type="button" size="lg" onClick={() => void rate('good')} data-rating="good">
+                        {t('review.easyBtn')}
+                      </Button>
+                      <Button type="button" size="lg" variant="outline" onClick={() => void rate('hard')} data-rating="hard">
+                        {t('review.hardBtn')}
+                      </Button>
+                    </div>
+                  </div>
+                )
               )}
             </div>
           )}

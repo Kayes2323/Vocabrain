@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="520" fill="#ffffff"/>
+  <text x="410" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a">The formation of rain-shadow deserts</text>
+
+  <!-- Sea bottom-left -->
+  <path d="M 40 365 L 220 365 L 155 445 L 40 445 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+  <rect x="82" y="388" width="50" height="24" rx="4" fill="#ffffff" stroke="#64748b"/>
+  <text x="107" y="405" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Sea</text>
+
+  <!-- Terrain profile: Coast -> Mountain -> Inland / Rain-shadow desert -->
+  <path d="M 155 445 L 220 365 L 350 225 L 400 175 L 455 225 L 555 375 L 770 375 L 770 445 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>
+  <!-- Snow-capped peak highlight -->
+  <path d="M 358 216 L 400 175 L 442 216 Q 422 206, 405 218 Q 388 205, 358 216 Z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Desert stippling on right -->
+  <path d="M 555 375 L 770 375 L 770 420 L 575 420 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <g fill="#92400e">
+    <circle cx="585" cy="390" r="1.5"/><circle cx="615" cy="402" r="1.5"/><circle cx="645" cy="388" r="1.5"/>
+    <circle cx="675" cy="406" r="1.5"/><circle cx="710" cy="392" r="1.5"/><circle cx="740" cy="405" r="1.5"/>
+    <circle cx="600" cy="412" r="1.5"/><circle cx="660" cy="410" r="1.5"/><circle cx="725" cy="412" r="1.5"/>
+  </g>
+
+  <!-- Terrain labels -->
+  <text x="195" y="425" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Coast</text>
+  <text x="348" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Windward</text>
+  <text x="348" y="288" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">side</text>
+  <text x="458" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Leeward</text>
+  <text x="458" y="288" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">side</text>
+  <text x="400" y="340" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">Mountains</text>
+  <text x="662" y="398" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Inland</text>
+  <text x="662" y="440" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350f">Rain-shadow desert</text>
+
+  <!-- Clouds & Rain -->
+  <g fill="#e2e8f0" stroke="#475569" stroke-width="1.5">
+    <ellipse cx="320" cy="195" rx="22" ry="12"/><ellipse cx="344" cy="188" rx="18" ry="11"/>
+    <ellipse cx="360" cy="198" rx="20" ry="10"/>
+  </g>
+  <g fill="#64748b" stroke="#334155" stroke-width="1.5">
+    <ellipse cx="385" cy="128" rx="24" ry="12"/><ellipse cx="408" cy="122" rx="20" ry="11"/>
+    <ellipse cx="425" cy="130" rx="22" ry="10"/>
+  </g>
+  <!-- Raindrops -->
+  <g fill="#0284c7" font-size="13">
+    <text x="372" y="156">&#128167;</text><text x="392" y="162">&#128167;</text>
+    <text x="412" y="156">&#128167;</text><text x="382" y="176">&#128167;</text>
+    <text x="404" y="176">&#128167;</text>
+  </g>
+
+  <!-- Stage Arrows -->
+  <g fill="none" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arrow)">
+    <line x1="48" y1="352" x2="155" y2="352"/>
+    <line x1="190" y1="348" x2="265" y2="275"/>
+    <line x1="278" y1="262" x2="342" y2="205"/>
+    <path d="M 435 162 C 475 168, 495 202, 515 240"/>
+    <path d="M 522 252 L 590 352 L 735 352"/>
+  </g>
+
+  <!-- Stage Labels 1 - 7 -->
+  <g font-size="13" fill="#0f172a">
+    <circle cx="72" cy="306" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="72" y="310" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+    <text x="115" y="302" text-anchor="middle">Winds</text>
+    <text x="115" y="318" text-anchor="middle">approach</text>
+    <text x="115" y="334" text-anchor="middle">coast</text>
+
+    <circle cx="172" cy="272" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="172" y="276" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+    <text x="214" y="268" text-anchor="middle">Winds</text>
+    <text x="214" y="284" text-anchor="middle">pushed</text>
+    <text x="214" y="300" text-anchor="middle">upwards</text>
+
+    <circle cx="235" cy="212" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="235" y="216" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+    <text x="275" y="216" text-anchor="middle">Moist air</text>
+    <text x="275" y="232" text-anchor="middle">rises and</text>
+    <text x="275" y="248" text-anchor="middle">cools</text>
+
+    <circle cx="288" cy="175" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="288" y="179" text-anchor="middle" font-size="11" font-weight="bold">4</text>
+    <text x="322" y="168" text-anchor="middle">Clouds</text>
+    <text x="322" y="182" text-anchor="middle">form</text>
+
+    <circle cx="382" cy="92" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="382" y="96" text-anchor="middle" font-size="11" font-weight="bold">5</text>
+    <text x="415" y="96" text-anchor="middle">Rain falls</text>
+
+    <circle cx="485" cy="158" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="485" y="162" text-anchor="middle" font-size="11" font-weight="bold">6</text>
+    <text x="558" y="162" text-anchor="middle">Dry air continues</text>
+    <text x="558" y="178" text-anchor="middle">over mountain</text>
+
+    <circle cx="578" cy="295" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="578" y="299" text-anchor="middle" font-size="11" font-weight="bold">7</text>
+    <text x="652" y="299" text-anchor="middle">Dry winds reach</text>
+    <text x="652" y="315" text-anchor="middle">inland areas</text>
+  </g>
+
+  <!-- Scale bar bottom -->
+  <line x1="180" y1="472" x2="180" y2="496" stroke="#1e293b" stroke-width="2"/>
+  <line x1="650" y1="472" x2="650" y2="496" stroke="#1e293b" stroke-width="2"/>
+  <line x1="180" y1="484" x2="642" y2="484" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="415" y="472" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Thousands of kilometres</text>
+</svg>

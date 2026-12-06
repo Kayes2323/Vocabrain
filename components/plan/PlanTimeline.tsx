@@ -126,7 +126,7 @@ export function PlanTimeline({ plan, ctx }: { plan: MyPlan; ctx: ActivityContext
                 data-day={date}
                 data-state={v.state}
               >
-                <span className={cn('z-10 flex w-6 shrink-0 flex-col items-center text-center text-[11px] leading-tight font-semibold uppercase', today ? 'text-brand' : 'text-muted-foreground')}>
+                <span className={cn('z-10 flex w-6 shrink-0 flex-col items-center text-center text-xs leading-tight font-semibold uppercase', today ? 'text-brand' : 'text-muted-foreground')}>
                   {shortWeekday(date)}
                 </span>
                 <div className="min-w-0 flex-1">

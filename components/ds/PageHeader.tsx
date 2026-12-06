@@ -18,7 +18,7 @@ export function PageHeader({ title, subtitle, backHref, backLabel = 'Back', acti
       {backHref && (
         <Link
           href={backHref}
-          className="-ml-1 inline-flex h-9 items-center gap-1 rounded-lg pr-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+          className="-ml-1 inline-flex h-10 items-center gap-1 rounded-lg pr-2 text-sm font-medium text-muted-foreground hover:text-foreground"
         >
           <ChevronLeft className="size-4" aria-hidden />
           {backLabel}

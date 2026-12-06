@@ -58,6 +58,47 @@ http
           exampleBn: `${word} দিয়ে একটা উদাহরণ।`,
         }) }]);
       }
+      if (b.generationConfig?.responseMimeType === 'application/json' && /Set ONE short/.test(system)) {
+        // Word Mission task (lib/ai/server/assess/mission.ts). Never names a target word.
+        const speaking = /Speaking Part 2 cue card/.test(system);
+        return reply([{ text: JSON.stringify(speaking
+          ? { instruction: 'Describe a time when you had to deal with a difficult situation.', points: ['what the situation was', 'what you did', 'who helped you', 'and explain how it felt'] }
+          : { instruction: 'Write a short story about a decision someone had to make and what happened next.', points: [] }) }]);
+      }
+      if (b.generationConfig?.responseMimeType === 'application/json' && /did a short vocabulary mission/.test(system)) {
+        // Word Mission check. Deterministic: a word is "natural" when the student's text contains it, "slip" when it also
+        // contains the marker "slip", and always "missing" when absent. Quotes are real sentences from the text.
+        const text = ((b.contents?.[0]?.parts?.[0]?.text ?? '').match(/<student>([\s\S]*)<\/student>/) ?? [])[1] ?? '';
+        const speaking = /IELTS Speaking coach/.test(system);
+        const lemmas = [...system.matchAll(/^- ([a-z-]+)(?: \([^)]*\))?: /gm)].map((m) => m[1]);
+        const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+        const verdictWords = lemmas.map((lemma) => {
+          const quote = sentences.find((x) => x.toLowerCase().includes(lemma.slice(0, 5)));
+          const present = Boolean(quote);
+          return { lemma, verdict: present ? (/slip/i.test(text) ? 'slip' : 'natural') : 'missing', note: present ? `Good use of ${lemma}.` : `You did not use ${lemma}.`, quote: quote ?? null };
+        });
+        const names = speaking ? ['Fluency & Coherence', 'Lexical Resource', 'Grammatical Range & Accuracy'] : ['Task Response', 'Coherence & Cohesion', 'Lexical Resource', 'Grammatical Range & Accuracy'];
+        return reply([{ text: JSON.stringify({
+          criteria: names.map((criterion, i) => ({ criterion, band: 6 + (i % 2) * 0.5, comment: `Comment on ${criterion}.` })),
+          words: verdictWords,
+          strengths: ['You told a clear story.'],
+          mistakes: sentences[0] ? [{ quote: sentences[0], fix: sentences[0], why: 'Mock check.' }] : [],
+          better: sentences[1] ? { original: sentences[1], improved: sentences[1] + ' (improved)' } : null,
+          next: 'Use each word in a second, longer sentence.',
+        }) }]);
+      }
+      if (b.generationConfig?.responseMimeType === 'application/json' && /Recall answer check/.test(system)) {
+        // My Brain answer check (lib/ai/server/assess/recall.ts): "correct" when the answer says the same thing as the reference
+        // (shares an idea word or is a listed paraphrase), "close" for a hedge, "wrong" otherwise. Deterministic.
+        const text = b.contents?.[0]?.parts?.[0]?.text ?? '';
+        const ref = ((text.match(/<reference>([\s\S]*?)<\/reference>/) ?? [])[1] ?? '').toLowerCase();
+        const ans = ((text.match(/<answer>([\s\S]*?)<\/answer>/) ?? [])[1] ?? '').toLowerCase();
+        const same = /\b(bigger|larger|greater|grow|rise|more)\b/.test(ans) && /larger|grow|rise/.test(ref);
+        const smaller = /\b(smaller|less|decrease|fewer|shrink)\b/.test(ans);
+        const verdict = smaller ? 'wrong' : same ? 'correct' : /something|thing|maybe/.test(ans) ? 'close' : 'wrong';
+        const note = verdict === 'correct' ? 'Yes: that means the same.' : verdict === 'close' ? 'Nearly: be a little more exact.' : 'Not quite: it means to become larger.';
+        return reply([{ text: JSON.stringify({ verdict, note }) }]);
+      }
       if (b.generationConfig?.responseMimeType === 'application/json' && /checking one student's answer to one guided chart-reading or chart-writing question/.test(system)) {
         // Writing Studio chart-board answer evaluation (lib/ai/server/assess/chart-answer.ts).
         // A simple, deterministic keyword-overlap judge: the reference

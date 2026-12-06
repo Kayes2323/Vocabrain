@@ -1,0 +1,476 @@
+{
+  "id": "ielts21-t3",
+  "title": "Test 3",
+  "sections": {
+    "listening": {
+      "kind": "listening",
+      "minutes": 30,
+      "missingAssets": [
+        "Official Cambridge IELTS 21 Listening audio tracks are not bundled with the PDF; add MP3 files and set audioSrc on each ListeningPart when available."
+      ],
+      "listeningParts": [
+        {
+          "id": "ielts21-t3-listening-p1",
+          "part": 1,
+          "groups": [
+            {
+              "id": "ielts21-t3-listening-p1-g1",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+              "range": [1, 10],
+              "context": "Ferry to Shetland Islands\n\n• Name of ferry company: 1 _____ Ferries\n• Ferries depart seven times per 2 _____ in summer\n• Cost for four people with car: a little less than £ 3 _____\n• Cancellation policy: receive a 4 _____ (if cancelled a month in advance)\n\nAdvice\n• Cabins: book one with a 5 _____ — luxury cabins have a TV\n• Bring snacks and 6 _____ for the children\n• A 7 _____ is required for the dog kennels\n• Try to see 8 _____ in the morning\n• If time, visit 9 _____ Castle\n• The 10 _____ restaurant in a nearby village is recommended",
+              "questions": [
+                { "id": "ielts21-t3-listening-p1-g1-q1", "number": 1, "prompt": "Name of ferry company: _____ Ferries", "answer": "Northern" },
+                { "id": "ielts21-t3-listening-p1-g1-q2", "number": 2, "prompt": "Ferries depart seven times per _____ in summer", "answer": "week" },
+                { "id": "ielts21-t3-listening-p1-g1-q3", "number": 3, "prompt": "Cost for four people with car: a little less than £ _____", "answer": "250", "alternatives": ["two hundred and fifty"] },
+                { "id": "ielts21-t3-listening-p1-g1-q4", "number": 4, "prompt": "Cancellation policy: receive a _____ (if cancelled a month in advance)", "answer": "voucher" },
+                { "id": "ielts21-t3-listening-p1-g1-q5", "number": 5, "prompt": "Cabins: book one with a _____ — luxury cabins have a TV", "answer": "window" },
+                { "id": "ielts21-t3-listening-p1-g1-q6", "number": 6, "prompt": "Bring snacks and _____ for the children", "answer": "books" },
+                { "id": "ielts21-t3-listening-p1-g1-q7", "number": 7, "prompt": "A _____ is required for the dog kennels", "answer": "blanket" },
+                { "id": "ielts21-t3-listening-p1-g1-q8", "number": 8, "prompt": "Try to see _____ in the morning", "answer": "dolphins" },
+                { "id": "ielts21-t3-listening-p1-g1-q9", "number": 9, "prompt": "If time, visit _____ Castle", "answer": "Drum" },
+                { "id": "ielts21-t3-listening-p1-g1-q10", "number": 10, "prompt": "The _____ restaurant in a nearby village is recommended", "answer": "Italian" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts21-t3-listening-p2",
+          "part": 2,
+          "groups": [
+            {
+              "id": "ielts21-t3-listening-p2-g1",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.",
+              "range": [11, 12],
+              "selectCount": 2,
+              "options": [
+                { "key": "A", "text": "low price" },
+                { "key": "B", "text": "locally sourced" },
+                { "key": "C", "text": "freshly made" },
+                { "key": "D", "text": "convenience" },
+                { "key": "E", "text": "unusual food" }
+              ],
+              "questions": [
+                { "id": "ielts21-t3-listening-p2-g1-q11", "number": 11, "prompt": "Which TWO explanations for the popularity of street food are given?", "answer": ["C", "E"] },
+                { "id": "ielts21-t3-listening-p2-g1-q12", "number": 12, "prompt": "Which TWO explanations for the popularity of street food are given?", "answer": ["C", "E"] }
+              ]
+            },
+            {
+              "id": "ielts21-t3-listening-p2-g2",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.",
+              "range": [13, 14],
+              "selectCount": 2,
+              "options": [
+                { "key": "A", "text": "music festivals" },
+                { "key": "B", "text": "food markets" },
+                { "key": "C", "text": "weddings" },
+                { "key": "D", "text": "parties" },
+                { "key": "E", "text": "parks" }
+              ],
+              "questions": [
+                { "id": "ielts21-t3-listening-p2-g2-q13", "number": 13, "prompt": "Which TWO places are recommended for new street food businesses?", "answer": ["B", "E"] },
+                { "id": "ielts21-t3-listening-p2-g2-q14", "number": 14, "prompt": "Which TWO places are recommended for new street food businesses?", "answer": ["B", "E"] }
+              ]
+            },
+            {
+              "id": "ielts21-t3-listening-p2-g3",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter, A, B or C.",
+              "range": [15, 16],
+              "choices": {
+                "ielts21-t3-listening-p2-g3-q15": [
+                  { "key": "A", "text": "High quality equipment is a good investment." },
+                  { "key": "B", "text": "It's best to buy second-hand equipment." },
+                  { "key": "C", "text": "Renting equipment can be cheap." }
+                ],
+                "ielts21-t3-listening-p2-g3-q16": [
+                  { "key": "A", "text": "Provide information about the ingredients." },
+                  { "key": "B", "text": "It is important to have an original product." },
+                  { "key": "C", "text": "The presentation is an important factor." }
+                ]
+              },
+              "questions": [
+                { "id": "ielts21-t3-listening-p2-g3-q15", "number": 15, "prompt": "What does the speaker say about getting equipment for a street food business?", "answer": "B" },
+                { "id": "ielts21-t3-listening-p2-g3-q16", "number": 16, "prompt": "What advice is given about creating a product for a street food business?", "answer": "C" }
+              ]
+            },
+            {
+              "id": "ielts21-t3-listening-p2-g4",
+              "type": "matching",
+              "instructions": "What problem did the owners of each of the following street food businesses experience?\n\nChoose FOUR answers from the box and write the correct letter, A–F, next to Questions 17–20.",
+              "range": [17, 20],
+              "context": "Problems",
+              "options": [
+                { "key": "A", "text": "Some ingredients were too expensive." },
+                { "key": "B", "text": "The meals took a long time to prepare." },
+                { "key": "C", "text": "They had no money for marketing." },
+                { "key": "D", "text": "It was difficult to get a permit to sell food." },
+                { "key": "E", "text": "A competitor was selling similar food in their area." },
+                { "key": "F", "text": "They worked very long hours." }
+              ],
+              "questions": [
+                { "id": "ielts21-t3-listening-p2-g4-q17", "number": 17, "prompt": "Thai Basil", "answer": "F" },
+                { "id": "ielts21-t3-listening-p2-g4-q18", "number": 18, "prompt": "Basque", "answer": "A" },
+                { "id": "ielts21-t3-listening-p2-g4-q19", "number": 19, "prompt": "Lou's kitchen", "answer": "B" },
+                { "id": "ielts21-t3-listening-p2-g4-q20", "number": 20, "prompt": "Chip Chop", "answer": "D" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts21-t3-listening-p3",
+          "part": 3,
+          "groups": [
+            {
+              "id": "ielts21-t3-listening-p3-g1",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.",
+              "range": [21, 22],
+              "selectCount": 2,
+              "options": [
+                { "key": "A", "text": "Their definitions keep changing." },
+                { "key": "B", "text": "People think they mean the same thing." },
+                { "key": "C", "text": "The term 'eco-friendly' is preferable." },
+                { "key": "D", "text": "They are often used imprecisely." },
+                { "key": "E", "text": "Companies should avoid using them on clothing labels." }
+              ],
+              "questions": [
+                { "id": "ielts21-t3-listening-p3-g1-q21", "number": 21, "prompt": "Which TWO points do the speakers make about the terms 'ethical' and 'sustainable' fashion?", "answer": ["B", "D"] },
+                { "id": "ielts21-t3-listening-p3-g1-q22", "number": 22, "prompt": "Which TWO points do the speakers make about the terms 'ethical' and 'sustainable' fashion?", "answer": ["B", "D"] }
+              ]
+            },
+            {
+              "id": "ielts21-t3-listening-p3-g2",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.",
+              "range": [23, 24],
+              "selectCount": 2,
+              "options": [
+                { "key": "A", "text": "Sheep are generally well-treated." },
+                { "key": "B", "text": "Wool is easy to recycle." },
+                { "key": "C", "text": "Wool is a long-lasting fabric." },
+                { "key": "D", "text": "Wool production involves few chemicals." },
+                { "key": "E", "text": "Sheep do less environmental damage than other livestock." }
+              ],
+              "questions": [
+                { "id": "ielts21-t3-listening-p3-g2-q23", "number": 23, "prompt": "Which TWO claims about wool production do the speakers disagree with?", "answer": ["D", "E"] },
+                { "id": "ielts21-t3-listening-p3-g2-q24", "number": 24, "prompt": "Which TWO claims about wool production do the speakers disagree with?", "answer": ["D", "E"] }
+              ]
+            },
+            {
+              "id": "ielts21-t3-listening-p3-g3",
+              "type": "matching",
+              "instructions": "What comment do the speakers make about each of the following semi-synthetic fabrics?\n\nChoose SIX answers from the box and write the correct letter, A–H, next to Questions 25–30.",
+              "range": [25, 30],
+              "context": "Comments",
+              "options": [
+                { "key": "A", "text": "The production process is fuel efficient." },
+                { "key": "B", "text": "It is the least sustainable of alternative fabrics." },
+                { "key": "C", "text": "Production costs are high." },
+                { "key": "D", "text": "It provides additional health benefits." },
+                { "key": "E", "text": "It is not durable in the long-term." },
+                { "key": "F", "text": "It needs to be produced in a certain way to be sustainable." },
+                { "key": "G", "text": "Chemicals required for production can be reused." },
+                { "key": "H", "text": "This is from a wholly sustainable source." }
+              ],
+              "questions": [
+                { "id": "ielts21-t3-listening-p3-g3-q25", "number": 25, "prompt": "Lyocell", "answer": "G" },
+                { "id": "ielts21-t3-listening-p3-g3-q26", "number": 26, "prompt": "Cupro", "answer": "B" },
+                { "id": "ielts21-t3-listening-p3-g3-q27", "number": 27, "prompt": "Bamboo", "answer": "F" },
+                { "id": "ielts21-t3-listening-p3-g3-q28", "number": 28, "prompt": "EcoVero", "answer": "A" },
+                { "id": "ielts21-t3-listening-p3-g3-q29", "number": 29, "prompt": "Cork", "answer": "H" },
+                { "id": "ielts21-t3-listening-p3-g3-q30", "number": 30, "prompt": "Hemp", "answer": "D" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts21-t3-listening-p4",
+          "part": 4,
+          "groups": [
+            {
+              "id": "ielts21-t3-listening-p4-g1",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nWrite ONE WORD ONLY for each answer.",
+              "range": [31, 40],
+              "context": "Invasive species\n\nDefinition: an animal or plant that causes harm to an environment after being introduced by humans\n\nAn invasive species can be a problem when it:\n• eats native species.\n• introduces a new 31 _____ .\n• takes food from native species.\n• threatens an entire 32 _____ .\n\nHow invasive species spread\n• accidentally e.g. via people returning from their 33 _____ or on cargo ships\n• intentionally e.g. for pest control, or as 34 _____ .\n\nExamples of invasive species\n• Rhinella marina (toads)\n  – were introduced to Australia from Hawaii in 1935 to eat a type of insect that was damaging the 35 _____ plantations.\n  – failed to solve the problem and became widespread in the north of Australia.\n  – are poisonous for any species that eats them and reduce the food available for native frogs.\n• Japanese knotweed plants were popular among 19th-century gardeners in the UK.\n• Rhododendron plants prevent 36 _____ from reaching native plants.\n• Grey squirrels from N. America reduce sources of food for the UK's native red squirrels and spread a 37 _____ that kills red squirrels.\n\nTackling invasive species\n• Monitoring helps us to understand the 38 _____ of invasive species and the impact they have.\n• Setting up a national 39 _____ makes it easier to track them.\n• Asking the public to 40 _____ and report them helps with monitoring.",
+              "questions": [
+                { "id": "ielts21-t3-listening-p4-g1-q31", "number": 31, "prompt": "introduces a new _____.", "answer": "disease" },
+                { "id": "ielts21-t3-listening-p4-g1-q32", "number": 32, "prompt": "threatens an entire _____.", "answer": "ecosystem" },
+                { "id": "ielts21-t3-listening-p4-g1-q33", "number": 33, "prompt": "via people returning from their _____ or on cargo ships", "answer": "holiday", "alternatives": ["holidays"] },
+                { "id": "ielts21-t3-listening-p4-g1-q34", "number": 34, "prompt": "intentionally e.g. for pest control, or as _____.", "answer": "pets" },
+                { "id": "ielts21-t3-listening-p4-g1-q35", "number": 35, "prompt": "damaging the _____ plantations.", "answer": "sugar" },
+                { "id": "ielts21-t3-listening-p4-g1-q36", "number": 36, "prompt": "Rhododendron plants prevent _____ from reaching native plants.", "answer": "light" },
+                { "id": "ielts21-t3-listening-p4-g1-q37", "number": 37, "prompt": "spread a _____ that kills red squirrels.", "answer": "virus" },
+                { "id": "ielts21-t3-listening-p4-g1-q38", "number": 38, "prompt": "understand the _____ of invasive species and the impact they have.", "answer": "behaviour", "alternatives": ["behavior"] },
+                { "id": "ielts21-t3-listening-p4-g1-q39", "number": 39, "prompt": "Setting up a national _____ makes it easier to track them.", "answer": "database" },
+                { "id": "ielts21-t3-listening-p4-g1-q40", "number": 40, "prompt": "Asking the public to _____ and report them helps with monitoring.", "answer": "photograph" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "kind": "reading",
+      "minutes": 60,
+      "passages": [
+        {
+          "id": "ielts21-t3-reading-p1",
+          "title": "Saving the saiga",
+          "paragraphs": [
+            { "text": "The saiga, a species of antelope native to Central Asia, once roamed the vast grasslands of this region in enormous herds, many millions strong. Regrettably, such spectacular sights are a thing of the past. Today, the saiga is largely confined to a single country: Kazakhstan. This country is estimated to be home to well over 90% of the global saiga population, with Russia, Mongolia and Uzbekistan accounting for the rest." },
+            { "text": "The saiga is perfectly adapted to the tough conditions of the remote wilderness of the steppes of Central Asia. One such adaptation is its bizarre bulbous nose, which enables the animal to survive the extreme seasonal temperature swings of the region. The swollen nostrils of the nose serve several purposes: they filter out dust and cool the blood during hot, dry summers, and they warm the cold air before it enters the saiga's lungs in winter. Other seasonal adaptations include a heavy winter coat that the saiga sheds when the weather warms up." },
+            { "text": "Despite these superb adaptations to harsh conditions, the saiga has no defence against the threats posed by humans. It was almost driven to extinction by hunters in the 19th century. Legal protection ensured its survival for a while, and numbers steadily recovered throughout most of the 20th century. But the respite was only temporary. In the ten years following the break-up of the former Soviet Union in 1991, over 95% of the global population was lost — one of the fastest examples of species loss ever recorded for a mammal." },
+            { "text": "The dramatic decline during this decade was due to illegal poaching on an industrial scale. Male saiga are a particular target, because their horns are highly prized by traditional medicine practitioners. Poaching reached epidemic levels after misguided conservationists tried to relieve the pressure on threatened African rhinos by actively encouraging the use of saiga horns in traditional medicine as an alternative to those of rhinos. Male saiga were almost wiped out, leading to a population crash from which the species has been struggling to recover ever since." },
+            { "text": "Another threat to the survival of the saiga is loss of habitat, as a result of agricultural expansion and human settlement. Physical barriers such as railways, pipelines and fences can block the seasonal migration routes of this transboundary species. In the worst cases, herds may starve to death after being trapped." },
+            { "text": "Then there is the risk of disease. In 2015, an outbreak of haemorrhagic septicaemia, caused by the normally harmless bacterium Pasteurella multocida, killed over 75% of the global adult saiga population in just three weeks. In 2017, 60% of the Mongolian saiga population — a subspecies found nowhere else in the world — was killed by a virus that spilled over from livestock. These so-called mass mortality events represent an unpredictable and serious threat to the species." },
+            { "text": "Climate change poses a further threat. Although well adapted to cold winters and hot summers, saiga struggle to cope with temperature extremes and unpredictable fluctuations in climate. Experts believe that unusually warm weather may have triggered the 2015 mass mortality event. The steppe region has also become increasingly arid in recent years, and many of the smaller streams that the species normally depended on have dried up and vanished." },
+            { "text": "Recent efforts to save the saiga have been spearheaded by the Altyn Dala Conservation Initiative, a project led by the Association for the Conservation of Biodiversity of Kazakhstan, working in partnership with the Kazakh government's Committee for Forestry and Wildlife, Frankfurt Zoological Society and Fauna and Flora, an international conservation charity. Its purpose is to protect and restore Kazakhstan's steppe, semi-desert and desert ecosystems and the many species they support, including the critically endangered saiga. In 2022 the United Nations recognised the initiative as a World Restoration Flagship project, an accolade reserved for the ten best examples of large-scale ecosystem restoration around the globe." },
+            { "text": "So, how many saiga are there now? By 2000, the global saiga population had hit an all-time low of just 21,000 individuals. There was some recovery in the first decade of the new millennium but this was then crushed by devastating mass mortality events that saw the loss of hundreds of thousands of the species. But thanks to the intervention of the Altyn Dala Conservation Initiative, the most recent episodes in the ongoing story of the saiga have been relatively uplifting. Three years ago, the Ustyurt Plateau population in Kazakhstan experienced its largest mass birth of saiga calves in many years. An aerial census two years ago recorded an estimated 842,000 saiga across Kazakhstan as a whole, and according to an aerial survey earlier this year, the saiga population in Kazakhstan now exceeds 1.9 million. The world's strangest-looking antelope remains critically endangered, but the direction of travel is positive." }
+          ],
+          "groups": [
+            {
+              "id": "ielts21-t3-reading-p1-g1",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nChoose ONE WORD ONLY from the passage for each answer.",
+              "range": [1, 7],
+              "context": "The saiga\n\nAdaptations\n• has a large bulbous nose with swollen nostrils that\n  – keep 1 _____ out\n  – lower the temperature of its 2 _____ in summer\n  – warm the air entering its lungs in winter\n• grows a thick 3 _____ in winter, which it loses in spring\n\nReasons for population decline\n• poaching, especially for the 4 _____ of male saiga\n• expansion of farms and settlements, causing\n  – reduction in the size of the saiga's 5 _____ .\n  – loss of access to the 6 _____ which they use for migration\n• various forms of disease, leading to mass mortality events\n• climate change, causing the disappearance of 7 _____ which the saiga relied on",
+              "questions": [
+                { "id": "ielts21-t3-reading-p1-g1-q1", "number": 1, "prompt": "keep _____ out", "answer": "dust" },
+                { "id": "ielts21-t3-reading-p1-g1-q2", "number": 2, "prompt": "lower the temperature of its _____ in summer", "answer": "blood" },
+                { "id": "ielts21-t3-reading-p1-g1-q3", "number": 3, "prompt": "grows a thick _____ in winter, which it loses in spring", "answer": "coat" },
+                { "id": "ielts21-t3-reading-p1-g1-q4", "number": 4, "prompt": "poaching, especially for the _____ of male saiga", "answer": "horns" },
+                { "id": "ielts21-t3-reading-p1-g1-q5", "number": 5, "prompt": "reduction in the size of the saiga's _____.", "answer": "habitat" },
+                { "id": "ielts21-t3-reading-p1-g1-q6", "number": 6, "prompt": "loss of access to the _____ which they use for migration", "answer": "routes" },
+                { "id": "ielts21-t3-reading-p1-g1-q7", "number": 7, "prompt": "climate change, causing the disappearance of _____ which the saiga relied on", "answer": "streams" }
+              ]
+            },
+            {
+              "id": "ielts21-t3-reading-p1-g2",
+              "type": "true-false-ng",
+              "instructions": "Do the following statements agree with the information given in Reading Passage 1?",
+              "range": [8, 13],
+              "questions": [
+                { "id": "ielts21-t3-reading-p1-g2-q8", "number": 8, "prompt": "Today, numbers of saiga are distributed evenly across four nations in Central Asia: Kazakhstan, Russia, Mongolia and Uzbekistan.", "answer": "FALSE" },
+                { "id": "ielts21-t3-reading-p1-g2-q9", "number": 9, "prompt": "For most of the 20th century, the population of saiga were falling.", "answer": "FALSE" },
+                { "id": "ielts21-t3-reading-p1-g2-q10", "number": 10, "prompt": "Efforts to protect rhinos in Africa had a significant effect on saiga populations.", "answer": "TRUE" },
+                { "id": "ielts21-t3-reading-p1-g2-q11", "number": 11, "prompt": "Unpredictable fluctuations in climate are threatening the wildlife of Central Asia more than in other parts of the world.", "answer": "NOT GIVEN" },
+                { "id": "ielts21-t3-reading-p1-g2-q12", "number": 12, "prompt": "The Altyn Dala Conservation Initiative was formed for the benefit of a number of different animals.", "answer": "TRUE" },
+                { "id": "ielts21-t3-reading-p1-g2-q13", "number": 13, "prompt": "The Altyn Dala Conservation Initiative's recognition as a World Restoration Flagship project attracted additional international funding for the scheme.", "answer": "NOT GIVEN" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts21-t3-reading-p2",
+          "title": "The problems of getting around the city of Dar es Salaam",
+          "paragraphs": [
+            { "text": "Dar es Salaam in Tanzania is one of the fastest growing cities in Africa. Its population has increased eightfold since 1980 and swells by half a million people every year. United Nations projections anticipate it will become a megacity within seven years as its population passes 10 million, reaching 13.4 million by 2035. Daniel Hoornweg for the Global Cities Institute forecasts the city could be home to an incredible 73.7 million people by 2100." },
+            { "text": "Today, four out of five of its people live in single-storey informal settlements on the spreading edges of the city, where the journey to and from the centre regularly takes over two hours. It can be longer if rain turns the dirt roads to mud." },
+            { "text": "Even in the middle of the day, traffic frequently slows to a stop without warning. It is not unusual for cars and minibuses to queue for 20 minutes at a key intersection. A single suburban rail line serves residents in a few areas to the south but is tiny in the context of the wider city. Outside the centre many rely on boda boda (motorbike taxis) to navigate the narrow side streets and potholed mud roads that make up much of the metropolis. Their safety record is scandalous." },
+            { "text": "Dar es Salaam's reliance on four arterial roads into the city is a legacy of the colonial government that planned the city at the start of the 20th century to cater for a population of 35,000. Most of the current growth is made up of young people arriving from the countryside to find work, and as the population has exploded, Dar es Salaam has grown around those four highways. Nearly all the expansion is happening on the periphery, and nearly all takes place informally without any agreed strategy." },
+            { "text": "But Dar es Salaam is pinning its hopes on a solution that could offer a different model for Africa's megacities, giving them an alternative to a future controlled by the private car. Unlike many cities on the continent, Dar es Salaam isn't trying to build a metro. It has chosen a less exciting but cheaper and more achievable method: the bus." },
+            { "text": "The DART bus rapid transit (BRT) system runs on bus lanes separated from other traffic, mostly in the middle of the road to reduce stoppages. Ticket purchase and control takes place at stations prior to boarding and the buses are step-free, which means the entire route is accessible to people using wheelchairs or who are travelling with baby buggies." },
+            { "text": "'The new buses are much, much better,' says Paulas George, a young IT worker. He takes the bus every day and it has cut his journey time by two-thirds. He says it is not perfect, though, complaining that drivers often refuse to turn on the air conditioning to save fuel." },
+            { "text": "That is not the only problem. A shortage of buses after a serious flood at the main depot during the rainy season means the system is carrying 200,000 people a day — half the expected capacity. Smartcards can't be used as the mechanical readers aren't working either, forcing passengers to buy individual paper tickets for every journey. Each is printed with a scannable QR code, but there are no scanners. Staff stand by the gates and tear tickets as people enter. As a result, queues are considerable at peak times." },
+            { "text": "Morogoro Road to the north-west of the city was phase I of the BRT project. Phases II and III will install bus lanes along Nyerere Road to the south-west and Kilwa Road to the south. Construction on both routes is due to start imminently. Phase IV, towards Bagamoyo in the north, is in the preliminary design stage. 'Much of the city will have access to a world-class transport system within the space of a few years,' says Chris Kost, the Africa director of ITDP (the Institute for Transportation and Development Policy). All phases are being planned to high standards and, once complete, a third of city residents will be within a short walk of the BRT network." },
+            { "text": "The ITDP regrets Africa's obsession with metros. 'With a metro, an international firm will often just parachute in its own system,' says Kost. 'Bus rapid transit allows existing stakeholders to get involved. That's what we did in Dar es Salaam and what we're planning in Nairobi, where the bus bodies will be built in the city and local operators will look after tickets, fare collection and IT ... Bus rapid transit has been transformational for Dar es Salaam. For millions of people in African cities, this is their best hope of ever being connected.'" }
+          ],
+          "groups": [
+            {
+              "id": "ielts21-t3-reading-p2-g1",
+              "type": "true-false-ng",
+              "instructions": "Do the following statements agree with the information given in Reading Passage 2?",
+              "range": [14, 18],
+              "questions": [
+                { "id": "ielts21-t3-reading-p2-g1-q14", "number": 14, "prompt": "The population of Dar es Salaam is rising more rapidly than was previously predicted.", "answer": "NOT GIVEN" },
+                { "id": "ielts21-t3-reading-p2-g1-q15", "number": 15, "prompt": "Most of the residents of Dar es Salaam live in high-rise blocks on the edge of the city.", "answer": "FALSE" },
+                { "id": "ielts21-t3-reading-p2-g1-q16", "number": 16, "prompt": "Residents have been consulted about their views on the suburban rail line in Dar es Salaam.", "answer": "NOT GIVEN" },
+                { "id": "ielts21-t3-reading-p2-g1-q17", "number": 17, "prompt": "The majority of the present residential development in Dar es Salaam is unplanned.", "answer": "TRUE" },
+                { "id": "ielts21-t3-reading-p2-g1-q18", "number": 18, "prompt": "Dar es Salaam's authorities have decided to follow the public transport plan adopted by a large number of African cities.", "answer": "FALSE" }
+              ]
+            },
+            {
+              "id": "ielts21-t3-reading-p2-g2",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nChoose ONE WORD ONLY from the passage for each answer.",
+              "range": [19, 26],
+              "context": "Dar es Salaam's DART Bus Rapid Transit system\n\nFeatures\n• the buses use designated 19 _____ to cut down on delays\n• passengers pay fares before 20 _____\n• passengers in 21 _____ can use every part of the system\n\nProblems\n• the temperature control is sometimes not activated in order to reduce 22 _____ use\n• insufficient number of vehicles are available due to the effects of a severe 23 _____ .\n• passengers are unable to use 24 _____ because some equipment is out of action\n• tickets have to be checked manually at station 25 _____ .\n• 26 _____ frequently build up during rush hours",
+              "questions": [
+                { "id": "ielts21-t3-reading-p2-g2-q19", "number": 19, "prompt": "the buses use designated _____ to cut down on delays", "answer": "lanes" },
+                { "id": "ielts21-t3-reading-p2-g2-q20", "number": 20, "prompt": "passengers pay fares before _____", "answer": "boarding" },
+                { "id": "ielts21-t3-reading-p2-g2-q21", "number": 21, "prompt": "passengers in _____ can use every part of the system", "answer": "wheelchairs" },
+                { "id": "ielts21-t3-reading-p2-g2-q22", "number": 22, "prompt": "the temperature control is sometimes not activated in order to reduce _____ use", "answer": "fuel" },
+                { "id": "ielts21-t3-reading-p2-g2-q23", "number": 23, "prompt": "insufficient number of vehicles are available due to the effects of a severe _____.", "answer": "flood" },
+                { "id": "ielts21-t3-reading-p2-g2-q24", "number": 24, "prompt": "passengers are unable to use _____ because some equipment is out of action", "answer": "smartcards" },
+                { "id": "ielts21-t3-reading-p2-g2-q25", "number": 25, "prompt": "tickets have to be checked manually at station _____.", "answer": "gates" },
+                { "id": "ielts21-t3-reading-p2-g2-q26", "number": 26, "prompt": "_____ frequently build up during rush hours", "answer": "queues" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts21-t3-reading-p3",
+          "title": "Rethinking the Past",
+          "paragraphs": [
+            { "text": "It is by now a truism that the story of human evolution is being rethought. Discoveries have come thick and fast over the last decade or so, and these have forced us to rethink many crucial points, such as how old our species is — about 300,000 years old as opposed to 200,000 — and what extinct hominins, such as our cousins the Neanderthals, were really like. But because there are so many species and eras involved, it's hard to discern the common threads linking them." },
+            { "text": "However, I do think it's possible to draw out some overall messages from the blizzard of archaeological finds in recent years. Two things stand out to me. One is the growing evidence that many supposedly 'advanced' behaviours, such as architecture and art, can be traced much further back in time than we thought, often to hominin species that existed before modern humans. And the other is that we have badly misunderstood gender roles in prehistoric societies, imposing patriarchal values onto cultures that had very different ideas about how women should behave." },
+            { "text": "Let's start with architecture. At Kalambo Falls in Zambia, researchers found buried logs that had been shaped with stone tools so that they interlocked. They seem to have once been part of a larger structure, perhaps a building. This would be unsurprising if they weren't 476,000 years old. That's almost 200,000 years before our species, Homo sapiens, evolved. Extinct hominins also managed to settle in extreme places. For instance, we now know that extinct hominins such as the Denisovans lived on the frozen heights of high-altitude regions 200,000 years ago — upending the old notion that such environments were only settled by modern humans around 3,600 years ago." },
+            { "text": "Art also seems to have been invented by older hominins. We have had evidence for a long time now that Neanderthals painted on cave walls. Even earlier species, such as Homo erectus, may also have made art, for example by engraving patterns on shells. By far the most contentious claim in this area is that Homo naledi made art. H. naledi lived around 250,000 years ago, making it a contemporary of our species. However, it had quite a small brain, typical of older hominins — and was therefore, according to palaeoanthropological dogma, incapable of complex behaviours. Nevertheless, in the Rising Star cave system in South Africa where the H. naledi remains were found, researchers have found what seem to be etchings — resembling rudimentary artwork — on the cave walls, though these have yet to be firmly dated." },
+            { "text": "To say these claims about H. naledi are controversial is to understate the situation. Many experts say the evidence presented so far is completely inadequate to support them. The dispute has only been heightened by the way the results were released, in a non-traditional journal that publishes peer reviews publicly alongside the paper. My views on the H. naledi controversy are complicated. I do think more evidence is needed: in particular with regard to the dating of the etchings. At the same time, I think the species' small brains are a distraction. Palaeoanthropologists got fixated on brain size because it was what they could see: if what you have is skeletons, then all you know about brains are their shapes and sizes. But other properties, such as the brain's internal wiring, are surely equally important and may explain how a species like H. naledi might have been capable of complex behaviours, despite their small brains." },
+            { "text": "In a sense, we shouldn't be surprised that so many of these behaviours had their origins in older, extinct hominins. Evolution usually works by incremental steps and so does technology. The first birds weren't great at flying, and the first mobile phones weren't great at, well, anything really. The idea that there was a sudden explosion of intelligence and creativity at some point in our evolution isn't inherently ridiculous: sometimes a system hits a tipping point and undergoes runaway change. But there was never that much evidence that human evolution worked this way. Instead, it seems the Neanderthals and many others all walked so we could run." },
+            { "text": "One way or another, the H. naledi story is going to be an example of letting our preconceptions get in the way of the evidence. The same is true for our ideas about gender in prehistory. Archaeology was invented by individuals with now unfashionably patriarchal views about gender, and those notions fed into their research. Today's researchers are trying to unpick this stuff, and there have been some significant steps in recent years." },
+            { "text": "Perhaps the most dramatic was the demolition of 'Man the Hunter'. This was the idea, promoted for decades, that in most prehistoric societies the men went out to hunt and the women looked after the home. However, a meta-analysis published in June 2023 compiled data on several dozen foraging societies and found women hunted in 80 per cent of them. In line with this, it emerged that an ancient spear-throwing tool called an atlatl enables women to launch projectiles at the same speed as men. We have also seen growing evidence of women occupying positions of authority in ancient societies. The Viking queen Thyra may have helped unify Denmark in the 900s. Going further back, an Iberian leader from around 4000 years ago turned out to be female, not male as many had assumed, when proteins in her teeth were analysed." },
+            { "text": "It seems that the more we find out about past societies, the more our preconceptions about the ways society 'has to be' turn out to be wrong. Inequality, authoritarianism and patriarchy aren't inevitable. They're choices, and prehistory shows us that we can choose differently." }
+          ],
+          "groups": [
+            {
+              "id": "ielts21-t3-reading-p3-g1",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter, A, B, C or D.",
+              "range": [27, 30],
+              "choices": {
+                "ielts21-t3-reading-p3-g1-q27": [
+                  { "key": "A", "text": "pinpointing some key changes in our understanding of prehistory" },
+                  { "key": "B", "text": "outlining some aspects of prehistory which are still poorly understood" },
+                  { "key": "C", "text": "summarising some attitudes towards recent archaeological revelations" },
+                  { "key": "D", "text": "giving an overview of some current disagreements among archaeologists" }
+                ],
+                "ielts21-t3-reading-p3-g1-q28": [
+                  { "key": "A", "text": "most developments happen in a gradual way." },
+                  { "key": "B", "text": "innovation can come from a variety of sources." },
+                  { "key": "C", "text": "not all technological advancements are positive." },
+                  { "key": "D", "text": "the path of evolution can often be unpredictable." }
+                ],
+                "ielts21-t3-reading-p3-g1-q29": [
+                  { "key": "A", "text": "assessing the impact of certain recent research findings." },
+                  { "key": "B", "text": "questioning the authenticity of evidence used in earlier research." },
+                  { "key": "C", "text": "conducting research into how prehistoric societies were organised." },
+                  { "key": "D", "text": "reevaluating research influenced by outdated beliefs about society." }
+                ],
+                "ielts21-t3-reading-p3-g1-q30": [
+                  { "key": "A", "text": "Studying past societies could help us create a fairer society today." },
+                  { "key": "B", "text": "We should not judge past societies by the standards of modern society." },
+                  { "key": "C", "text": "We still have much to learn about how societies have evolved over history." },
+                  { "key": "D", "text": "There is more than one way to interpret evidence about societies in prehistoric times." }
+                ]
+              },
+              "questions": [
+                { "id": "ielts21-t3-reading-p3-g1-q27", "number": 27, "prompt": "What is the writer doing in the second paragraph?", "answer": "A" },
+                { "id": "ielts21-t3-reading-p3-g1-q28", "number": 28, "prompt": "In the sixth paragraph, the writer mentions mobile phones to make the point that", "answer": "A" },
+                { "id": "ielts21-t3-reading-p3-g1-q29", "number": 29, "prompt": "In the seventh paragraph, the phrase 'unpick this stuff' refers to the task of", "answer": "D" },
+                { "id": "ielts21-t3-reading-p3-g1-q30", "number": 30, "prompt": "What does the writer suggest in the final paragraph?", "answer": "A" }
+              ]
+            },
+            {
+              "id": "ielts21-t3-reading-p3-g2",
+              "type": "matching",
+              "instructions": "Complete each sentence with the correct ending, A–F, below.",
+              "range": [31, 34],
+              "options": [
+                { "key": "A", "text": "Homo sapiens emerged at an earlier point in time than experts previously believed." },
+                { "key": "B", "text": "previous assumptions about who had power in the prehistoric world were inaccurate." },
+                { "key": "C", "text": "gender roles in extinct hominin species were different from those in Homo sapiens societies." },
+                { "key": "D", "text": "experts may have been mistaken about who looked for food in early human communities." },
+                { "key": "E", "text": "Homo sapiens was probably not the only species capable of sophisticated workmanship." },
+                { "key": "F", "text": "other species managed to survive in harsh environments before the arrival of Homo sapiens." }
+              ],
+              "questions": [
+                { "id": "ielts21-t3-reading-p3-g2-q31", "number": 31, "prompt": "The findings at Kalambo Falls revealed that", "answer": "E" },
+                { "id": "ielts21-t3-reading-p3-g2-q32", "number": 32, "prompt": "Evidence from high-altitude regions suggests that", "answer": "F" },
+                { "id": "ielts21-t3-reading-p3-g2-q33", "number": 33, "prompt": "An academic publication from June 2023 shows that", "answer": "D" },
+                { "id": "ielts21-t3-reading-p3-g2-q34", "number": 34, "prompt": "Analysis of a 4000-year-old Iberian leader indicates that", "answer": "B" }
+              ]
+            },
+            {
+              "id": "ielts21-t3-reading-p3-g3",
+              "type": "yes-no-ng",
+              "instructions": "Do the following statements agree with the views of the writer in Reading Passage 3?",
+              "range": [35, 40],
+              "questions": [
+                { "id": "ielts21-t3-reading-p3-g3-q35", "number": 35, "prompt": "It seems likely that the Neanderthals' cave paintings were the first examples of artwork ever created.", "answer": "NO" },
+                { "id": "ielts21-t3-reading-p3-g3-q36", "number": 36, "prompt": "It is very rare to find prehistoric artwork carved onto shells.", "answer": "NOT GIVEN" },
+                { "id": "ielts21-t3-reading-p3-g3-q37", "number": 37, "prompt": "The methods which the researchers used to examine the Rising Star cave system were rather unconventional.", "answer": "NOT GIVEN" },
+                { "id": "ielts21-t3-reading-p3-g3-q38", "number": 38, "prompt": "It is unclear how old the etchings in the Rising Star cave system are.", "answer": "YES" },
+                { "id": "ielts21-t3-reading-p3-g3-q39", "number": 39, "prompt": "The means used to publicise the findings from the Rising Star cave system added to the controversy that surrounds them.", "answer": "YES" },
+                { "id": "ielts21-t3-reading-p3-g3-q40", "number": 40, "prompt": "The size of H. naledi brains is a key factor in the question of whether these hominins were able to produce art.", "answer": "NO" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "kind": "writing",
+      "minutes": 60,
+      "writingTasks": [
+        {
+          "id": "ielts21-t3-writing-1",
+          "task": 1,
+          "minWords": 150,
+          "minutes": 20,
+          "prompt": "The diagram below shows how one type of desert, known as a rain-shadow desert, is formed.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "imageSrc": "/mock-tests/ielts21/test3-task1.svg"
+        },
+        {
+          "id": "ielts21-t3-writing-2",
+          "task": 2,
+          "minWords": 250,
+          "minutes": 40,
+          "prompt": "All university undergraduate courses should include a period of time spent studying abroad or doing a work placement.\n\nDo you think the advantages of this would outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience."
+        }
+      ]
+    },
+    "speaking": {
+      "kind": "speaking",
+      "minutes": 14,
+      "speakingParts": [
+        {
+          "id": "ielts21-t3-speaking-p1",
+          "part": 1,
+          "title": "Part 1: Spending and saving money",
+          "intro": "The examiner asks you about yourself, your home, work or studies and other familiar topics.",
+          "questions": [
+            "When you go shopping, do you usually pay for things by cash or by card?",
+            "Are you generally careful about how much money you spend?",
+            "Have you ever spent money on something you didn't need?",
+            "How important is it to you to save money for the future?"
+          ]
+        },
+        {
+          "id": "ielts21-t3-speaking-p2",
+          "part": 2,
+          "title": "Part 2",
+          "intro": "You will have to talk about the topic for 1 to 2 minutes. You have 1 minute to think about what you are going to say. You can make some notes to help you if you wish.",
+          "questions": [],
+          "cueCard": {
+            "topic": "Describe an interesting garden or park you have seen.",
+            "bullets": [
+              "where this garden or park is",
+              "how big it is",
+              "what you saw in this garden/park"
+            ],
+            "closing": "and explain why you think this garden/park is interesting."
+          }
+        },
+        {
+          "id": "ielts21-t3-speaking-p3",
+          "part": 3,
+          "title": "Part 3: Homes and gardens & Gardening as a hobby",
+          "intro": "Discussion topics:",
+          "questions": [
+            "Homes and gardens: What are the advantages of having a home with a garden?",
+            "Homes and gardens: How could people living in apartment blocks grow plants and vegetables?",
+            "Homes and gardens: How interested are people in your country in TV shows and magazines about gardens?",
+            "Gardening as a hobby: Do you think that gardening is a hobby mainly for older people?",
+            "Gardening as a hobby: What are the benefits for people of gardening as a hobby?",
+            "Gardening as a hobby: Will gardening be a more popular hobby in the future?"
+          ]
+        }
+      ]
+    }
+  }
+}
