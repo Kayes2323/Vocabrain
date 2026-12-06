@@ -65,7 +65,13 @@ export async function signUp(p: Page, name: string, email: string, lang: Lang) {
   await p.fill('#signup-password', 'secret123');
   await p.getByRole('button', { name: 'Start free', exact: true }).click();
   // A new student lands on Home (no forced redirect) and opts in from the welcome card.
-  if (lang === 'bn') await p.locator('[data-language="bn"]').first().click({ timeout: 60_000 }); // the welcome card's language switch
+  // Always click the language switch explicitly — even for 'en', which is already the
+  // untouched default — because LocaleProvider's `hasChosen` only flips true on an actual
+  // click, and several Writing Studio Task 1 screens render in Bangla by design until
+  // `hasChosen` is true, regardless of the ambient locale. Skipping this click for 'en'
+  // used to work before that behaviour existed; it no longer reliably produces English
+  // content, so every e2e signup makes an explicit choice now.
+  await p.locator(`[data-language="${lang}"]`).first().click({ timeout: 60_000 });
   await p.getByTestId('welcome-start').click({ timeout: 60_000 });
   await p.waitForURL('**/onboarding', { timeout: 60_000 });
   // Onboarding is three questions: goal, target band, weekly time. The language was chosen on the login screen.
