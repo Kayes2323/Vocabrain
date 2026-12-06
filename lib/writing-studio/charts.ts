@@ -2,6 +2,7 @@ import type { ChartDataset } from './types';
 import { CAMBRIDGE_12_T1_PHYSICAL_ACTIVITY, CAMBRIDGE_13_T2_OWNED_RENTED, CAMBRIDGE_17_T3_FAMILY_EXPENDITURE } from './bar-charts';
 import { CAMBRIDGE_11_T2_ADDITIONAL_LANGUAGES, CAMBRIDGE_14_T1_THREE_NUTRIENTS, CAMBRIDGE_9_T3_YEMEN_ITALY_POPULATION } from './pie-charts';
 import { LINE_GRAPH_DATASETS } from './line-graphs';
+import { CAMBRIDGE_7_T1_CONSUMER_SPENDING } from './tables';
 
 /** Turns a chart dataset into the plain table shape Mino's AI assessment takes as task data. */
 export function chartToTable(chart: ChartDataset): { caption: string; headers: string[]; rows: string[][] } {
@@ -58,4 +59,5 @@ export const CHART_DATASETS: Record<string, ChartDataset> = {
   'cambridge-14-t1-three-nutrients': CAMBRIDGE_14_T1_THREE_NUTRIENTS,
   'cambridge-9-t3-yemen-italy-population': CAMBRIDGE_9_T3_YEMEN_ITALY_POPULATION,
   'cambridge-11-t2-additional-languages': CAMBRIDGE_11_T2_ADDITIONAL_LANGUAGES,
+  'cambridge-7-t1-consumer-spending': CAMBRIDGE_7_T1_CONSUMER_SPENDING,
 };

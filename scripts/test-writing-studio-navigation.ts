@@ -80,9 +80,9 @@ test('continue: nothing for a new learner; the started lesson first; otherwise t
   assert.equal(continueHref('task1', TASK1_MODULES[1]), '/ielts/writing-studio/task1/lesson/visual-information?from=visual');
 });
 
-test('Line Graphs, Bar Charts and Pie Charts are courses today; every other chart type is an honest preview', () => {
+test('Line Graphs, Bar Charts, Pie Charts and Tables are courses today; every other chart type is an honest preview', () => {
   assert.equal(TASK1_VISUALS.length, 7);
-  const COURSES = new Set(['line-graphs', 'bar-charts', 'pie-charts']);
+  const COURSES = new Set(['line-graphs', 'bar-charts', 'pie-charts', 'tables']);
   for (const v of TASK1_VISUALS) assert.equal(chartTypeState(v), COURSES.has(v.id) ? 'course' : 'preview', v.id);
   const lg = TASK1_VISUALS.find((v) => v.id === 'line-graphs')!;
   assert.equal(lg.courseLessonId, 'line-graph-mastery');
@@ -111,6 +111,11 @@ test('Line Graphs, Bar Charts and Pie Charts are courses today; every other char
   assert.equal(resolveLessonBack('task1', 'pie-chart-nutrients-cambridge-14-t1', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/pie-charts');
   assert.equal(resolveLessonBack('task1', 'pie-chart-yemen-italy-cambridge-9-t3', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/pie-charts');
   assert.equal(resolveLessonBack('task1', 'pie-chart-additional-languages-cambridge-11-t2', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/pie-charts');
+  const tb = TASK1_VISUALS.find((v) => v.id === 'tables')!;
+  assert.equal(tb.courseLessonId, 'table-consumer-spending-cambridge-7-t1');
+  assert.deepEqual(tb.courseLessonIds, ['table-consumer-spending-cambridge-7-t1']);
+  assert.ok(getLesson('table-consumer-spending-cambridge-7-t1'));
+  assert.equal(resolveLessonBack('task1', 'table-consumer-spending-cambridge-7-t1', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/tables');
 });
 
 test('a chart type becomes a course only through its own registered lesson id', () => {

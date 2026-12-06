@@ -74,8 +74,8 @@ async function run(p: Page, lang: Lang, tag: string, mobile: boolean) {
   const charts = await p.getByTestId('ws-chart-card').evaluateAll((els) => els.map((e) => ({ id: e.getAttribute('data-chart-id'), state: e.getAttribute('data-state'), href: e.getAttribute('href'), text: (e as HTMLElement).innerText })));
   check(`${tag}: hub: exactly the seven chart types, in registry order`, JSON.stringify(charts.map((c) => c.id)) === JSON.stringify(VISUAL_IDS), JSON.stringify(charts.map((c) => c.id)));
   check(`${tag}: hub: each chart type is its own screen (distinct route under the hub)`, charts.every((c) => c.href === `${WS}/task1/learn/visual-information/${c.id}`) && new Set(charts.map((c) => c.href)).size === 7);
-  const COURSE_CHART_IDS = new Set(['line-graphs', 'bar-charts', 'pie-charts']);
-  check(`${tag}: hub: Line Graphs, Bar Charts and Pie Charts are marked as courses; the other four are honest previews`, charts.every((c) => (COURSE_CHART_IDS.has(c.id!) ? c.state === 'course' : c.state === 'preview' && /Preview/.test(c.text))), JSON.stringify(charts.map((c) => c.state)));
+  const COURSE_CHART_IDS = new Set(['line-graphs', 'bar-charts', 'pie-charts', 'tables']);
+  check(`${tag}: hub: Line Graphs, Bar Charts, Pie Charts and Tables are marked as courses; the other three are honest previews`, charts.every((c) => (COURSE_CHART_IDS.has(c.id!) ? c.state === 'course' : c.state === 'preview' && /Preview/.test(c.text))), JSON.stringify(charts.map((c) => c.state)));
   check(`${tag}: hub: the core lecture is not duplicated among the chart cards`, !charts.some((c) => /visual-information\?from|lesson\/visual-information/.test(c.href ?? '')));
   check(`${tag}: hub: tap targets and no sideways scroll`, (await tapOk(p, '[data-testid="ws-chart-card"]')) && (await noHorizontalScroll(p)));
   await shot(p, `ws-nav-visual-${lang}`, false);
@@ -101,7 +101,7 @@ async function run(p: Page, lang: Lang, tag: string, mobile: boolean) {
   await p.waitForURL(`**${WS}/task1/lesson/line-graph-mastery*`, { timeout: 30_000 });
   check(`${tag}: the course lesson's Back returns to the Line Graphs area`, (await p.getByTestId('ws-back').getAttribute('href')) === `${WS}/task1/learn/visual-information/line-graphs`);
   await p.goto(BASE + `${WS}/task1/learn/visual-information/line-graphs`, { waitUntil: 'load' });
-  for (const id of VISUAL_IDS.slice(1).filter((id) => id !== 'bar-charts' && id !== 'pie-charts')) {
+  for (const id of VISUAL_IDS.slice(1).filter((id) => id !== 'bar-charts' && id !== 'pie-charts' && id !== 'tables')) {
     await p.goto(BASE + `${WS}/task1/learn/visual-information/${id}`, { waitUntil: 'load' });
     await p.getByTestId('ws-chart-type').waitFor({ timeout: 60_000 });
     if ((await p.getByTestId('ws-chart-type').getAttribute('data-state')) !== 'preview' || (await p.locator('main a[href*="chart-analysis-board"], main a[href*="overview-writing"]').count()) > 0) check(`${tag}: ${id} is an honest, separate preview`, false);
@@ -160,6 +160,16 @@ async function run(p: Page, lang: Lang, tag: string, mobile: boolean) {
   await p.getByTestId('ws-chart-course-lesson').nth(2).click();
   await p.waitForURL(`**${WS}/task1/lesson/pie-chart-additional-languages-cambridge-11-t2*`, { timeout: 30_000 });
   check(`${tag}: the Pie Chart Lesson 03 Back returns to the Pie Charts area`, (await p.getByTestId('ws-back').getAttribute('href')) === `${WS}/task1/learn/visual-information/pie-charts`);
+
+  // Tables: its own single-lesson course (Tables Mastery Lesson 01), never the generic overview lesson or the chart-analysis board
+  await p.goto(BASE + `${WS}/task1/learn/visual-information/tables`, { waitUntil: 'load' });
+  await p.getByTestId('ws-chart-type').waitFor({ timeout: 60_000 });
+  const tbLinks = await hrefs(p, 'main a');
+  check(`${tag}: Tables opens its own area with its dedicated single-lesson course`, (await p.getByTestId('ws-chart-type').getAttribute('data-state')) === 'course' && (await p.getByTestId('ws-chart-course-link').getAttribute('href')) === `${WS}/task1/lesson/table-consumer-spending-cambridge-7-t1?from=visual` && /Tables/.test(await p.locator('main h1').innerText()));
+  check(`${tag}: Tables does NOT route to the generic overview lesson or the pie/bar chart-analysis board`, !tbLinks.some((h) => /overview-writing|chart-analysis-board/.test(h ?? '')), JSON.stringify(tbLinks));
+  await p.getByTestId('ws-chart-course-link').click();
+  await p.waitForURL(`**${WS}/task1/lesson/table-consumer-spending-cambridge-7-t1*`, { timeout: 30_000 });
+  check(`${tag}: the Tables Lesson 01 Back returns to the Tables area`, (await p.getByTestId('ws-back').getAttribute('href')) === `${WS}/task1/learn/visual-information/tables`);
 
   check(`${tag}: an unknown chart type is a 404`, (await (await p.goto(BASE + `${WS}/task1/learn/visual-information/not-a-chart`))!.status()) === 404);
 

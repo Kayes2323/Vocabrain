@@ -10,9 +10,10 @@ import type { ChartDataset } from '@/lib/writing-studio/types';
 // requirement) — unlike bar/line charts, which colour by series.
 const CATEGORY_PALETTE = ['#E69F00', '#56B4E9', '#009E73', '#CC79A7', '#0072B2', '#D55E00', '#999999'];
 
-/** Renders a Task 1 chart dataset as a line, bar or (one-per-series) pie chart, for the Chart Analysis Board and the exam/material panels. */
+/** Renders a Task 1 chart dataset as a line, bar, (one-per-series) pie chart or data table, for the Chart Analysis Board and the exam/material panels. */
 export function WSChart({ dataset, height }: { dataset: ChartDataset; height?: number }) {
   if (dataset.kind === 'pie') return <WSPieCharts dataset={dataset} />;
+  if (dataset.kind === 'table') return <WSTable dataset={dataset} />;
 
   const rows = dataset.categories.map((cat, i) => {
     const row: Record<string, string | number> = { category: cat };
@@ -133,6 +134,43 @@ function WSPieCharts({ dataset }: { dataset: ChartDataset }) {
           .map((s) => `${s.name}: ${dataset.categories.map((cat, i) => `${cat} ${s.values[i]}%`).join(', ')}.`)
           .join(' ')}
       </p>
+    </div>
+  );
+}
+
+/**
+ * A real IELTS Task 1 data table — never converted into a chart. Rows are
+ * `dataset.series` (e.g. countries), columns are `dataset.categories`.
+ * Plain semantic HTML (`<table>`/`<th scope>`), horizontally scrollable on
+ * narrow screens rather than shrinking past readability, so it never causes
+ * page-level sideways scroll at a 390px viewport.
+ */
+function WSTable({ dataset }: { dataset: ChartDataset }) {
+  return (
+    <div className="w-full space-y-1.5">
+      <div className="w-full overflow-x-auto rounded-md border">
+        <table className="w-full min-w-[480px] border-collapse text-sm">
+          <caption className="sr-only">{dataset.title}</caption>
+          <thead>
+            <tr className="border-b bg-muted/40">
+              <th scope="col" className="px-3 py-2 text-left font-medium text-muted-foreground">Country</th>
+              {dataset.categories.map((cat) => (
+                <th key={cat} scope="col" className="px-3 py-2 text-right font-medium text-muted-foreground">{cat}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {dataset.series.map((row) => (
+              <tr key={row.name} className="border-b last:border-b-0">
+                <th scope="row" className="px-3 py-2 text-left font-medium">{row.name}</th>
+                {row.values.map((v, i) => (
+                  <td key={dataset.categories[i]} className="px-3 py-2 text-right tabular-nums">{v}{dataset.unit}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
