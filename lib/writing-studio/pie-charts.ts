@@ -702,3 +702,208 @@ export const YI_WRITING_TASKS: ChartBoardTask[] = [
     belongsIn: 'body',
   },
 ];
+
+// ====================================================================
+// Lesson 03 — Cambridge IELTS 11 Academic, Test 2, Writing Task 1 (printed
+// page 54). Two pie charts, six categories, one country, two years — the
+// skill here is different from both earlier lessons: grouping SIX
+// categories by direction of change (increased/decreased/unchanged)
+// instead of comparing across countries (Lesson 02) or across different
+// nutrients (Lesson 01). Figures are percentages of students, never
+// absolute student counts or a time trend beyond the two given years.
+// ====================================================================
+
+export const CAMBRIDGE_11_T2_ADDITIONAL_LANGUAGES: ChartDataset = {
+  id: 'cambridge-11-t2-additional-languages',
+  kind: 'pie',
+  title: 'British students at one university in England able to speak languages in addition to English, 2000 and 2010',
+  unit: '%',
+  categories: ['No other language', 'French only', 'German only', 'Spanish only', 'Another language', 'Two other languages'],
+  series: [
+    { name: '2000', color: 'var(--chart-1)', values: [20, 15, 10, 30, 15, 10] },
+    { name: '2010', color: 'var(--chart-2)', values: [10, 10, 10, 35, 20, 15] },
+  ],
+  note: 'Source: Cambridge IELTS 11 Academic, Test 2, Writing Task 1 (printed page 54). The figures are percentages of students, not absolute student counts, and the chart gives no reason for any change — never attribute a change to a policy, cause or education improvement that the chart does not state.',
+};
+
+/** Stage 1 — understand the task (concept, Mode 1). */
+export const AL_INTRO_TASKS: ChartBoardTask[] = [
+  {
+    id: 'al-s1-what-asking', order: 1,
+    prompt: 'What is this chart comparing?',
+    modelAnswer: 'The proportions of British students at one university who could speak languages other than English, in 2000 compared with 2010.',
+    acceptableAlternatives: ['How many students spoke extra languages, in 2000 vs 2010.', 'একটা university-র British student-দের মধ্যে extra language speaking-এর proportion, 2000 আর 2010-এ।'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'al-s1-not-counts', order: 2,
+    prompt: 'Does the chart show the actual number of students, or a percentage?',
+    modelAnswer: 'A percentage — the figures are proportions of students, not a headcount.',
+    acceptableAlternatives: ['Percentage, not a count of students.', 'Percentage, student-এর সংখ্যা না।'],
+    evaluationCriteria: ['Clearly identifies percentage/proportion, not an absolute count'],
+    belongsIn: 'introduction',
+  },
+];
+
+/** Stage 2 — read the two pie charts (Mode 1, the five explicit questions from the spec). */
+export const AL_READ_CHART_TASKS: ChartBoardTask[] = [
+  {
+    id: 'al-s2-q1-largest-2000', order: 1,
+    prompt: 'Which category had the highest proportion in 2000?',
+    modelAnswer: 'Spanish only, at 30%.',
+    acceptableAlternatives: ['Spanish only', 'Spanish, 30%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'al-s2-q2-largest-2010', order: 2,
+    prompt: 'Which category had the highest proportion in 2010?',
+    modelAnswer: 'Spanish only, at 35%.',
+    acceptableAlternatives: ['Spanish only', 'Spanish, 35%.'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'al-s2-q3-unchanged', order: 3,
+    prompt: 'Which category remained unchanged?',
+    modelAnswer: 'German only, at 10% in both years.',
+    acceptableAlternatives: ['German only', 'German, unchanged at 10%.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'al-s2-q4-largest-decrease', order: 4,
+    prompt: 'Which category experienced the largest decrease?',
+    modelAnswer: 'No other language, falling from 20% to 10%.',
+    acceptableAlternatives: ['No other language', 'No other language, a 10-point fall.'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'al-s2-q5-increased-five-points', order: 5,
+    prompt: 'Which category increased by five percentage points?',
+    modelAnswer: 'Spanish only (30% to 35%) — Another language (15% to 20%) and Two other languages (10% to 15%) also increased by five points.',
+    acceptableAlternatives: ['Spanish only, or Another language, or Two other languages — all rose by 5 points.', 'Spanish only.', 'Another language.', 'Two other languages.'],
+    evaluationCriteria: ['Names at least one of the three categories that rose by exactly 5 percentage points (Spanish only, Another language, Two other languages)'],
+    belongsIn: 'body',
+  },
+];
+
+/** Stage 3 — group the data by direction of change (Mode 1). */
+export const AL_GROUPING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'al-s3-why-group', order: 1,
+    prompt: 'Why does grouping by direction of change make a report clearer than describing the 2000 chart completely and then the 2010 chart completely?',
+    modelAnswer: 'Because grouping by direction (increased/decreased/unchanged) highlights the actual pattern of change, while describing each chart in full just repeats six numbers twice without showing what changed.',
+    acceptableAlternatives: ['Because it shows the real pattern instead of just listing the same six numbers twice.', 'কারণ এটা আসল পরিবর্তনের pattern দেখায়, শুধু ছয়টা সংখ্যা দুইবার তালিকা না করে।'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Stage 4 — percentage points (critical skill). */
+export const AL_PERCENTAGE_POINT_TASKS: ChartBoardTask[] = [
+  {
+    id: 'al-s4-spanish-points', order: 1,
+    prompt: 'By how many percentage points did the Spanish-only category increase?',
+    modelAnswer: '5 percentage points (30% to 35%).',
+    acceptableAlternatives: ['5 points', '৫ percentage points।'],
+    evaluationCriteria: ['States 5 in percentage points, not percent'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'al-s4-no-other-points', order: 2,
+    prompt: 'By how many percentage points did the "no other language" category fall?',
+    modelAnswer: '10 percentage points (20% to 10%).',
+    acceptableAlternatives: ['10 points', '১০ percentage points।'],
+    evaluationCriteria: ['States 10 in percentage points, not percent, and not "halved" alone without the point figure'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'al-s4-not-same-as-percent', order: 3,
+    prompt: 'Does "increased by 5%" always mean the same thing as "increased by 5 percentage points"?',
+    modelAnswer: 'No — "5 percentage points" is a direct subtraction (30 to 35), while "5%" could be misread as a relative increase, which would be a different, larger figure.',
+    acceptableAlternatives: ['No, they can mean different things — percentage points is the direct subtraction.', 'না, percentage points মানে সরাসরি বিয়োগ, relative percent increase আলাদা।'],
+    evaluationCriteria: ['Clearly says no and explains the distinction, not just restating the numbers'],
+    belongsIn: 'body',
+  },
+];
+
+/** Stage 9 — guided practice: identify unsupported claims, correct a misleading sentence, group logically (free-text types the MCQ checks below don't cover). */
+export const AL_UNSUPPORTED_CLAIM_TASKS: ChartBoardTask[] = [
+  {
+    id: 'al-s9-unsupported-claim', order: 1,
+    prompt: 'Is this statement supported by the chart? "More students became multilingual because of better language teaching at the university." Explain.',
+    modelAnswer: 'No — the chart only shows percentages for two years; it gives no reason or cause for the change, so attributing it to better teaching is an unsupported claim.',
+    acceptableAlternatives: ['No, the chart doesn\'t explain why — that\'s an invented cause.', 'না, chart কোনো কারণ দেখায় না — এটা একটা বানানো কারণ।'],
+    evaluationCriteria: ['Clearly says the claim is unsupported and explains that the chart gives no causal information'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'al-s9-misleading-sentence', order: 2,
+    prompt: 'Correct this misleading sentence: "The number of students who speak Spanish doubled between 2000 and 2010."',
+    modelAnswer: 'Incorrect — Spanish only rose from 30% to 35%, a rise in percentage share, not a doubling, and the chart gives no absolute student numbers at all.',
+    acceptableAlternatives: ['Wrong — it only rose 5 percentage points, not doubled, and there\'s no actual student count given.', 'ভুল — এটা মাত্র ৫ percentage points বেড়েছে, দ্বিগুণ হয়নি, আর কোনো actual সংখ্যা দেওয়া নেই।'],
+    evaluationCriteria: ['Identifies the sentence as wrong, states the real change (30% to 35%), and notes the chart has no absolute counts'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'al-s9-group-logically', order: 3,
+    prompt: 'Which categories would you put in Body Paragraph 1, and which in Body Paragraph 2? Explain your grouping.',
+    modelAnswer: 'Paragraph 1: No other language, Spanish only, French only, German only. Paragraph 2: Another language, Two other languages, plus the combined comparison of at-least-one-additional-language (80% to 90%).',
+    acceptableAlternatives: ['Split the single named languages into one paragraph and the "another"/"two other" categories into the second, with the 80%-to-90% combined figure.'],
+    evaluationCriteria: ['Any coherent grouping is acceptable if every category is covered exactly once'],
+    belongsIn: 'overview',
+  },
+];
+
+/** Writing practice (English only). */
+export const AL_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'al-w-introduction', order: 1,
+    prompt: 'Write your own introduction for these two charts (1-2 sentences). Paraphrase — do not copy the model sentence.',
+    modelAnswer: 'The two pie charts compare the proportions of British students at a university in England who were able to speak languages other than English in 2000 and 2010.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Names the subject (students speaking additional languages)',
+      'Names both years (2000 and 2010)',
+      'Does not change the location (a university in England)',
+      'Does not add any data, trend or opinion — that belongs later',
+      'Grammatically correct, natural paraphrasing',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'al-w-overview', order: 2,
+    prompt: 'Write a two-to-three sentence overview: Spanish as the largest category in both years, the decline in "no other language", and the stability/increases elsewhere — not every figure.',
+    modelAnswer: 'Overall, Spanish was the most common additional language in both years, and its proportion increased slightly. The share of students who spoke no other language declined, while German remained unchanged. Meanwhile, the proportions speaking another language or two additional languages both increased.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'States Spanish as the largest category in both years',
+      'States the decline in "no other language"',
+      'Mentions German\'s stability or the other categories\' increases',
+      'Does not list every individual figure',
+      'Grammatically correct English',
+    ],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'al-w-body1', order: 3,
+    prompt: 'Body Paragraph 1 — No other language, Spanish only, French only, German only: report both years for each.',
+    modelAnswer: 'In 2000, Spanish-only speakers accounted for the largest proportion, at 30%, followed by students who spoke no other language, at 20%. French-only speakers and those speaking another language each represented 15%, while German-only speakers and students who could speak two other languages both accounted for 10%. By 2010, the proportion speaking Spanish only had risen to 35%, whereas the figure for students speaking no other language had halved to 10%. French also declined to 10%, while German remained stable at the same percentage.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports 2000: Spanish 30%, no other language 20%, French 15%, German 10%',
+      'Reports 2010: Spanish 35%, no other language 10%, French 10%, German unchanged at 10%',
+      'Groups these four categories together rather than treating them as unrelated',
+    ],
+    belongsIn: 'body',
+  },
+  {
+    id: 'al-w-body2', order: 4,
+    prompt: 'Body Paragraph 2 — Another language, Two other languages, and the combined "at least one additional language" figure.',
+    modelAnswer: 'In contrast, the proportion of students speaking another language increased from 15% to 20%, and the figure for those able to speak two other languages rose from 10% to 15%. Overall, the share of students who could speak at least one language in addition to English increased from 80% to 90%.',
+    requiredLanguage: 'en',
+    evaluationCriteria: [
+      'Reports "another language" rising from 15% to 20%',
+      'Reports "two other languages" rising from 10% to 15%',
+      'Reports the combined at-least-one figure rising from 80% to 90%',
+    ],
+    belongsIn: 'body',
+  },
+];

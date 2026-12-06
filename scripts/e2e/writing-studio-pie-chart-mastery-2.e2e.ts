@@ -42,7 +42,7 @@ async function main() {
     await page.goto(BASE + '/ielts/writing-studio/task1/learn/visual-information/pie-charts', { waitUntil: 'load' });
     const lessonCards = page.getByTestId('ws-chart-course-lesson');
     await lessonCards.first().waitFor({ timeout: 30_000 });
-    check('the Pie Charts area now lists exactly two lessons', (await lessonCards.count()) === 2);
+    check('the Pie Charts area lists at least two lessons (Lesson 02 present; a later lesson may extend the list further)', (await lessonCards.count()) >= 2);
     await lessonCards.nth(1).click();
     await page.waitForURL('**/lesson/pie-chart-yemen-italy-cambridge-9-t3**', { timeout: 15_000 });
     check('opening the second card goes to the dedicated Lesson 02 lesson', page.url().includes('/lesson/pie-chart-yemen-italy-cambridge-9-t3'), page.url());
