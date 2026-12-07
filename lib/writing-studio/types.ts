@@ -93,6 +93,10 @@ export interface ChartDataset {
   categories: string[];
   /** For 'table': one series per ROW of the table (e.g. one per country) — series.name is the row label, series.values line up with `categories` as the columns. */
   series: ChartSeries[];
+  /** For 'table' only, when columns measure different things (e.g. a percentage column next to a raw-count column). One entry per `categories` column, used in place of `unit` for that column. Omitted columns, or an omitted array, fall back to `unit` for every column — every existing table keeps rendering exactly as before. */
+  columnUnits?: string[];
+  /** For 'table' only: the header label for the row-name column (series.name). Defaults to 'Country' when omitted, so every existing table keeps rendering exactly as before. */
+  rowHeader?: string;
   /** One honest line of context a student would be given with the real chart. */
   note?: string;
   /** Bar charts only. 'horizontal' draws bars left-to-right with categories on the Y-axis (the orientation of the original Cambridge chart this course's Lesson 03 reproduces). Omitted/'vertical' keeps every existing chart's current rendering unchanged. */

@@ -203,10 +203,11 @@ test('the vocab step lists real comparison expressions used correctly in context
 
 // ---------------------------------------------------------------- Part 4: Tables course registration
 
-test('Tables is registered in TASK1_VISUALS with this lesson as its (single) course lesson', () => {
+test('Tables is registered in TASK1_VISUALS with this lesson as its first/default course lesson', () => {
   const tables = TASK1_VISUALS.find((a) => a.id === 'tables')!;
   assert.equal(tables.courseLessonId, 'table-consumer-spending-cambridge-7-t1');
-  assert.deepEqual(tables.courseLessonIds, ['table-consumer-spending-cambridge-7-t1']);
+  assert.ok(tables.courseLessonIds?.includes('table-consumer-spending-cambridge-7-t1'));
+  assert.equal(tables.courseLessonIds?.[0], 'table-consumer-spending-cambridge-7-t1', 'Lesson 01 must stay first in the list');
 });
 
 test('chartTypeState reports Tables as a real course now that the lesson is registered', () => {

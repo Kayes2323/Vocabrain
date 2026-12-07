@@ -45,13 +45,13 @@ async function main() {
     check('Tables no longer shows "Preview" on the Visual Information hub', !/Tables[\s\S]{0,80}Preview/i.test(hubText), hubText.slice(0, 600));
 
     await page.goto(BASE + '/ielts/writing-studio/task1/learn/visual-information/tables', { waitUntil: 'load' });
-    const courseLink = page.getByTestId('ws-chart-course-link');
-    await courseLink.waitFor({ timeout: 30_000 });
-    check('the Tables area offers its own single-lesson course (not an honest preview)', await courseLink.count() === 1);
+    const lessonCards = page.getByTestId('ws-chart-course-lesson');
+    await lessonCards.first().waitFor({ timeout: 30_000 });
+    check('the Tables area offers its own course, now with both lessons listed (not an honest preview)', (await lessonCards.count()) === 2);
     check('the Tables area is in the "course" state, not "preview"', (await page.getByTestId('ws-chart-type').getAttribute('data-state')) === 'course');
-    await courseLink.click();
+    await lessonCards.first().click();
     await page.waitForURL('**/lesson/table-consumer-spending-cambridge-7-t1**', { timeout: 15_000 });
-    check('opening the course link goes to the dedicated Tables Lesson 01 lesson', page.url().includes('/lesson/table-consumer-spending-cambridge-7-t1'), page.url());
+    check('opening the first lesson card goes to the dedicated Tables Lesson 01 lesson', page.url().includes('/lesson/table-consumer-spending-cambridge-7-t1'), page.url());
 
     await page.getByText('Welcome to Tables').first().waitFor({ timeout: 30_000 });
     const next = () => page.getByRole('button', { name: /^(Continue|Start writing)$/ });
