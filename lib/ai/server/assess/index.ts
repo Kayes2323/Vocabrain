@@ -7,6 +7,7 @@ import {
   clampBand,
   countWords,
   criteriaBand,
+  resolveSpeakingBand,
   SPEAKING_CRITERIA,
   SPEAKING_MIN_WORDS,
   WRITING_CRITERIA,
@@ -262,7 +263,7 @@ export async function assessSpeaking(provider: AIProvider, test: PracticeTest, s
   const pronunciationNote = language === 'bn' ? 'শুধু transcript থেকে Pronunciation বিচার করা যায় না।' : 'Pronunciation cannot be judged from a transcript.';
   if (totalWords < SPEAKING_MIN_WORDS) {
     const task = emptyTask('speaking', 'Speaking', names, language === 'bn' ? 'Assess করার মতো যথেষ্ট উত্তর নেই।' : 'Not enough speech to assess.');
-    return { skill: 'speaking', generatedAt: new Date().toISOString(), model: 'none', overall: null, tasks: [task], notes: ['estimate', 'incomplete', 'transcript-only'] };
+    return { skill: 'speaking', generatedAt: new Date().toISOString(), model: 'none', overall: null, tasks: [task], notes: ['estimate', 'incomplete', 'transcript-only', 'no-overall-band'] };
   }
   const system = `You are Mino, an experienced IELTS Speaking coach who knows the examiner criteria. You get a TRANSCRIPT (speech-to-text) of a practice Speaking test, with timing.
 Criteria (use exactly these names): ${names.join(', ')}.
@@ -278,13 +279,17 @@ ${JSON_SHAPE}`;
     pron.band = null;
     pron.comment = pronunciationNote;
   }
-  task.band = criteriaBand(task.criteria);
+  // P1-01: Pronunciation is null (transcript-only), so there is NO overall
+  // Speaking Band. The old code averaged the other 3 criteria into a full
+  // band — that pretended Pronunciation had been judged. UI shows the 3
+  // assessable criteria only; see resolveSpeakingBand in lib/ielts/feedback.ts.
+  task.band = resolveSpeakingBand(task.criteria, /* pronunciationAssessed */ false);
   return {
     skill: 'speaking',
     generatedAt: new Date().toISOString(),
     model,
     overall: task.band,
     tasks: [task],
-    notes: ['estimate', 'transcript-only', ...(totalSeconds ? [] : ['no-timing'])],
+    notes: ['estimate', 'transcript-only', 'no-overall-band', ...(totalSeconds ? [] : ['no-timing'])],
   };
 }
