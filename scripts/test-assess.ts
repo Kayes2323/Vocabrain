@@ -113,8 +113,13 @@ async function main() {
     const pron = f.tasks[0].criteria.find((c) => c.criterion === 'Pronunciation')!;
     assert.equal(pron.band, null);
     assert.equal(f.tasks[0].criteria.find((c) => c.criterion === 'Lexical Resource')!.band, 6.5, 'criterion names normalised');
-    assert.equal(f.overall, 6);
+    // P1-01: Pronunciation is null (transcript-only), so there is NO overall
+    // Speaking Band — the old code averaged the other 3 into 6. The 3
+    // assessable criteria still carry their bands.
+    assert.equal(f.tasks[0].band, null);
+    assert.equal(f.overall, null);
     assert.ok(f.notes.includes('transcript-only'));
+    assert.ok(f.notes.includes('no-overall-band'));
   });
 
   await test('speaking: too little speech is not assessed', async () => {
