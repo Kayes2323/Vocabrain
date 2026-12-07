@@ -117,13 +117,15 @@ test('Line Graphs, Bar Charts, Pie Charts and Tables are courses today; every ot
   assert.equal(resolveLessonBack('task1', 'pie-chart-school-spending-cambridge-8-t2', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/pie-charts');
   const tb = TASK1_VISUALS.find((v) => v.id === 'tables')!;
   assert.equal(tb.courseLessonId, 'table-consumer-spending-cambridge-7-t1');
-  assert.deepEqual(tb.courseLessonIds, ['table-consumer-spending-cambridge-7-t1', 'table-family-poverty-cambridge-4-t1', 'table-underground-railways-cambridge-5-t4']);
+  assert.deepEqual(tb.courseLessonIds, ['table-consumer-spending-cambridge-7-t1', 'table-family-poverty-cambridge-4-t1', 'table-underground-railways-cambridge-5-t4', 'table-nyc-population-cambridge-20-t1']);
   assert.ok(getLesson('table-consumer-spending-cambridge-7-t1'));
   assert.ok(getLesson('table-family-poverty-cambridge-4-t1'));
   assert.ok(getLesson('table-underground-railways-cambridge-5-t4'));
+  assert.ok(getLesson('table-nyc-population-cambridge-20-t1'));
   assert.equal(resolveLessonBack('task1', 'table-consumer-spending-cambridge-7-t1', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/tables');
   assert.equal(resolveLessonBack('task1', 'table-family-poverty-cambridge-4-t1', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/tables');
   assert.equal(resolveLessonBack('task1', 'table-underground-railways-cambridge-5-t4', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/tables');
+  assert.equal(resolveLessonBack('task1', 'table-nyc-population-cambridge-20-t1', 'visual').href, '/ielts/writing-studio/task1/learn/visual-information/tables');
 });
 
 test('a chart type becomes a course only through its own registered lesson id', () => {

@@ -853,3 +853,339 @@ export const TM3_BODY_PRACTICE_TASKS: ChartBoardTask[] = [
     belongsIn: 'body',
   },
 ];
+
+// ====================================================================
+// Tables Mastery — Lesson 04: Cambridge IELTS 20 Academic, Test 1,
+// Writing Task 1 ("Population of New York City, 1800-2000"). THREE
+// separate, related tables — not one table with several columns — so the
+// new skill is synthesising across tables: Table 2 (Manhattan) and Table 3
+// (the other four districts combined) always add up to Table 1 (the NYC
+// total), and Manhattan's share of the city and Manhattan's own population
+// do not always move the same way.
+//
+// SOURCE VERIFICATION NOTE: no official Cambridge sample PDF for this very
+// recently published book was reachable. Every figure below was cross-
+// checked against THREE independent, mutually unconnected secondary
+// sources (howtodoielts.com, ieltsanswers.com, ieltsjustwrite.com, plus a
+// fourth, a Scribd transcription, agreeing on every figure but one) with no
+// contradiction once each year's two sub-totals were checked against the
+// city total: 60,515 + 18,701 = 79,216 (1800); 1,850,093 + 1,587,109 =
+// 3,437,202 (1900); 1,538,096 + 6,471,089 = 8,009,185 (2000). Two sources
+// gave a different 1800 "other districts" figure (18,710) and a different
+// 2000 Manhattan figure (1,538,098); both fail the addition check above and
+// were rejected in favour of the three-source, arithmetic-confirmed values
+// used here. The exact printed page number could not be independently
+// confirmed and is UNVERIFIED — flagged here rather than silently treated
+// as confirmed.
+//
+// CRITICAL DATA-POLICY NOTE: these are THREE SEPARATE tables, never to be
+// collapsed into one. Table 3 is the COMBINED population of Brooklyn, the
+// Bronx, Queens and Staten Island together — the data gives no individual
+// figure for any one of those four districts, so no claim about "Brooklyn"
+// or "the Bronx" alone is supported. Manhattan's PERCENTAGE SHARE of the
+// city falls in every period (76% -> 54% -> 19%), but Manhattan's own
+// ABSOLUTE population does NOT fall in every period — it rises sharply from
+// 1800 to 1900 (60,515 -> 1,850,093) and only falls from 1900 to 2000
+// (1,850,093 -> 1,538,096). A falling share and a falling population are not
+// the same claim. The tables give no reason for any of these changes.
+export const CAMBRIDGE_20_T1_NYC_TOTAL_POPULATION: ChartDataset = {
+  id: 'cambridge-20-t1-nyc-total-population',
+  kind: 'table',
+  title: 'Total population of New York City, 1800-2000',
+  unit: '',
+  rowHeader: 'Year',
+  categories: ['Population'],
+  series: [
+    { name: '1800', color: 'var(--chart-1)', values: [79216] },
+    { name: '1900', color: 'var(--chart-2)', values: [3437202] },
+    { name: '2000', color: 'var(--chart-3)', values: [8009185] },
+  ],
+  note: 'Source: Cambridge IELTS 20 Academic, Test 1, Writing Task 1, Table 1 of 3 (printed page number unverified). The total population of New York City as a whole; Tables 2 and 3 break this same total down into Manhattan and the other four districts combined.',
+};
+
+export const CAMBRIDGE_20_T1_NYC_MANHATTAN_POPULATION: ChartDataset = {
+  id: 'cambridge-20-t1-nyc-manhattan-population',
+  kind: 'table',
+  title: 'Population of Manhattan, 1800-2000',
+  unit: '',
+  columnUnits: ['', ' %'],
+  rowHeader: 'Year',
+  categories: ['Population', 'Percentage of NYC total'],
+  series: [
+    { name: '1800', color: 'var(--chart-1)', values: [60515, 76] },
+    { name: '1900', color: 'var(--chart-2)', values: [1850093, 54] },
+    { name: '2000', color: 'var(--chart-3)', values: [1538096, 19] },
+  ],
+  note: 'Source: Cambridge IELTS 20 Academic, Test 1, Writing Task 1, Table 2 of 3 (printed page number unverified). Manhattan\'s population and its share of the NYC total; its share falls every period, but its own population rises from 1800 to 1900 before falling from 1900 to 2000.',
+};
+
+export const CAMBRIDGE_20_T1_NYC_OTHER_DISTRICTS_POPULATION: ChartDataset = {
+  id: 'cambridge-20-t1-nyc-other-districts-population',
+  kind: 'table',
+  title: 'Combined population of Brooklyn, the Bronx, Queens and Staten Island, 1800-2000',
+  unit: '',
+  columnUnits: ['', ' %'],
+  rowHeader: 'Year',
+  categories: ['Population', 'Percentage of NYC total'],
+  series: [
+    { name: '1800', color: 'var(--chart-1)', values: [18701, 24] },
+    { name: '1900', color: 'var(--chart-2)', values: [1587109, 46] },
+    { name: '2000', color: 'var(--chart-3)', values: [6471089, 81] },
+  ],
+  note: 'Source: Cambridge IELTS 20 Academic, Test 1, Writing Task 1, Table 3 of 3 (printed page number unverified). The COMBINED population of Brooklyn, the Bronx, Queens and Staten Island together — no individual figure for any one of these four districts is given; both measures rise every period.',
+};
+
+// A single consolidated view of the exact same data as the three tables
+// above, used ONLY for the final independent-writing screen (the Lesson
+// shape takes one `finalPrompt.chartId`, never several) so the learner can
+// see every figure while writing. The real Cambridge question, and every
+// earlier step of this lesson, presents this as three separate tables —
+// this merged view is a Mino convenience, not a fourth Cambridge table.
+export const CAMBRIDGE_20_T1_NYC_POPULATION_COMBINED: ChartDataset = {
+  id: 'cambridge-20-t1-nyc-population-combined',
+  kind: 'table',
+  title: 'New York City population: total, Manhattan, and the other four districts, 1800-2000',
+  unit: '',
+  columnUnits: ['', '', ' %', '', ' %'],
+  rowHeader: 'Year',
+  categories: ['NYC total', 'Manhattan population', 'Manhattan % of total', 'Other districts population', 'Other districts % of total'],
+  series: [
+    { name: '1800', color: 'var(--chart-1)', values: [79216, 60515, 76, 18701, 24] },
+    { name: '1900', color: 'var(--chart-2)', values: [3437202, 1850093, 54, 1587109, 46] },
+    { name: '2000', color: 'var(--chart-3)', values: [8009185, 1538096, 19, 6471089, 81] },
+  ],
+  note: 'This is a single consolidated view of the same data as the three separate Cambridge tables taught earlier in this lesson (NYC total; Manhattan; the other four districts combined), shown together only to make the final independent-writing task practical.',
+};
+
+// ---------------------------------------------------------------- Step 2: understand the question (concept)
+export const TM4_UNDERSTAND_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm4-understand-three-tables', order: 1,
+    prompt: 'This question gives THREE separate tables, not one. What does each table show?',
+    modelAnswer: 'Table 1 shows the total population of New York City; Table 2 shows the population of Manhattan alone; Table 3 shows the combined population of the other four districts (Brooklyn, the Bronx, Queens and Staten Island).',
+    acceptableAlternatives: [
+      'Table 1: NYC total. Table 2: Manhattan. Table 3: the other four districts combined.',
+      'তিনটা table: ১) NYC-র total population, ২) শুধু Manhattan-এর population, ৩) বাকি চার district মিলিয়ে population।',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'tm4-understand-add-up', order: 2,
+    prompt: 'How are Table 2 and Table 3 related to Table 1, for any given year?',
+    modelAnswer: 'Table 2\'s figure plus Table 3\'s figure for that year always equals Table 1\'s total for the same year — Manhattan\'s population plus the other four districts\' combined population equals the whole city\'s population.',
+    acceptableAlternatives: [
+      'They add up to Table 1 — Manhattan + the other four districts = the NYC total.',
+      'Table 2 আর Table 3 যোগ করলে Table 1-এর total পাওয়া যায়।',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'tm4-understand-no-individual-boroughs', order: 3,
+    prompt: 'Does Table 3 give a separate figure for Brooklyn alone, or for the Bronx alone?',
+    modelAnswer: 'No — Table 3 only gives the COMBINED figure for all four districts (Brooklyn, the Bronx, Queens and Staten Island) together; no individual district among those four has its own stated figure.',
+    acceptableAlternatives: [
+      'No, only the four districts\' combined total is given, never one of them alone.',
+      'না, Table 3 চারটা district মিলিয়ে একসাথে figure দেয়, একা Brooklyn বা Bronx-এর আলাদা figure নেই।',
+    ],
+    belongsIn: 'introduction',
+  },
+];
+
+// ---------------------------------------------------------------- Step 3: explore each table in turn (concept)
+export const TM4_EXPLORE_TABLE1_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm4-explore-table1-years', order: 1,
+    prompt: 'This is Table 1. How many years does it cover, and which years are they?',
+    modelAnswer: 'Three years: 1800, 1900 and 2000.',
+    acceptableAlternatives: ['3 years — 1800, 1900, 2000.', 'তিনটা সাল — ১৮০০, ১৯০০, ২০০০।'],
+    belongsIn: 'introduction',
+  },
+];
+
+export const TM4_EXPLORE_TABLE2_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm4-explore-table2-measures', order: 1,
+    prompt: 'This is Table 2 (Manhattan). How many separate figures does it give for each year?',
+    modelAnswer: 'Two — Manhattan\'s actual population and its percentage share of the NYC total for that year.',
+    acceptableAlternatives: ['2 — population and percentage of the total.', '২টা — population আর NYC total-এর percentage।'],
+    belongsIn: 'introduction',
+  },
+];
+
+export const TM4_EXPLORE_TABLE3_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm4-explore-table3-combined', order: 1,
+    prompt: 'This is Table 3. Does it give a separate population figure for Brooklyn, or for the Bronx, individually?',
+    modelAnswer: 'No — Table 3 gives only the combined population of all four districts (Brooklyn, the Bronx, Queens and Staten Island) together, never one of them alone.',
+    acceptableAlternatives: ['No, only the combined total for all four districts together.', 'না, শুধু চারটা district মিলিয়ে একসাথে figure, একা কোনোটার না।'],
+    belongsIn: 'introduction',
+  },
+];
+
+// ---------------------------------------------------------------- Step 4: cross-table arithmetic check (new central skill)
+export const TM4_CROSSCHECK_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm4-crosscheck-1800', order: 1,
+    prompt: 'Does Manhattan\'s 1800 population (60,515) plus the other four districts\' 1800 population (18,701) equal the NYC total for 1800 (79,216)?',
+    modelAnswer: 'Yes — 60,515 + 18,701 = 79,216, exactly matching Table 1\'s 1800 total; this confirms the three tables are consistent with each other.',
+    acceptableAlternatives: ['Yes, they add up exactly to the 1800 total.', 'হ্যাঁ, ৬০,৫১৫ + ১৮,৭০১ = ৭৯,২১৬, ঠিক Table ১-এর ১৮০০ total-এর সাথে মিলে যায়।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm4-crosscheck-1900', order: 2,
+    prompt: 'Does Manhattan\'s 1900 population (1,850,093) plus the other districts\' 1900 population (1,587,109) equal the NYC total for 1900 (3,437,202)?',
+    modelAnswer: 'Yes — 1,850,093 + 1,587,109 = 3,437,202, exactly matching Table 1\'s 1900 total.',
+    acceptableAlternatives: ['Yes, they add up exactly to the 1900 total.', 'হ্যাঁ, এটা ঠিক ১৯০০ সালের total-এর সাথে মিলে যায়।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm4-crosscheck-percentages-1900', order: 3,
+    prompt: 'Do Manhattan\'s 1900 percentage (54%) and the other districts\' 1900 percentage (46%) add up to 100%?',
+    modelAnswer: 'Yes — 54% + 46% = 100%, as they must, since together Manhattan and the other four districts make up the whole of New York City.',
+    acceptableAlternatives: ['Yes, 54 + 46 = 100%.', 'হ্যাঁ, ৫৪% + ৪৬% = ১০০%।'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Step 5: the share-vs-population reversal (central teaching point)
+export const TM4_REVERSAL_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm4-reversal-share-every-period', order: 1,
+    prompt: 'Does Manhattan\'s PERCENTAGE SHARE of the city fall in every period (1800-1900 and 1900-2000)?',
+    modelAnswer: 'Yes — Manhattan\'s share falls continuously: 76% in 1800, down to 54% in 1900, down again to 19% in 2000.',
+    acceptableAlternatives: ['Yes, the share falls every period: 76% to 54% to 19%.', 'হ্যাঁ, Manhattan-এর share প্রতি periodeই কমেছে: ৭৬% থেকে ৫৪% থেকে ১৯%।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm4-reversal-population-not-every-period', order: 2,
+    prompt: 'Does Manhattan\'s ACTUAL POPULATION (not its share) also fall in every period?',
+    modelAnswer: 'No — Manhattan\'s population rises sharply from 1800 to 1900 (60,515 to 1,850,093) and only falls from 1900 to 2000 (1,850,093 to 1,538,096); a falling share and a falling population are not the same thing.',
+    acceptableAlternatives: [
+      'No, Manhattan\'s population rose from 1800 to 1900, and fell only from 1900 to 2000.',
+      'না, Manhattan-এর আসল population ১৮০০ থেকে ১৯০০ পর্যন্ত বেড়েছে, শুধু ১৯০০ থেকে ২০০০ পর্যন্ত কমেছে।',
+    ],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm4-reversal-other-districts-both-rise', order: 3,
+    prompt: 'For the other four districts combined, do BOTH the population and the percentage share rise in every period?',
+    modelAnswer: 'Yes — both measures rise every period for the other four districts: population from 18,701 to 1,587,109 to 6,471,089, and share from 24% to 46% to 81%.',
+    acceptableAlternatives: ['Yes, both the population and the share rise every period.', 'হ্যাঁ, বাকি চার district-এর population আর share দুটোই প্রতি periodeই বেড়েছে।'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Step 6: data-selection challenge (meaning-based)
+export const TM4_SELECTION_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm4-sel-central-reversal', order: 1,
+    prompt: 'Is this worth including in a report: "Manhattan\'s share of the city\'s population fell from 76% in 1800 to just 19% in 2000, even though its own population grew many times over"?',
+    modelAnswer: 'Yes — this is the central pattern in the data: a falling share alongside a (non-monotonically) rising population is the most reportable, counter-intuitive feature of these tables.',
+    acceptableAlternatives: ['Yes, it is the single most important pattern here.', 'হ্যাঁ, এটা এই tables-এর সবচেয়ে গুরুত্বপূর্ণ pattern।'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'tm4-sel-minor-isolated', order: 2,
+    prompt: 'Is this fact worth including on its own: "the NYC total in 1900 was 3,437,202"?',
+    modelAnswer: 'Not on its own — a single isolated total is a minor detail; it becomes far more useful once compared with how that total splits between Manhattan (54%) and the other districts (46%) in the same year.',
+    acceptableAlternatives: ['Not alone — more useful as part of a comparison with the split between districts.', 'শুধু এই figure-টা একা গুরুত্বপূর্ণ না, একই সালের split-এর সাথে compare করলে কাজে লাগে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm4-sel-invalid-individual-borough', order: 3,
+    prompt: 'A student wrote: "Brooklyn\'s population grew faster than any other district." Is this a valid claim from these tables?',
+    modelAnswer: 'No — Table 3 only gives the COMBINED figure for Brooklyn, the Bronx, Queens and Staten Island together; the tables give no individual figure for Brooklyn alone, so no claim can be made about Brooklyn specifically.',
+    acceptableAlternatives: ['No, there is no individual Brooklyn figure in these tables, only a combined one.', 'না, এই tables-এ একা Brooklyn-এর কোনো figure নেই, শুধু combined figure আছে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm4-sel-invalid-causal', order: 4,
+    prompt: 'A student wrote: "Manhattan\'s share fell because of changes in immigration policy." Is this a valid use of the tables?',
+    modelAnswer: 'No — the tables give no reason for the shift in population distribution; stating a cause like immigration policy is an unsupported claim the data does not provide.',
+    acceptableAlternatives: ['No, the tables give no causal information, only population figures.', 'না, এই table কোনো কারণ বলে না, শুধু population figure দেয়।'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Unsupported-claim guards (critical misconceptions)
+export const TM4_UNSUPPORTED_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm4-unsupported-cause-reversal', order: 1,
+    prompt: 'Can we say from these tables WHY Manhattan\'s share of the population fell so sharply while the other districts\' share rose?',
+    modelAnswer: 'No — the tables give no reason for the shift (such as housing development, transport links, or migration patterns); they only state the measured population and percentage figures, so any explanation of cause would be an unsupported claim.',
+    acceptableAlternatives: ['No, the tables give no causal information at all, only statistics.', 'না, table কোনো কারণ বলে না, শুধু figure দেয়।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm4-unsupported-individual-district-trend', order: 2,
+    prompt: 'A student wrote: "Staten Island grew the slowest of the four outer districts." Is this directly stated in the tables?',
+    modelAnswer: 'No — the tables never separate the four outer districts from one another; only their combined total is given, so no individual district\'s trend, including Staten Island\'s, is directly stated.',
+    acceptableAlternatives: ['No, the four districts are never given separately, only combined.', 'না, চারটা district আলাদাভাবে কখনো দেওয়া হয়নি, শুধু combined।'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Steps: writing (English production)
+export const TM4_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm4-write-introduction', order: 1,
+    prompt: 'Write an accurate introduction paraphrasing this Task 1 question.',
+    modelAnswer: 'The tables show the total population of New York City, and how that population was divided between Manhattan and the city\'s other four districts combined, between 1800 and 2000.',
+    acceptableAlternatives: [
+      'The tables give information about the population of New York City as a whole and its division between Manhattan and the other four districts, from 1800 to 2000.',
+    ],
+    requiredLanguage: 'en',
+    evaluationCriteria: ['Names three tables or a total/Manhattan/other-districts split', 'Mentions 1800 to 2000', 'Does not state or imply a cause'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'tm4-write-overview', order: 2,
+    prompt: 'Write a one- or two-sentence overview covering the two most important overall patterns.',
+    modelAnswer: 'New York City\'s total population grew enormously over the two centuries, but Manhattan\'s share of that total fell continuously, from a clear majority in 1800 to a small minority in 2000, while the other four districts came to dominate the city\'s population by the end of the period.',
+    acceptableAlternatives: [
+      'Overall, the city\'s population grew hugely, and the balance between Manhattan and the other districts reversed, with Manhattan going from the large majority to a small minority of the total.',
+    ],
+    requiredLanguage: 'en',
+    evaluationCriteria: ['States the huge overall population growth', 'States Manhattan\'s share falling / the other districts\' share rising', 'Does not list every individual figure'],
+    belongsIn: 'overview',
+  },
+];
+
+// ---------------------------------------------------------------- Guided body-paragraph practice (common mistakes)
+export const TM4_BODY_PRACTICE_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm4-body-share-vs-population', order: 1,
+    prompt: 'A student wrote: "Manhattan\'s population fell between 1800 and 1900, since its share of the city fell." What is wrong?',
+    modelAnswer: 'This confuses share with population — Manhattan\'s SHARE did fall (76% to 54%), but its actual POPULATION rose sharply over the same period, from 60,515 to 1,850,093; a falling share does not mean a falling population.',
+    acceptableAlternatives: ['It wrongly assumes a falling share means a falling population; Manhattan\'s population actually rose in that period.', 'এটা ভুল, share কমলেও Manhattan-এর population আসলে বেড়েছে এই periode।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm4-body-wrong-total', order: 2,
+    prompt: 'A student wrote: "The NYC total in 2000 was 6,471,089." What is wrong?',
+    modelAnswer: '6,471,089 is the OTHER DISTRICTS\' combined figure for 2000, not the NYC total — the real 2000 total is 8,009,185; the figure and the table have been mismatched.',
+    acceptableAlternatives: ['6,471,089 is the other-districts figure, not the NYC total; the real total is 8,009,185.', '৬,৪৭১,০৮৯ হলো other districts-এর figure, NYC total না; আসল total ৮,০০৯,১৮৫।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm4-body-individual-borough-claim', order: 3,
+    prompt: 'A student wrote: "Queens had the largest population among the four outer districts in 2000." What is wrong?',
+    modelAnswer: 'This claims something the tables never state — only the four districts\' COMBINED total (6,471,089 in 2000) is given; there is no individual figure for Queens, Brooklyn, the Bronx or Staten Island to compare.',
+    acceptableAlternatives: ['The tables give no individual figure for Queens or any other single outer district.', 'এই table-এ Queens-এর একা কোনো figure নেই, শুধু combined figure আছে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm4-body-causal-claim', order: 4,
+    prompt: 'A student wrote: "The other districts grew faster because Manhattan ran out of space." What is wrong?',
+    modelAnswer: 'This is an unsupported cause — the tables give no reason for the population shift, such as available space, housing policy or transport; only the figures themselves are stated.',
+    acceptableAlternatives: ['The tables give no cause for the shift, only the figures.', 'table কোনো কারণ দেয় না, শুধু figure দেয়।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm4-body-percentage-as-count', order: 5,
+    prompt: 'A student wrote: "81 people out of every district lived outside Manhattan in 2000." What is wrong?',
+    modelAnswer: 'This confuses a PERCENTAGE with a literal headcount — 81% means 81 out of every 100 people, not 81 people from "every district"; the figure is a share of the whole city\'s population, not a count tied to each district.',
+    acceptableAlternatives: ['It misreads 81% as a literal count of people rather than a percentage of the total.', 'এটা ভুল, ৮১% মানে প্রতি ১০০ জনে ৮১ জন, "প্রতি district থেকে ৮১ জন" না।'],
+    belongsIn: 'body',
+  },
+];
