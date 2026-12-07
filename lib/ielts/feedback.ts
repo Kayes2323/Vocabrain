@@ -56,3 +56,27 @@ export function writingOverall(task1: number | null, task2: number | null): numb
   if (task2 === null) return task1;
   return roundHalf((task1 + 2 * task2) / 3);
 }
+
+/**
+ * Speaking overall-band rule (Master Spec P1-01): Pronunciation cannot be
+ * assessed from a transcript, so a transcript-only assessment has NO overall
+ * Speaking Band — even though the other 3 criteria have bands. Averaging
+ * 3 criteria into a "Speaking Band" would pretend Pronunciation was judged.
+ * Returns null unless a real pronunciation score exists
+ * (`pronunciationAssessed`). `criteriaBand` itself is UNCHANGED: Writing
+ * still averages its judged criteria.
+ *
+ * UI rule: when this returns null, show per-criterion feedback for the 3
+ * assessable criteria only (Fluency & Coherence, Lexical Resource,
+ * Grammatical Range & Accuracy) and no overall band, no pronunciation score
+ * — and say why ("Pronunciation is not assessed from a transcript").
+ * components/test/FeedbackView.tsx already renders overall === null as
+ * no-estimate and lists the transcript-only note.
+ */
+export function resolveSpeakingBand(
+  criteria: CriterionFeedback[],
+  pronunciationAssessed: boolean,
+): number | null {
+  if (!pronunciationAssessed) return null;
+  return criteriaBand(criteria);
+}
