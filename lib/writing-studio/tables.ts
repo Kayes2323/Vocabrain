@@ -265,3 +265,288 @@ export const TM_BODY_PRACTICE_TASKS: ChartBoardTask[] = [
     belongsIn: 'body',
   },
 ];
+
+// ================================================================== Tables Mastery — Lesson 02
+// Cambridge IELTS 4 Academic, Test 1, Writing Task 1. A table whose every
+// row holds TWO different measures — a poverty RATE (percentage) and a
+// headcount (a number of people) — for each of six household types, plus a
+// national "all households" aggregate row. The authentic task and table
+// data are from the Cambridge source; the teaching explanations, practice
+// questions and model answer below are original Mino instructional
+// content, never attributed to Cambridge as an official answer.
+//
+// CRITICAL DATA-POLICY NOTE (do not relax when editing), directly verified
+// against Cambridge IELTS 4 (Test 1, Writing Task 1):
+// - The "Poverty rate" column is each household type's OWN poverty rate —
+//   the percentage of people belonging to that household type who live in
+//   poverty. It is NOT a share of the national poor population: the six
+//   rates (6, 4, 19, 7, 21, 12) do not sum to 100%, and do not sum to the
+//   "All households" rate (11%) either.
+// - The "People in poverty" column is a count of PEOPLE, never families or
+//   households — the source's own column header reads "Proportion of
+//   PEOPLE from each household type living in poverty." The six household
+//   counts (54,000 + 48,000 + 359,000 + 211,000 + 232,000 + 933,000) sum
+//   EXACTLY to 1,837,000, the "All households" count — proof the six
+//   categories are mutually exclusive and exhaustive.
+// - "All households" is the population-wide aggregate (the overall
+//   national poverty rate and the national total headcount), never just
+//   another row to rank alongside the six household types, and never the
+//   simple average of the six rates (69 / 6 ≈ 11.5%, deceptively close to
+//   11% but not the same calculation).
+export const CAMBRIDGE_4_T1_FAMILY_POVERTY: ChartDataset = {
+  id: 'cambridge-4-t1-family-poverty',
+  kind: 'table',
+  title: 'Proportion of people from each household type living in poverty – Australia, 1999',
+  unit: '%',
+  columnUnits: ['%', ''],
+  rowHeader: 'Family type',
+  categories: ['Poverty rate', 'People in poverty'],
+  series: [
+    { name: 'Single aged person', color: 'var(--chart-1)', values: [6, 54000] },
+    { name: 'Aged couple', color: 'var(--chart-2)', values: [4, 48000] },
+    { name: 'Single, no children', color: 'var(--chart-3)', values: [19, 359000] },
+    { name: 'Couple, no children', color: 'var(--chart-4)', values: [7, 211000] },
+    { name: 'Sole parent', color: 'var(--chart-5)', values: [21, 232000] },
+    { name: 'Couple with children', color: 'var(--chart-1)', values: [12, 933000] },
+    { name: 'All households', color: 'var(--chart-2)', values: [11, 1837000] },
+  ],
+  note: 'Source: Cambridge IELTS 4 Academic, Test 1, Writing Task 1. The percentage is each household type\'s OWN poverty rate (not a share of the national poor population — the six rates do not sum to 100%). The count is a number of PEOPLE, never families or households, and the six household counts sum exactly to the "All households" total. "All households" is the national aggregate, never the simple average of the six rates.',
+};
+
+// ---------------------------------------------------------------- Step 2: understand the question (concept)
+export const TM2_UNDERSTAND_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm2-understand-two-measures', order: 1,
+    prompt: 'This table gives TWO different measures for each family type. What are they?',
+    modelAnswer: 'A poverty rate (a percentage) and a headcount — the number of people from that household type living in poverty.',
+    acceptableAlternatives: [
+      'A percentage (the poverty rate) and a raw number of people in poverty.',
+      'একটা percentage (poverty rate) আর একটা সংখ্যা — সেই household type থেকে কতজন মানুষ poverty-তে আছে।',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'tm2-understand-rate-meaning', order: 2,
+    prompt: 'What does the "Poverty rate" percentage for "sole parent" (21%) actually measure?',
+    modelAnswer: 'Of all the people who are sole parents, 21% of them live in poverty — it is that household type\'s own rate, not a share of the whole country\'s poor population.',
+    acceptableAlternatives: [
+      '21% of people in sole-parent households are in poverty — it is specific to that group, not a national share.',
+      'সব sole parent-দের মধ্যে ২১% poverty-তে আছে — এটা শুধু ওই group-এর নিজের rate, পুরো দেশের poor population-এর share না।',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'tm2-understand-people-not-families', order: 3,
+    prompt: 'The parenthetical number next to "couple with children" is 933,000. Is this 933,000 families, or 933,000 people?',
+    modelAnswer: 'People — the table measures the proportion and number of PEOPLE in poverty, not the number of families or households.',
+    acceptableAlternatives: [
+      '933,000 people, not families — even though the row is labelled by family type, the count measures people.',
+      '৯৩৩,০০০ মানুষ, পরিবার না — table-এর measure মানুষের সংখ্যা, পরিবারের সংখ্যা না।',
+    ],
+    belongsIn: 'introduction',
+  },
+];
+
+// ---------------------------------------------------------------- Step 3: explore the table (concept)
+export const TM2_EXPLORE_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm2-explore-household-types', order: 1,
+    prompt: 'How many individual household types does this table compare (not counting the "All households" row)?',
+    modelAnswer: 'Six.',
+    acceptableAlternatives: ['6', 'ছয়টা household type।', 'Six household types.'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'tm2-explore-measures', order: 2,
+    prompt: 'How many columns of data does this table give for each household type?',
+    modelAnswer: 'Two — a poverty rate and a headcount.',
+    acceptableAlternatives: ['2', 'দুটো column — rate আর count।', 'Two measures.'],
+    belongsIn: 'introduction',
+  },
+];
+
+// ---------------------------------------------------------------- Step 4: read across a row (concept)
+export const TM2_ROW_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm2-row-sole-parent', order: 1,
+    prompt: 'Read the full "sole parent" row. State both figures and what each one means.',
+    modelAnswer: 'Sole parent: a 21% poverty rate (of all sole parents, 21% live in poverty) and 232,000 people — the number of sole parents actually living in poverty.',
+    acceptableAlternatives: ['21% rate and 232,000 people for sole parents.', 'Sole parent: ২১% rate, ২৩২,০০০ মানুষ।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-row-couple-children', order: 2,
+    prompt: 'Read the full "couple with children" row. Is its rate high or low compared with sole parent\'s rate — and how does its headcount compare?',
+    modelAnswer: 'Its rate, 12%, is lower than sole parent\'s 21%, but its headcount, 933,000, is far higher than sole parent\'s 232,000.',
+    acceptableAlternatives: ['Lower rate than sole parent (12% vs 21%) but a much higher headcount (933,000 vs 232,000).', 'Rate কম (১২% বনাম ২১%) কিন্তু headcount অনেক বেশি (৯৩৩,০০০ বনাম ২৩২,০০০)।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-row-all-households', order: 3,
+    prompt: 'Read the "All households" row. What does it represent?',
+    modelAnswer: 'The national aggregate: the overall population poverty rate (11%) and the total number of people in poverty across the whole country (1,837,000) — not just another household type to rank.',
+    acceptableAlternatives: ['It is the whole-population total, not one more category to compare alongside the six household types.', 'এটা পুরো দেশের national total — আরেকটা household type না, সবগুলো মিলিয়ে।'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Step 5: read down each column (concept)
+export const TM2_COLUMN_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm2-col-highest-rate', order: 1,
+    prompt: 'Which household type has the highest poverty RATE?',
+    modelAnswer: 'Sole parent, at 21%.',
+    acceptableAlternatives: ['Sole parent.', 'Sole parent — ২১%।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-col-lowest-rate', order: 2,
+    prompt: 'Which household type has the lowest poverty RATE?',
+    modelAnswer: 'Aged couple, at 4%.',
+    acceptableAlternatives: ['Aged couple.', 'Aged couple — ৪%।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-col-highest-count', order: 3,
+    prompt: 'Which household type has the highest headcount of people in poverty?',
+    modelAnswer: 'Couple with children, at 933,000.',
+    acceptableAlternatives: ['Couple with children.', 'Couple with children — ৯৩৩,০০০।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-col-lowest-count', order: 4,
+    prompt: 'Which household type has the lowest headcount of people in poverty?',
+    modelAnswer: 'Aged couple, at 48,000.',
+    acceptableAlternatives: ['Aged couple.', 'Aged couple — ৪৮,০০০।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-col-different-leaders', order: 5,
+    prompt: 'Is the household type with the highest RATE the same as the household type with the highest COUNT?',
+    modelAnswer: 'No — sole parent has the highest rate (21%), but couple with children has the highest count (933,000); they are different household types.',
+    acceptableAlternatives: ['No, different household types lead on rate versus count.', 'না, rate আর count-এ আলাদা household type এগিয়ে।'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Step 7: data-selection challenge (meaning-based)
+export const TM2_SELECTION_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm2-sel-major-rate-count', order: 1,
+    prompt: 'Is this fact worth including in a report: "Sole parent has the highest poverty rate, while couple with children has the highest number of people in poverty"?',
+    modelAnswer: 'Yes — this is the single most important pattern in the table, showing that rate and count tell different stories.',
+    acceptableAlternatives: ['Yes, it is the central, most reportable contrast in this data.', 'হ্যাঁ, এটা এই table-এর সবচেয়ে গুরুত্বপূর্ণ pattern।'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'tm2-sel-grouping-aged', order: 2,
+    prompt: 'Is this a valid comparison to report: "Both aged household types (single aged person and aged couple) have the two lowest poverty rates in the table"?',
+    modelAnswer: 'Yes — both are genuinely the two lowest rates (6% and 4%), so grouping them as "aged households have the lowest poverty" is a valid, supported pattern.',
+    acceptableAlternatives: ['Yes, both aged categories do have the lowest two rates.', 'হ্যাঁ, দুটো aged category-ই সবচেয়ে কম rate।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-sel-minor', order: 3,
+    prompt: 'Is this fact worth including on its own: "Couple, no children has a headcount of 211,000"?',
+    modelAnswer: 'Not on its own — a single isolated figure like this is a minor detail; it is more useful stated as part of a comparison, such as against single, no children\'s much larger 359,000.',
+    acceptableAlternatives: ['Not alone — it matters when compared with another figure, like single, no children.', 'শুধু এই figure-টা একা গুরুত্বপূর্ণ না, comparison-এর অংশ হিসেবে কাজে লাগে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-sel-wrong-use-percent', order: 4,
+    prompt: 'A student wrote: "69% of Australian households were in poverty, since the six rates add up to 69%." Is this a valid use of the table?',
+    modelAnswer: 'No — the six rates each have a different base (each household type\'s own population), so they cannot be added together to mean anything; the real overall rate is given directly by the "All households" row, 11%.',
+    acceptableAlternatives: ['No, you cannot sum percentages with different denominators like this; the real overall rate is 11%.', 'না, আলাদা আলাদা base-এর percentage যোগ করা যায় না; আসল overall rate হলো ১১%, "All households" row-এ দেওয়া আছে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-sel-wrong-interpretation', order: 5,
+    prompt: 'A student wrote: "232,000 sole-parent families were in poverty." Is this an accurate way to use the table?',
+    modelAnswer: 'No — 232,000 is a count of people, not families; the table\'s own column measures people from each household type, not the number of households.',
+    acceptableAlternatives: ['No, this misreads a people-count as a family-count.', 'না, ২৩২,০০০ মানুষের সংখ্যা, পরিবারের সংখ্যা না।'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Unsupported-claim guards (critical misconceptions)
+export const TM2_UNSUPPORTED_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm2-unsupported-average', order: 1,
+    prompt: 'Can we say the "All households" rate (11%) is simply the average of the six household-type rates?',
+    modelAnswer: 'No — 11% is the real national poverty rate, calculated from the whole population; the simple average of the six rates (6, 4, 19, 7, 21, 12) is about 11.5%, which is close but not the same calculation, since the household types are different sizes.',
+    acceptableAlternatives: ['No, it is the true population rate, not a plain average of the six figures — they are close but not identical.', 'না, এটা আসল national rate, ছয়টা figure-এর simple average না — কাছাকাছি কিন্তু same না।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-unsupported-cause', order: 2,
+    prompt: 'Can we say from this table WHY sole-parent households have a higher poverty rate than couples with children?',
+    modelAnswer: 'No — the table only gives descriptive figures (rates and counts); it states no reason or cause for the differences, so any explanation would be an unsupported claim.',
+    acceptableAlternatives: ['No, the table gives no causal information at all, only statistics.', 'না, table শুধু descriptive figure দেয়, কোনো কারণ বলে না।'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Steps 9-10: writing (English production)
+export const TM2_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm2-write-introduction', order: 1,
+    prompt: 'Write an accurate introduction paraphrasing this Task 1 question.',
+    modelAnswer: 'The table shows the proportion and number of people from six different types of household living in poverty in Australia in 1999.',
+    acceptableAlternatives: [
+      'The table gives the poverty rate and the number of people living in poverty for six household types in Australia, in 1999.',
+    ],
+    requiredLanguage: 'en',
+    evaluationCriteria: ['Names the table (not a graph/chart)', 'Mentions both a rate/proportion and a people count', 'Mentions Australia and 1999', 'Does not claim the counts are families or households'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'tm2-write-overview', order: 2,
+    prompt: 'Write a one- or two-sentence overview covering the two most important overall patterns.',
+    modelAnswer: 'Sole-parent households had the highest poverty rate of all six household types, whereas couples with children, despite a lower rate, accounted for by far the largest number of people in poverty.',
+    acceptableAlternatives: [
+      'Overall, sole parents had the highest poverty rate, while couples with children had the highest headcount despite a lower rate.',
+    ],
+    requiredLanguage: 'en',
+    evaluationCriteria: ['States sole parent as the highest rate', 'States couple with children as the highest headcount despite a lower rate', 'Does not list every individual figure'],
+    belongsIn: 'overview',
+  },
+];
+
+// ---------------------------------------------------------------- Step 12: guided body-paragraph practice (common mistakes)
+export const TM2_BODY_PRACTICE_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm2-body-rate-as-count', order: 1,
+    prompt: 'A student wrote: "Couple with children was the poorest household type, since it had the highest figure in the table." What is wrong?',
+    modelAnswer: 'This confuses the two measures — couple with children has the highest COUNT (933,000 people), but sole parent has the highest RATE (21%); "poorest" should refer to the rate, not the count.',
+    acceptableAlternatives: ['It wrongly treats the highest headcount as the highest poverty rate; sole parent has the highest rate.', 'এটা ভুল, highest count mane highest rate না; sole parent-এর rate সবচেয়ে বেশি।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-body-families-not-people', order: 2,
+    prompt: 'A student wrote: "There were 359,000 single-person families with no children." What is wrong?',
+    modelAnswer: '359,000 is a count of people, not families — the table measures people from each household type, never the number of households or families.',
+    acceptableAlternatives: ['It wrongly turns a people-count into a family-count.', 'এটা ভুল, ৩৫৯,০০০ মানুষের সংখ্যা, পরিবারের সংখ্যা না।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-body-sum-percentages', order: 3,
+    prompt: 'A student wrote: "Adding up all six rates shows that 69% of Australian households were poor." What is wrong?',
+    modelAnswer: 'The six rates each use a different base (each household type\'s own population), so adding them together produces a meaningless number; it is not a valid national figure, and the real overall rate is 11%.',
+    acceptableAlternatives: ['Percentages with different bases cannot be summed like this; the real national rate is 11%, stated directly in the table.', 'ভিন্ন ভিন্ন base-এর percentage যোগ করা যায় না; আসল national rate ১১%।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-body-wrong-household', order: 4,
+    prompt: 'A student wrote: "Aged couple recorded the highest headcount, at 933,000." What is wrong?',
+    modelAnswer: '933,000 belongs to couple with children, not aged couple — aged couple\'s own headcount is 48,000, the lowest in the table; the figure and the household type have been mismatched.',
+    acceptableAlternatives: ['933,000 is couple with children\'s figure, not aged couple\'s; aged couple\'s own count is 48,000.', '৯৩৩,০০০ couple with children-এর figure, aged couple-এর না।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm2-body-wrong-average', order: 5,
+    prompt: 'A student wrote: "The All households rate of 11% is just the average of the other six rates." Is this accurate?',
+    modelAnswer: 'Not quite — the simple average of the six rates is about 11.5%, close to but not identical to 11%; the "All households" figure is the true population-wide rate, calculated across all people, not a plain average of the six category rates.',
+    acceptableAlternatives: ['Not accurate — 11% is the real national rate, not a plain average, even though the two numbers are close.', 'পুরোপুরি ঠিক না — ১১% হলো আসল national rate, ছয়টা rate-এর simple average না, যদিও সংখ্যা দুটো কাছাকাছি।'],
+    belongsIn: 'body',
+  },
+];

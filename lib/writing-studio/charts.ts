@@ -2,7 +2,7 @@ import type { ChartDataset } from './types';
 import { CAMBRIDGE_12_T1_PHYSICAL_ACTIVITY, CAMBRIDGE_13_T2_OWNED_RENTED, CAMBRIDGE_17_T3_FAMILY_EXPENDITURE } from './bar-charts';
 import { CAMBRIDGE_11_T1_WATER_USE_REGIONS, CAMBRIDGE_11_T2_ADDITIONAL_LANGUAGES, CAMBRIDGE_14_T1_THREE_NUTRIENTS, CAMBRIDGE_8_T2_UK_SCHOOL_SPENDING, CAMBRIDGE_9_T3_YEMEN_ITALY_POPULATION } from './pie-charts';
 import { LINE_GRAPH_DATASETS } from './line-graphs';
-import { CAMBRIDGE_7_T1_CONSUMER_SPENDING } from './tables';
+import { CAMBRIDGE_4_T1_FAMILY_POVERTY, CAMBRIDGE_7_T1_CONSUMER_SPENDING } from './tables';
 
 /** Turns a chart dataset into the plain table shape Mino's AI assessment takes as task data. */
 export function chartToTable(chart: ChartDataset): { caption: string; headers: string[]; rows: string[][] } {
@@ -60,6 +60,7 @@ export const CHART_DATASETS: Record<string, ChartDataset> = {
   'cambridge-9-t3-yemen-italy-population': CAMBRIDGE_9_T3_YEMEN_ITALY_POPULATION,
   'cambridge-11-t2-additional-languages': CAMBRIDGE_11_T2_ADDITIONAL_LANGUAGES,
   'cambridge-7-t1-consumer-spending': CAMBRIDGE_7_T1_CONSUMER_SPENDING,
+  'cambridge-4-t1-family-poverty': CAMBRIDGE_4_T1_FAMILY_POVERTY,
   'cambridge-11-t1-water-use-regions': CAMBRIDGE_11_T1_WATER_USE_REGIONS,
   'cambridge-8-t2-uk-school-spending': CAMBRIDGE_8_T2_UK_SCHOOL_SPENDING,
 };

@@ -153,7 +153,7 @@ function WSTable({ dataset }: { dataset: ChartDataset }) {
           <caption className="sr-only">{dataset.title}</caption>
           <thead>
             <tr className="border-b bg-muted/40">
-              <th scope="col" className="px-3 py-2 text-left font-medium text-muted-foreground">Country</th>
+              <th scope="col" className="px-3 py-2 text-left font-medium text-muted-foreground">{dataset.rowHeader ?? 'Country'}</th>
               {dataset.categories.map((cat) => (
                 <th key={cat} scope="col" className="px-3 py-2 text-right font-medium text-muted-foreground">{cat}</th>
               ))}
@@ -164,7 +164,7 @@ function WSTable({ dataset }: { dataset: ChartDataset }) {
               <tr key={row.name} className="border-b last:border-b-0">
                 <th scope="row" className="px-3 py-2 text-left font-medium">{row.name}</th>
                 {row.values.map((v, i) => (
-                  <td key={dataset.categories[i]} className="px-3 py-2 text-right tabular-nums">{v}{dataset.unit}</td>
+                  <td key={dataset.categories[i]} className="px-3 py-2 text-right tabular-nums">{v.toLocaleString('en-US')}{dataset.columnUnits?.[i] ?? dataset.unit}</td>
                 ))}
               </tr>
             ))}
