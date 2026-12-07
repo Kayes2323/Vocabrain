@@ -40,11 +40,11 @@ async function main() {
     watchErrors(page, 'table-mastery-2', errors);
     await signUp(page, 'Rafi', `table-mastery-2-${stamp}@test.dev`, 'en');
 
-    // ---------------------------------------------------------------- Tables now lists three lessons
+    // ---------------------------------------------------------------- Tables now lists four lessons
     await page.goto(BASE + '/ielts/writing-studio/task1/learn/visual-information/tables', { waitUntil: 'load' });
     const lessonCards = page.getByTestId('ws-chart-course-lesson');
     await lessonCards.first().waitFor({ timeout: 30_000 });
-    check('the Tables area now lists three lessons', (await lessonCards.count()) === 3);
+    check('the Tables area now lists four lessons', (await lessonCards.count()) === 4);
     await lessonCards.nth(1).click();
     await page.waitForURL('**/lesson/table-family-poverty-cambridge-4-t1**', { timeout: 15_000 });
     check('opening the second lesson card goes to the dedicated Tables Lesson 02 lesson', page.url().includes('/lesson/table-family-poverty-cambridge-4-t1'), page.url());
