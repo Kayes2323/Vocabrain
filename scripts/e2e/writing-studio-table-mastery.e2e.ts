@@ -47,7 +47,7 @@ async function main() {
     await page.goto(BASE + '/ielts/writing-studio/task1/learn/visual-information/tables', { waitUntil: 'load' });
     const lessonCards = page.getByTestId('ws-chart-course-lesson');
     await lessonCards.first().waitFor({ timeout: 30_000 });
-    check('the Tables area offers its own course, now with both lessons listed (not an honest preview)', (await lessonCards.count()) === 2);
+    check('the Tables area offers its own course, now with all three lessons listed (not an honest preview)', (await lessonCards.count()) === 3);
     check('the Tables area is in the "course" state, not "preview"', (await page.getByTestId('ws-chart-type').getAttribute('data-state')) === 'course');
     await lessonCards.first().click();
     await page.waitForURL('**/lesson/table-consumer-spending-cambridge-7-t1**', { timeout: 15_000 });

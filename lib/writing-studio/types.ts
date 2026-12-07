@@ -97,6 +97,8 @@ export interface ChartDataset {
   columnUnits?: string[];
   /** For 'table' only: the header label for the row-name column (series.name). Defaults to 'Country' when omitted, so every existing table keeps rendering exactly as before. */
   rowHeader?: string;
+  /** For 'table' only: zero-based `categories` column indices to render as a plain number (e.g. "1863"), never with a thousands separator — for a year or other value where grouping would misrepresent it. Omitted columns, or an omitted array, keep the existing toLocaleString formatting for every column. */
+  plainNumberColumns?: number[];
   /** One honest line of context a student would be given with the real chart. */
   note?: string;
   /** Bar charts only. 'horizontal' draws bars left-to-right with categories on the Y-axis (the orientation of the original Cambridge chart this course's Lesson 03 reproduces). Omitted/'vertical' keeps every existing chart's current rendering unchanged. */

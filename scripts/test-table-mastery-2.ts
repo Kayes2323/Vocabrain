@@ -210,12 +210,13 @@ test('the vocab step lists real comparison expressions used correctly in context
   assert.ok(material.items.some((i) => /despite a lower rate/.test(i.phrase)));
 });
 
-// ---------------------------------------------------------------- Part 4: Tables course registration (now two lessons)
+// ---------------------------------------------------------------- Part 4: Tables course registration
 
-test('Tables now lists both lessons, in order, via courseLessonIds', () => {
+test('Tables lists this lesson as the second of its courseLessonIds', () => {
   const tables = TASK1_VISUALS.find((a) => a.id === 'tables')!;
   assert.equal(tables.courseLessonId, 'table-consumer-spending-cambridge-7-t1', 'Lesson 01 must remain first/default');
-  assert.deepEqual(tables.courseLessonIds, ['table-consumer-spending-cambridge-7-t1', 'table-family-poverty-cambridge-4-t1']);
+  assert.ok(tables.courseLessonIds?.includes('table-family-poverty-cambridge-4-t1'));
+  assert.equal(tables.courseLessonIds?.[1], 'table-family-poverty-cambridge-4-t1', 'Lesson 02 must stay second in the list');
 });
 
 test('chartTypeState still reports Tables as a real course', () => {

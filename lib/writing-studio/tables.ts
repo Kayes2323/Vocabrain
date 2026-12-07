@@ -550,3 +550,306 @@ export const TM2_BODY_PRACTICE_TASKS: ChartBoardTask[] = [
     belongsIn: 'body',
   },
 ];
+
+// ====================================================================
+// Tables Mastery — Lesson 03: Cambridge IELTS 5 Academic, Test 4,
+// Writing Task 1 ("Underground Railway Systems in Six Cities").
+//
+// SOURCE VERIFICATION NOTE: no official Cambridge sample PDF covering Test 4
+// could be reached (Cambridge only publishes free "sample" PDFs for Test 1 of
+// each book, and this task is in Test 4). The book/test/topic attribution
+// and every cell of the dataset below were instead cross-checked against
+// THREE independent, mutually unconnected secondary sources that all give
+// identical values with no contradiction on any figure: ieltsmaterial.com's
+// reproduction of the table, essay-forum.com's 2016 candidate submission
+// with an attached photo of the original printed page, and
+// ielts-writing.info's "IELTS Writing 5" practice-test mirror (labelled as
+// book 5 in that site's own numbering). The exact printed page number (98)
+// could not be independently confirmed from any of these three sources and
+// is UNVERIFIED — flagged here rather than silently treated as confirmed.
+//
+// CRITICAL DATA-POLICY NOTE: this table has THREE independent measures per
+// city (date opened, route length in km, passengers per year in millions) —
+// never collapse them into one "biggest" ranking. The whole teaching point
+// of this lesson is that the city leading one column does not necessarily
+// lead another: London has the longest route (394 km) but is NOT the
+// highest-passenger system (Tokyo is, at 1927 million, despite a shorter
+// 155 km route); Kyoto is the one city where the lowest route length (11 km)
+// and the lowest passenger count (45 million) genuinely agree. The table
+// gives no information about WHY any city has the figures it does — no
+// causal or efficiency claim ("a longer route causes more passengers",
+// "City X's system is more efficient than City Y's") is supported by this
+// data alone.
+export const CAMBRIDGE_5_T4_UNDERGROUND_RAILWAYS: ChartDataset = {
+  id: 'cambridge-5-t4-underground-railways',
+  kind: 'table',
+  title: 'Underground railway systems in six cities',
+  unit: '',
+  columnUnits: ['', ' km', ' million'],
+  rowHeader: 'City',
+  plainNumberColumns: [0],
+  categories: ['Date opened', 'Kilometres of route', 'Passengers per year'],
+  series: [
+    { name: 'London', color: 'var(--chart-1)', values: [1863, 394, 775] },
+    { name: 'Paris', color: 'var(--chart-2)', values: [1900, 199, 1191] },
+    { name: 'Tokyo', color: 'var(--chart-3)', values: [1927, 155, 1927] },
+    { name: 'Washington DC', color: 'var(--chart-4)', values: [1976, 126, 144] },
+    { name: 'Kyoto', color: 'var(--chart-5)', values: [1981, 11, 45] },
+    { name: 'Los Angeles', color: 'var(--chart-1)', values: [2001, 28, 50] },
+  ],
+  note: 'Source: Cambridge IELTS 5 Academic, Test 4, Writing Task 1 (printed page number unverified). Each city has three independent measures — date opened, route length, and annual passengers — and the leader in one column is not automatically the leader in another: London has the longest route but not the highest passenger count; Tokyo has a shorter route than London or Paris but the highest passenger count of all six cities; Kyoto is the only city where the shortest route and the lowest passenger count agree. The table gives no cause for any of these figures.',
+};
+
+// ---------------------------------------------------------------- Step 2: understand the question (concept)
+export const TM3_UNDERSTAND_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm3-understand-three-measures', order: 1,
+    prompt: 'This table gives THREE different measures for each city. What are they?',
+    modelAnswer: 'The year the underground system opened, the length of its route in kilometres, and the number of passengers it carries per year, in millions.',
+    acceptableAlternatives: [
+      'Date opened, route length in km, and annual passengers in millions.',
+      'তিনটা measure: কোন সালে খোলা হয়েছে, কত কিলোমিটার route, আর বছরে কত মিলিয়ন passenger।',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'tm3-understand-units', order: 2,
+    prompt: 'What unit is the "Passengers per year" column measured in — is 1927 for Tokyo 1927 people, or something else?',
+    modelAnswer: '1927 million passengers per year — the column header states the figures are in millions, so 1927 means 1,927,000,000 passengers, not 1,927 people.',
+    acceptableAlternatives: [
+      '1,927 million (nearly 2 billion) passengers per year, since the column is measured in millions.',
+      '১৯২৭ মিলিয়ন passenger, মানুষ না — column-টা million-এ measure করা।',
+    ],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'tm3-understand-date-not-age', order: 3,
+    prompt: 'London\'s "Date opened" is 1863. Does the table directly give London\'s number of years in operation?',
+    modelAnswer: 'No — the table only gives the year it opened (1863); the number of years in operation would have to be calculated from that date, and the table itself states no such figure.',
+    acceptableAlternatives: [
+      'No, only the opening year is given, not a ready-made "years in operation" figure.',
+      'না, table-এ শুধু খোলার সাল দেওয়া আছে, operation-এর বছর সংখ্যা সরাসরি দেওয়া নেই।',
+    ],
+    belongsIn: 'introduction',
+  },
+];
+
+// ---------------------------------------------------------------- Step 3: explore the table (concept)
+export const TM3_EXPLORE_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm3-explore-cities', order: 1,
+    prompt: 'How many cities does this table compare?',
+    modelAnswer: 'Six — London, Paris, Tokyo, Washington DC, Kyoto, and Los Angeles.',
+    acceptableAlternatives: ['6', 'ছয়টা শহর।'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'tm3-explore-measures', order: 2,
+    prompt: 'How many columns of data does the table give for each city?',
+    modelAnswer: 'Three — date opened, kilometres of route, and passengers per year.',
+    acceptableAlternatives: ['3', 'তিনটা column।'],
+    belongsIn: 'introduction',
+  },
+];
+
+// ---------------------------------------------------------------- Step 4: read down each column (concept)
+export const TM3_COLUMN_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm3-col-oldest', order: 1,
+    prompt: 'Which city has the OLDEST underground system (the earliest date opened)?',
+    modelAnswer: 'London, opened in 1863.',
+    acceptableAlternatives: ['London.', 'London — ১৮৬৩।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-col-newest', order: 2,
+    prompt: 'Which city has the NEWEST underground system?',
+    modelAnswer: 'Los Angeles, opened in 2001.',
+    acceptableAlternatives: ['Los Angeles.', 'Los Angeles — ২০০১।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-col-longest-route', order: 3,
+    prompt: 'Which city has the LONGEST route, in kilometres?',
+    modelAnswer: 'London, at 394 km.',
+    acceptableAlternatives: ['London.', 'London — ৩৯৪ কিমি।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-col-shortest-route', order: 4,
+    prompt: 'Which city has the SHORTEST route?',
+    modelAnswer: 'Kyoto, at 11 km.',
+    acceptableAlternatives: ['Kyoto.', 'Kyoto — ১১ কিমি।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-col-most-passengers', order: 5,
+    prompt: 'Which city carries the MOST passengers per year?',
+    modelAnswer: 'Tokyo, at 1,927 million.',
+    acceptableAlternatives: ['Tokyo.', 'Tokyo — ১৯২৭ মিলিয়ন।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-col-fewest-passengers', order: 6,
+    prompt: 'Which city carries the FEWEST passengers per year?',
+    modelAnswer: 'Kyoto, at 45 million.',
+    acceptableAlternatives: ['Kyoto.', 'Kyoto — ৪৫ মিলিয়ন।'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Step 5: ranking-reversal explain (checked via tasks too)
+export const TM3_REVERSAL_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm3-reversal-london-tokyo', order: 1,
+    prompt: 'London has the longest route (394 km). Does it also carry the most passengers?',
+    modelAnswer: 'No — Tokyo carries the most passengers (1,927 million) despite a much shorter route (155 km); London\'s 775 million is lower than both Tokyo\'s and Paris\'s.',
+    acceptableAlternatives: [
+      'No, Tokyo has more passengers with a shorter route; the longest-route city is not the highest-passenger city.',
+      'না, Tokyo-র route ছোট কিন্তু passenger বেশি; সবচেয়ে লম্বা route-এর শহরই সবচেয়ে বেশি passenger বহন করে না।',
+    ],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-reversal-kyoto-agrees', order: 2,
+    prompt: 'For Kyoto, do the shortest-route ranking and the fewest-passengers ranking agree, or disagree?',
+    modelAnswer: 'They agree — Kyoto has both the shortest route (11 km) and the fewest passengers (45 million); it is the one city in the table where the two rankings point the same way.',
+    acceptableAlternatives: [
+      'They agree; Kyoto is lowest on both measures.',
+      'দুটোই একমত — Kyoto-র route সবচেয়ে ছোট আর passenger সবচেয়ে কম।',
+    ],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-reversal-oldest-not-busiest', order: 3,
+    prompt: 'Is the oldest system (London, 1863) also the busiest (most passengers)?',
+    modelAnswer: 'No — London is the oldest, but Tokyo (opened in 1927, decades later) carries far more passengers; age and passenger volume do not move together here either.',
+    acceptableAlternatives: [
+      'No, the oldest system is not the one with the most passengers.',
+      'না, সবচেয়ে পুরনো system-ই সবচেয়ে বেশি passenger বহন করে না।',
+    ],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Step 6: data-selection challenge (meaning-based)
+export const TM3_SELECTION_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm3-sel-central-reversal', order: 1,
+    prompt: 'Is this fact worth including in a report: "Tokyo carries by far the most passengers of any city, despite having a shorter route than both London and Paris"?',
+    modelAnswer: 'Yes — this is the single most important pattern in the table: route length and passenger volume do not rank the same way.',
+    acceptableAlternatives: ['Yes, it is the central, most reportable contrast in this data.', 'হ্যাঁ, এটা table-এর সবচেয়ে গুরুত্বপূর্ণ pattern।'],
+    belongsIn: 'overview',
+  },
+  {
+    id: 'tm3-sel-kyoto-both-lowest', order: 2,
+    prompt: 'Is this a valid comparison to report: "Kyoto has both the shortest route and the fewest passengers of all six cities"?',
+    modelAnswer: 'Yes — both figures genuinely are the lowest in the table for Kyoto, so this is a valid, supported pattern, unlike the other five cities where the two measures diverge.',
+    acceptableAlternatives: ['Yes, Kyoto is lowest on both measures.', 'হ্যাঁ, Kyoto দুটো measure-এই সবচেয়ে কম।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-sel-minor-isolated', order: 3,
+    prompt: 'Is this fact worth including on its own: "Washington DC\'s route is 126 kilometres long"?',
+    modelAnswer: 'Not on its own — an isolated figure like this is a minor detail; it becomes more useful compared with another city\'s figure, such as noting its passenger count (144 million) is lower than Los Angeles\'s shorter, newer system might suggest.',
+    acceptableAlternatives: ['Not alone — more useful as part of a comparison.', 'শুধু এই figure-টা একা গুরুত্বপূর্ণ না, comparison-এর অংশ হিসেবে কাজে লাগে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-sel-invalid-causal', order: 4,
+    prompt: 'A student wrote: "London\'s route is so long because it is the oldest system." Is this a valid use of the table?',
+    modelAnswer: 'No — the table gives no reason why any system has the length it does; stating a cause like this is an unsupported claim the data does not provide.',
+    acceptableAlternatives: ['No, the table gives no causal information, only figures.', 'না, table কোনো কারণ বলে না, শুধু figure দেয়।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-sel-invalid-efficiency', order: 5,
+    prompt: 'A student wrote: "Tokyo\'s system is more efficient than London\'s because it carries more passengers on a shorter route." Is this a valid claim from the table?',
+    modelAnswer: 'No — "efficient" is an interpretation the table does not support; the table only states route length and passenger counts, not any measure of efficiency, capacity, or quality.',
+    acceptableAlternatives: ['No, "efficiency" is not something this table measures or supports.', 'না, "efficient" শব্দটা table measure করে না, এটা table-এর data থেকে বলা যায় না।'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Unsupported-claim guards (critical misconceptions)
+export const TM3_UNSUPPORTED_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm3-unsupported-cause-passengers', order: 1,
+    prompt: 'Can we say from this table WHY Tokyo has so many more passengers than London, despite a shorter route?',
+    modelAnswer: 'No — the table gives no reason for the difference (such as population density or ticket price); it only states the measured figures, so any explanation of cause would be an unsupported claim.',
+    acceptableAlternatives: ['No, the table gives no causal information at all, only statistics.', 'না, table কোনো কারণ বলে না, শুধু figure দেয়।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-unsupported-years-operating', order: 2,
+    prompt: 'A student wrote: "London\'s underground has been operating for over 150 years." Is this directly stated in the table?',
+    modelAnswer: 'Not directly — the table states the opening year (1863), not a ready-made "years in operation" figure; this would need to be calculated and checked against the report\'s own stated year, not simply assumed.',
+    acceptableAlternatives: ['Not directly stated — it would need to be calculated from the opening year.', 'সরাসরি বলা নেই — খোলার সাল থেকে বের করতে হবে, table নিজে এটা দেয় না।'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Steps: writing (English production)
+export const TM3_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm3-write-introduction', order: 1,
+    prompt: 'Write an accurate introduction paraphrasing this Task 1 question.',
+    modelAnswer: 'The table shows the date each underground railway system opened, the length of its route, and the number of passengers it carries per year, for six cities.',
+    acceptableAlternatives: [
+      'The table gives information about the underground railway systems of six cities, covering when each opened, route length, and annual passenger numbers.',
+    ],
+    requiredLanguage: 'en',
+    evaluationCriteria: ['Names the table (not a graph/chart)', 'Mentions all three measures (date opened, route length, passengers)', 'Mentions six cities', 'Does not state or imply a cause'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'tm3-write-overview', order: 2,
+    prompt: 'Write a one- or two-sentence overview covering the two most important overall patterns.',
+    modelAnswer: 'London has the oldest and longest underground system, yet Tokyo carries by far the most passengers despite a considerably shorter route, while Kyoto has both the shortest route and the fewest passengers of all six cities.',
+    acceptableAlternatives: [
+      'Overall, the city with the longest route is not the one with the most passengers, and Kyoto has the lowest figures on both of those measures.',
+    ],
+    requiredLanguage: 'en',
+    evaluationCriteria: ['States London as oldest/longest route', 'States Tokyo as highest passengers despite a shorter route', 'Does not list every individual figure'],
+    belongsIn: 'overview',
+  },
+];
+
+// ---------------------------------------------------------------- Guided body-paragraph practice (common mistakes)
+export const TM3_BODY_PRACTICE_TASKS: ChartBoardTask[] = [
+  {
+    id: 'tm3-body-longest-is-busiest', order: 1,
+    prompt: 'A student wrote: "London is the busiest system, since it has the longest route." What is wrong?',
+    modelAnswer: 'This confuses route length with passenger volume — London has the longest route (394 km), but Tokyo carries the most passengers (1,927 million); "busiest" should refer to passenger numbers, not route length.',
+    acceptableAlternatives: ['It wrongly treats the longest route as the most passengers; Tokyo has the most passengers.', 'এটা ভুল, route length মানে passenger সংখ্যা না; Tokyo-র passenger সবচেয়ে বেশি।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-body-millions-as-units', order: 2,
+    prompt: 'A student wrote: "Tokyo carries 1,927 passengers every year." What is wrong?',
+    modelAnswer: 'This drops the "million" — the figure is 1,927 million passengers per year, not 1,927 individual passengers; the column\'s own unit must be kept.',
+    acceptableAlternatives: ['It omits "million"; the real figure is 1,927 million.', 'এটা ভুল, "million" বাদ পড়ে গেছে; আসল figure ১৯২৭ মিলিয়ন।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-body-wrong-city-figure', order: 3,
+    prompt: 'A student wrote: "Paris has the shortest route, at 11 kilometres." What is wrong?',
+    modelAnswer: '11 km belongs to Kyoto, not Paris — Paris\'s own route is 199 km; the figure and the city have been mismatched.',
+    acceptableAlternatives: ['11 km is Kyoto\'s figure, not Paris\'s; Paris\'s route is 199 km.', '১১ কিমি Kyoto-র figure, Paris-এর না।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-body-causal-claim', order: 4,
+    prompt: 'A student wrote: "Tokyo has more passengers because its system is newer than London\'s." What is wrong?',
+    modelAnswer: 'This is an unsupported cause — the table gives no reason for the passenger difference, and the claim is also inaccurate, since Tokyo (1927) is not newer than London (1863) but IS older than Los Angeles (2001); neither age nor any other cause is supported by the table.',
+    acceptableAlternatives: ['The table gives no cause for passenger differences, and the age comparison is also wrong.', 'table কোনো কারণ দেয় না, আর age-এর comparison-টাও ভুল।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'tm3-body-date-as-age', order: 5,
+    prompt: 'A student wrote: "Washington DC\'s underground is 1,976 years old." What is wrong?',
+    modelAnswer: 'This confuses the opening YEAR (1976) with an AGE — 1976 is the date it opened, not a number of years; treating a year as a year-count misreads the column entirely.',
+    acceptableAlternatives: ['It treats a date (1976) as if it were a number of years.', 'এটা ভুল, ১৯৭৬ হলো খোলার সাল, বয়স না।'],
+    belongsIn: 'body',
+  },
+];
