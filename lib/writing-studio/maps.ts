@@ -350,3 +350,101 @@ export const MM3_WRITING_TASKS: ChartBoardTask[] = [
     belongsIn: 'overview',
   },
 ];
+
+// =================================================================
+// Maps Mastery — Lesson 04 (capstone): "Maps Mastery Challenge".
+// An original MINO-authored, unseen map combining every skill from
+// Lessons 01-03 in one task: compass direction + preposition accuracy
+// (Lesson 01), identifying what stays the same vs what changes (Lesson 02),
+// and the future passive for an unrealised proposal (Lesson 03) — since
+// this capstone's "after" panel is itself a proposal, the required tense
+// is future, not simple past, testing that the learner has NOT
+// overgeneralised Lesson 02's simple-past rule to every before/after map.
+// =================================================================
+
+export const MINO_M04_ELMSWORTH_CAPSTONE: ChartDataset = {
+  id: 'mino-m04-elmsworth-capstone',
+  kind: 'map',
+  title: 'Elmsworth town centre: now, and a proposed redevelopment',
+  unit: '',
+  categories: [],
+  series: [],
+  note: 'Original MINO practice map (not a reproduction of any Cambridge/IELTS exam map).',
+  mapBeforeLabel: 'Now',
+  mapSites: [
+    { id: 'bus-station', label: 'Bus station', x: 22, y: 70, description: 'The bus station is to the south-west of the town centre.' },
+    { id: 'warehouse', label: 'Disused warehouse', x: 75, y: 20, description: 'A disused warehouse stands to the north-east of the town centre.' },
+  ],
+  mapFeatures: [
+    { id: 'main-street-now', kind: 'road', label: 'Main Street', points: [{ x: 10, y: 45 }, { x: 90, y: 45 }] },
+    { id: 'town-centre-now', kind: 'area', label: 'Town centre', rect: { x: 35, y: 38, width: 30, height: 14 } },
+  ],
+  mapAfter: {
+    label: 'Proposed',
+    sites: [
+      { id: 'shopping-mall', label: 'Shopping mall', x: 22, y: 70, description: 'Under the proposal, the bus station will be replaced by a shopping mall.' },
+      { id: 'library-park', label: 'Library and park', x: 75, y: 20, description: 'Under the proposal, a library and a park will be built on the site of the disused warehouse.' },
+    ],
+    features: [
+      { id: 'main-street-proposed', kind: 'road', label: 'Main Street', points: [{ x: 10, y: 45 }, { x: 90, y: 45 }] },
+      { id: 'town-centre-proposed', kind: 'area', label: 'Town centre', rect: { x: 35, y: 38, width: 30, height: 14 } },
+      { id: 'new-bus-stop-proposed', kind: 'road', label: 'New bus stop', points: [{ x: 35, y: 45 }, { x: 35, y: 55 }] },
+    ],
+  },
+};
+
+// ---------------------------------------------------------------- Step: combined location + change check
+export const MM4_CHALLENGE_TASKS: ChartBoardTask[] = [
+  {
+    id: 'mm4-challenge-location', order: 1,
+    prompt: 'Describe the current location of the disused warehouse, using a compass direction and the correct preposition.',
+    modelAnswer: 'The disused warehouse is to the north-east of the town centre.',
+    acceptableAlternatives: ['The warehouse is located to the north-east of the town centre.', 'Warehouse-টা town centre-র উত্তর-পূর্বে অবস্থিত।'],
+    evaluationCriteria: ['Uses a compass direction (north-east)', 'Uses "to the north-east of" correctly'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'mm4-challenge-tense', order: 2,
+    prompt: 'Is this redevelopment a completed fact or a proposal — and which tense does that require?',
+    modelAnswer: 'It is a proposal, not a completed fact, so every change sentence needs the future passive ("will be built"/"is to be replaced by"), not the simple past.',
+    acceptableAlternatives: ['It is still only proposed, so the future tense is required, never the simple past.', 'এটা শুধু proposal, তাই future tense লাগবে, simple past না।'],
+    evaluationCriteria: ['Correctly identifies this as a proposal, not a completed change', 'Names the future passive as the required tense'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'mm4-challenge-change-1', order: 3,
+    prompt: 'What will happen to the bus station, according to the proposal?',
+    modelAnswer: 'The bus station will be replaced by a shopping mall.',
+    acceptableAlternatives: ['A shopping mall will be built where the bus station currently is.', 'Bus station-এর জায়গায় একটা shopping mall হবে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'mm4-challenge-change-2', order: 4,
+    prompt: 'What will happen to the disused warehouse, according to the proposal?',
+    modelAnswer: 'A library and a park will be built on the site of the disused warehouse.',
+    acceptableAlternatives: ['The warehouse will be replaced by a library and a park.', 'Warehouse-এর জায়গায় একটা library আর park হবে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'mm4-challenge-unchanged', order: 5,
+    prompt: 'Name one feature that will stay the same under the proposal.',
+    modelAnswer: 'Main Street and the town centre itself will stay the same.',
+    acceptableAlternatives: ['Main Street remains unchanged in the proposal.', 'Main Street একই থাকবে।'],
+    evaluationCriteria: ['Names a feature genuinely identical in both panels (Main Street or the town centre), not an invented one'],
+    belongsIn: 'body',
+  },
+];
+
+export const MM4_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'mm4-writing-overview', order: 1,
+    prompt: 'Write one overview sentence that combines both skills: the overall location pattern of the two sites, and the overall purpose of the proposed changes.',
+    modelAnswer: 'Overall, the proposal would bring new shopping and leisure facilities to the edges of the town centre, replacing the bus station in the south-west and the disused warehouse in the north-east.',
+    requiredLanguage: 'en',
+    acceptableAlternatives: [
+      'In general, the plan adds shopping and leisure facilities at the south-west and north-east edges of the town, where the bus station and warehouse currently stand.',
+    ],
+    evaluationCriteria: ['Mentions at least one compass direction (south-west and/or north-east)', 'Names the overall purpose of the plan, not a list of every change', 'Does not claim the changes have already happened'],
+    belongsIn: 'overview',
+  },
+];

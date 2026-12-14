@@ -88,7 +88,7 @@ export const TASK1_VISUALS: VisualTrainingArea[] = [
   { id: 'pie-charts', title: 'Pie Charts', description: 'Proportions, the largest/smallest share, and changes between two charts.', courseLessonId: 'pie-chart-nutrients-cambridge-14-t1', courseLessonIds: ['pie-chart-nutrients-cambridge-14-t1', 'pie-chart-yemen-italy-cambridge-9-t3', 'pie-chart-additional-languages-cambridge-11-t2', 'pie-chart-water-use-cambridge-11-t1', 'pie-chart-school-spending-cambridge-8-t2'] },
   { id: 'tables', title: 'Tables', description: 'Selecting what matters from a dense grid of numbers.', courseLessonId: 'table-consumer-spending-cambridge-7-t1', courseLessonIds: ['table-consumer-spending-cambridge-7-t1', 'table-family-poverty-cambridge-4-t1', 'table-underground-railways-cambridge-5-t4', 'table-nyc-population-cambridge-20-t1'] },
   { id: 'mixed-charts', title: 'Mixed Charts', description: 'Combining two chart types that describe the same topic.' },
-  { id: 'maps', title: 'Maps', description: 'Describing change between two versions of the same place.', courseLessonId: 'map-mastery-01-reading-a-map', courseLessonIds: ['map-mastery-01-reading-a-map', 'map-mastery-02-describing-change', 'map-mastery-03-proposed-plan'] },
+  { id: 'maps', title: 'Maps', description: 'Describing change between two versions of the same place.', courseLessonId: 'map-mastery-01-reading-a-map', courseLessonIds: ['map-mastery-01-reading-a-map', 'map-mastery-02-describing-change', 'map-mastery-03-proposed-plan', 'map-mastery-04-challenge'] },
   { id: 'process-diagrams', title: 'Process Diagrams', description: 'Describing stages, sequence language, and passive voice.' },
 ];
 
