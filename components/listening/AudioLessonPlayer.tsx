@@ -96,7 +96,7 @@ export function AudioLessonPlayer({ asset, onComplete, className }: { asset: Aud
         <AlertCircle className="size-5 shrink-0 text-muted-foreground" aria-hidden />
         <div>
           <p className="font-medium text-foreground">Audio not available yet</p>
-          <p className="mt-0.5">This clip (asset {asset.assetId}) has not been delivered to the app yet.</p>
+          <p className="mt-0.5">This clip could not be loaded. Check your connection and try again, or come back later.</p>
         </div>
       </div>
     );

@@ -7,11 +7,12 @@ import { Callout, PageHeader, Panel, ProgressBar, StatusChip, type Tone } from '
 import { AudioLessonPlayer } from './AudioLessonPlayer';
 import { STAGE_LABELS, findAudioAsset, type ContentStatus, type Lesson } from '@/lib/listening';
 
+// Student-facing wording only: no internal delivery states or file names.
 const STAGE_STATUS_LABEL: Record<ContentStatus, string> = {
-  'in-development': 'Content in development',
-  'audio-pending': 'Audio not delivered yet',
-  'audio-delivered': 'Audio delivered — script pending',
-  'content-ready': 'Content ready',
+  'in-development': 'Coming soon',
+  'audio-pending': 'Coming soon',
+  'audio-delivered': 'Listen only',
+  'content-ready': 'Ready',
   complete: 'Complete',
 };
 const STAGE_STATUS_TONE: Record<ContentStatus, Tone> = {
@@ -81,8 +82,9 @@ export function LessonStageRunner({
             <div className="flex items-start gap-2">
               <FileClock className="mt-0.5 size-4 shrink-0" aria-hidden />
               <span>
-                The script, questions and answer key for this stage have not been delivered yet. Nothing is shown here that was not provided by the real content package — see
-                docs/LISTENING_ARCHITECTURE.md for how to add it.
+                {asset
+                  ? 'Listen to the clip above as many times as you like. The practice questions for this stage are coming soon, so there is nothing to answer yet. Tap “Next stage” to continue.'
+                  : 'This stage is still being prepared. There is nothing to practise here yet. Tap “Next stage” to continue.'}
               </span>
             </div>
           </Callout>
