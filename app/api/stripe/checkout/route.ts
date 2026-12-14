@@ -1,19 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStripe } from '@/lib/stripe-server';
+import { authenticate } from '@/lib/ai/server/auth';
+import { MinoError } from '@/lib/ai/server/errors';
 
 // This is an API route, not a page - don't try to generate static HTML
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: NextRequest) {
   try {
-    const { userId, email, plan } = await request.json();
-
-    if (!userId || !email || !plan) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
+    // The uid and email come only from the verified Firebase ID token, never
+    // from the request body — a client could otherwise start a subscription
+    // for a Firestore user id it does not own.
+    const student = await authenticate(request.headers.get('authorization'));
+    if (!student.email) {
+      return NextResponse.json({ error: 'Your account has no email address on file' }, { status: 400 });
     }
+    const userId = student.uid;
+    const email = student.email;
+
+    const { plan } = await request.json();
 
     // Pricing
     const prices: Record<string, { amount: number; interval: string }> = {
@@ -81,7 +86,10 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ sessionId: session.id, url: session.url });
   } catch (error) {
-    console.error('[v0] Checkout error:', error);
+    if (error instanceof MinoError && error.code === 'unauthenticated') {
+      return NextResponse.json({ error: 'Please sign in again' }, { status: 401 });
+    }
+    console.error('[stripe-checkout] Checkout error:', error);
     return NextResponse.json(
       { error: 'Failed to create checkout session' },
       { status: 500 }

@@ -688,7 +688,7 @@ export const bn: LocaleDictionary = {
       questions: 'Questions',
       length: 'প্রায়',
       introFlow: 'আসল test-এর মতো জোরে উত্তর দিন: Part 1 ছোট উত্তর, Part 2-তে ১ মিনিট prep-এর পর ২ মিনিট বলা, Part 3 আলোচনা।',
-      introPrivacy: 'আপনার browser কথাকে text বানিয়ে Mino-কে দেয়। Recording আপনার device-এই থাকে, কখনো upload হয় না।',
+      introPrivacy: 'আপনার browser কথাকে text বানিয়ে Mino-কে দেয় — কিছু browser-এ (যেমন Chrome) এজন্য আপনার কণ্ঠ সেই browser-এর নিজস্ব speech service-এ যায়। তবে save করা recording ফাইলটা আপনার device-এই থাকে, কখনো upload হয় না।',
       examiner: {
         introFlow: 'Examiner জোরে প্রশ্ন করবেন, আপনি জোরে উত্তর দেবেন, মাঝখানে কোনো button নেই: Part 1 ছোট উত্তর, Part 2-তে ১ মিনিট prep-এর পর বলা, Part 3 আলোচনা।',
         modeLabel: 'Test কীভাবে দেবেন',
@@ -1897,6 +1897,9 @@ export const bn: LocaleDictionary = {
     upgrade: 'Premium-এ upgrade করুন',
     upgradeDesc: 'সব topic lesson আর Band 7–9।',
     tools: 'Tools',
+    legal: 'Legal',
+    privacyPolicy: 'Privacy Policy',
+    termsOfService: 'Terms of Service',
     signOut: 'Sign out',
     signIn: 'Sign in করুন বা account খুলুন',
     signInDesc: 'এই device-এর guest progress এখানেই থাকবে।',
