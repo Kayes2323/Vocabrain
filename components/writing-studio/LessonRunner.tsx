@@ -321,6 +321,11 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
       )}
       {step.check && <CheckBlock question={step.check} selected={checkAnswer} onSelect={setCheckAnswer} locale={contentLocale} />}
 
+      {nextDisabled && (
+        <p className="text-center text-sm text-muted-foreground" role="status" data-testid="continue-blocked">
+          {needsBoard ? 'Check each answer above to unlock Continue.' : 'Choose an answer above to unlock Continue.'}
+        </p>
+      )}
       <div className="flex items-center justify-between gap-2 border-t pt-4">
         <Button variant="ghost" onClick={goBack} disabled={stepIndex === 0}>
           <ArrowLeft /> Back

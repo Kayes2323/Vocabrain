@@ -10,6 +10,7 @@ import { PROGRAMS, universitiesIn } from '@/lib/content/universities';
 import type { Country, SourceRef } from '@/lib/models';
 import { cn } from '@/lib/utils';
 import { CostBreakdown, GuideDocuments, GuideQA, GuideScholarships, GuideSources, GuideUniversities, SectionSources } from './GuideParts';
+import { Flag } from '@/components/abroad/Flag';
 
 /** One degree in one country, as a long read: bold questions, answers right below, sources at the end. */
 export function DegreeGuideView({ country, guide, level }: { country: Country; guide: CountryGuide; level: GuideDegree }) {
@@ -59,7 +60,7 @@ export function DegreeGuideView({ country, guide, level }: { country: Country; g
         </Link>
         <div className="space-y-3">
           <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            <span aria-hidden>{country.flag}</span> {t('sa.book.degreeIn', { degree: degreeName, country: country.name })}
+            <Flag country={country} /> {t('sa.book.degreeIn', { degree: degreeName, country: country.name })}
           </h1>
           <p className="text-lg leading-8 text-foreground/80">{text(degree.intro)}</p>
         </div>

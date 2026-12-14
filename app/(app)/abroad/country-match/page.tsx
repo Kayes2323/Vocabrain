@@ -15,6 +15,7 @@ import { countryHref } from '@/lib/abroad/countries';
 import { MAX_COMPARE } from '@/lib/abroad/compare';
 import type { Money, PriorityFactor, StudyAbroadProfile } from '@/lib/models';
 import { cn } from '@/lib/utils';
+import { Flag } from '@/components/abroad/Flag';
 
 const CURRENCIES = ['BDT', 'USD', 'GBP', 'CAD', 'AUD', 'EUR'] as const;
 const money = (m: Money) => `${m.currency} ${m.amount.toLocaleString('en-US')}`;
@@ -58,7 +59,7 @@ function Questions({ abroad, onSave }: { abroad: StudyAbroadProfile; onSave: (a:
         <div className="flex flex-wrap gap-2">
           {COUNTRIES.map((c) => (
             <Chip key={c.code} selected={countries.includes(c.code)} onClick={() => setCountries((l) => toggle(l, c.code))}>
-              {c.flag} {c.name}
+              <Flag country={c} /> {c.name}
             </Chip>
           ))}
         </div>
@@ -158,9 +159,7 @@ export default function CountryMatchPage() {
         {result.matches.map((c) => (
           <Panel key={c.code} className="space-y-4" data-match={c.code}>
             <div className="flex items-center gap-3">
-              <span className="text-2xl" aria-hidden>
-                {c.flag}
-              </span>
+              <Flag country={c} className="text-2xl" />
               <p className="flex-1 font-semibold">{c.name}</p>
               {c.preferred && <StatusChip>{t('match.preferred')}</StatusChip>}
               {c.fit !== undefined && <StatusChip tone="brand">{t('match.fit', { n: c.fit })}</StatusChip>}

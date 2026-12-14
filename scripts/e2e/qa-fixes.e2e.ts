@@ -70,6 +70,13 @@ async function main() {
     await p.getByTestId('install-prompt').waitFor({ timeout: 15_000 });
     check('... but still appears on Home', true);
 
+    // Logout: opens on Sign in (not Sign up) and does not leave /profile in the address bar.
+    await p.goto(BASE + '/profile', { waitUntil: 'load' });
+    await p.getByText('Sign out', { exact: true }).first().click();
+    await p.locator('#signin-email').waitFor({ timeout: 30_000 });
+    check('after logout the login screen opens on Sign in', (await p.locator('#signup-email').count()) === 0);
+    check('after logout the address is the home address, not /profile', new URL(p.url()).pathname === '/', p.url());
+
     check('no console errors', errors.filter((e) => !/Failed to load resource|favicon/i.test(e)).length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   } finally {

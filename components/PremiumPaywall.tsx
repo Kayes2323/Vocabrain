@@ -64,8 +64,10 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
   ];
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-      <Card className="w-full max-w-2xl">
+    // Scrolls when the card is taller than the screen, so the title is never cut off at the top.
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50">
+      <div className="flex min-h-full items-center justify-center p-4">
+      <Card className="relative w-full max-w-2xl">
         <div className="p-8">
           {/* Close Button */}
           <button
@@ -191,6 +193,7 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
           </p>
         </div>
       </Card>
+      </div>
     </div>
   );
 }

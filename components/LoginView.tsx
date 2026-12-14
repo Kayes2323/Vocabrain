@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Callout } from '@/components/ds';
-import { useAuth } from '@/components/providers/AuthProvider';
+import { SIGNED_OUT_KEY, useAuth } from '@/components/providers/AuthProvider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { BrandMark } from '@/components/shell/BrandMark';
 import { MinoCoachMascot } from '@/components/mino/MinoCoachMascot';
@@ -57,6 +57,17 @@ export default function LoginView() {
   const { t, list } = useLocale();
   // A first visit is most likely a new student: the sign-up form comes first, sign in is one tap away.
   const [mode, setMode] = useState<Mode>('signup');
+  // Just signed out: they have an account, so open on "Sign in" (once).
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(SIGNED_OUT_KEY)) {
+        sessionStorage.removeItem(SIGNED_OUT_KEY);
+        setMode('signin');
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
   const wide = useWide();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
