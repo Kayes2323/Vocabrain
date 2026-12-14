@@ -92,7 +92,11 @@ export const TASK1_VISUALS: VisualTrainingArea[] = [
     title: 'Mixed Charts',
     description: 'Combining two chart types that describe the same topic.',
     courseLessonId: 'mixed-chart-mastery-01-reading-two-charts-together',
-    courseLessonIds: ['mixed-chart-mastery-01-reading-two-charts-together'],
+    courseLessonIds: [
+      'mixed-chart-mastery-01-reading-two-charts-together',
+      'mixed-chart-mastery-02-line-graph-and-pie-chart',
+      'mixed-chart-mastery-03-challenge',
+    ],
   },
   { id: 'maps', title: 'Maps', description: 'Describing change between two versions of the same place.', courseLessonId: 'map-mastery-01-reading-a-map', courseLessonIds: ['map-mastery-01-reading-a-map', 'map-mastery-02-describing-change', 'map-mastery-03-proposed-plan', 'map-mastery-04-challenge'] },
   { id: 'process-diagrams', title: 'Process Diagrams', description: 'Describing stages, sequence language, and passive voice.' },

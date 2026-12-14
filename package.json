@@ -65,6 +65,8 @@
     "test:map-mastery-3": "npx -y tsx scripts/test-map-mastery-3.ts",
     "test:map-mastery-4": "npx -y tsx scripts/test-map-mastery-4.ts",
     "test:mixed-chart-mastery": "npx -y tsx scripts/test-mixed-chart-mastery.ts",
+    "test:mixed-chart-mastery-2": "npx -y tsx scripts/test-mixed-chart-mastery-2.ts",
+    "test:mixed-chart-mastery-3": "npx -y tsx scripts/test-mixed-chart-mastery-3.ts",
     "test:chart-answer-eval": "npx -y tsx scripts/test-chart-answer-eval.ts",
     "test:abroad": "npx -y tsx scripts/test-country-match.ts",
     "test:study-abroad": "npx -y tsx scripts/test-study-abroad.ts",
