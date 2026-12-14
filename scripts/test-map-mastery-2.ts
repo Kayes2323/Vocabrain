@@ -156,10 +156,11 @@ test('the passive-voice explain step teaches the passive and simple-past rule, n
 
 // ---------------------------------------------------------------- Part 4: Maps course registration
 
-test('Maps is registered in TASK1_VISUALS with Lesson 01 first and Lesson 02 second', () => {
+test('Maps is registered in TASK1_VISUALS with Lesson 01 first and Lesson 02 second (later lessons may follow)', () => {
   const maps = TASK1_VISUALS.find((a) => a.id === 'maps')!;
   assert.equal(maps.courseLessonId, 'map-mastery-01-reading-a-map', 'Lesson 01 must stay the default/first course lesson');
-  assert.deepEqual(maps.courseLessonIds, ['map-mastery-01-reading-a-map', 'map-mastery-02-describing-change']);
+  assert.equal(maps.courseLessonIds?.[0], 'map-mastery-01-reading-a-map');
+  assert.equal(maps.courseLessonIds?.[1], 'map-mastery-02-describing-change');
 });
 
 test('chartTypeState still reports Maps as a real course', () => {

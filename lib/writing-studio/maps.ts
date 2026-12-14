@@ -239,3 +239,114 @@ export const MM2_WRITING_TASKS: ChartBoardTask[] = [
     belongsIn: 'overview',
   },
 ];
+
+// =================================================================
+// Maps Mastery — Lesson 03: "A Proposed Future Plan".
+// An original MINO-authored now/planned park-redevelopment map. Reuses the
+// same before/after rendering as Lesson 02 (components/writing-studio/
+// WSChart.tsx's WSMap), but now the "after" panel is a PROPOSAL, not a
+// completed historical fact — so it teaches the future passive ("will be
+// built", "is to be replaced by"), never the simple past Lesson 02 taught.
+// =================================================================
+
+export const MINO_M03_RIVERSIDE_PARK_PLAN: ChartDataset = {
+  id: 'mino-m03-riverside-park-plan',
+  kind: 'map',
+  title: 'Riverside Park: now, and a council proposal for the future',
+  unit: '',
+  categories: [],
+  series: [],
+  note: 'Original MINO practice map (not a reproduction of any Cambridge/IELTS exam map).',
+  mapBeforeLabel: 'Now',
+  mapSites: [
+    { id: 'car-park', label: 'Car park', x: 30, y: 60, description: 'A car park currently occupies the south-west corner of the park.' },
+    { id: 'open-grass', label: 'Open grass', x: 65, y: 65, description: 'An area of open grass currently lies in the south-east corner of the park, with no facilities on it.' },
+  ],
+  mapFeatures: [
+    { id: 'path-now', kind: 'road', label: 'Path', points: [{ x: 10, y: 30 }, { x: 90, y: 30 }] },
+    { id: 'river-now', kind: 'river', label: 'River', points: [{ x: 5, y: 10 }, { x: 95, y: 10 }] },
+  ],
+  mapAfter: {
+    label: 'Proposed',
+    sites: [
+      { id: 'garden', label: 'Garden', x: 30, y: 60, description: 'Under the proposal, the car park will be replaced by a garden.' },
+      { id: 'playground', label: 'Playground and café', x: 65, y: 65, description: 'Under the proposal, a playground and a café will be built on the current open-grass area.' },
+    ],
+    features: [
+      { id: 'path-proposed', kind: 'road', label: 'Path', points: [{ x: 10, y: 30 }, { x: 90, y: 30 }] },
+      { id: 'river-proposed', kind: 'river', label: 'River', points: [{ x: 5, y: 10 }, { x: 95, y: 10 }] },
+      { id: 'extended-path-proposed', kind: 'road', label: 'New path', points: [{ x: 50, y: 30 }, { x: 65, y: 65 }] },
+    ],
+  },
+};
+
+// ---------------------------------------------------------------- Step: understand the proposal (concept)
+export const MM3_UNDERSTAND_TASKS: ChartBoardTask[] = [
+  {
+    id: 'mm3-understand-is-it-done', order: 1,
+    prompt: 'Has the "Proposed" map already happened, or is it a plan for the future?',
+    modelAnswer: 'It is a plan for the future — it has not happened yet.',
+    acceptableAlternatives: ['It is only a proposal; none of it has been built yet.', 'এটা ভবিষ্যতের একটা পরিকল্পনা, এখনো হয়নি।'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'mm3-understand-tense', order: 2,
+    prompt: 'Since the second map is a plan, not a finished fact, which tense is required for its changes — simple past, or future (will/is to be)?',
+    modelAnswer: 'The future tense (will be / is to be), because nothing in the proposal has happened yet.',
+    acceptableAlternatives: ['Future tense, using "will be" or "is to be" — simple past would wrongly claim it already happened.', 'Future tense, কারণ এটা এখনো ঘটেনি।'],
+    belongsIn: 'introduction',
+  },
+];
+
+// ---------------------------------------------------------------- Step: identify the proposed changes
+export const MM3_PLAN_TASKS: ChartBoardTask[] = [
+  {
+    id: 'mm3-plan-carpark', order: 1,
+    prompt: 'What will happen to the car park, according to the proposal?',
+    modelAnswer: 'The car park will be replaced by a garden.',
+    acceptableAlternatives: ['A garden will be built where the car park currently is.', 'Car park-এর জায়গায় একটা garden হবে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'mm3-plan-grass', order: 2,
+    prompt: 'What will happen to the open grass area, according to the proposal?',
+    modelAnswer: 'A playground and a café will be built on the open grass area.',
+    acceptableAlternatives: ['The open grass will have a playground and café added to it.', 'খোলা মাঠের জায়গায় একটা playground আর café হবে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'mm3-plan-unchanged', order: 3,
+    prompt: 'Name one feature of the park that will stay the same under the proposal.',
+    modelAnswer: 'The river and the path running along it will stay the same.',
+    acceptableAlternatives: ['The existing path and the river remain unchanged in the proposal.', 'River আর path একই থাকবে।'],
+    evaluationCriteria: ['Names a feature genuinely identical in both panels (the river or the original path), not an invented one'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Step: future-tense accuracy
+export const MM3_FUTURE_TENSE_TASKS: ChartBoardTask[] = [
+  {
+    id: 'mm3-future-rewrite', order: 1,
+    prompt: 'This sentence wrongly describes the proposal as already finished: "The car park was replaced by a garden." Rewrite it correctly for a plan that has not happened yet.',
+    modelAnswer: 'The car park will be replaced by a garden.',
+    requiredLanguage: 'en',
+    acceptableAlternatives: ['The car park is to be replaced by a garden.'],
+    evaluationCriteria: ['Uses a future form ("will be" or "is to be"), never the simple past', 'Keeps the passive voice'],
+    belongsIn: 'body',
+  },
+];
+
+export const MM3_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'mm3-writing-overview', order: 1,
+    prompt: 'Write one overview sentence summarising the overall purpose of the proposed changes, without listing every individual change.',
+    modelAnswer: 'Overall, the proposal would make the park more family-friendly, replacing car parking and unused open grass with a garden, a playground and a café.',
+    requiredLanguage: 'en',
+    acceptableAlternatives: [
+      'In general, the plan turns car parking and empty grass into leisure facilities for families, while keeping the river and the main path as they are.',
+    ],
+    evaluationCriteria: ['Is a genuine overview sentence (names the overall purpose/direction of the plan, not a list of every change)', 'Does not claim the changes have already happened'],
+    belongsIn: 'overview',
+  },
+];

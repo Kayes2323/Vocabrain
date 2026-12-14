@@ -3,7 +3,7 @@ import { CAMBRIDGE_12_T1_PHYSICAL_ACTIVITY, CAMBRIDGE_13_T2_OWNED_RENTED, CAMBRI
 import { CAMBRIDGE_11_T1_WATER_USE_REGIONS, CAMBRIDGE_11_T2_ADDITIONAL_LANGUAGES, CAMBRIDGE_14_T1_THREE_NUTRIENTS, CAMBRIDGE_8_T2_UK_SCHOOL_SPENDING, CAMBRIDGE_9_T3_YEMEN_ITALY_POPULATION } from './pie-charts';
 import { LINE_GRAPH_DATASETS } from './line-graphs';
 import { CAMBRIDGE_20_T1_NYC_MANHATTAN_POPULATION, CAMBRIDGE_20_T1_NYC_OTHER_DISTRICTS_POPULATION, CAMBRIDGE_20_T1_NYC_POPULATION_COMBINED, CAMBRIDGE_20_T1_NYC_TOTAL_POPULATION, CAMBRIDGE_4_T1_FAMILY_POVERTY, CAMBRIDGE_5_T4_UNDERGROUND_RAILWAYS, CAMBRIDGE_7_T1_CONSUMER_SPENDING } from './tables';
-import { MINO_M01_TOWN_MAP, MINO_M02_ELMBRIDGE_BEFORE_AFTER } from './maps';
+import { MINO_M01_TOWN_MAP, MINO_M02_ELMBRIDGE_BEFORE_AFTER, MINO_M03_RIVERSIDE_PARK_PLAN } from './maps';
 
 /** Turns a chart dataset into the plain table shape Mino's AI assessment takes as task data. */
 export function chartToTable(chart: ChartDataset): { caption: string; headers: string[]; rows: string[][] } {
@@ -81,4 +81,5 @@ export const CHART_DATASETS: Record<string, ChartDataset> = {
   'cambridge-8-t2-uk-school-spending': CAMBRIDGE_8_T2_UK_SCHOOL_SPENDING,
   'mino-m01-hamley-town-map': MINO_M01_TOWN_MAP,
   'mino-m02-elmbridge-before-after': MINO_M02_ELMBRIDGE_BEFORE_AFTER,
+  'mino-m03-riverside-park-plan': MINO_M03_RIVERSIDE_PARK_PLAN,
 };
