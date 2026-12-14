@@ -30,8 +30,8 @@ export const ideaDevelopmentLesson: Lesson = {
       material: {
         type: 'text',
         paragraphs: [
-          "Most weak paragraphs stop after the idea: 'Saving money is important because it helps in emergencies.' That is one sentence with nothing behind it.",
-          'A developed paragraph explains the mechanism (why does saving help in an emergency?), gives a believable example (a specific situation a reader can picture), and states the result (what happens because of this, and how it answers the question).',
+          "Most weak paragraphs stop after the idea: 'Community service is good for students because it teaches responsibility.' That is one sentence with nothing behind it.",
+          'A developed paragraph explains the mechanism (why does this kind of work actually teach responsibility?), gives a believable example (a specific situation a reader can picture), and states the result (what happens because of this, and how it answers the question).',
         ],
       },
     },
@@ -42,9 +42,9 @@ export const ideaDevelopmentLesson: Lesson = {
       trainerMessage: 'Same idea, two treatments. Notice how much further the second one goes.',
       material: {
         type: 'examples',
-        weak: 'Saving money is important for young people because it helps them in emergencies. It also gives them independence.',
+        weak: 'Unpaid community service is good for students because it teaches them responsibility. It also looks good on university applications.',
         good:
-          'Young people who save regularly build a safety net for sudden costs such as medical bills or urgent travel. For instance, a graduate with even three months of basic expenses saved can handle a short gap between jobs without borrowing from family or taking on high-interest debt. As a result, saving early reduces financial stress at exactly the age when income is least stable.',
+          'Students who complete compulsory community service are exposed to needs beyond their own daily routine, such as elderly residents who rarely have visitors or local charities short on volunteers. For instance, a 16-year-old assigned to spend one afternoon a week at a retirement home has to learn patience and communicate with people well outside their usual social circle. As a result, the requirement builds empathy and civic awareness at an age when habits are still forming.',
         note: 'The weak version lists two separate ideas, neither explained. The good version stays with one idea, explains the mechanism, gives a specific example, and ends with a clear result tied back to the question.',
       },
     },
@@ -74,16 +74,17 @@ export const ideaDevelopmentLesson: Lesson = {
       material: {
         type: 'idea-board',
         question: {
-          id: 'saving-money',
-          prompt: 'Some people believe that saving money is essential for young people. To what extent do you agree or disagree?',
+          id: 'community-service',
+          // Cambridge IELTS 9, Test 2, Academic Writing Task 2.
+          prompt: 'Some people believe that unpaid community service should be a compulsory part of high school programmes. To what extent do you agree or disagree?',
           questionType: 'agree-disagree',
           ladder: [
-            { id: 'q1', order: 1, prompt: 'What is your main argument?', hint: 'One sentence. Pick a side — agree, disagree, or partly.', placeholder: 'e.g. I largely agree that saving money is essential for young people.' },
-            { id: 'q2', order: 2, prompt: 'Why is that argument true? (The mechanism)', hint: 'Explain how or why, not just that it is true.', placeholder: 'e.g. Because unexpected costs can force young people into debt if they have no savings.' },
-            { id: 'q3', order: 3, prompt: 'Can you explain how this works, in more detail?', hint: 'Go one level deeper than your last answer — do not just repeat it.', placeholder: 'e.g. Without savings, a sudden expense is often paid for with a credit card or a loan, which then carries interest.' },
-            { id: 'q4', order: 4, prompt: 'Can you give a realistic, specific example?', hint: 'Picture one person in one situation — avoid vague phrases like "many people".', placeholder: 'e.g. A 22-year-old whose car needs an unexpected repair before an exam period.' },
-            { id: 'q5', order: 5, prompt: 'What consequence does this create?', hint: 'What happens as a result of your example?', placeholder: 'e.g. That single bill can take months to pay off, affecting their ability to focus on work or study.' },
-            { id: 'q6', order: 6, prompt: 'How does this support your position overall?', hint: 'Tie it back to the exact question.', placeholder: 'e.g. This shows why building savings early protects young people from a cycle that is hard to escape later.' },
+            { id: 'q1', order: 1, prompt: 'What is your main argument?', hint: 'One sentence. Pick a side — agree, disagree, or partly.', placeholder: 'e.g. I largely agree that unpaid community service should be compulsory in high school.' },
+            { id: 'q2', order: 2, prompt: 'Why is that argument true? (The mechanism)', hint: 'Explain how or why, not just that it is true.', placeholder: 'e.g. Because it exposes students to people and needs outside their own daily experience, building empathy early.' },
+            { id: 'q3', order: 3, prompt: 'Can you explain how this works, in more detail?', hint: 'Go one level deeper than your last answer — do not just repeat it.', placeholder: 'e.g. Without a structured requirement, the students who would benefit most from this exposure are exactly the ones least likely to seek it out voluntarily.' },
+            { id: 'q4', order: 4, prompt: 'Can you give a realistic, specific example?', hint: 'Picture one person in one situation — avoid vague phrases like "many students".', placeholder: 'e.g. A 16-year-old assigned to volunteer at a retirement home for one afternoon a week.' },
+            { id: 'q5', order: 5, prompt: 'What consequence does this create?', hint: 'What happens as a result of your example?', placeholder: 'e.g. Over a term, that student develops patience and communication skills that classroom learning alone does not teach.' },
+            { id: 'q6', order: 6, prompt: 'How does this support your position overall?', hint: 'Tie it back to the exact question.', placeholder: 'e.g. This shows why making the service compulsory, rather than optional, is what actually builds these habits at a formative age.' },
           ],
         },
       },

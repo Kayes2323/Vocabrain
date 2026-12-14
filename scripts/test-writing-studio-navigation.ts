@@ -80,9 +80,9 @@ test('continue: nothing for a new learner; the started lesson first; otherwise t
   assert.equal(continueHref('task1', TASK1_MODULES[1]), '/ielts/writing-studio/task1/lesson/visual-information?from=visual');
 });
 
-test('Line Graphs, Bar Charts, Pie Charts and Tables are courses today; every other chart type is an honest preview', () => {
+test('all 7 Task 1 Visual Training chart types are now real courses', () => {
   assert.equal(TASK1_VISUALS.length, 7);
-  const COURSES = new Set(['line-graphs', 'bar-charts', 'pie-charts', 'tables']);
+  const COURSES = new Set(['line-graphs', 'bar-charts', 'pie-charts', 'tables', 'maps', 'mixed-charts', 'process-diagrams']);
   for (const v of TASK1_VISUALS) assert.equal(chartTypeState(v), COURSES.has(v.id) ? 'course' : 'preview', v.id);
   const lg = TASK1_VISUALS.find((v) => v.id === 'line-graphs')!;
   assert.equal(lg.courseLessonId, 'line-graph-mastery');

@@ -45,11 +45,11 @@ export const task2FullPracticeLesson: Lesson = {
       trainerMessage: 'Notice how this thesis statement tells the examiner exactly what each body paragraph will do, before they read either one.',
       material: {
         type: 'examples',
-        weak: 'I think young people should save money. There are many reasons for this.',
+        weak: 'Technology has changed the way people interact with each other. There are many reasons for this.',
         good:
-          "While some argue that young people should be free to spend as they wish, this essay will argue that building a savings habit early is essential, both because it protects against financial emergencies and because it builds long-term financial discipline.",
+          'While digital tools have undeniably made it easier to stay in contact across long distances, this essay will argue that the change has, on balance, been negative, both because constant low-effort contact often replaces rather than supplements real face-to-face time, and because many of the relationships formed this way remain comparatively shallow.',
         note:
-          'The weak version states a position but previews nothing — the examiner has no idea what is coming. The good version names both body paragraphs\' topics ("protects against... emergencies" and "builds long-term... discipline") inside the thesis itself.',
+          'The weak version states a position but previews nothing — the examiner has no idea what is coming. The good version names both body paragraphs\' topics ("replaces... face-to-face time" and "remain comparatively shallow") inside the thesis itself.',
       },
     },
     {
@@ -79,8 +79,9 @@ export const task2FullPracticeLesson: Lesson = {
       material: {
         type: 'text',
         paragraphs: [
-          'Question: "Some people believe that saving money is essential for young people, while others think that young people should be free to spend their income as they wish. Discuss both views and give your own opinion."',
-          'A workable plan: Paragraph 1 (introduction) — paraphrase + thesis previewing both points below. Paragraph 2 — the case for freedom to spend (brief, since you will disagree or partly disagree). Paragraph 3 — your own view, developed with an explanation, a specific example and a result. Paragraph 4 (conclusion) — restate your position, sum up briefly.',
+          // Cambridge IELTS 8, Test 2, Academic Writing Task 2.
+          'Question: "Nowadays the way many people interact with each other has changed because of technology. In what ways has technology affected the types of relationships people make? Has this become a positive or negative development?"',
+          'A workable plan: Paragraph 1 (introduction) — paraphrase + thesis previewing both points below. Paragraph 2 — the ways technology has changed how relationships form (e.g. constant low-effort contact across distance). Paragraph 3 — your own view on whether this is positive or negative overall, developed with an explanation, a specific example and a result. Paragraph 4 (conclusion) — restate your position, sum up briefly.',
         ],
       },
     },
@@ -93,9 +94,10 @@ export const task2FullPracticeLesson: Lesson = {
     },
   ],
   finalPrompt: {
+    // Cambridge IELTS 8, Test 2, Academic Writing Task 2 — matches EXAM_CONTENT.task2.
     title: 'Write the complete essay',
     instructions:
-      'Some people believe that saving money is essential for young people, while others think that young people should be free to spend their income as they wish. Discuss both views and give your own opinion. Write a complete essay: introduction, two body paragraphs, conclusion.',
+      'Nowadays the way many people interact with each other has changed because of technology. In what ways has technology affected the types of relationships people make? Has this become a positive or negative development? Write a complete essay: introduction, two body paragraphs, conclusion.',
     minWords: 250,
   },
 };

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Calculator, Compass, Crown, GraduationCap, LogIn, LogOut, Plane, Wrench } from 'lucide-react';
+import { Calculator, Compass, Crown, FileText, GraduationCap, LogIn, LogOut, Plane, Shield, Wrench } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/components/providers/AuthProvider';
@@ -134,6 +134,13 @@ export default function ProfilePage() {
         <RowGroup>
           <ListRow href="/ielts/band-calculator" icon={Calculator} title={t('sections.band-calculator.title')} />
           {dev.status === 'allowed' && <ListRow href="/developer" icon={Wrench} iconTone="brand" title="Developer check" description="Run every AI feature automatically and see the content" />}
+        </RowGroup>
+      </Section>
+
+      <Section title={t('profile.legal')}>
+        <RowGroup>
+          <ListRow href="/privacy" icon={Shield} title={t('profile.privacyPolicy')} />
+          <ListRow href="/terms" icon={FileText} title={t('profile.termsOfService')} />
         </RowGroup>
       </Section>
 

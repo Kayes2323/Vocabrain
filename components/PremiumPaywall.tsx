@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { auth } from '@/lib/firebase';
 import type { AppUser } from '@/components/providers/AuthProvider';
 import { UserSubscription } from '@/lib/subscription-service';
 import { Card } from '@/components/ui/card';
@@ -23,20 +24,24 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
       alert('Please log in first');
       return;
     }
+    const firebaseUser = auth?.currentUser;
+    if (!firebaseUser) {
+      alert('Please log in first');
+      return;
+    }
 
     setLoading(true);
     try {
-      // Call checkout API
+      const token = await firebaseUser.getIdToken();
+      // Call checkout API — the server derives who you are from this token,
+      // never from anything this request body could claim.
       const response = await fetch('/api/stripe/checkout', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({
-          userId: user.uid,
-          email: user.email,
-          plan: plan,
-        }),
+        body: JSON.stringify({ plan }),
       });
 
       const data = await response.json();
@@ -189,7 +194,9 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
 
           {/* Trust Info */}
           <p className="text-xs text-gray-500 text-center mt-4">
-            ✓ Secure payment with Stripe
+            ✓ Secure payment with Stripe · By subscribing you agree to our{' '}
+            <a href="/terms" className="underline">Terms</a> and{' '}
+            <a href="/privacy" className="underline">Privacy Policy</a>
           </p>
         </div>
       </Card>

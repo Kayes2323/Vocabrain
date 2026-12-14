@@ -686,7 +686,7 @@ export const en = {
       questions: 'Questions',
       length: 'About',
       introFlow: 'Answer aloud like the real test: Part 1 short answers, Part 2 a 2-minute talk after 1 minute of preparation, Part 3 a discussion.',
-      introPrivacy: 'Your browser turns speech into text for Mino. The recording stays on your device and is never uploaded.',
+      introPrivacy: "Your browser turns speech into text for Mino — on some browsers (e.g. Chrome) this sends your voice to that browser's own speech service. The saved recording itself stays on your device and is never uploaded.",
       examiner: {
         introFlow: 'An examiner asks aloud and you answer aloud, with no buttons in between: Part 1 short answers, Part 2 a talk after 1 minute of preparation, Part 3 a discussion.',
         modeLabel: 'How to take the test',
@@ -1898,6 +1898,9 @@ export const en = {
     upgrade: 'Upgrade to Premium',
     upgradeDesc: 'Every topic lesson and Bands 7–9.',
     tools: 'Tools',
+    legal: 'Legal',
+    privacyPolicy: 'Privacy Policy',
+    termsOfService: 'Terms of Service',
     signOut: 'Sign out',
     signIn: 'Sign in or create an account',
     signInDesc: 'Guest progress on this device stays here.',

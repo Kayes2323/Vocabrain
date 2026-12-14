@@ -74,8 +74,9 @@ export const task2UnderstandingLesson: Lesson = {
       material: {
         type: 'text',
         paragraphs: [
-          'Question: "Some people think governments should spend more money on public transport instead of building new roads. To what extent do you agree or disagree?"',
-          'Paraphrase + position: "Whether to prioritise public transport over new roads is a question facing many growing cities. In my view, investing in public transport should clearly come first." Notice the paraphrase avoids copying the question word-for-word, and the second sentence leaves no doubt about which side the writer takes.',
+          // Cambridge IELTS 10, Academic Test 1, Writing Task 2.
+          'Question: "It is important for children to learn the difference between right and wrong at an early age. To what extent do you agree or disagree with this opinion? What sort of punishment should parents and teachers be allowed to use to teach good behaviour to children?"',
+          'Paraphrase + position: "Instilling a clear sense of right and wrong in young children is widely seen as a key part of their upbringing. I completely agree with this view, and I believe mild, consistent consequences — rather than physical punishment — are the most effective way for parents and teachers to encourage good behaviour." Notice the paraphrase avoids copying the question word-for-word, the first sentence answers the agree/disagree part, and the second sentence directly answers the follow-up question about punishment.',
         ],
       },
     },
@@ -88,9 +89,10 @@ export const task2UnderstandingLesson: Lesson = {
     },
   ],
   finalPrompt: {
+    // Cambridge IELTS 15, Academic Test 1, Writing Task 2.
     title: 'Write your introduction',
     instructions:
-      'For this question — "Some people believe that university education should be free for all students. Discuss the advantages and disadvantages of this policy." — write a short introduction: one sentence that paraphrases the question, then one sentence that clearly states your own position.',
+      'For this question — "In some countries, owning a home rather than renting one is very important for people. Why might this be the case? Do you think this is a positive or negative situation?" — write a short introduction: one sentence that paraphrases the question, then one sentence that clearly states your own position.',
     minWords: 60,
   },
 };

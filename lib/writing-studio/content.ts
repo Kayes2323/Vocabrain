@@ -140,8 +140,9 @@ export const EXAM_CONTENT: Record<'task1' | 'task2', ExamTaskContent> = {
     task: 'task2',
     title: 'Writing Task 2',
     instructions: 'You should spend about 40 minutes on this task. Write at least 250 words.',
+    // Cambridge IELTS 8, Test 2, Academic Writing Task 2 — matches lessons/task2-full-practice.ts.
     prompt:
-      'Some people believe that saving money is essential for young people, while others think that young people should be free to spend their income as they wish. Discuss both views and give your own opinion.',
+      'Nowadays the way many people interact with each other has changed because of technology. In what ways has technology affected the types of relationships people make? Has this become a positive or negative development?',
     minWords: 250,
     minutes: 40,
   },

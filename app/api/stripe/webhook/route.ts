@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStripe } from '@/lib/stripe-server';
+import { downgradeToFree, findUidByStripeCustomerId, upgradeToPremium } from '@/lib/server/subscription-admin';
 
 // This is an API route, not a page - don't try to generate static HTML
 export const dynamic = 'force-dynamic';
@@ -11,27 +12,26 @@ async function handleCheckoutComplete(session: any) {
   const userEmail = session.customer_details?.email;
 
   if (!userId || !userEmail) {
-    console.error('[v0] Missing userId or email in webhook');
+    console.error('[stripe-webhook] Missing firebaseUserId or email on checkout session', session.id);
     return;
   }
 
   const stripeCustomerId = session.customer;
   const stripeSubscriptionId = session.subscription;
 
-  try {
-    // TODO: Import and call upgradeToPremium here when Firestore is configured
-    // This would update the user's subscription status in Firestore
-    console.log('[v0] User upgraded to premium:', userId, stripeSubscriptionId);
-  } catch (error) {
-    console.error('[v0] Error updating subscription:', error);
-    throw error;
-  }
+  await upgradeToPremium(userId, { email: userEmail, stripeCustomerId, stripeSubscriptionId });
+  console.log('[stripe-webhook] Upgraded to premium:', userId, stripeSubscriptionId);
 }
 
 async function handleSubscriptionDeleted(subscription: any) {
-  // When subscription is cancelled, you can downgrade user back to free
-  console.log('[v0] Subscription cancelled:', subscription.id);
-  // TODO: Implement downgrade logic if needed
+  const stripeCustomerId = subscription.customer as string;
+  const uid = await findUidByStripeCustomerId(stripeCustomerId);
+  if (!uid) {
+    console.error('[stripe-webhook] No subscription doc found for Stripe customer', stripeCustomerId);
+    return;
+  }
+  await downgradeToFree(uid);
+  console.log('[stripe-webhook] Downgraded to free:', uid, subscription.id);
 }
 
 export async function POST(request: NextRequest) {
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
   try {
     event = getStripe().webhooks.constructEvent(body, signature, webhookSecret);
   } catch (err: any) {
-    console.error('[v0] Webhook error:', err.message);
+    console.error('[stripe-webhook] Signature verification failed:', err.message);
     return NextResponse.json({ error: 'Webhook error' }, { status: 400 });
   }
 
@@ -66,12 +66,14 @@ export async function POST(request: NextRequest) {
         await handleSubscriptionDeleted(event.data.object);
         break;
       default:
-        console.log(`[v0] Unhandled event type: ${event.type}`);
+        console.log(`[stripe-webhook] Unhandled event type: ${event.type}`);
     }
 
     return NextResponse.json({ received: true });
   } catch (error) {
-    console.error('[v0] Webhook processing error:', error);
+    // 500 so Stripe retries — e.g. if Firebase Admin credentials are misconfigured, the
+    // user should not quietly stay on Free after paying.
+    console.error('[stripe-webhook] Processing error:', error);
     return NextResponse.json({ error: 'Processing error' }, { status: 500 });
   }
 }
