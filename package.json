@@ -61,6 +61,7 @@
     "test:pie-chart-mastery-4": "npx -y tsx scripts/test-pie-chart-mastery-4.ts",
     "test:pie-chart-mastery-5": "npx -y tsx scripts/test-pie-chart-mastery-5.ts",
     "test:map-mastery": "npx -y tsx scripts/test-map-mastery.ts",
+    "test:map-mastery-2": "npx -y tsx scripts/test-map-mastery-2.ts",
     "test:chart-answer-eval": "npx -y tsx scripts/test-chart-answer-eval.ts",
     "test:abroad": "npx -y tsx scripts/test-country-match.ts",
     "test:study-abroad": "npx -y tsx scripts/test-study-abroad.ts",

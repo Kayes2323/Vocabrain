@@ -30,6 +30,7 @@ import { tableMasteryLesson4 } from './table-mastery-4';
 import { pieChartMasteryLesson4 } from './pie-chart-mastery-4';
 import { pieChartMasteryLesson5 } from './pie-chart-mastery-5';
 import { mapMasteryLesson } from './map-mastery';
+import { mapMasteryLesson2 } from './map-mastery-2';
 
 export const LESSONS: Record<string, Lesson> = {
   [overviewWritingLesson.id]: overviewWritingLesson,
@@ -63,6 +64,7 @@ export const LESSONS: Record<string, Lesson> = {
   [pieChartMasteryLesson4.id]: pieChartMasteryLesson4,
   [pieChartMasteryLesson5.id]: pieChartMasteryLesson5,
   [mapMasteryLesson.id]: mapMasteryLesson,
+  [mapMasteryLesson2.id]: mapMasteryLesson2,
 };
 
 export function getLesson(id: string): Lesson | undefined {

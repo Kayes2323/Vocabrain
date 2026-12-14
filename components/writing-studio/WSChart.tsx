@@ -2,7 +2,7 @@
 
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAxis, YAxis } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
-import type { ChartDataset } from '@/lib/writing-studio/types';
+import type { ChartDataset, MapFeature, MapSite } from '@/lib/writing-studio/types';
 
 const MAP_FEATURE_STYLE: Record<string, { stroke?: string; strokeDasharray?: string; fill?: string }> = {
   road: { stroke: '#8a8f98', strokeDasharray: undefined },
@@ -160,63 +160,96 @@ function WSPieCharts({ dataset }: { dataset: ChartDataset }) {
   );
 }
 
+/** One map panel's SVG body (shared by a single-map lesson and each side of a before/after lesson). */
+function WSMapPanel({ title, sites, features }: { title: string; sites: MapSite[]; features: MapFeature[] }) {
+  return (
+    <svg viewBox="0 0 100 100" className="h-auto w-full" role="img" aria-labelledby={`map-title-${title}`}>
+      <title id={`map-title-${title}`}>{title}</title>
+      <rect x={0} y={0} width={100} height={100} className="fill-muted/20" />
+      {features.map((f) => {
+        const style = MAP_FEATURE_STYLE[f.kind] ?? {};
+        if (f.kind === 'area' && f.rect) {
+          return (
+            <g key={f.id}>
+              <rect x={f.rect.x} y={f.rect.y} width={f.rect.width} height={f.rect.height} fill={style.fill} stroke="none" />
+              {f.label && (
+                <text x={f.rect.x + f.rect.width / 2} y={f.rect.y + f.rect.height / 2} textAnchor="middle" fontSize={3.2} className="fill-muted-foreground">
+                  {f.label}
+                </text>
+              )}
+            </g>
+          );
+        }
+        if (f.points && f.points.length > 1) {
+          const d = f.points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+          return (
+            <path key={f.id} d={d} fill="none" stroke={style.stroke} strokeDasharray={style.strokeDasharray} strokeWidth={1.4} strokeLinecap="round" />
+          );
+        }
+        return null;
+      })}
+      {sites.map((s) => (
+        <g key={s.id}>
+          <circle cx={s.x} cy={s.y} r={3.2} className="fill-destructive stroke-background" strokeWidth={0.8} />
+          <text x={s.x} y={s.y - 5} textAnchor="middle" fontSize={4} fontWeight={600} className="fill-foreground">
+            {s.label}
+          </text>
+        </g>
+      ))}
+      {/* Compass rose, fixed top-right */}
+      <g transform="translate(90,10)">
+        <circle r={6} className="fill-background stroke-border" strokeWidth={0.6} />
+        <path d="M 0 -5 L 1.6 0 L 0 5 L -1.6 0 Z" className="fill-muted-foreground" />
+        <text y={-7.5} textAnchor="middle" fontSize={3.5} className="fill-muted-foreground">N</text>
+      </g>
+    </svg>
+  );
+}
+
 /**
  * A MINO-drawn map diagram (never a copy of any copyrighted exam artwork) —
  * roads, railways, rivers and named areas as simple lines/rectangles on a
  * 0-100 percentage canvas, with labelled sites on top and a compass rose.
- * Used for the Maps course: proposed-site comparisons and (later) before/
- * after town-plan lessons.
+ * When `dataset.mapAfter` is set, renders two side-by-side panels (a
+ * before/after map-change lesson) instead of one.
  */
 function WSMap({ dataset }: { dataset: ChartDataset }) {
-  const sites = dataset.mapSites ?? [];
-  const features = dataset.mapFeatures ?? [];
+  const beforeSites = dataset.mapSites ?? [];
+  const beforeFeatures = dataset.mapFeatures ?? [];
+  const after = dataset.mapAfter;
+  const describe = (sites: MapSite[]) => sites.map((s) => `${s.label}: ${s.description ?? ''}`).join(' ');
+
+  if (after) {
+    return (
+      <div className="w-full space-y-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <p className="text-center text-sm font-medium">{dataset.mapBeforeLabel ?? 'Before'}</p>
+            <div className="relative w-full overflow-hidden rounded-md border bg-card">
+              <WSMapPanel title={`${dataset.title} — ${dataset.mapBeforeLabel ?? 'before'}`} sites={beforeSites} features={beforeFeatures} />
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <p className="text-center text-sm font-medium">{after.label}</p>
+            <div className="relative w-full overflow-hidden rounded-md border bg-card">
+              <WSMapPanel title={`${dataset.title} — ${after.label}`} sites={after.sites ?? []} features={after.features ?? []} />
+            </div>
+          </div>
+        </div>
+        <p className="sr-only">
+          {dataset.title}. {dataset.mapBeforeLabel ?? 'Before'}: {describe(beforeSites)} {after.label}: {describe(after.sites ?? [])}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="w-full space-y-2">
       <div className="relative w-full overflow-hidden rounded-md border bg-card">
-        <svg viewBox="0 0 100 100" className="h-auto w-full" role="img" aria-labelledby="map-title">
-          <title id="map-title">{dataset.title}</title>
-          <rect x={0} y={0} width={100} height={100} className="fill-muted/20" />
-          {features.map((f) => {
-            const style = MAP_FEATURE_STYLE[f.kind] ?? {};
-            if (f.kind === 'area' && f.rect) {
-              return (
-                <g key={f.id}>
-                  <rect x={f.rect.x} y={f.rect.y} width={f.rect.width} height={f.rect.height} fill={style.fill} stroke="none" />
-                  {f.label && (
-                    <text x={f.rect.x + f.rect.width / 2} y={f.rect.y + f.rect.height / 2} textAnchor="middle" fontSize={3.2} className="fill-muted-foreground">
-                      {f.label}
-                    </text>
-                  )}
-                </g>
-              );
-            }
-            if (f.points && f.points.length > 1) {
-              const d = f.points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
-              return (
-                <path key={f.id} d={d} fill="none" stroke={style.stroke} strokeDasharray={style.strokeDasharray} strokeWidth={1.4} strokeLinecap="round" />
-              );
-            }
-            return null;
-          })}
-          {sites.map((s) => (
-            <g key={s.id}>
-              <circle cx={s.x} cy={s.y} r={3.2} className="fill-destructive stroke-background" strokeWidth={0.8} />
-              <text x={s.x} y={s.y - 5} textAnchor="middle" fontSize={4} fontWeight={600} className="fill-foreground">
-                {s.label}
-              </text>
-            </g>
-          ))}
-          {/* Compass rose, fixed top-right */}
-          <g transform="translate(90,10)">
-            <circle r={6} className="fill-background stroke-border" strokeWidth={0.6} />
-            <path d="M 0 -5 L 1.6 0 L 0 5 L -1.6 0 Z" className="fill-muted-foreground" />
-            <text y={-7.5} textAnchor="middle" fontSize={3.5} className="fill-muted-foreground">N</text>
-          </g>
-        </svg>
+        <WSMapPanel title={dataset.title} sites={beforeSites} features={beforeFeatures} />
       </div>
       <p className="sr-only">
-        {dataset.title}.{' '}
-        {sites.map((s) => `${s.label}: ${s.description ?? ''}`).join(' ')}
+        {dataset.title}. {describe(beforeSites)}
       </p>
     </div>
   );

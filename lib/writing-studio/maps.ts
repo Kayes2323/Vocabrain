@@ -120,3 +120,122 @@ export const MM_WRITING_TASKS: ChartBoardTask[] = [
     belongsIn: 'overview',
   },
 ];
+
+// =================================================================
+// Maps Mastery — Lesson 02: "Describing Change Between Two Maps".
+// An original MINO-authored before/after village map (same policy as
+// Lesson 01's dataset: an invented, self-consistent practice map, not a
+// reproduction of a specific Cambridge test). Teaches the two things a
+// single-map lesson cannot: passive voice for change ("was built",
+// "has been replaced by") and matching the verb tense to whether the map
+// gives specific years (simple past) or not (present perfect).
+// =================================================================
+
+export const MINO_M02_ELMBRIDGE_BEFORE_AFTER: ChartDataset = {
+  id: 'mino-m02-elmbridge-before-after',
+  kind: 'map',
+  title: 'The village of Elmbridge in 2005 and in 2020',
+  unit: '',
+  categories: [],
+  series: [],
+  note: 'Original MINO practice map (not a reproduction of any Cambridge/IELTS exam map).',
+  mapBeforeLabel: '2005',
+  mapSites: [
+    { id: 'farm', label: 'Farm', x: 30, y: 60, description: 'A farm occupied the land south of the village in 2005.' },
+    { id: 'field', label: 'Field', x: 65, y: 65, description: 'An open field lay east of the farm in 2005.' },
+  ],
+  mapFeatures: [
+    { id: 'road-2005', kind: 'road', label: 'Village road', points: [{ x: 10, y: 30 }, { x: 90, y: 30 }] },
+    { id: 'village-2005', kind: 'area', label: 'Village', rect: { x: 10, y: 10, width: 80, height: 18 } },
+  ],
+  mapAfter: {
+    label: '2020',
+    sites: [
+      { id: 'supermarket', label: 'Supermarket', x: 30, y: 60, description: 'A supermarket was built on the site of the old farm by 2020.' },
+      { id: 'estate', label: 'Housing estate', x: 65, y: 65, description: 'A housing estate replaced the open field by 2020.' },
+    ],
+    features: [
+      { id: 'road-2020', kind: 'road', label: 'Village road', points: [{ x: 10, y: 30 }, { x: 90, y: 30 }] },
+      { id: 'bypass-2020', kind: 'road', label: 'Bypass', points: [{ x: 10, y: 85 }, { x: 90, y: 55 }] },
+      { id: 'village-2020', kind: 'area', label: 'Village', rect: { x: 10, y: 10, width: 80, height: 18 } },
+    ],
+  },
+};
+
+// ---------------------------------------------------------------- Step: understand the two maps (concept)
+export const MM2_UNDERSTAND_TASKS: ChartBoardTask[] = [
+  {
+    id: 'mm2-understand-years', order: 1,
+    prompt: 'What two years does this pair of maps compare?',
+    modelAnswer: '2005 and 2020.',
+    acceptableAlternatives: ['The maps show 2005 and 2020.', '২০০৫ আর ২০২০।'],
+    belongsIn: 'introduction',
+  },
+  {
+    id: 'mm2-understand-task-type', order: 2,
+    prompt: 'Since this task gives two specific years rather than saying "in the future", which verb tense is required for the changes — present perfect, or simple past?',
+    modelAnswer: 'Simple past, because the map gives two specific completed years (2005 and 2020), not an unspecified "up to now" period.',
+    acceptableAlternatives: ['Simple past — two named years means the change is finished and dated, so present perfect is not needed.', 'Simple past, কারণ দুটো নির্দিষ্ট বছর দেওয়া আছে।'],
+    belongsIn: 'introduction',
+  },
+];
+
+// ---------------------------------------------------------------- Step: identify the changes
+export const MM2_CHANGE_TASKS: ChartBoardTask[] = [
+  {
+    id: 'mm2-change-farm', order: 1,
+    prompt: 'What happened to the farm between 2005 and 2020?',
+    modelAnswer: 'The farm was replaced by a supermarket.',
+    acceptableAlternatives: ['A supermarket was built where the farm used to be.', 'খামারের জায়গায় একটা supermarket তৈরি হয়েছে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'mm2-change-field', order: 2,
+    prompt: 'What happened to the field between 2005 and 2020?',
+    modelAnswer: 'The field was replaced by a housing estate.',
+    acceptableAlternatives: ['A housing estate was built on the field.', 'মাঠের জায়গায় একটা housing estate হয়েছে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'mm2-change-bypass', order: 3,
+    prompt: 'What new feature appears south of the village in 2020 that was not there in 2005?',
+    modelAnswer: 'A bypass road was built to the south of the village.',
+    acceptableAlternatives: ['A new bypass road appeared south of the village.', 'গ্রামের দক্ষিণে একটা নতুন bypass road হয়েছে।'],
+    belongsIn: 'body',
+  },
+  {
+    id: 'mm2-change-unchanged', order: 4,
+    prompt: 'Name one feature that stayed exactly the same between 2005 and 2020.',
+    modelAnswer: 'The village road running through the centre of the village stayed the same.',
+    acceptableAlternatives: ['The village itself, and the village road through it, remained unchanged.', 'গ্রামের মাঝের road একই রয়ে গেছে।'],
+    evaluationCriteria: ['Names a feature that is genuinely unchanged on both maps (the village road or the village area), not an invented one'],
+    belongsIn: 'body',
+  },
+];
+
+// ---------------------------------------------------------------- Step: passive voice for change
+export const MM2_PASSIVE_TASKS: ChartBoardTask[] = [
+  {
+    id: 'mm2-passive-rewrite', order: 1,
+    prompt: 'Rewrite this sentence in the passive voice, the usual IELTS map style: "Someone built a supermarket on the old farm site."',
+    modelAnswer: 'A supermarket was built on the old farm site.',
+    requiredLanguage: 'en',
+    acceptableAlternatives: ['A supermarket was constructed on the site of the old farm.'],
+    evaluationCriteria: ['Uses the passive voice ("was built"), not the active voice', 'Keeps the simple past tense'],
+    belongsIn: 'body',
+  },
+];
+
+export const MM2_WRITING_TASKS: ChartBoardTask[] = [
+  {
+    id: 'mm2-writing-overview', order: 1,
+    prompt: 'Write one overview sentence summarising the overall pattern of change from 2005 to 2020, without listing every individual change.',
+    modelAnswer: 'Overall, Elmbridge changed from a farming village into a more residential and connected one, with new housing and a bypass road replacing the farm, field and open land.',
+    requiredLanguage: 'en',
+    acceptableAlternatives: [
+      'In general, the village became more built-up and better connected by road, as the farm and field gave way to housing and a supermarket, and a new bypass was added.',
+    ],
+    evaluationCriteria: ['Is a genuine overview sentence (names the overall pattern of change, not a list of every individual change)', 'Uses the past tense throughout'],
+    belongsIn: 'overview',
+  },
+];

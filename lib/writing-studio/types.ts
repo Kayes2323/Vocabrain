@@ -112,10 +112,14 @@ export interface ChartDataset {
   kind: 'line' | 'bar' | 'pie' | 'table' | 'map';
   title: string;
   unit: string;
-  /** For 'map' only: the labelled points (e.g. proposed sites) shown on the diagram. */
+  /** For 'map' only: the labelled points (e.g. proposed sites) shown on the diagram. Becomes the "before" panel when `mapAfter` is also set (a before/after map-change lesson). */
   mapSites?: MapSite[];
-  /** For 'map' only: roads, railways, rivers and named areas shown on the diagram. */
+  /** For 'map' only: roads, railways, rivers and named areas shown on the diagram. Becomes the "before" panel when `mapAfter` is also set. */
   mapFeatures?: MapFeature[];
+  /** For 'map' only: the panel label shown above `mapSites`/`mapFeatures` when `mapAfter` is set (e.g. "2005"). Omitted when there is only one panel. */
+  mapBeforeLabel?: string;
+  /** For 'map' only: a second ("after") panel, rendered side-by-side with the first — for a map-change lesson (e.g. "before: 2005" vs "after: 2020"). Omitted for a single-map lesson. */
+  mapAfter?: { label: string; sites?: MapSite[]; features?: MapFeature[] };
   /** For 'table': the column headers (the categories/variables measured). */
   categories: string[];
   /** For 'table': one series per ROW of the table (e.g. one per country) — series.name is the row label, series.values line up with `categories` as the columns. */
