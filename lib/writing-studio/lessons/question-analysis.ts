@@ -88,9 +88,10 @@ export const questionAnalysisLesson: Lesson = {
     },
   ],
   finalPrompt: {
+    // Cambridge IELTS 9, Test 2, Academic Writing Task 2.
     title: 'Separate topic and requirement',
     instructions:
-      'For this question — "Some people believe that unpaid community service should be a compulsory part of high school education. To what extent do you agree or disagree?" — write one sentence stating the topic, and a second sentence stating the exact task requirement in your own words.',
+      'For this question — "Some people believe that unpaid community service should be a compulsory part of high school programmes. To what extent do you agree or disagree?" — write one sentence stating the topic, and a second sentence stating the exact task requirement in your own words.',
     minWords: 40,
   },
 };

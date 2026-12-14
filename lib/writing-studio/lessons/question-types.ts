@@ -45,11 +45,12 @@ export const questionTypesLesson: Lesson = {
       trainerMessage: 'Same general topic, two different question types — notice how the required structure changes completely.',
       material: {
         type: 'examples',
+        // Cambridge IELTS 8, Test 2, Academic Writing Task 2.
         weak:
-          'Question: "Discuss both views and give your own opinion" on remote work. Weak plan: Paragraph 1 — why I think remote work is good. Paragraph 2 — more reasons I think remote work is good.',
+          'Question: "Nowadays the way many people interact with each other has changed because of technology... Has this become a positive or negative development?" Weak plan: Paragraph 1 — why I think technology is good for relationships. Paragraph 2 — more reasons I think technology is good for relationships.',
         good:
-          'Same question. Good plan: Paragraph 1 — the view that remote work increases flexibility and wellbeing (genuinely developed, not dismissed). Paragraph 2 — the view that remote work weakens teamwork and company culture (also genuinely developed). Conclusion — my own opinion, weighing both.',
-        note: 'The weak plan ignores the word "both" and only argues one side — this is a structural failure, not a language one. The good plan gives each view real space before adding an opinion.',
+          'Same question. Good plan: Paragraph 1 — the ways technology has actually changed how relationships form (genuinely explained, not dismissed). Paragraph 2 — my own view on whether this is positive or negative overall, developed with an explanation and example. The two parts of the question — "in what ways" and "positive or negative" — each get real space.',
+        note: 'The weak plan skips straight to an opinion and never explains "in what ways" relationships have actually changed — this is a structural failure, not a language one. The good plan answers both parts of the two-part question before weighing in.',
       },
     },
     {
