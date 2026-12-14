@@ -2,7 +2,15 @@
 
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAxis, YAxis } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
-import type { ChartDataset } from '@/lib/writing-studio/types';
+import type { ChartDataset, MapFeature, MapSite } from '@/lib/writing-studio/types';
+import { ArrowRight, RotateCcw } from 'lucide-react';
+
+const MAP_FEATURE_STYLE: Record<string, { stroke?: string; strokeDasharray?: string; fill?: string }> = {
+  road: { stroke: '#8a8f98', strokeDasharray: undefined },
+  railway: { stroke: '#44403c', strokeDasharray: '2 3' },
+  river: { stroke: '#56B4E9', strokeDasharray: undefined },
+  area: { fill: 'rgba(0,114,178,0.08)' },
+};
 
 // Okabe-Ito: a colour-blind-accessible categorical palette. Indexed by
 // category (not series), so the same meal/segment keeps the same colour
@@ -14,6 +22,9 @@ const CATEGORY_PALETTE = ['#E69F00', '#56B4E9', '#009E73', '#CC79A7', '#0072B2',
 export function WSChart({ dataset, height }: { dataset: ChartDataset; height?: number }) {
   if (dataset.kind === 'pie') return <WSPieCharts dataset={dataset} />;
   if (dataset.kind === 'table') return <WSTable dataset={dataset} />;
+  if (dataset.kind === 'map') return <WSMap dataset={dataset} />;
+  if (dataset.kind === 'mixed') return <WSMixed dataset={dataset} />;
+  if (dataset.kind === 'process') return <WSProcess dataset={dataset} />;
 
   const rows = dataset.categories.map((cat, i) => {
     const row: Record<string, string | number> = { category: cat };
@@ -147,6 +158,159 @@ function WSPieCharts({ dataset }: { dataset: ChartDataset }) {
         {dataset.series
           .map((s) => `${s.name}: ${dataset.categories.map((cat, i) => `${cat} ${s.values[i]}%`).join(', ')}.`)
           .join(' ')}
+      </p>
+    </div>
+  );
+}
+
+/** One map panel's SVG body (shared by a single-map lesson and each side of a before/after lesson). */
+function WSMapPanel({ title, sites, features }: { title: string; sites: MapSite[]; features: MapFeature[] }) {
+  return (
+    <svg viewBox="0 0 100 100" className="h-auto w-full" role="img" aria-labelledby={`map-title-${title}`}>
+      <title id={`map-title-${title}`}>{title}</title>
+      <rect x={0} y={0} width={100} height={100} className="fill-muted/20" />
+      {features.map((f) => {
+        const style = MAP_FEATURE_STYLE[f.kind] ?? {};
+        if (f.kind === 'area' && f.rect) {
+          return (
+            <g key={f.id}>
+              <rect x={f.rect.x} y={f.rect.y} width={f.rect.width} height={f.rect.height} fill={style.fill} stroke="none" />
+              {f.label && (
+                <text x={f.rect.x + f.rect.width / 2} y={f.rect.y + f.rect.height / 2} textAnchor="middle" fontSize={3.2} className="fill-muted-foreground">
+                  {f.label}
+                </text>
+              )}
+            </g>
+          );
+        }
+        if (f.points && f.points.length > 1) {
+          const d = f.points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+          return (
+            <path key={f.id} d={d} fill="none" stroke={style.stroke} strokeDasharray={style.strokeDasharray} strokeWidth={1.4} strokeLinecap="round" />
+          );
+        }
+        return null;
+      })}
+      {sites.map((s) => (
+        <g key={s.id}>
+          <circle cx={s.x} cy={s.y} r={3.2} className="fill-destructive stroke-background" strokeWidth={0.8} />
+          <text x={s.x} y={s.y - 5} textAnchor="middle" fontSize={4} fontWeight={600} className="fill-foreground">
+            {s.label}
+          </text>
+        </g>
+      ))}
+      {/* Compass rose, fixed top-right */}
+      <g transform="translate(90,10)">
+        <circle r={6} className="fill-background stroke-border" strokeWidth={0.6} />
+        <path d="M 0 -5 L 1.6 0 L 0 5 L -1.6 0 Z" className="fill-muted-foreground" />
+        <text y={-7.5} textAnchor="middle" fontSize={3.5} className="fill-muted-foreground">N</text>
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * A MINO-drawn map diagram (never a copy of any copyrighted exam artwork) —
+ * roads, railways, rivers and named areas as simple lines/rectangles on a
+ * 0-100 percentage canvas, with labelled sites on top and a compass rose.
+ * When `dataset.mapAfter` is set, renders two side-by-side panels (a
+ * before/after map-change lesson) instead of one.
+ */
+function WSMap({ dataset }: { dataset: ChartDataset }) {
+  const beforeSites = dataset.mapSites ?? [];
+  const beforeFeatures = dataset.mapFeatures ?? [];
+  const after = dataset.mapAfter;
+  const describe = (sites: MapSite[]) => sites.map((s) => `${s.label}: ${s.description ?? ''}`).join(' ');
+
+  if (after) {
+    return (
+      <div className="w-full space-y-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <p className="text-center text-sm font-medium">{dataset.mapBeforeLabel ?? 'Before'}</p>
+            <div className="relative w-full overflow-hidden rounded-md border bg-card">
+              <WSMapPanel title={`${dataset.title} — ${dataset.mapBeforeLabel ?? 'before'}`} sites={beforeSites} features={beforeFeatures} />
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <p className="text-center text-sm font-medium">{after.label}</p>
+            <div className="relative w-full overflow-hidden rounded-md border bg-card">
+              <WSMapPanel title={`${dataset.title} — ${after.label}`} sites={after.sites ?? []} features={after.features ?? []} />
+            </div>
+          </div>
+        </div>
+        <p className="sr-only">
+          {dataset.title}. {dataset.mapBeforeLabel ?? 'Before'}: {describe(beforeSites)} {after.label}: {describe(after.sites ?? [])}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full space-y-2">
+      <div className="relative w-full overflow-hidden rounded-md border bg-card">
+        <WSMapPanel title={dataset.title} sites={beforeSites} features={beforeFeatures} />
+      </div>
+      <p className="sr-only">
+        {dataset.title}. {describe(beforeSites)}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * A Mixed Charts dataset: two or more sub-charts of different kinds shown
+ * together as one Task 1 task (e.g. a bar chart of totals over time
+ * alongside a pie chart of one year's breakdown). Stacked vertically, each
+ * recursively rendered by WSChart itself, each with its own caption — a
+ * student must read both as one combined story, not two separate charts.
+ */
+function WSMixed({ dataset }: { dataset: ChartDataset }) {
+  const charts = dataset.mixedCharts ?? [];
+  return (
+    <div className="w-full space-y-4">
+      {charts.map(({ label, dataset: sub }) => (
+        <div key={sub.id} className="space-y-1.5 rounded-md border p-2">
+          <p className="text-center text-sm font-medium">{label}</p>
+          <WSChart dataset={sub} height={200} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * A MINO-drawn process diagram (never a copy of any copyrighted exam
+ * artwork) — numbered stages in a left-to-right flow, each with its own
+ * label and short description, connected by arrows. When
+ * `dataset.processCyclic` is set, the final stage links back to the first
+ * (a natural cycle) instead of ending (a one-off manufacturing process).
+ */
+function WSProcess({ dataset }: { dataset: ChartDataset }) {
+  const stages = [...(dataset.processStages ?? [])].sort((a, b) => a.order - b.order);
+  return (
+    <div className="w-full space-y-2">
+      <div className="flex flex-wrap items-stretch justify-center gap-2">
+        {stages.map((stage, i) => (
+          <div key={stage.id} className="flex items-center gap-2">
+            <div className="flex w-36 flex-col gap-0.5 rounded-md border bg-card p-2.5 text-center">
+              <span className="text-xs font-semibold text-muted-foreground">Stage {stage.order}</span>
+              <span className="text-sm font-medium">{stage.label}</span>
+              {stage.description && <span className="text-xs text-muted-foreground">{stage.description}</span>}
+            </div>
+            {i < stages.length - 1 && <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />}
+          </div>
+        ))}
+        {dataset.processCyclic && stages.length > 0 && (
+          <div className="flex items-center gap-1.5 text-xs text-muted-foreground" aria-hidden>
+            <RotateCcw className="size-4 shrink-0" />
+            <span>repeats from Stage 1</span>
+          </div>
+        )}
+      </div>
+      <p className="sr-only">
+        {dataset.title}. {stages.map((s) => `Stage ${s.order}: ${s.label}${s.description ? ` — ${s.description}` : ''}.`).join(' ')}
+        {dataset.processCyclic ? ' The process then repeats from Stage 1.' : ''}
       </p>
     </div>
   );

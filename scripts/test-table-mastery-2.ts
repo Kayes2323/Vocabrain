@@ -246,10 +246,8 @@ test('non-regression: Line Graphs, Bar Charts and Pie Charts are still marked as
   }
 });
 
-test('non-regression: Mixed Charts, Maps and Process Diagrams are still honest previews', () => {
-  for (const id of ['mixed-charts', 'maps', 'process-diagrams']) {
-    assert.equal(chartTypeState(TASK1_VISUALS.find((a) => a.id === id)!), 'preview');
-  }
+test('non-regression: Process Diagrams is now a real course too (no longer a preview)', () => {
+  assert.equal(chartTypeState(TASK1_VISUALS.find((a) => a.id === 'process-diagrams')!), 'course');
 });
 
 console.log(`\n${passed} tests passed`);

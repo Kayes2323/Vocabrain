@@ -29,6 +29,16 @@ import { tableMasteryLesson3 } from './table-mastery-3';
 import { tableMasteryLesson4 } from './table-mastery-4';
 import { pieChartMasteryLesson4 } from './pie-chart-mastery-4';
 import { pieChartMasteryLesson5 } from './pie-chart-mastery-5';
+import { mapMasteryLesson } from './map-mastery';
+import { mapMasteryLesson2 } from './map-mastery-2';
+import { mapMasteryLesson3 } from './map-mastery-3';
+import { mapMasteryLesson4 } from './map-mastery-4';
+import { mixedChartMasteryLesson } from './mixed-chart-mastery';
+import { mixedChartMasteryLesson2 } from './mixed-chart-mastery-2';
+import { mixedChartMasteryLesson3 } from './mixed-chart-mastery-3';
+import { processDiagramMasteryLesson } from './process-diagram-mastery';
+import { processDiagramMasteryLesson2 } from './process-diagram-mastery-2';
+import { processDiagramMasteryLesson3 } from './process-diagram-mastery-3';
 
 export const LESSONS: Record<string, Lesson> = {
   [overviewWritingLesson.id]: overviewWritingLesson,
@@ -61,6 +71,16 @@ export const LESSONS: Record<string, Lesson> = {
   [tableMasteryLesson4.id]: tableMasteryLesson4,
   [pieChartMasteryLesson4.id]: pieChartMasteryLesson4,
   [pieChartMasteryLesson5.id]: pieChartMasteryLesson5,
+  [mapMasteryLesson.id]: mapMasteryLesson,
+  [mapMasteryLesson2.id]: mapMasteryLesson2,
+  [mapMasteryLesson3.id]: mapMasteryLesson3,
+  [mapMasteryLesson4.id]: mapMasteryLesson4,
+  [mixedChartMasteryLesson.id]: mixedChartMasteryLesson,
+  [mixedChartMasteryLesson2.id]: mixedChartMasteryLesson2,
+  [mixedChartMasteryLesson3.id]: mixedChartMasteryLesson3,
+  [processDiagramMasteryLesson.id]: processDiagramMasteryLesson,
+  [processDiagramMasteryLesson2.id]: processDiagramMasteryLesson2,
+  [processDiagramMasteryLesson3.id]: processDiagramMasteryLesson3,
 };
 
 export function getLesson(id: string): Lesson | undefined {

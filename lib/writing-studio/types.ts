@@ -86,11 +86,54 @@ export interface ChartSeries {
   values: number[];
 }
 
+/** A single labelled point on a 'map' dataset (e.g. a proposed site). Coordinates are percentages (0-100) of the map canvas, so the SVG scales to any width. */
+export interface MapSite {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  /** Plain description of what is at/near this point, used for the accessible text description. */
+  description?: string;
+}
+
+/** A linear feature (road/railway/river) or an area feature (residential zone, town centre) on a 'map' dataset. */
+export interface MapFeature {
+  id: string;
+  kind: 'road' | 'railway' | 'river' | 'area';
+  label?: string;
+  /** For 'road' | 'railway' | 'river': an ordered polyline, in the same 0-100 percentage space as MapSite coordinates. */
+  points?: { x: number; y: number }[];
+  /** For 'area': a rectangle in the same 0-100 percentage space. */
+  rect?: { x: number; y: number; width: number; height: number };
+}
+
+/** One stage of a 'process' dataset (e.g. a step in a manufacturing or natural cycle). */
+export interface ProcessStage {
+  id: string;
+  order: number;
+  label: string;
+  description?: string;
+}
+
 export interface ChartDataset {
   id: string;
-  kind: 'line' | 'bar' | 'pie' | 'table';
+  kind: 'line' | 'bar' | 'pie' | 'table' | 'map' | 'mixed' | 'process';
   title: string;
   unit: string;
+  /** For 'mixed' only: two or more sub-charts of different kinds shown together as one Task 1 "mixed chart" task (e.g. a bar chart of totals over time alongside a pie chart of one year's breakdown). Rendered stacked, each with its own label, by recursively calling WSChart on each sub-dataset. */
+  mixedCharts?: { label: string; dataset: ChartDataset }[];
+  /** For 'process' only: the ordered stages of the process/diagram, in `order`. */
+  processStages?: ProcessStage[];
+  /** For 'process' only: true when the process loops back to its first stage (e.g. a natural cycle) rather than ending at the last stage (e.g. a one-off manufacturing process). */
+  processCyclic?: boolean;
+  /** For 'map' only: the labelled points (e.g. proposed sites) shown on the diagram. Becomes the "before" panel when `mapAfter` is also set (a before/after map-change lesson). */
+  mapSites?: MapSite[];
+  /** For 'map' only: roads, railways, rivers and named areas shown on the diagram. Becomes the "before" panel when `mapAfter` is also set. */
+  mapFeatures?: MapFeature[];
+  /** For 'map' only: the panel label shown above `mapSites`/`mapFeatures` when `mapAfter` is set (e.g. "2005"). Omitted when there is only one panel. */
+  mapBeforeLabel?: string;
+  /** For 'map' only: a second ("after") panel, rendered side-by-side with the first — for a map-change lesson (e.g. "before: 2005" vs "after: 2020"). Omitted for a single-map lesson. */
+  mapAfter?: { label: string; sites?: MapSite[]; features?: MapFeature[] };
   /** For 'table': the column headers (the categories/variables measured). */
   categories: string[];
   /** For 'table': one series per ROW of the table (e.g. one per country) — series.name is the row label, series.values line up with `categories` as the columns. */
