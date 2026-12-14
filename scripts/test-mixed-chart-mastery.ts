@@ -169,8 +169,8 @@ test('non-regression: Line Graphs, Bar Charts, Pie Charts, Tables and Maps are s
   }
 });
 
-test('non-regression: Process Diagrams is still an honest preview', () => {
-  assert.equal(chartTypeState(TASK1_VISUALS.find((a) => a.id === 'process-diagrams')!), 'preview');
+test('non-regression: Process Diagrams is now a real course too (no longer a preview)', () => {
+  assert.equal(chartTypeState(TASK1_VISUALS.find((a) => a.id === 'process-diagrams')!), 'course');
 });
 
 console.log(`\n${passed} tests passed`);

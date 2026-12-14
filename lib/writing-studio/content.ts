@@ -99,7 +99,13 @@ export const TASK1_VISUALS: VisualTrainingArea[] = [
     ],
   },
   { id: 'maps', title: 'Maps', description: 'Describing change between two versions of the same place.', courseLessonId: 'map-mastery-01-reading-a-map', courseLessonIds: ['map-mastery-01-reading-a-map', 'map-mastery-02-describing-change', 'map-mastery-03-proposed-plan', 'map-mastery-04-challenge'] },
-  { id: 'process-diagrams', title: 'Process Diagrams', description: 'Describing stages, sequence language, and passive voice.' },
+  {
+    id: 'process-diagrams',
+    title: 'Process Diagrams',
+    description: 'Describing stages, sequence language, and passive voice.',
+    courseLessonId: 'process-diagram-mastery-01-reading-a-process-diagram',
+    courseLessonIds: ['process-diagram-mastery-01-reading-a-process-diagram'],
+  },
 ];
 
 /** Task 2 Academy curriculum (spec §7, Modules 1–9). */

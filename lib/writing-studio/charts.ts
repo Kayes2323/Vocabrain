@@ -5,6 +5,7 @@ import { LINE_GRAPH_DATASETS } from './line-graphs';
 import { CAMBRIDGE_20_T1_NYC_MANHATTAN_POPULATION, CAMBRIDGE_20_T1_NYC_OTHER_DISTRICTS_POPULATION, CAMBRIDGE_20_T1_NYC_POPULATION_COMBINED, CAMBRIDGE_20_T1_NYC_TOTAL_POPULATION, CAMBRIDGE_4_T1_FAMILY_POVERTY, CAMBRIDGE_5_T4_UNDERGROUND_RAILWAYS, CAMBRIDGE_7_T1_CONSUMER_SPENDING } from './tables';
 import { MINO_M01_TOWN_MAP, MINO_M02_ELMBRIDGE_BEFORE_AFTER, MINO_M03_RIVERSIDE_PARK_PLAN, MINO_M04_ELMSWORTH_CAPSTONE } from './maps';
 import { MINO_MX01_SCHOOL_SPENDING_MIXED, MINO_MX02_INTERNET_USE_MIXED, MINO_MX03_LIBRARY_VISITS_MIXED } from './mixed-charts';
+import { MINO_PD01_BOTTLED_WATER_PROCESS } from './process-diagrams';
 
 /** Turns a chart dataset into the plain table shape Mino's AI assessment takes as task data. */
 export function chartToTable(chart: ChartDataset): { caption: string; headers: string[]; rows: string[][] } {
@@ -14,6 +15,14 @@ export function chartToTable(chart: ChartDataset): { caption: string; headers: s
       return subTable.rows.map((r) => [label, r.join(' | ')]);
     });
     return { caption: chart.title, headers: ['Chart', 'Data'], rows };
+  }
+  if (chart.kind === 'process') {
+    const stages = [...(chart.processStages ?? [])].sort((a, b) => a.order - b.order);
+    return {
+      caption: chart.title,
+      headers: ['Stage', 'Description'],
+      rows: stages.map((s) => [`${s.order}. ${s.label}`, s.description ?? '']),
+    };
   }
   if (chart.kind === 'map') {
     const beforeLabel = chart.mapAfter ? (chart.mapBeforeLabel ?? 'Before') : undefined;
@@ -94,4 +103,5 @@ export const CHART_DATASETS: Record<string, ChartDataset> = {
   'mino-mx01-school-spending-mixed': MINO_MX01_SCHOOL_SPENDING_MIXED,
   'mino-mx02-internet-use-mixed': MINO_MX02_INTERNET_USE_MIXED,
   'mino-mx03-library-visits-mixed': MINO_MX03_LIBRARY_VISITS_MIXED,
+  'mino-pd01-bottled-water-process': MINO_PD01_BOTTLED_WATER_PROCESS,
 };

@@ -107,13 +107,25 @@ export interface MapFeature {
   rect?: { x: number; y: number; width: number; height: number };
 }
 
+/** One stage of a 'process' dataset (e.g. a step in a manufacturing or natural cycle). */
+export interface ProcessStage {
+  id: string;
+  order: number;
+  label: string;
+  description?: string;
+}
+
 export interface ChartDataset {
   id: string;
-  kind: 'line' | 'bar' | 'pie' | 'table' | 'map' | 'mixed';
+  kind: 'line' | 'bar' | 'pie' | 'table' | 'map' | 'mixed' | 'process';
   title: string;
   unit: string;
   /** For 'mixed' only: two or more sub-charts of different kinds shown together as one Task 1 "mixed chart" task (e.g. a bar chart of totals over time alongside a pie chart of one year's breakdown). Rendered stacked, each with its own label, by recursively calling WSChart on each sub-dataset. */
   mixedCharts?: { label: string; dataset: ChartDataset }[];
+  /** For 'process' only: the ordered stages of the process/diagram, in `order`. */
+  processStages?: ProcessStage[];
+  /** For 'process' only: true when the process loops back to its first stage (e.g. a natural cycle) rather than ending at the last stage (e.g. a one-off manufacturing process). */
+  processCyclic?: boolean;
   /** For 'map' only: the labelled points (e.g. proposed sites) shown on the diagram. Becomes the "before" panel when `mapAfter` is also set (a before/after map-change lesson). */
   mapSites?: MapSite[];
   /** For 'map' only: roads, railways, rivers and named areas shown on the diagram. Becomes the "before" panel when `mapAfter` is also set. */

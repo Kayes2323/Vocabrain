@@ -3,6 +3,7 @@
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAxis, YAxis } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
 import type { ChartDataset, MapFeature, MapSite } from '@/lib/writing-studio/types';
+import { ArrowRight, RotateCcw } from 'lucide-react';
 
 const MAP_FEATURE_STYLE: Record<string, { stroke?: string; strokeDasharray?: string; fill?: string }> = {
   road: { stroke: '#8a8f98', strokeDasharray: undefined },
@@ -23,6 +24,7 @@ export function WSChart({ dataset, height }: { dataset: ChartDataset; height?: n
   if (dataset.kind === 'table') return <WSTable dataset={dataset} />;
   if (dataset.kind === 'map') return <WSMap dataset={dataset} />;
   if (dataset.kind === 'mixed') return <WSMixed dataset={dataset} />;
+  if (dataset.kind === 'process') return <WSProcess dataset={dataset} />;
 
   const rows = dataset.categories.map((cat, i) => {
     const row: Record<string, string | number> = { category: cat };
@@ -273,6 +275,43 @@ function WSMixed({ dataset }: { dataset: ChartDataset }) {
           <WSChart dataset={sub} height={200} />
         </div>
       ))}
+    </div>
+  );
+}
+
+/**
+ * A MINO-drawn process diagram (never a copy of any copyrighted exam
+ * artwork) — numbered stages in a left-to-right flow, each with its own
+ * label and short description, connected by arrows. When
+ * `dataset.processCyclic` is set, the final stage links back to the first
+ * (a natural cycle) instead of ending (a one-off manufacturing process).
+ */
+function WSProcess({ dataset }: { dataset: ChartDataset }) {
+  const stages = [...(dataset.processStages ?? [])].sort((a, b) => a.order - b.order);
+  return (
+    <div className="w-full space-y-2">
+      <div className="flex flex-wrap items-stretch justify-center gap-2">
+        {stages.map((stage, i) => (
+          <div key={stage.id} className="flex items-center gap-2">
+            <div className="flex w-36 flex-col gap-0.5 rounded-md border bg-card p-2.5 text-center">
+              <span className="text-xs font-semibold text-muted-foreground">Stage {stage.order}</span>
+              <span className="text-sm font-medium">{stage.label}</span>
+              {stage.description && <span className="text-xs text-muted-foreground">{stage.description}</span>}
+            </div>
+            {i < stages.length - 1 && <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />}
+          </div>
+        ))}
+        {dataset.processCyclic && stages.length > 0 && (
+          <div className="flex items-center gap-1.5 text-xs text-muted-foreground" aria-hidden>
+            <RotateCcw className="size-4 shrink-0" />
+            <span>repeats from Stage 1</span>
+          </div>
+        )}
+      </div>
+      <p className="sr-only">
+        {dataset.title}. {stages.map((s) => `Stage ${s.order}: ${s.label}${s.description ? ` — ${s.description}` : ''}.`).join(' ')}
+        {dataset.processCyclic ? ' The process then repeats from Stage 1.' : ''}
+      </p>
     </div>
   );
 }
