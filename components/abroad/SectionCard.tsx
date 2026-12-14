@@ -84,7 +84,7 @@ export function SectionCard({
       {open && (
         <div id={panelId} className="space-y-4 pb-5 pl-9">
           <div className="space-y-2">
-            <p className="inline-flex rounded-md bg-success-soft px-2 py-0.5 text-[11px] font-semibold tracking-wider text-success uppercase">{t('sa.hub.official')}</p>
+            <p className="inline-flex rounded-md bg-success-soft px-2 py-0.5 text-xs font-semibold tracking-wider text-success uppercase">{t('sa.hub.official')}</p>
             {section.facts.length > 0 ? (
               <BlockFacts facts={section.facts} reviewAs={reviewAs ?? (section.id as CountrySectionId)} />
             ) : (
@@ -122,7 +122,7 @@ export function SectionCard({
           ))}
           <SectionSources {...factSources([...section.facts, ...(section.blocks ?? []).flatMap((b) => b.facts)])} />
           <div className="space-y-2 rounded-xl bg-brand-soft/60 p-3.5">
-            <p className="inline-flex rounded-md bg-brand-soft px-2 py-0.5 text-[11px] font-semibold tracking-wider text-brand uppercase">{t('sa.hub.mino')}</p>
+            <p className="inline-flex rounded-md bg-brand-soft px-2 py-0.5 text-xs font-semibold tracking-wider text-brand uppercase">{t('sa.hub.mino')}</p>
             <p className="text-sm text-foreground/80">
               {section.explanation ? text(section.explanation) : section.facts.length ? t('sa.hub.minoGeneral') : t('sa.hub.minoWaiting')}
             </p>

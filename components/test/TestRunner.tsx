@@ -8,16 +8,19 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { ScreenSkeleton } from '@/components/ds';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import {
-  answeredNumbers, goTo, questionSlots, remainingSeconds, setAnswer, submit, tick, toggleFlag,
+  answeredNumbers, goTo, isPractice, questionSlots, remainingSeconds, setAnswer, submit, tick, toggleFlag,
   type AnswerValue, type ObjectiveSection, type ObjectiveSkill, type PracticeTest, type TestSession,
 } from '@/lib/ielts';
 import { writeJSON } from '@/lib/services/local-store';
 import { cn } from '@/lib/utils';
 import { formatClock } from './labels';
+import { AnnotationScope } from './AnnotationScope';
 import { ListeningPlayer } from './ListeningPlayer';
+import { canPractiseByPart, PracticeListeningPlayer } from './PracticeListeningPlayer';
 import { QuestionGroupView } from './QuestionGroupView';
 import { ResultView } from './ResultView';
 import { TestIntro } from './TestIntro';
+import { useFullMock } from './useFullMock';
 import { clockKey, useTestSession } from './useTestSession';
 
 /** Seconds of timer progress between background saves (answers save straight away). */
@@ -75,6 +78,7 @@ function ActiveTest({
 }) {
   const { t } = useLocale();
   const router = useRouter();
+  const { full, overviewHref } = useFullMock(test, section.skill);
   const slots = useMemo(() => questionSlots(section), [section]);
   const answered = useMemo(() => answeredNumbers(section, session.answers), [section, session.answers]);
   const current = session.currentNumber;
@@ -83,6 +87,8 @@ function ActiveTest({
   const [mobileView, setMobileView] = useState<'passage' | 'questions'>('passage');
   const [reviewOpen, setReviewOpen] = useState(false);
   const remaining = remainingSeconds(session);
+  // Practice mode: no exam clock. The time spent counts up and nothing is submitted for the student.
+  const practice = isPractice(session);
 
   // Persist: straight away for answers/flags/position, every 15s for the timer.
   const latest = useRef(session);
@@ -118,8 +124,8 @@ function ActiveTest({
 
   // Time's up: submit automatically, as in the real test.
   useEffect(() => {
-    if (remaining === 0) setSession((s) => (s && s.status === 'in-progress' ? submit(s, test, { timedOut: true }) : s));
-  }, [remaining, setSession, test]);
+    if (!practice && remaining === 0) setSession((s) => (s && s.status === 'in-progress' ? submit(s, test, { timedOut: true }) : s));
+  }, [remaining, practice, setSession, test]);
 
   const onAnswer = useCallback((key: string, value: AnswerValue) => setSession((s) => (s ? setAnswer(s, key, value) : s)), [setSession]);
   const onFocusQuestion = useCallback((n: number) => setSession((s) => (s ? goTo(s, n) : s)), [setSession]);
@@ -142,25 +148,25 @@ function ActiveTest({
     <div className="fixed inset-0 z-40 flex flex-col bg-background">
       {/* Header: where am I, how much time is left */}
       <header className="flex h-14 shrink-0 items-center gap-2 border-b px-2 sm:px-4">
-        <Button variant="ghost" size="icon" aria-label={t('tests.exit')} onClick={() => router.push('/ielts/tests')}>
+        <Button variant="ghost" size="icon" aria-label={t('tests.exit')} onClick={() => router.push(full ? overviewHref : '/ielts/tests')}>
           <X />
         </Button>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">
             {skillLabel} · {t(section.skill === 'reading' ? 'tests.passageN' : 'tests.partN', { n: part.number })}
           </p>
-          <p className="truncate text-xs text-muted-foreground">{t('tests.practiceLabel')}</p>
+          <p className="truncate text-xs text-muted-foreground">{practice ? t('tests.practice.badge') : t('tests.practiceLabel')}</p>
         </div>
         <div
           role="timer"
-          aria-label={t('tests.timeLeft')}
+          aria-label={practice ? t('tests.practice.timeSpent') : t('tests.timeLeft')}
           className={cn(
             'flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-semibold tabular-nums',
-            remaining < 60 ? 'border-destructive text-destructive' : remaining < 300 && 'border-amber-500 text-amber-600 dark:text-amber-400',
+            !practice && (remaining < 60 ? 'border-destructive text-destructive' : remaining < 300 && 'border-amber-500 text-amber-600 dark:text-amber-400'),
           )}
         >
           <Clock className="size-4" />
-          {formatClock(remaining)}
+          {formatClock(practice ? session.elapsedSeconds : remaining)}
         </div>
         <Button variant="outline" size="sm" onClick={() => setReviewOpen(true)}>
           <ListChecks />
@@ -168,8 +174,28 @@ function ActiveTest({
         </Button>
       </header>
 
-      {section.skill === 'listening' && (
-        <ListeningPlayer sessionId={session.id} section={section} onPartStart={(p) => jump(slots.find((s) => s.partId === section.parts[p].id)!.number)} />
+      {section.skill === 'listening' &&
+        (practice && canPractiseByPart(section) ? (
+          <PracticeListeningPlayer section={section} onPartStart={(p) => jump(slots.find((s) => s.partId === section.parts[p].id)!.number)} />
+        ) : (
+          <ListeningPlayer sessionId={session.id} section={section} examConditions={full || !practice} onPartStart={(p) => jump(slots.find((s) => s.partId === section.parts[p].id)!.number)} />
+        ))}
+
+      {practice && section.skill === 'reading' && (
+        <div className="flex shrink-0 gap-1 overflow-x-auto border-b bg-muted/40 px-3 py-2 sm:px-4" role="tablist" data-testid="practice-passages">
+          {section.parts.map((p) => (
+            <button
+              key={p.id}
+              role="tab"
+              aria-selected={p.id === part.id}
+              data-testid={`practice-passage-${p.number}`}
+              onClick={() => jump(slots.find((x) => x.partId === p.id)!.number)}
+              className={cn('shrink-0 rounded-md px-3 py-1.5 text-sm font-medium', p.id === part.id ? 'bg-primary text-primary-foreground' : 'bg-background text-muted-foreground hover:bg-muted')}
+            >
+              {t('tests.passageN', { n: p.number })}
+            </button>
+          ))}
+        </div>
       )}
 
       {/* Mobile: passage and questions take turns; desktop shows both */}
@@ -192,24 +218,26 @@ function ActiveTest({
       <div className={cn('min-h-0 flex-1', part.passage && 'lg:grid lg:grid-cols-2 lg:divide-x')}>
         {part.passage && (
           <article className={cn('h-full overflow-y-auto px-4 py-6 sm:px-8', mobileView !== 'passage' && 'hidden lg:block')}>
-            <div className="mx-auto max-w-2xl space-y-4">
+            <AnnotationScope scopeId={`${session.id}:p:${part.id}`} className="mx-auto max-w-2xl space-y-4">
               <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t('tests.passageN', { n: part.number })}</p>
               <h2 className="text-xl font-semibold">{part.passage.title}</h2>
+              <p className="text-xs text-muted-foreground" data-testid="annotate-hint">{t('tests.highlight.hint')}</p>
               {part.passage.paragraphs.map((p) => (
                 <p key={p.id} className="flex gap-3 leading-7">
                   {p.labelled && <span className="w-5 shrink-0 font-semibold">{p.id}</span>}
                   <span>{p.text}</span>
                 </p>
               ))}
-            </div>
+            </AnnotationScope>
           </article>
         )}
         <div className={cn('h-full overflow-y-auto px-4 py-6 sm:px-8', part.passage && mobileView !== 'questions' && 'hidden lg:block')}>
-          <div className="mx-auto max-w-2xl space-y-10 pb-6">
+          <AnnotationScope scopeId={`${session.id}:q:${part.id}`} className="mx-auto max-w-2xl space-y-10 pb-6">
+            {!part.passage && <p className="text-xs text-muted-foreground" data-testid="annotate-hint">{t('tests.highlight.hint')}</p>}
             {part.groups.map((g) => (
               <QuestionGroupView key={g.id} group={g} answers={session.answers} onAnswer={onAnswer} onFocusQuestion={onFocusQuestion} current={current} />
             ))}
-          </div>
+          </AnnotationScope>
         </div>
       </div>
 

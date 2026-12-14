@@ -38,6 +38,12 @@ export async function POST(request: NextRequest) {
   const body = await request.text();
   const signature = request.headers.get('stripe-signature');
 
+  // Fail closed: with no signing secret configured the signature check would run against an empty key, which anyone can forge.
+  if (!webhookSecret) {
+    console.error('[stripe-webhook] STRIPE_WEBHOOK_SECRET is not set; refusing to process events');
+    return NextResponse.json({ error: 'Webhook not configured' }, { status: 503 });
+  }
+
   if (!signature) {
     return NextResponse.json({ error: 'No signature' }, { status: 400 });
   }

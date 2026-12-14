@@ -5,11 +5,25 @@
 import { en } from '@/lib/i18n/locales/en';
 import { BOOKS, testSkills } from '@/lib/ielts/content';
 import { ABROAD_SECTION_GROUPS, IELTS_SECTIONS, IELTS_TOOLS, PRIMARY_NAV, type SectionDef } from '@/lib/navigation';
+import { COUNTRY_GUIDES } from '@/lib/content/country-guides';
+import { UNI_LAYERS } from '@/lib/content/university-layers';
+import { getCountry } from '@/lib/content/countries';
 
 export type FeatureStatus = 'AVAILABLE' | 'PLANNED';
 
 const sectionCopy = en.sections as unknown as Record<string, { title: string; description: string }>;
 const navCopy = en.nav as unknown as Record<string, string>;
+
+/**
+ * Country names for a registry keyed by country code, so the map can never
+ * claim coverage the app does not actually have (or miss coverage it does).
+ */
+function countryNames(registry: Record<string, unknown>): string {
+  return Object.keys(registry)
+    .map((code) => getCountry(code)?.name ?? code)
+    .sort((a, b) => a.localeCompare(b))
+    .join(', ');
+}
 
 function sectionLine(s: SectionDef): string {
   const copy = sectionCopy[s.id];
@@ -30,10 +44,10 @@ Mino [AVAILABLE] /mino: your next 3 actions, chat, "what Mino knows about you".
 Study Abroad [AVAILABLE] /abroad: journey, study-abroad profile, and:
 ${ABROAD_SECTION_GROUPS.flatMap((g) => g.sections).map(sectionLine).join('\n')}
   - Journey: 10 stages for ONE dream country (+ a shortlist); each country page (/abroad/countries/<code>) has 24 sections marked Verified / Partly verified / Not verified yet, and a 16-step roadmap (/abroad/countries/<code>/roadmap) the student ticks and dates.
-  - Universities = the student's own list (no verified university profiles yet); Scholarships and official Deadlines: none verified yet; Documents: readiness + general preparation guides; Visa: 12-part guide per country, mostly not verified yet.
-  - Verified official data (with source + date) so far: United Kingdom, Canada, Australia, Germany (living-cost money to show, work while studying, post-study work where confirmed). Other countries and tuition/scholarship/visa details: not verified yet.
+  - Universities = the student's own list, plus researched university profiles (ranking, tuition, deadlines, entry requirements) for: ${countryNames(UNI_LAYERS) || 'none yet'}. Documents: readiness + general preparation guides; Visa: 12-part guide per country.
+  - Country guides written from official government and university sources, each fact marked Verified / Partly verified / Not verified yet with its source and date: ${countryNames(COUNTRY_GUIDES) || 'none yet'}. Any other country, and anything not marked verified, is not confirmed.
 Profile [AVAILABLE] /profile: language, IELTS goal, starting point, study-abroad goal, band calculator, sign in/out.
-Not built yet (PLANNED): Foundation lessons beyond Module 1 Sentence Basics, full 4-skill mock test in one sitting, progress dashboard, mistake notebook, applications tracker, pre-departure checklist, SOP/CV builders.`;
+Not built yet (PLANNED): applications tracker, pre-departure checklist, SOP/CV builders, a separate mistake notebook (Foundation keeps your own mistakes per unit instead).`;
 }
 
 export interface AppGuide {
@@ -51,10 +65,10 @@ export const APP_GUIDES: AppGuide[] = [
   {
     id: 'reading-library',
     status: 'AVAILABLE',
-    title: 'IELTS Reading Library (20 original passages with questions)',
+    title: 'IELTS Reading Library (30 original passages with questions)',
     where: 'IELTS → Reading (/ielts/reading)',
     steps: [
-      '20 original Mino passages in IELTS Academic style, written to Cambridge-level difficulty but not copied from any published test: 6 Foundation, 8 Intermediate, 6 Advanced. Topics include wildlife, agriculture, education, health, technology, culture, psychology, history, environment, economics, space, architecture, human behaviour, climate, archaeology, innovation, science, urban development, future technology and society.',
+      '30 original Mino passages in IELTS Academic style, not copied from any published test: 9 Foundation, 12 Intermediate, 9 Advanced. Topics include wildlife, agriculture, education, health and medicine, technology, culture, psychology, history, environment, economics, space, architecture, climate, archaeology, marine science and urban development.',
       'Every word in a passage can be tapped. Underlined key words show their meaning in THIS passage from the Mino lexicon (Bangla and English, example with its Bangla, word type, synonyms, tier Core / Useful / Advanced). Any other word: Mino shows a short loading animation and then, in a card on the same page, its Bangla meaning, a simple English meaning, part of speech, its meaning in this sentence and a short example. A word is explained once per passage and then reused (no repeated AI call). Nothing opens a separate dictionary page.',
       '"Save to Brain" saves the word to the same My Brain notebook and review schedule, with the passage sentence.',
       'Each passage has 10–17 IELTS-style questions (TRUE/FALSE/NOT GIVEN, YES/NO/NOT GIVEN, multiple choice, choose TWO, matching headings, matching information, matching names, sentence / summary / note / table completion, short answer). Answers save automatically; "Check answers" shows each answer with an explanation, in Bangla when the answer was wrong.',
@@ -115,7 +129,7 @@ export const APP_GUIDES: AppGuide[] = [
     steps: [
       'Writing: write one sentence using a saved word; the app checks the word is used and the sentence is complete.',
       'Speaking: say a sentence with the word (voice or typed), with a prompt to answer.',
-      'This is word-usage practice, not full IELTS Writing/Speaking tasks or band feedback (those are planned).',
+      'This is word-usage practice, not full IELTS Writing/Speaking tasks. Full Writing and Speaking tasks are in Practice Tests and Full Mock Test, and the Writing Studio gives estimated band feedback (an estimate, never an official IELTS score).',
     ],
   },
   {
@@ -129,7 +143,7 @@ export const APP_GUIDES: AppGuide[] = [
       'Answers save automatically; after a refresh you continue where you were. The timer pauses when you leave the page.',
       'Results: score, per passage, per question type, where to focus, and every answer with an explanation and the evidence sentence.',
     ],
-    notes: ['Currently one original Reading practice test (24 questions). Listening, Writing and Speaking tests are planned. Not an official IELTS test.'],
+    notes: ['The library has Mino practice tests with all four skills (Listening, Reading, Writing and Speaking); see also Full Mock Test. Scores and feedback are estimates. Not an official IELTS test.'],
   },
   {
     id: 'ielts-foundation',
@@ -159,8 +173,8 @@ export const APP_GUIDES: AppGuide[] = [
       'Common Errors Final Mastery Challenge at /ielts/foundation/challenge/common-errors: 6 parts (translated phrases, uncountable nouns, singular and plural, collocations, confusing word pairs, repetition), 18 adaptive questions; report topic by topic. A learning assessment, not an IELTS score. Patterns: ce-translation, ce-uncountable, ce-plural-form, ce-collocation-pair, ce-confused-pair, ce-redundant.',
       'Vocabulary Foundation (/ielts/foundation/vocabulary-foundation), 9 skill lessons in this order: Knowing a word (meaning, form, pattern: afford to, access to, benefit from), Guessing meaning from context and word parts (un-, re-, over-, under-, -less, -able), Synonyms and paraphrasing, Formal and informal words, Precise words instead of good / bad / thing / very, Using new words accurately (affect / effect, economic / economical, tone), Vocabulary habits Bangla speakers bring (mixed), Vocabulary in IELTS Writing and Speaking (no hints), Review Test. The module page links to the daily word missions (/ielts/vocabulary/foundation), which teach the course words and save them to the Brain. Concepts: voc-learn, voc-context, voc-paraphrase, voc-register, voc-precise, voc-use.',
       'Vocabulary Final Mastery Challenge at /ielts/foundation/challenge/vocabulary-foundation: 6 parts (word patterns, meaning from context, synonyms and paraphrasing, formal and informal, precise words, form / meaning / tone), 18 adaptive questions; report topic by topic. A learning assessment, not an IELTS score. Patterns: voc-word-pattern, voc-context-clue, voc-synonym-fit, voc-register-mix, voc-vague-word, voc-form-tone.',
-      'What is IELTS? (/ielts/foundation/ielts-intro, LEVEL 2), 9 lessons in this order: IELTS Academic and General Training, The four skills and test timing, Computer-delivered and paper-based, Band Scores and the overall score, How each skill is marked, Targets and official requirements, IELTS myths and facts, Your IELTS plan, Review Test. Facts only from the IELTS format and scoring cards; fees, dates, result times and institution requirements are always sent to official sources. Concepts: ib-versions, ib-format, ib-delivery, ib-bands, ib-marking, ib-plan.',
-      'What is IELTS? Final Mastery Challenge at /ielts/foundation/challenge/ielts-intro: 6 parts (versions, skills and timing, computer or paper, Band Scores, marking, requirements and planning), 18 adaptive questions. A learning assessment, not an IELTS score. Patterns: ib-version-fact, ib-format-fact, ib-delivery-fact, ib-band-calc, ib-marking-fact, ib-requirement.',
+      'What is IELTS? (/ielts/foundation/ielts-intro, LEVEL 2), 9 lessons in this order: IELTS Academic and General Training, The four skills and test timing, IELTS on computer, Band Scores and the overall score, How each skill is marked, Targets and official requirements, IELTS myths and facts, Your IELTS plan, Review Test. Facts only from the IELTS format and scoring cards; fees, dates, result times and institution requirements are always sent to official sources. Concepts: ib-versions, ib-format, ib-delivery, ib-bands, ib-marking, ib-plan.',
+      'What is IELTS? Final Mastery Challenge at /ielts/foundation/challenge/ielts-intro: 6 parts (versions, skills and timing, IELTS on computer, Band Scores, marking, requirements and planning), 18 adaptive questions. A learning assessment, not an IELTS score. Patterns: ib-version-fact, ib-format-fact, ib-delivery-fact, ib-band-calc, ib-marking-fact, ib-requirement.',
       'Understanding IELTS Listening (/ielts/foundation/listening-foundation, LEVEL 2), 9 lessons in this order: How Listening works, Part 1 forms / spelling / numbers, Part 2 monologues / maps / plans, Part 3 academic discussions, Part 4 lectures and note completion, Question types and answer rules, Listening traps, A strategy for the whole test, Review Test. Lessons use short written transcripts; timed audio practice is in the Listening tests (planned). Concepts: ls-format, ls-part1, ls-part2, ls-part3, ls-part4, ls-rules.',
       'Listening Final Mastery Challenge at /ielts/foundation/challenge/listening-foundation: 6 parts (how Listening works, Part 1 details, Part 2 maps, Part 3 opinions, Part 4 lectures, answer rules), 18 adaptive questions. A learning assessment, not an IELTS score. Patterns: ls-format-fact, ls-spelling-number, ls-distractor, ls-map-language, ls-opinion, ls-signpost, ls-answer-rules.',
       'Understanding IELTS Reading (/ielts/foundation/reading-foundation, LEVEL 2), 9 lessons in this order: Skimming and scanning, Keywords and paraphrasing, True / False / Not Given, Matching Headings, Multiple choice and matching, Completion tasks and time management, Reading traps, A strategy for a whole passage, Review Test. Short original passages. Concepts: rd-skim, rd-paraphrase, rd-tfng, rd-headings, rd-choice, rd-completion.',
@@ -273,17 +287,36 @@ export const APP_GUIDES: AppGuide[] = [
   },
   {
     id: 'progress',
-    status: 'PLANNED',
-    title: 'Progress dashboard, test history and mistake notebook',
-    where: 'Not in the app yet',
-    steps: ['For now: your latest score per test shows in IELTS → Practice Tests, and word progress in My Brain.'],
+    status: 'AVAILABLE',
+    title: 'Progress dashboard',
+    where: 'IELTS → Progress (/ielts/progress)',
+    steps: [
+      'Counted from your real activity only: Foundation lessons done, words in My Brain and their stage, reading passages checked, and the tests you have submitted.',
+      'Your latest score per test also shows in IELTS → Practice Tests, and per-word progress in My Brain.',
+    ],
+    notes: ['A separate mistake notebook does not exist; Foundation keeps your own mistakes per unit instead.'],
   },
   {
     id: 'listening',
-    status: 'PLANNED',
-    title: 'Listening practice and tests',
-    where: 'Not in the app yet',
-    steps: ['Coming as part of the IELTS test engine.'],
+    status: 'AVAILABLE',
+    title: 'Listening practice',
+    where: 'IELTS → Listening (/ielts/practice/listening)',
+    steps: [
+      'Opens the listening practice hub: the listening sections of the practice tests, plus the words you saved from them.',
+      'Full listening sections with band estimates live in IELTS → Practice Tests (/ielts/tests).',
+      'In all of these Mock Tests every Part are real recordings: a narrator announces each part and each set of questions, there is half a minute of silence to read the questions, a short break before the second set (Parts 1, 2 and 3), and half a minute at the end to check answers. Voices: British for the conversations in Parts 1 and 3 and the lecture in Part 4, an Australian guide in Part 2. Each part plays once, like the real test.',
+    ],
+  },
+  {
+    id: 'full-mock-test',
+    status: 'AVAILABLE',
+    title: 'Full Mock Test (all four skills, exam-day order)',
+    where: 'IELTS → Full Mock Test (/ielts/full-mock-test)',
+    steps: [
+      'Mino Academic Mock Tests 1 to 7 and 9 to 22 each have all four skills in exam-day order: Listening, Reading, Writing, then Speaking, about 2 hours 45 minutes in total. The start button always opens the next section, and after each section a Next button leads on to the following one.',
+      'Exam conditions: Listening is four narrated recordings played once with no pause or replay; Reading and Writing each run on one timer and submit themselves when time is up, and in both Listening and Reading you can select any text (the passage in Reading, and the questions in Listening and Reading) with the mouse or a finger, or right-click it, and choose Highlight, Notes or Clear, as in the real computer-delivered test: click highlighted text to clear it and click a note to read, edit or delete it (highlights and notes are kept if you refresh); Speaking is the voice examiner.',
+      'Listening and Reading can also be taken one part at a time: when you open a test from the Practice Tests list a pop-up asks whether you want the Full test (exam conditions: timer, recording plays once, no pause) or One part at a time (your own pace: no countdown, pause, go back or forward ten seconds, drag to any point, skip the reading time and jump to any part, or move between passages). A Full Mock Test always runs as the exam, and practice-mode attempts are not counted in the Full Mock result. Results come as a Mino practice result sheet in the style of an IELTS online score page: candidate and date, a card for each of the four module bands with its CEFR level, an overall band card, and then Your scores explained, a plain-language description of what each band means in that skill. A student who sat only one module sees just that module, with the others shown as Not taken, and the overall band appears only when all four are done. The sheet can be printed or saved as PDF. It is practice only, not an official IELTS score, and has no test number or verification code.',
+    ],
   },
   {
     id: 'writing-test',
@@ -302,8 +335,9 @@ export const APP_GUIDES: AppGuide[] = [
     title: 'Speaking test with Mino feedback (Part 1–3)',
     where: 'IELTS → Practice Tests → Practice Test 1 · Speaking (/ielts/tests)',
     steps: [
-      'Answer aloud: Part 1 questions, a Part 2 cue card with 1 minute to prepare and up to 2 minutes to talk, then Part 3 discussion questions.',
-      'The browser records you (playback stays on your device, never uploaded) and turns speech into text; you can correct the transcript or type if speech-to-text isn’t available.',
+      'Real examiner mode (the default in Chrome and Edge): a voice asks every question aloud, the microphone opens by itself and your answer ends when you stop talking, then the next question follows. There is nothing to tap between questions. Part 1 short questions, Part 2 a cue card with 1 minute to prepare (notes allowed) and up to 2 minutes to talk, then Part 3 discussion questions. You choose the accent and voice of the examiner on the start screen (British, Indian or Australian, male or female); tapping a name plays a sample, and the same voice asks every question. Before it starts you test your microphone by saying one sentence and seeing what Mino heard; the test only starts once your voice is coming through. While you answer, the screen shows what Mino hears. If two answers in a row are not picked up, the test pauses and offers to re-check the microphone or to carry on by typing; it never finishes a test nobody heard. On phones use Chrome, and turn off any Bluetooth headset. Leaving saves your place and you can continue later.',
+      'If the browser cannot speak, listen and use speech-to-text, or you choose "Tap each question" on the start screen, you read each question on screen and start and stop each answer yourself, and you can play back and correct the transcript.',
+      'Your browser turns speech into text for Mino; no recording is kept or uploaded. If nothing is heard at all, the test is not submitted and you can try again.',
       'Mino then estimates Fluency & Coherence, Lexical Resource and Grammatical Range & Accuracy from the transcript. Pronunciation is not scored because it can’t be judged from text.',
     ],
   },
@@ -370,7 +404,7 @@ export const APP_GUIDES: AppGuide[] = [
     id: 'study-abroad-tools',
     status: 'PLANNED',
     title: 'Applications tracker, pre-departure checklist, SOP/CV builders',
-    where: 'Not in the app yet (shown as "Soon" in Study Abroad)',
+    where: 'Not in the app yet',
     steps: ['Mino can explain general concepts (what an SOP is, how intakes work) but not current fees, deadlines or rules.'],
   },
 ];
@@ -380,7 +414,9 @@ export function findGuide(topic: string): AppGuide[] {
   const words = q.split(/[^a-z0-9]+/).filter((w) => w.length > 2);
   const scored = APP_GUIDES.map((g) => {
     const hay = `${g.id} ${g.title} ${g.where} ${g.steps.join(' ')}`.toLowerCase();
-    return { g, score: (hay.includes(q) ? 5 : 0) + words.filter((w) => hay.includes(w)).length };
+    // A word in the title or id outranks one buried in the steps, so a guide named for the question wins ties.
+    const head = `${g.id} ${g.title}`.toLowerCase();
+    return { g, score: (hay.includes(q) ? 5 : 0) + words.filter((w) => hay.includes(w)).length + words.filter((w) => head.includes(w)).length };
   })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score);

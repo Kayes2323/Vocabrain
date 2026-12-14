@@ -1,0 +1,450 @@
+{
+  "id": "ielts20-t3",
+  "title": "Test 3",
+  "sections": {
+    "listening": {
+      "kind": "listening",
+      "minutes": 30,
+      "missingAssets": [
+        "Official Cambridge IELTS 20 Listening audio tracks are not bundled with the PDF; add MP3 files and set audioSrc on each ListeningPart when available."
+      ],
+      "listeningParts": [
+        {
+          "id": "ielts20-t3-listening-p1",
+          "part": 1,
+          "groups": [
+            {
+              "id": "ielts20-t3-listening-p1-g1",
+              "type": "completion",
+              "instructions": "Complete the table below.\n\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+              "range": [1, 10],
+              "context": "Furniture Rental Companies\n\n| Name of company | Information about costs | Additional notes |\n| --- | --- | --- |\n| Peak Rentals | Prices range from $105 to $ 1 _____ per room per month | The furniture is very 2 _____; Delivers in 1-2 days; Special offer: Free 3 _____ with every living room set |\n| 4 _____ and Oliver | Mid-range prices; 12% monthly fee for 5 _____ | Also offers a cleaning service |\n| Larch Furniture | Offers cheapest prices for renting furniture and 6 _____ items | Must have own 7 _____; Minimum contract length: six months |\n| 8 _____ Rentals | See the 9 _____ for the most up-to-date prices | 10 _____ are allowed within 7 days of delivery |",
+              "questions": [
+                { "id": "ielts20-t3-listening-p1-g1-q1", "number": 1, "prompt": "Prices range from $105 to $_____ per room per month", "answer": "239" },
+                { "id": "ielts20-t3-listening-p1-g1-q2", "number": 2, "prompt": "The furniture is very _____", "answer": "modern" },
+                { "id": "ielts20-t3-listening-p1-g1-q3", "number": 3, "prompt": "Special offer: Free _____ with every living room set", "answer": "lamp" },
+                { "id": "ielts20-t3-listening-p1-g1-q4", "number": 4, "prompt": "_____ and Oliver", "answer": "Aaron" },
+                { "id": "ielts20-t3-listening-p1-g1-q5", "number": 5, "prompt": "12% monthly fee for _____", "answer": "damage" },
+                { "id": "ielts20-t3-listening-p1-g1-q6", "number": 6, "prompt": "Offers cheapest prices for renting furniture and _____ items", "answer": "electronic" },
+                { "id": "ielts20-t3-listening-p1-g1-q7", "number": 7, "prompt": "Must have own _____", "answer": "insurance" },
+                { "id": "ielts20-t3-listening-p1-g1-q8", "number": 8, "prompt": "_____ Rentals", "answer": "space" },
+                { "id": "ielts20-t3-listening-p1-g1-q9", "number": 9, "prompt": "See the _____ for the most up-to-date prices", "answer": "app" },
+                { "id": "ielts20-t3-listening-p1-g1-q10", "number": 10, "prompt": "_____ are allowed within 7 days of delivery", "answer": "exchanges" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts20-t3-listening-p2",
+          "part": 2,
+          "groups": [
+            {
+              "id": "ielts20-t3-listening-p2-g1",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter, A, B or C.",
+              "range": [11, 16],
+              "choices": {
+                "ielts20-t3-listening-p2-g1-q11": [
+                  { "key": "A", "text": "the castle owners" },
+                  { "key": "B", "text": "a national charity" },
+                  { "key": "C", "text": "the local council" }
+                ],
+                "ielts20-t3-listening-p2-g1-q12": [
+                  { "key": "A", "text": "Heavy rain had removed some of the soil." },
+                  { "key": "B", "text": "The ground was dug up by wild rabbits." },
+                  { "key": "C", "text": "A person with a metal detector searched the area." }
+                ],
+                "ielts20-t3-listening-p2-g1-q13": [
+                  { "key": "A", "text": "the lucky discovery of old records" },
+                  { "key": "B", "text": "the bases of several structures visible in the grass" },
+                  { "key": "C", "text": "the unusual stones found near the castle" }
+                ],
+                "ielts20-t3-listening-p2-g1-q14": [
+                  { "key": "A", "text": "everyday pottery" },
+                  { "key": "B", "text": "animal bones" },
+                  { "key": "C", "text": "pieces of jewellery" }
+                ],
+                "ielts20-t3-listening-p2-g1-q15": [
+                  { "key": "A", "text": "the remains of a large palace" },
+                  { "key": "B", "text": "the outline of fields" },
+                  { "key": "C", "text": "a number of small huts" }
+                ],
+                "ielts20-t3-listening-p2-g1-q16": [
+                  { "key": "A", "text": "prepare a display for a museum" },
+                  { "key": "B", "text": "take part in a television programme" },
+                  { "key": "C", "text": "start to organise school visits" }
+                ]
+              },
+              "questions": [
+                { "id": "ielts20-t3-listening-p2-g1-q11", "number": 11, "prompt": "Who was responsible for starting the community project?", "answer": "B" },
+                { "id": "ielts20-t3-listening-p2-g1-q12", "number": 12, "prompt": "How was the gold coin found?", "answer": "A" },
+                { "id": "ielts20-t3-listening-p2-g1-q13", "number": 13, "prompt": "What led the archaeologists to believe there was an ancient village on this site?", "answer": "A" },
+                { "id": "ielts20-t3-listening-p2-g1-q14", "number": 14, "prompt": "What are the team still hoping to find?", "answer": "C" },
+                { "id": "ielts20-t3-listening-p2-g1-q15", "number": 15, "prompt": "What was found on the other side of the river to the castle?", "answer": "B" },
+                { "id": "ielts20-t3-listening-p2-g1-q16", "number": 16, "prompt": "What do the team plan to do after work ends this summer?", "answer": "C" }
+              ]
+            },
+            {
+              "id": "ielts20-t3-listening-p2-g2",
+              "type": "matching",
+              "instructions": "Label the map below.\n\nChoose the correct letter, A–G, next to Questions 17–20.",
+              "range": [17, 20],
+              "imageSrc": "/mock-tests/ielts20/bidcaster-dig.svg",
+              "imageAlt": "Map of Bidcaster Archaeological Dig",
+              "options": [
+                { "key": "A", "text": "A" },
+                { "key": "B", "text": "B" },
+                { "key": "C", "text": "C" },
+                { "key": "D", "text": "D" },
+                { "key": "E", "text": "E" },
+                { "key": "F", "text": "F" },
+                { "key": "G", "text": "G" }
+              ],
+              "questions": [
+                { "id": "ielts20-t3-listening-p2-g2-q17", "number": 17, "prompt": "bridge foundations", "answer": "B" },
+                { "id": "ielts20-t3-listening-p2-g2-q18", "number": 18, "prompt": "rubbish pit", "answer": "A" },
+                { "id": "ielts20-t3-listening-p2-g2-q19", "number": 19, "prompt": "meeting hall", "answer": "G" },
+                { "id": "ielts20-t3-listening-p2-g2-q20", "number": 20, "prompt": "fish pond", "answer": "E" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts20-t3-listening-p3",
+          "part": 3,
+          "groups": [
+            {
+              "id": "ielts20-t3-listening-p3-g1",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter, A, B or C.",
+              "range": [21, 26],
+              "choices": {
+                "ielts20-t3-listening-p3-g1-q21": [
+                  { "key": "A", "text": "was not familiar to their module leader." },
+                  { "key": "B", "text": "had not been chosen by other students." },
+                  { "key": "C", "text": "did not prove to be difficult to research." }
+                ],
+                "ielts20-t3-listening-p3-g1-q22": [
+                  { "key": "A", "text": "theatres pay companies to produce them." },
+                  { "key": "B", "text": "few theatre-goers buy them nowadays." },
+                  { "key": "C", "text": "they contain far more adverts than previously." }
+                ],
+                "ielts20-t3-listening-p3-g1-q23": [
+                  { "key": "A", "text": "were difficult for audiences to obtain." },
+                  { "key": "B", "text": "were given out free of charge." },
+                  { "key": "C", "text": "were seen as a kind of contract." }
+                ],
+                "ielts20-t3-listening-p3-g1-q24": [
+                  { "key": "A", "text": "promoted their own plays." },
+                  { "key": "B", "text": "performed plays outdoors." },
+                  { "key": "C", "text": "had to tour with their plays." }
+                ],
+                "ielts20-t3-listening-p3-g1-q25": [
+                  { "key": "A", "text": "were more original." },
+                  { "key": "B", "text": "were more colourful." },
+                  { "key": "C", "text": "were more informative." }
+                ],
+                "ielts20-t3-listening-p3-g1-q26": [
+                  { "key": "A", "text": "very few theatre programmes were printed in the USA." },
+                  { "key": "B", "text": "British theatre programmes failed to develop for so long." },
+                  { "key": "C", "text": "theatre programmes in Britain copied fashions from the USA." }
+                ]
+              },
+              "questions": [
+                { "id": "ielts20-t3-listening-p3-g1-q21", "number": 21, "prompt": "Finn was pleased to discover that their topic", "answer": "B" },
+                { "id": "ielts20-t3-listening-p3-g1-q22", "number": 22, "prompt": "Maya says a mistaken belief about theatre programmes is that", "answer": "A" },
+                { "id": "ielts20-t3-listening-p3-g1-q23", "number": 23, "prompt": "Finn was surprised that, in early British theatre, programmes", "answer": "C" },
+                { "id": "ielts20-t3-listening-p3-g1-q24", "number": 24, "prompt": "Maya feels their project should include an explanation of why companies of actors", "answer": "A" },
+                { "id": "ielts20-t3-listening-p3-g1-q25", "number": 25, "prompt": "Finn and Maya both think that, compared to nineteenth-century programmes, those from the eighteenth century", "answer": "C" },
+                { "id": "ielts20-t3-listening-p3-g1-q26", "number": 26, "prompt": "Maya doesn't fully understand why, in the twentieth century,", "answer": "B" }
+              ]
+            },
+            {
+              "id": "ielts20-t3-listening-p3-g2",
+              "type": "matching",
+              "instructions": "What comment is made about the programme for each of the following shows?\n\nChoose FOUR answers from the box and write the correct letter, A–F, next to Questions 27–30.",
+              "range": [27, 30],
+              "context": "Comments about programme show",
+              "options": [
+                { "key": "A", "text": "Its origin is somewhat controversial." },
+                { "key": "B", "text": "It is historically significant for a country." },
+                { "key": "C", "text": "It was effective at attracting audiences." },
+                { "key": "D", "text": "It is included in a recent project." },
+                { "key": "E", "text": "It contains insights into the show." },
+                { "key": "F", "text": "It resembles an artwork." }
+              ],
+              "questions": [
+                { "id": "ielts20-t3-listening-p3-g2-q27", "number": 27, "prompt": "Ruy Blas", "answer": "F" },
+                { "id": "ielts20-t3-listening-p3-g2-q28", "number": 28, "prompt": "Man of La Mancha", "answer": "E" },
+                { "id": "ielts20-t3-listening-p3-g2-q29", "number": 29, "prompt": "The Tragedy of Jane Shore", "answer": "B" },
+                { "id": "ielts20-t3-listening-p3-g2-q30", "number": 30, "prompt": "The Sailors' Festival", "answer": "D" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts20-t3-listening-p4",
+          "part": 4,
+          "groups": [
+            {
+              "id": "ielts20-t3-listening-p4-g1",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nWrite ONE WORD ONLY for each answer.",
+              "range": [31, 40],
+              "context": "Inclusive design\n\nDefinition\n• Designing products that can be accessed by a diverse range of people without the need for any 31 _____\n• Not the same as universal design: that is design for everyone, including catering for people with 32 _____ problems.\n\nExamples of inclusive design\n• 33 _____ which are adjustable, avoiding back or neck problems\n• 34 _____ in public toilets which are easier to use\n\nTo assist the elderly:\n• designers avoid using 35 _____ in interfaces\n• people can make commands using a mouse, keyboard or their 36 _____\n\nImpact of non-inclusive designs\nAccess\n• Loss of independence for disabled people.\n\nSafety\n• Seatbelts are especially problematic for 37 _____ women.\n• PPE jackets are often unsuitable because of the size of women's 38 _____\n• PPE for female 39 _____ officers dealing with emergencies is the worst.\n\nComfort in the workplace\n• The 40 _____ in offices is often too low for women.",
+              "questions": [
+                { "id": "ielts20-t3-listening-p4-g1-q31", "number": 31, "prompt": "without the need for any _____", "answer": "adaptation" },
+                { "id": "ielts20-t3-listening-p4-g1-q32", "number": 32, "prompt": "catering for people with _____ problems.", "answer": "cognitive" },
+                { "id": "ielts20-t3-listening-p4-g1-q33", "number": 33, "prompt": "_____ which are adjustable, avoiding back or neck problems", "answer": "desks" },
+                { "id": "ielts20-t3-listening-p4-g1-q34", "number": 34, "prompt": "_____ in public toilets which are easier to use", "answer": "taps" },
+                { "id": "ielts20-t3-listening-p4-g1-q35", "number": 35, "prompt": "designers avoid using _____ in interfaces", "answer": "blue" },
+                { "id": "ielts20-t3-listening-p4-g1-q36", "number": 36, "prompt": "people can make commands using a mouse, keyboard or their _____", "answer": "voice" },
+                { "id": "ielts20-t3-listening-p4-g1-q37", "number": 37, "prompt": "Seatbelts are especially problematic for _____ women.", "answer": "pregnant" },
+                { "id": "ielts20-t3-listening-p4-g1-q38", "number": 38, "prompt": "PPE jackets are often unsuitable because of the size of women's _____", "answer": "shoulders" },
+                { "id": "ielts20-t3-listening-p4-g1-q39", "number": 39, "prompt": "PPE for female _____ officers dealing with emergencies is the worst.", "answer": "police" },
+                { "id": "ielts20-t3-listening-p4-g1-q40", "number": 40, "prompt": "The _____ in offices is often too low for women.", "answer": "temperature" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "kind": "reading",
+      "minutes": 60,
+      "passages": [
+        {
+          "id": "ielts20-t3-reading-p1",
+          "title": "Frozen Food",
+          "subtitle": "A US perspective on the development of the frozen food industry",
+          "paragraphs": [
+            { "text": "At some point in history, humans discovered that ice preserved food. There is evidence that winter ice was stored to preserve food in the summer as far back as 10,000 years ago. Two thousand years ago, the inhabitants of South America's Andean mountains had a unique means of conserving potatoes for later consumption. They froze them overnight, then trampled them to squeeze out the moisture, then dried them in the sun. This preserved their nutritional value—if not their aesthetic appeal." },
+            { "text": "Natural ice remained the main form of refrigeration until late in the 19th century. In the early 1800s, ship owners from Boston, USA, had enormous blocks of Arctic ice towed all over the Atlantic for the purpose of food preservation. In 1851, railroads first began putting blocks of ice in insulated rail cars to send butter from Ogdensburg, New York, to Boston." },
+            { "text": "Finally, in 1870, Australian inventors found a way to make 'mechanical ice'. They used a compressor to force a gas—ammonia at first and later Freon—through a condenser. The compressed gas gave up some of its heat as it moved through the condenser. Then the gas was released quickly into a low-pressure evaporator coil where it became liquid and cold. Air was blown over the evaporator coil and then this cooled air passed into an insulated compartment, lowering its temperature to freezing point." },
+            { "text": "Initially, this process was invented to keep Australian beer cool even in hot weather. But Australian cattlemen were quick to realize that, if they could put this new invention on a ship, they could export meat across the oceans. In 1880, a shipment of Australian beef and mutton was sent, frozen, to England. While the food frozen this way was still palatable, there was some deterioration. During the freezing process, crystals formed within the cells of the food, and when the ice expanded and the cells burst, this spoilt the flavor and texture of the food." },
+            { "text": "The modern frozen food industry began with the indigenous Inuit people of Canada. In 1912, a biology student in Massachusetts, USA, named Clarence Birdseye, ran out of money and went to Labrador in Canada to trap and trade furs. While he was there, he became fascinated with how the Inuit would quickly freeze fish in the Arctic air. The fish looked and tasted fresh even months later. Birdseye returned to the USA in 1917 and began developing mechanical freezers capable of quick-freezing food. Birdseye methodically kept inventing better freezers and gradually built a business selling frozen fish from Gloucester, Massachusetts. In 1929, his business was sold and became General Foods, but he stayed with the company as director of research, and his division continued to innovate." },
+            { "text": "Birdseye was responsible for several key innovations that made the frozen food industry possible. He developed quick-freezing techniques that reduced the damage that crystals caused, as well as the technique of freezing the product in the package it was to be sold in. He also introduced the use of cellophane, the first transparent material for food packaging, which allowed consumers to see the quality of the product. Birdseye products also came in convenient size packages that could be prepared with a minimum of effort." },
+            { "text": "But there were still obstacles. In the 1930s, few grocery stores could afford to buy freezers for a market that wasn't established yet. So, Birdseye leased inexpensive freezer cases to them. He also leased insulated railroad cars so that he could ship his products nationwide. However, few consumers had freezers large enough or efficient enough to take advantage of the products." },
+            { "text": "Sales increased in the early 1940s, when World War II gave a boost to the frozen food industry because tin was being used for munitions. Canned foods were rationed to save tin for the war effort, while frozen foods were abundant and cheap. Finally, by the 1950s, refrigerator technology had developed far enough to make these appliances affordable for the average family. By 1953, 33 million US families owned a refrigerator, and manufacturers were gradually increasing the size of the freezer compartments in them." },
+            { "text": "1950s families were also looking for convenience at mealtimes, so the moment was right for the arrival of the 'TV Dinner'. Swanson Foods was a large, nationally recognized producer of canned and frozen poultry. In 1954, the company adapted some of Birdseye's freezing techniques, and with the help of a clever name and a huge advertising budget, it launched the first 'TV Dinner'. This consisted of frozen turkey, potatoes and vegetables served in the same segmented aluminum tray that was used by airlines. The product was an instant success. Within a year, Swanson had sold 13 million TV dinners. American consumers couldn't resist the combination of a trusted brand name, a single-serving package and the convenience of a meal that could be ready after only 25 minutes in a hot oven. By 1959, Americans were spending $2.7 billion annually on frozen foods, and half a billion of that was spent on ready-prepared meals such as the TV Dinner." },
+            { "text": "Today, the US frozen food industry has a turnover of over $67 billion annually, with $26.6 billion of that sold to consumers for home consumption. The remaining $40 billion in frozen food sales come through restaurants, cafeterias, hospitals and schools, and that represents a third of the total food service sales." }
+          ],
+          "groups": [
+            {
+              "id": "ielts20-t3-reading-p1-g1",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nChoose ONE WORD ONLY from the passage for each answer.",
+              "range": [1, 7],
+              "context": "The history of frozen food\n\n2,000 years ago, South America\n• People conserved the nutritional value of 1 _____ , using a method of freezing then drying.\n\n1851, USA\n• 2 _____ was kept cool by ice during transportation in specially adapted trains.\n\n1880, Australia\n• Two kinds of 3 _____ were the first frozen food shipped to England.\n\n1917 onwards, USA\nClarence Birdseye introduced innovations including:\n• quick-freezing methods, so that 4 _____ did not spoil the food.\n• packaging products with 5 _____ , so the product was visible.\n\nEarly 1940s, USA\n• Frozen food became popular because of a shortage of 6 _____\n\n1950s, USA\n• A large number of homes now had a 7 _____",
+              "questions": [
+                { "id": "ielts20-t3-reading-p1-g1-q1", "number": 1, "prompt": "People conserved the nutritional value of _____, using a method of freezing then drying.", "answer": "potatoes" },
+                { "id": "ielts20-t3-reading-p1-g1-q2", "number": 2, "prompt": "_____ was kept cool by ice during transportation in specially adapted trains.", "answer": "butter" },
+                { "id": "ielts20-t3-reading-p1-g1-q3", "number": 3, "prompt": "Two kinds of _____ were the first frozen food shipped to England.", "answer": "meat" },
+                { "id": "ielts20-t3-reading-p1-g1-q4", "number": 4, "prompt": "quick-freezing methods, so that _____ did not spoil the food.", "answer": "crystals" },
+                { "id": "ielts20-t3-reading-p1-g1-q5", "number": 5, "prompt": "packaging products with _____, so the product was visible.", "answer": "cellophane" },
+                { "id": "ielts20-t3-reading-p1-g1-q6", "number": 6, "prompt": "Frozen food became popular because of a shortage of _____", "answer": "tin" },
+                { "id": "ielts20-t3-reading-p1-g1-q7", "number": 7, "prompt": "A large number of homes now had a _____", "answer": "refrigerator" }
+              ]
+            },
+            {
+              "id": "ielts20-t3-reading-p1-g2",
+              "type": "true-false-ng",
+              "instructions": "Do the following statements agree with the information given in Reading Passage 1?\n\nTRUE\tif the statement agrees with the information\nFALSE\tif the statement contradicts the information\nNOT GIVEN\tif there is no information on this",
+              "range": [8, 13],
+              "questions": [
+                { "id": "ielts20-t3-reading-p1-g2-q8", "number": 8, "prompt": "The ice transportation business made some Boston ship owners very wealthy in the early 1800s.", "answer": "NOT GIVEN" },
+                { "id": "ielts20-t3-reading-p1-g2-q9", "number": 9, "prompt": "A disadvantage of the freezing process invented in Australia was that it affected the taste of food.", "answer": "TRUE" },
+                { "id": "ielts20-t3-reading-p1-g2-q10", "number": 10, "prompt": "Clarence Birdseye travelled to Labrador in order to learn how the Inuit people froze fish.", "answer": "FALSE" },
+                { "id": "ielts20-t3-reading-p1-g2-q11", "number": 11, "prompt": "Swanson Foods invested a great deal of money in the promotion of the TV Dinner.", "answer": "TRUE" },
+                { "id": "ielts20-t3-reading-p1-g2-q12", "number": 12, "prompt": "Swanson Foods developed a new style of container for the launch of the TV Dinner.", "answer": "FALSE" },
+                { "id": "ielts20-t3-reading-p1-g2-q13", "number": 13, "prompt": "The US frozen food industry is currently the largest in the world.", "answer": "NOT GIVEN" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts20-t3-reading-p2",
+          "title": "Can the planet's coral reefs be saved?",
+          "paragraphs": [
+            { "label": "A", "text": "Conservationists have put the final touches to a giant artificial reef they have been assembling at the world-renowned Zoological Society of London (London Zoo). Samples of the planet's most spectacular corals - vivid green branching coral, yellow scroll, blue ridge and many more species - have been added to the giant tank along with fish that thrive in their presence: blue tang, clownfish and many others. The reef is in the zoo's new gallery, Tiny Giants, which is dedicated to the minuscule invertebrate creatures that sustain life across the planet. The coral reef tank and its seven-meter-wide window form the core of the exhibition.\n\n'Coral reefs are the most diverse ecosystems on Earth and we want to show people how wonderful they are,' said Paul Pearce-Kelly, senior curator of invertebrates and fish at the Zoological Society of London. 'However, we also want to highlight the research and conservation efforts that are now being carried out to try to save them from the threat of global warming.' They want people to see what is being done to try to save these wonders." },
+            { "label": "B", "text": "Corals are composed of tiny animals, known as polyps, with tentacles for capturing small marine creatures in the sea water. These polyps are transparent but get their brilliant tones of pink, orange, blue, green, etc. from algae that live within them, which in turn get protection, while their photosynthesising of the sun's rays provides nutrients for the polyps. This comfortable symbiotic relationship has led to the growth of coral reefs that cover 0.1% of the planet's ocean bed while providing homes for more than 25% of marine species, including fish, molluscs, sponges and shellfish." },
+            { "label": "C", "text": "As a result, coral reefs are often described as 'the rainforests of the sea', though the comparison is dismissed by some naturalists, including David Attenborough. 'People say you cannot beat the rainforest,' Attenborough has stated. 'But that is simply not true. You go there and the first thing you think is: where ... are the birds? Where are the animals? They are hiding in the trees, of course. No, if you want beauty and wildlife, you want a coral reef. Put on a mask and stick your head under the water. The sight is mind-blowing.'" },
+            { "label": "D", "text": "Unfortunately, these majestic sights are now under very serious threat, with the most immediate problem coming in the form of thermal stress. Rising ocean temperatures are triggering bleaching events that strip reefs of their colour and eventually kill them. And that is just the start. Other menaces include ocean acidification, sea level increase, pollution by humans, deoxygenation and ocean current changes, while the climate crisis is also increasing habitat destruction. As a result, vast areas - including massive chunks of Australia's Great Barrier Reef - have already been destroyed, and scientists advise that more than 90% of reefs could be lost by 2050 unless urgent action is taken to tackle global heating and greenhouse gas emissions. Pearce-Kelly says that coral reefs have to survive really harsh conditions – wave erosion and other factors. And 'when things start to go wrong in the oceans, then corals will be the first to react. And that is exactly what we are seeing now. Coral reefs are dying and they are telling us that all is not well with our planet.'" },
+            { "label": "E", "text": "However, scientists are trying to pinpoint hardy types of coral that could survive our overheated oceans, and some of this research will be carried out at London Zoo. 'Behind our ... coral reef tank we have built laboratories where scientists will be studying coral species,' said Pearce-Kelly. 'One aim will be to carry out research on species to find those that can survive best in warm, acidic waters. Another will be to try to increase coral breeding rates. Coral spawn just once a year,' he added. 'However, aquarium-based research has enabled some corals to spawn artificially, which can assist coral reef restoration efforts. And if this can be extended for all species, we could consider the launching of coral-spawning programmes several times a year. That would be a big help in restoring blighted reefs.'" },
+            { "label": "F", "text": "Research in these fields is being conducted in laboratories around the world, with the London Zoo centre linked to this global network. Studies carried out in one centre can then be tested in others. The resulting young coral can then be displayed in the tank in Tiny Giants. 'The crucial point is that the progress we make in making coral better able to survive in a warming world can be shown to the public and encourage them to believe that we can do something to save the planet's reefs,' said Pearce-Kelly. 'Saving our coral reefs is now a critically important ecological goal.'" }
+          ],
+          "groups": [
+            {
+              "id": "ielts20-t3-reading-p2-g1",
+              "type": "matching",
+              "instructions": "Reading Passage 2 has six sections, A–F.\n\nChoose the correct heading for each section from the list of headings below.",
+              "range": [14, 19],
+              "context": "List of Headings",
+              "options": [
+                { "key": "i", "text": "Tried and tested solutions" },
+                { "key": "ii", "text": "Cooperation beneath the waves" },
+                { "key": "iii", "text": "Working to lessen the problems" },
+                { "key": "iv", "text": "Disagreement about the accuracy of a certain phrase" },
+                { "key": "v", "text": "Two clear educational goals" },
+                { "key": "vi", "text": "Promoting hope" },
+                { "key": "vii", "text": "A warning of further trouble ahead" }
+              ],
+              "questions": [
+                { "id": "ielts20-t3-reading-p2-g1-q14", "number": 14, "prompt": "Paragraph A", "answer": "v" },
+                { "id": "ielts20-t3-reading-p2-g1-q15", "number": 15, "prompt": "Paragraph B", "answer": "ii" },
+                { "id": "ielts20-t3-reading-p2-g1-q16", "number": 16, "prompt": "Paragraph C", "answer": "iv" },
+                { "id": "ielts20-t3-reading-p2-g1-q17", "number": 17, "prompt": "Paragraph D", "answer": "vii" },
+                { "id": "ielts20-t3-reading-p2-g1-q18", "number": 18, "prompt": "Paragraph E", "answer": "iii" },
+                { "id": "ielts20-t3-reading-p2-g1-q19", "number": 19, "prompt": "Paragraph F", "answer": "vi" }
+              ]
+            },
+            {
+              "id": "ielts20-t3-reading-p2-g2",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.",
+              "range": [20, 21],
+              "selectCount": 2,
+              "options": [
+                { "key": "A", "text": "a rising number of extreme storms" },
+                { "key": "B", "text": "the removal of too many fish from the sea" },
+                { "key": "C", "text": "the contamination of the sea from waste" },
+                { "key": "D", "text": "increased disease among marine species" },
+                { "key": "E", "text": "alterations in the usual flow of water in the seas" }
+              ],
+              "questions": [
+                { "id": "ielts20-t3-reading-p2-g2-q20", "number": 20, "prompt": "Which TWO of these causes of damage to coral reefs are mentioned by the writer of the text?", "answer": ["C", "E"] },
+                { "id": "ielts20-t3-reading-p2-g2-q21", "number": 21, "prompt": "Which TWO of these causes of damage to coral reefs are mentioned by the writer of the text?", "answer": ["C", "E"] }
+              ]
+            },
+            {
+              "id": "ielts20-t3-reading-p2-g3",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.",
+              "range": [22, 23],
+              "selectCount": 2,
+              "options": [
+                { "key": "A", "text": "They are hoping to expand the numbers of different corals being bred in laboratories." },
+                { "key": "B", "text": "They want to identify corals that can cope well with the changed sea conditions." },
+                { "key": "C", "text": "They are looking at ways of creating artificial reefs that corals could grow on." },
+                { "key": "D", "text": "They are trying out methods that would speed up reproduction in some corals." },
+                { "key": "E", "text": "They are investigating materials that might protect reefs from higher temperatures." }
+              ],
+              "questions": [
+                { "id": "ielts20-t3-reading-p2-g3-q22", "number": 22, "prompt": "Which TWO of the following statements are true of the researchers at London Zoo?", "answer": ["B", "D"] },
+                { "id": "ielts20-t3-reading-p2-g3-q23", "number": 23, "prompt": "Which TWO of the following statements are true of the researchers at London Zoo?", "answer": ["B", "D"] }
+              ]
+            },
+            {
+              "id": "ielts20-t3-reading-p2-g4",
+              "type": "completion",
+              "instructions": "Complete the sentences below.\n\nChoose ONE WORD ONLY from the passage for each answer.",
+              "range": [24, 26],
+              "context": "Corals have a number of 24 _____ which they use to collect their food.\nAlgae gain 25 _____ from being inside the coral. Increases in the warmth of the sea water can remove the 26 _____ from coral.",
+              "questions": [
+                { "id": "ielts20-t3-reading-p2-g4-q24", "number": 24, "prompt": "Corals have a number of _____ which they use to collect their food.", "answer": "tentacles" },
+                { "id": "ielts20-t3-reading-p2-g4-q25", "number": 25, "prompt": "Algae gain _____ from being inside the coral.", "answer": "protection" },
+                { "id": "ielts20-t3-reading-p2-g4-q26", "number": 26, "prompt": "Increases in the warmth of the sea water can remove the _____ from coral.", "answer": "colour", "alternatives": ["color"] }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts20-t3-reading-p3",
+          "title": "Robots and us",
+          "paragraphs": [
+            { "text": "Three leaders in their fields answer questions about our relationships with robots. When asked 'Should robots be used to colonise other planets?', cosmology and astrophysics Professor Martin Rees said he believed the solar system would be mapped by robotic craft by the end of the century. The next step would be mining of asteroids, enabling fabrication of large structures in space without having to bring all the raw materials from Earth. ... 'I think this is more realistic and benign than the \"terraforming\"* of planets.' He maintains that colonised planets 'should be preserved with a status that is analogous to Antarctica here on Earth.'" },
+            { "text": "On the question of using robots to colonise other planets and exploit mineral resources, engineering Professor Daniel Wolpert replied, 'I don't see a pressing need to colonise other planets unless we can bring [these] resources back to Earth. The vast majority of Earth is currently inaccessible to us. Using robots to gather resources nearer to home would seem to be a better use of our robotic tools.'" },
+            { "text": "Meanwhile, for anthropology Professor Kathleen Richardson, the idea of 'colonisation' of other planets seemed morally dubious: 'I think whether we do something on Earth or on Mars we should always do it in the spirit of a genuine interest in \"the Other\", not to impose a particular model, but to meet \"the Other\".'" },
+            { "text": "In response to the second question, 'How soon will machine intelligence outstrip human intelligence?', Rees mentions robots that are advanced enough to beat humans at chess, but then goes on to say, 'Robots are still limited in their ability to sense their environment: they can't yet recognise and move the pieces on a real chessboard as cleverly as a child can. Later this century, however, their more advanced successors may relate to their surroundings, and to people, as adeptly as we do. Moral questions then arise. ... Should we feel guilty about exploiting [sophisticated robots]? Should we fret if they are underemployed, frustrated, or bored?'" },
+            { "text": "Wolpert's response to the question about machine intelligence outstripping human intelligence was this: 'In a limited sense it already has. Machines can already navigate, remember and search for items with an ability that far outstrips humans. However, there is no machine that can identify visual objects or speech with the reliability and flexibility of humans. ... Expecting a machine close to the creative intelligence of a human within the next 50 years would be highly ambitious.'" },
+            { "text": "Richardson believes that our fear of machines becoming too advanced has more to do with human nature than anything intrinsic to the machines themselves. In her view, it stems from humans' tendency to personify inanimate objects: we create machines based on representations of ourselves, imagine that machines think and behave as we do, and therefore see them as an autonomous threat. 'One of the consequences of thinking that the problem lies with machines is that ... we tend to imagine they are greater and more powerful than they really are and subsequently they become so.'" },
+            { "text": "This led on to the third question, 'Should we be scared by advances in artificial intelligence?' To this question, Rees replied, 'Those who should be worried are the futurologists who believe in the so-called \"singularity\"** ... And another worry is that we are increasingly dependent on computer networks, and that these could behave like a single \"brain\" with a mind of its own, and with goals that may be contrary to human welfare. I think we should ensure that robots remain as no more than \"idiot savants\" lacking the capacity to outwit us, even though they may greatly surpass us in the ability to calculate and process information.'" },
+            { "text": "Wolpert's response was to say that we have already seen the damaging effects of artificial intelligence in the form of computer viruses. 'But in this case,' he says, 'the real intelligence is the malicious designer. Critically, the benefits of computers outweigh the damage that computer viruses cause. Similarly, while there may be misuses of robotics in the near future, the benefits that they will bring are likely to outweigh these negative aspects.'" },
+            { "text": "Richardson's response to this question was this: 'We need to ask why fears of artificial intelligence and robots persist; none have in fact risen up and challenged human supremacy.' She believes that as robots have never shown themselves to be a threat to humans, it seems unlikely that they ever will. In fact, she went on, 'Not all fear [robots]; many people welcome machine intelligence.'" },
+            { "text": "In answer to the fourth question, 'What can science fiction tell us about robotics?', Rees replied, 'I sometimes advise students that it's better to read first-rate science fiction than second-rate science — more stimulating, and perhaps no more likely to be wrong.'" },
+            { "text": "As his response, Wolpert commented, 'Science fiction has often been remarkable at predicting the future. ... Science fiction has painted a vivid spectrum of possible futures, from cute and helpful robots to dystopian robotic societies. Interestingly, almost no science fiction envisages a future without robots.'" },
+            { "text": "Finally, on the question of science fiction, Richardson pointed out that in modern society, people tend to think there is reality on the one hand, and fiction and fantasy on the other. She then explained that the division did not always exist, and that scientists and technologists made this separation because they wanted to carve out the sphere of their work. 'But the divide is not so clear cut, and that is why the worlds seem to collide at times,' she said. 'In some cases, we need to bring these different understandings together to get a whole perspective. Perhaps then, we won't be so frightened that something we create as a copy of ourselves will be a [threat] to us.'\n\n* terraforming: modifying a planet's atmosphere to suit human needs\n** singularity: the point when robots will be able to start creating ever more sophisticated versions of themselves" }
+          ],
+          "groups": [
+            {
+              "id": "ielts20-t3-reading-p3-g1",
+              "type": "matching",
+              "instructions": "Look at the following statements (Questions 27–33) and the list of experts below.\n\nMatch each statement with the correct expert, A, B or C.\n\nNB You may use any letter more than once.",
+              "range": [27, 33],
+              "context": "List of Experts",
+              "options": [
+                { "key": "A", "text": "Martin Rees" },
+                { "key": "B", "text": "Daniel Wolpert" },
+                { "key": "C", "text": "Kathleen Richardson" }
+              ],
+              "questions": [
+                { "id": "ielts20-t3-reading-p3-g1-q27", "number": 27, "prompt": "For our own safety, humans will need to restrict the abilities of robots.", "answer": "A" },
+                { "id": "ielts20-t3-reading-p3-g1-q28", "number": 28, "prompt": "The risk of robots harming us is less serious than humans believe it to be.", "answer": "C" },
+                { "id": "ielts20-t3-reading-p3-g1-q29", "number": 29, "prompt": "It will take many decades for robot intelligence to be as imaginative as human intelligence.", "answer": "B" },
+                { "id": "ielts20-t3-reading-p3-g1-q30", "number": 30, "prompt": "We may have to start considering whether we are treating robots fairly.", "answer": "A" },
+                { "id": "ielts20-t3-reading-p3-g1-q31", "number": 31, "prompt": "Robots are probably of more help to us on Earth than in space.", "answer": "B" },
+                { "id": "ielts20-t3-reading-p3-g1-q32", "number": 32, "prompt": "The ideas in high-quality science fiction may prove to be just as accurate as those found in the work of mediocre scientists.", "answer": "A" },
+                { "id": "ielts20-t3-reading-p3-g1-q33", "number": 33, "prompt": "There are those who look forward to robots developing greater intelligence.", "answer": "C" }
+              ]
+            },
+            {
+              "id": "ielts20-t3-reading-p3-g2",
+              "type": "matching",
+              "instructions": "Complete each sentence with the correct ending, A–D, below.",
+              "range": [34, 36],
+              "options": [
+                { "key": "A", "text": "robots to explore outer space." },
+                { "key": "B", "text": "advances made in machine intelligence so far." },
+                { "key": "C", "text": "changes made to other planets for our own benefit." },
+                { "key": "D", "text": "the harm already done by artificial intelligence." }
+              ],
+              "questions": [
+                { "id": "ielts20-t3-reading-p3-g2-q34", "number": 34, "prompt": "Richardson and Rees express similar views regarding the ethical aspect of", "answer": "C" },
+                { "id": "ielts20-t3-reading-p3-g2-q35", "number": 35, "prompt": "Rees and Wolpert share an opinion about the extent of", "answer": "B" },
+                { "id": "ielts20-t3-reading-p3-g2-q36", "number": 36, "prompt": "Wolpert disagrees with Richardson on the question of", "answer": "D" }
+              ]
+            },
+            {
+              "id": "ielts20-t3-reading-p3-g3",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter, A, B, C or D.",
+              "range": [37, 40],
+              "choices": {
+                "ielts20-t3-reading-p3-g3-q37": [
+                  { "key": "A", "text": "It has grown alongside the development of ever more advanced robots." },
+                  { "key": "B", "text": "It is the result of our inclination to attribute human characteristics to non-human entities." },
+                  { "key": "C", "text": "It has its origins in basic misunderstandings about how inanimate objects function." },
+                  { "key": "D", "text": "It demonstrates a key difference between human intelligence and machine intelligence." }
+                ],
+                "ielts20-t3-reading-p3-g3-q38": [
+                  { "key": "A", "text": "robots outnumbering people" },
+                  { "key": "B", "text": "robots having abilities which humans do not" },
+                  { "key": "C", "text": "artificial intelligence developing independent thought" },
+                  { "key": "D", "text": "artificial intelligence taking over every aspect of our lives" }
+                ],
+                "ielts20-t3-reading-p3-g3-q39": [
+                  { "key": "A", "text": "how science fiction influences our attitudes to robots" },
+                  { "key": "B", "text": "how fundamental robots are to the science fiction genre" },
+                  { "key": "C", "text": "how the image of robots in science fiction has changed over time" },
+                  { "key": "D", "text": "how reactions to similar portrayals of robots in science fiction may vary" }
+                ],
+                "ielts20-t3-reading-p3-g3-q40": [
+                  { "key": "A", "text": "warning people not to confuse one with the other" },
+                  { "key": "B", "text": "outlining ways in which one has impacted on the other" },
+                  { "key": "C", "text": "recommending a change of approach in how people view them" },
+                  { "key": "D", "text": "explaining why scientists have a different perspective on them from other people" }
+                ]
+              },
+              "questions": [
+                { "id": "ielts20-t3-reading-p3-g3-q37", "number": 37, "prompt": "What point does Richardson make about fear of machines?", "answer": "B" },
+                { "id": "ielts20-t3-reading-p3-g3-q38", "number": 38, "prompt": "What potential advance does Rees see as a cause for concern?", "answer": "C" },
+                { "id": "ielts20-t3-reading-p3-g3-q39", "number": 39, "prompt": "What does Wolpert emphasise in his response to the question about science fiction?", "answer": "B" },
+                { "id": "ielts20-t3-reading-p3-g3-q40", "number": 40, "prompt": "What is Richardson doing in her comment about reality and fantasy?", "answer": "C" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" width="800" height="580" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="580" fill="#ffffff"/>
+  <text x="400" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">Farley House</text>
+
+  <!-- Compass top right -->
+  <g transform="translate(730,68)" stroke="#1f2937" stroke-width="1.5" fill="#1f2937">
+    <line x1="0" y1="-22" x2="0" y2="22"/>
+    <line x1="-22" y1="0" x2="22" y2="0"/>
+    <polygon points="0,-24 -4,-16 4,-16"/>
+    <text x="0" y="-29" text-anchor="middle" font-size="12" font-weight="bold" stroke="none">N</text>
+    <text x="0" y="36" text-anchor="middle" font-size="11" stroke="none">S</text>
+    <text x="-31" y="4" text-anchor="middle" font-size="11" stroke="none">W</text>
+    <text x="31" y="4" text-anchor="middle" font-size="11" stroke="none">E</text>
+  </g>
+
+  <!-- North woods border & trees -->
+  <path d="M 35 72 Q 160 56 320 68 Q 500 54 660 68" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="345" y="54" text-anchor="middle" font-size="13" fill="#475569" font-style="italic">Woods</text>
+  <g fill="#bbf7d0" stroke="#15803d" stroke-width="1.5">
+    <circle cx="95" cy="76" r="16"/><circle cx="115" cy="72" r="14"/>
+    <circle cx="235" cy="68" r="15"/><circle cx="255" cy="73" r="13"/>
+    <circle cx="435" cy="64" r="16"/><circle cx="456" cy="70" r="14"/>
+    <circle cx="605" cy="72" r="15"/><circle cx="624" cy="66" r="14"/>
+    <!-- SE 3 trees near F -->
+    <circle cx="680" cy="400" r="16"/><circle cx="712" cy="418" r="15"/><circle cx="695" cy="445" r="16"/>
+  </g>
+
+  <!-- Western Lake -->
+  <path d="M 75 185 C 45 210, 50 280, 95 295 C 145 310, 210 285, 220 240 C 230 195, 175 155, 120 165 C 95 170, 82 178, 75 185 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="142" y="238" text-anchor="middle" font-size="15" font-weight="bold" fill="#0369a1">Lake</text>
+
+  <!-- Eastern Lake -->
+  <path d="M 615 175 C 585 190, 590 250, 635 262 C 675 272, 715 245, 715 210 C 715 175, 655 160, 615 175 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="655" y="218" text-anchor="middle" font-size="14" font-weight="bold" fill="#0369a1">Lake</text>
+
+  <!-- Walled rectangular enclosure NE of House -->
+  <rect x="465" y="160" width="110" height="82" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+  <rect x="470" y="165" width="100" height="72" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Small outbuilding C north of House -->
+  <rect x="378" y="176" width="38" height="24" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- House with semicircular western indentation -->
+  <path d="M 335 225 L 445 225 L 445 315 L 335 315 L 335 288 A 20 18 0 0 0 335 252 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+  <text x="396" y="275" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">House</text>
+
+  <!-- Old stables courtyard U-shape -->
+  <path d="M 320 355 L 435 355 L 435 445 L 402 445 L 402 385 L 353 385 L 353 445 L 320 445 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>
+  <text x="378" y="425" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Old stables</text>
+
+  <!-- Car park bottom -->
+  <rect x="260" y="485" width="235" height="65" rx="12" ry="12" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="378" y="523" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Car park</text>
+
+  <!-- Dashed paths -->
+  <g fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="7,5">
+    <!-- Main path north from car park west of stables & house -->
+    <path d="M 305 485 L 285 415 L 285 270 L 295 160 L 395 110"/>
+    <!-- Fork NW above western Lake -->
+    <path d="M 290 210 C 260 155, 200 132, 130 135"/>
+    <!-- Middle path branching east past C to walled enclosure -->
+    <path d="M 294 202 L 465 202"/>
+    <!-- Lower east path between House and Old stables to F -->
+    <path d="M 285 335 L 545 335 L 650 385"/>
+  </g>
+
+  <!-- Circled Letters A - H -->
+  <g font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central">
+    <!-- A near upper woods -->
+    <circle cx="408" cy="105" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="408" y="105" fill="#0f172a">A</text>
+    <!-- B near NW bend above western Lake -->
+    <circle cx="155" cy="135" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="155" y="135" fill="#0f172a">B</text>
+    <!-- C inside/at small outbuilding north of House -->
+    <circle cx="397" cy="188" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="397" y="188" fill="#0f172a">C</text>
+    <!-- D inside walled enclosure -->
+    <circle cx="520" cy="201" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="520" y="201" fill="#0f172a">D</text>
+    <!-- E in garden west of House -->
+    <circle cx="262" cy="272" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="262" y="272" fill="#0f172a">E</text>
+    <!-- F near 3 SE trees -->
+    <circle cx="648" cy="396" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="648" y="396" fill="#0f172a">F</text>
+    <!-- G top-left room of Old stables -->
+    <circle cx="336" cy="370" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="336" y="370" fill="#0f172a">G</text>
+    <!-- H bottom-right corner of Old stables -->
+    <circle cx="425" cy="436" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="425" y="436" fill="#0f172a">H</text>
+  </g>
+</svg>

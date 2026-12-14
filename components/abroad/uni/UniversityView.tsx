@@ -11,6 +11,7 @@ import type { ProgramProfile, UniversityProfile } from '@/lib/abroad/university-
 import { countryHref } from '@/lib/abroad/countries';
 import type { Country, SourceRef } from '@/lib/models';
 import { DataStatusTag, IntakeFact, OutLink, RankLine, SourcedFact, uniqueSources } from './UniParts';
+import { Flag } from '@/components/abroad/Flag';
 
 function Section({ id, title, sources, children }: { id: string; title: string; sources: SourceRef[]; children: React.ReactNode }) {
   return (
@@ -86,7 +87,7 @@ export function UniversityView({ country, uni }: { country: Country; uni: Univer
         <div className="space-y-3">
           <h1 className="text-3xl font-bold tracking-tight text-balance break-words sm:text-4xl">{uni.name}</h1>
           <p className="text-muted-foreground">
-            <span aria-hidden>{country.flag}</span> {uni.city}, {country.name} · {t(`sa.book.unis.${uni.ownership}`)}
+            <Flag country={country} /> {uni.city}, {country.name} · {t(`sa.book.unis.${uni.ownership}`)}
           </p>
           <RankLine ranking={uni.ranking} className="text-brand" />
         </div>

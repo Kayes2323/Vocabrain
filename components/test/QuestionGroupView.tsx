@@ -30,6 +30,12 @@ export function QuestionGroupView(props: GroupProps) {
         <p className="text-sm text-muted-foreground">{group.instructions}</p>
       </div>
 
+      {group.image && (
+        <figure className="overflow-hidden rounded-xl border bg-white p-3">
+          <img src={group.image.src} alt={group.image.alt} className="mx-auto max-h-[420px] w-auto object-contain" />
+        </figure>
+      )}
+
       {mode === 'select' && group.options && <OptionList title={group.optionsTitle} options={group.options} />}
 
       {mode === 'multi-choice' ? (

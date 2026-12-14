@@ -22,7 +22,7 @@ import { MinoSays } from '@/components/mino/MinoSays';
 import { canSpeak, speakWord } from '@/components/reading/speak';
 import { useBrain } from '@/components/providers/BrainProvider';
 import { useLocale } from '@/components/providers/LocaleProvider';
-import { MAX_STAGE, diagnoseWord, speakingPrompt } from '@/lib/engine';
+import { MAX_STAGE, MISSION_MIN_WORDS, diagnoseWord, speakingPrompt } from '@/lib/engine';
 import { FoundationWordExtras } from '@/components/vocab-foundation/FoundationWordExtras';
 
 function Chips({ label, items }: { label: string; items: string[] }) {
@@ -186,7 +186,7 @@ export default function WordDetailPage() {
                 : t('brain.ielts.writingGeneric')}
             </p>
             <Button asChild variant="outline" size="sm">
-              <Link href={`/practice/writing?word=${word.id}`}>{t('brain.writeSentence')}</Link>
+              <Link href={brain.words.length >= MISSION_MIN_WORDS ? `/ielts/vocabulary/mission?word=${word.id}&skill=writing` : `/practice/writing?word=${word.id}`}>{t('brain.writeSentence')}</Link>
             </Button>
           </Panel>
           <Panel className="space-y-2">
@@ -197,7 +197,7 @@ export default function WordDetailPage() {
               “{t(prompt.key, prompt.vars)}”
             </p>
             <Button asChild variant="outline" size="sm">
-              <Link href={`/practice/speaking?word=${word.id}`}>{t('brain.speakNow')}</Link>
+              <Link href={brain.words.length >= MISSION_MIN_WORDS ? `/ielts/vocabulary/mission?word=${word.id}&skill=speaking` : `/practice/speaking?word=${word.id}`}>{t('brain.speakNow')}</Link>
             </Button>
           </Panel>
           <Panel className="space-y-2">

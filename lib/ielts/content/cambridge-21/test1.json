@@ -1,0 +1,496 @@
+{
+  "id": "ielts21-t1",
+  "title": "Test 1",
+  "sections": {
+    "listening": {
+      "kind": "listening",
+      "minutes": 30,
+      "missingAssets": [
+        "Official Cambridge IELTS 21 Listening audio tracks are not bundled with the PDF; add MP3 files and set audioSrc on each ListeningPart when available."
+      ],
+      "listeningParts": [
+        {
+          "id": "ielts21-t1-listening-p1",
+          "part": 1,
+          "groups": [
+            {
+              "id": "ielts21-t1-listening-p1-g1",
+              "type": "completion",
+              "instructions": "Complete the table below.\n\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+              "range": [1, 6],
+              "context": "Oyster Bay Sailing Club Courses\n\n| Name of course | What you learn | Cost | Other information |\n| --- | --- | --- | --- |\n| Taster day | introduction to sailing | £120 if booking one place | small groups (max 1 _____ people) |\n| Level 1 | basic theory e.g. understanding the 2 _____ and tides; basic sailing skills including 3 _____ information | £200; 4 _____ available for club members; all inclusive (plus a useful 5 _____ ) | a 6 _____ at the end of the course for all participants |",
+              "questions": [
+                { "id": "ielts21-t1-listening-p1-g1-q1", "number": 1, "prompt": "small groups (max _____ people)", "answer": "10", "alternatives": ["ten"] },
+                { "id": "ielts21-t1-listening-p1-g1-q2", "number": 2, "prompt": "understanding the _____ and tides", "answer": "weather" },
+                { "id": "ielts21-t1-listening-p1-g1-q3", "number": 3, "prompt": "basic sailing skills including _____ information", "answer": "safety" },
+                { "id": "ielts21-t1-listening-p1-g1-q4", "number": 4, "prompt": "_____ available for club members", "answer": "discount" },
+                { "id": "ielts21-t1-listening-p1-g1-q5", "number": 5, "prompt": "all inclusive (plus a useful _____)", "answer": "dictionary" },
+                { "id": "ielts21-t1-listening-p1-g1-q6", "number": 6, "prompt": "a _____ at the end of the course for all participants", "answer": "certificate" }
+              ]
+            },
+            {
+              "id": "ielts21-t1-listening-p1-g2",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nWrite ONE WORD ONLY for each answer.",
+              "range": [7, 10],
+              "context": "General information\n\n• Participants must be able to swim.\n• Bring suitable clothing, a 7 _____ and toiletries (e.g. shampoo).\n• There is a 8 _____ at the club.\n• Online training 9 _____ are recommended.\n• 10 _____ are available for course participants.",
+              "questions": [
+                { "id": "ielts21-t1-listening-p1-g2-q7", "number": 7, "prompt": "Bring suitable clothing, a _____ and toiletries (e.g. shampoo).", "answer": "towel" },
+                { "id": "ielts21-t1-listening-p1-g2-q8", "number": 8, "prompt": "There is a _____ at the club.", "answer": "café", "alternatives": ["cafe"] },
+                { "id": "ielts21-t1-listening-p1-g2-q9", "number": 9, "prompt": "Online training _____ are recommended.", "answer": "videos" },
+                { "id": "ielts21-t1-listening-p1-g2-q10", "number": 10, "prompt": "_____ are available for course participants.", "answer": "Lockers" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts21-t1-listening-p2",
+          "part": 2,
+          "groups": [
+            {
+              "id": "ielts21-t1-listening-p2-g1",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter, A, B or C.",
+              "range": [11, 16],
+              "context": "Working as a makeup trainee",
+              "choices": {
+                "ielts21-t1-listening-p2-g1-q11": [
+                  { "key": "A", "text": "travel expenses" },
+                  { "key": "B", "text": "a minimum wage" },
+                  { "key": "C", "text": "meals" }
+                ],
+                "ielts21-t1-listening-p2-g1-q12": [
+                  { "key": "A", "text": "makeup for special effects." },
+                  { "key": "B", "text": "working with different ethnicities." },
+                  { "key": "C", "text": "creating a variety of hair styles." }
+                ],
+                "ielts21-t1-listening-p2-g1-q13": [
+                  { "key": "A", "text": "dealing with difficult directors." },
+                  { "key": "B", "text": "being shouted at by their supervisor." },
+                  { "key": "C", "text": "waiting around for hours doing nothing." }
+                ],
+                "ielts21-t1-listening-p2-g1-q14": [
+                  { "key": "A", "text": "very shy" },
+                  { "key": "B", "text": "very proud" },
+                  { "key": "C", "text": "very disappointed" }
+                ],
+                "ielts21-t1-listening-p2-g1-q15": [
+                  { "key": "A", "text": "Always carry a basic kit with you." },
+                  { "key": "B", "text": "Only buy the best products for a makeup kit." },
+                  { "key": "C", "text": "Ask other makeup artists to check your kit." }
+                ],
+                "ielts21-t1-listening-p2-g1-q16": [
+                  { "key": "A", "text": "Keep print and digital photos." },
+                  { "key": "B", "text": "Only include a small selection of photos." },
+                  { "key": "C", "text": "Get permission to use photos." }
+                ]
+              },
+              "questions": [
+                { "id": "ielts21-t1-listening-p2-g1-q11", "number": 11, "prompt": "What should trainees always expect to get when working on low budget short films?", "answer": "A" },
+                { "id": "ielts21-t1-listening-p2-g1-q12", "number": 12, "prompt": "According to the speaker, on big budget films trainees may get experience of", "answer": "B" },
+                { "id": "ielts21-t1-listening-p2-g1-q13", "number": 13, "prompt": "The speaker says a problem for makeup artists is", "answer": "A" },
+                { "id": "ielts21-t1-listening-p2-g1-q14", "number": 14, "prompt": "How did the speaker feel when she met famous actors for the first time?", "answer": "A" },
+                { "id": "ielts21-t1-listening-p2-g1-q15", "number": 15, "prompt": "What advice does the speaker give about makeup kits?", "answer": "A" },
+                { "id": "ielts21-t1-listening-p2-g1-q16", "number": 16, "prompt": "What advice does the speaker give about creating a portfolio?", "answer": "C" }
+              ]
+            },
+            {
+              "id": "ielts21-t1-listening-p2-g2",
+              "type": "matching",
+              "instructions": "What ability is required for each of the following duties?\n\nWrite the correct letter, A, B, or C, next to Questions 17–20.",
+              "range": [17, 20],
+              "options": [
+                { "key": "A", "text": "being well-organised" },
+                { "key": "B", "text": "being flexible" },
+                { "key": "C", "text": "working quickly" }
+              ],
+              "questions": [
+                { "id": "ielts21-t1-listening-p2-g2-q17", "number": 17, "prompt": "Prepping an actor", "answer": "C" },
+                { "id": "ielts21-t1-listening-p2-g2-q18", "number": 18, "prompt": "Continuity", "answer": "A" },
+                { "id": "ielts21-t1-listening-p2-g2-q19", "number": 19, "prompt": "General", "answer": "B" },
+                { "id": "ielts21-t1-listening-p2-g2-q20", "number": 20, "prompt": "Applying makeup", "answer": "C" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts21-t1-listening-p3",
+          "part": 3,
+          "groups": [
+            {
+              "id": "ielts21-t1-listening-p3-g1",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.",
+              "range": [21, 22],
+              "selectCount": 2,
+              "options": [
+                { "key": "A", "text": "the references to local problems" },
+                { "key": "B", "text": "the broad focus of the examples" },
+                { "key": "C", "text": "the practical suggestions for solutions" },
+                { "key": "D", "text": "the type of issues discussed" },
+                { "key": "E", "text": "the implications for government policy" }
+              ],
+              "questions": [
+                { "id": "ielts21-t1-listening-p3-g1-q21", "number": 21, "prompt": "Which TWO features of the lecture on ocean biodiversity had the greatest impact on the students?", "answer": ["B", "D"] },
+                { "id": "ielts21-t1-listening-p3-g1-q22", "number": 22, "prompt": "Which TWO features of the lecture on ocean biodiversity had the greatest impact on the students?", "answer": ["B", "D"] }
+              ]
+            },
+            {
+              "id": "ielts21-t1-listening-p3-g2",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.",
+              "range": [23, 24],
+              "selectCount": 2,
+              "options": [
+                { "key": "A", "text": "the team's previous successes" },
+                { "key": "B", "text": "its wide geographical scale" },
+                { "key": "C", "text": "the use of new technology" },
+                { "key": "D", "text": "the extensive statistical evidence" },
+                { "key": "E", "text": "the large range of specialists involved" }
+              ],
+              "questions": [
+                { "id": "ielts21-t1-listening-p3-g2-q23", "number": 23, "prompt": "Which TWO details about the research project particularly impressed the students?", "answer": ["C", "E"] },
+                { "id": "ielts21-t1-listening-p3-g2-q24", "number": 24, "prompt": "Which TWO details about the research project particularly impressed the students?", "answer": ["C", "E"] }
+              ]
+            },
+            {
+              "id": "ielts21-t1-listening-p3-g3",
+              "type": "matching",
+              "instructions": "What is the students' opinion of each of the following resources related to ocean biodiversity?\n\nChoose SIX answers from the box and write the correct letter, A–H, next to Questions 25–30.",
+              "range": [25, 30],
+              "context": "Opinions",
+              "options": [
+                { "key": "A", "text": "This is aimed at a very specialist audience." },
+                { "key": "B", "text": "This is now rather outdated." },
+                { "key": "C", "text": "This was an effective description of a new danger." },
+                { "key": "D", "text": "This suggests possible ways to improve the situation." },
+                { "key": "E", "text": "This does not give a balanced account." },
+                { "key": "F", "text": "This is too predictable to be useful." },
+                { "key": "G", "text": "This gives insufficient evidence for its claims." },
+                { "key": "H", "text": "This gives a clear explanation of the problems." }
+              ],
+              "questions": [
+                { "id": "ielts21-t1-listening-p3-g3-q25", "number": 25, "prompt": "Article on invasive lionfish", "answer": "G" },
+                { "id": "ielts21-t1-listening-p3-g3-q26", "number": 26, "prompt": "Documentary on microplastics", "answer": "B" },
+                { "id": "ielts21-t1-listening-p3-g3-q27", "number": 27, "prompt": "Podcast on ocean pollution", "answer": "F" },
+                { "id": "ielts21-t1-listening-p3-g3-q28", "number": 28, "prompt": "Book on coastal ecosystems", "answer": "H" },
+                { "id": "ielts21-t1-listening-p3-g3-q29", "number": 29, "prompt": "Article on metal toxicity", "answer": "A" },
+                { "id": "ielts21-t1-listening-p3-g3-q30", "number": 30, "prompt": "Podcast on floating marine cities", "answer": "E" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts21-t1-listening-p4",
+          "part": 4,
+          "groups": [
+            {
+              "id": "ielts21-t1-listening-p4-g1",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nWrite ONE WORD ONLY for each answer.",
+              "range": [31, 40],
+              "context": "Sources of rubber\n\nThree resources which are essential for industrial civilisation\n• 31 _____\n• fossil fuels\n• rubber\n\nNatural rubber\nThis mainly comes from the Para rubber tree, now cultivated in South-East Asia.\nThe supply is limited because:\n• the growth of the tree is 32 _____.\n• production cannot easily be adjusted because of increasing or decreasing 33 _____.\n• the tree only grows near the 34 _____.\n• extracting the latex (rubber) is labour-intensive.\n• it is very difficult to 35 _____ rubber after production.\n\nNew threats include:\n• lack of genetic diversity, leading to danger of disease caused by a 36 _____.\n• a shift to the cultivation of palm oil.\n• extreme 37 _____ events.\n\nSynthetic rubber\n• may be used for engine parts and cooking utensils.\n• is less 38 _____ than natural rubber.\n• is unsuitable for many purposes e.g. the tyres of aircraft.\n\nAn alternative source of natural rubber\n• A wild flower (a type of dandelion) has rubber in its 39 _____.\n• It can be grown in many locations and does not require good 40 _____.",
+              "questions": [
+                { "id": "ielts21-t1-listening-p4-g1-q31", "number": 31, "prompt": "Three resources which are essential for industrial civilisation: _____", "answer": "metal", "alternatives": ["metals"] },
+                { "id": "ielts21-t1-listening-p4-g1-q32", "number": 32, "prompt": "the growth of the tree is _____.", "answer": "slow" },
+                { "id": "ielts21-t1-listening-p4-g1-q33", "number": 33, "prompt": "production cannot easily be adjusted because of increasing or decreasing _____.", "answer": "demand" },
+                { "id": "ielts21-t1-listening-p4-g1-q34", "number": 34, "prompt": "the tree only grows near the _____.", "answer": "equator" },
+                { "id": "ielts21-t1-listening-p4-g1-q35", "number": 35, "prompt": "it is very difficult to _____ rubber after production.", "answer": "recycle" },
+                { "id": "ielts21-t1-listening-p4-g1-q36", "number": 36, "prompt": "lack of genetic diversity, leading to danger of disease caused by a _____.", "answer": "fungus" },
+                { "id": "ielts21-t1-listening-p4-g1-q37", "number": 37, "prompt": "extreme _____ events.", "answer": "weather" },
+                { "id": "ielts21-t1-listening-p4-g1-q38", "number": 38, "prompt": "is less _____ than natural rubber", "answer": "strong" },
+                { "id": "ielts21-t1-listening-p4-g1-q39", "number": 39, "prompt": "A wild flower (a type of dandelion) has rubber in its _____.", "answer": "roots" },
+                { "id": "ielts21-t1-listening-p4-g1-q40", "number": 40, "prompt": "It can be grown in many locations and does not require good _____.", "answer": "soil" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "kind": "reading",
+      "minutes": 60,
+      "passages": [
+        {
+          "id": "ielts21-t1-reading-p1",
+          "title": "The Davies Sisters",
+          "subtitle": "Between 1908 and 1924, Gwendoline and Margaret Davies amassed one of the largest collections of late-nineteenth and early-twentieth-century French paintings in Britain",
+          "paragraphs": [
+            { "text": "Gwendoline (1882-1951) and Margaret (1884-1963) Davies were the granddaughters of David Davies, a Welshman who amassed a fortune in the shipping and mining industries. In 1907, when Gwendoline came into her inheritance (Margaret would follow in 1909), the sisters were said to be the wealthiest unmarried women in Britain. Their religious upbringing in rural Wales gave them a deep sense of social responsibility and they chose to use their inheritance for cultural and philanthropic* purposes." },
+            { "text": "While there was no real family history of art collecting, the sisters' education was rigorously geared toward such pursuits. Their London school focused on cultural rather than academic study, and they travelled extensively with their governess, Jane Blaker, visiting art galleries and making extensive notes on the collections there." },
+            { "text": "The sisters began to make regular art purchases from 1908, which roughly coincided with the dates of their inheritance. They took advice from various people, including the art dealer Hugh Blaker (the brother of Jane Blaker) and David Croal Thompson, who was also an art dealer. While it was long assumed that these men were largely responsible for the nature of the sisters' collection, it has recently been accepted that Gwendoline and Margaret retained a far more active role in the process." },
+            { "text": "The sisters' journals reveal their preference for Old Master** paintings. Yet they initially made very few attempts to secure any such works. While the sisters were wealthy in relative terms, their income was nothing compared to the fortunes of American art collectors of this period, such as J. Pierpont Morgan. Quite simply, high quality Old Master works were, if not beyond their means, then beyond what they were willing to pay for them. Instead, their early purchases were of the fashionable, safe variety, and included, for example, paintings by the French artist Jean-Baptiste-Camille Corot." },
+            { "text": "However, it was only a few years before their collecting took a new direction and they turned to the work of the French Impressionists***. We know that Hugh Blaker, as a champion of contemporary French art had a hand in the decision, and we know also that they would have seen examples on their various trips to Paris. Whatever the precise reason for this change, their first purchases of Impressionist art, made in October 1912, were scenes of Venice by the French artist Claude Monet. Over the next 12 years, the sisters amassed the bulk of their Impressionist collection, including six further works by Monet, two more by Manet, and three by Renoir, including his well-known painting La Parisienne." },
+            { "text": "The First World War (1914-1918) played a part in the development of the sisters' collection. Their initial response to the war effort was to finance the safe passage of artists from occupied Belgium to Wales, as a humanitarian act, but also with the hope of establishing a vibrant artists' community in the area. Later in the conflict, both sisters decided to volunteer at a canteen for troops at Troyes, in northern France; Gwendoline in 1916, followed by Margaret in 1917." },
+            { "text": "It was tedious and distressing work, which would have a permanent effect on Gwendoline's health. Yet on one of numerous trips to nearby Paris, she visited the Bernheim-Jeune Gallery. Here she acquired two works by Cezanne - Provençal Landscape and The François Zola Dam. The paintings were shipped directly to Bath, England, where they became the first works by Cezanne to go on display in a public gallery in Britain." },
+            { "text": "Commentators have often described the sisters as unlikely pioneer collectors. Much is made of their isolation in rural Wales and the fact that they didn't make friends with artists or gallery owners. Yet they didn't feel obliged to follow fashionable tastes and were free to pursue their own preferences. Although they relied on a trusted circle of advisers, they made frequent trips to London and Paris, and also regularly had paintings sent to their home for consideration." },
+            { "text": "By the early 1920s, Gwendoline felt increasingly uncomfortable buying art works when faced with the poverty and social upheaval created by the First World War. Her philanthropic pursuits then became focused almost exclusively on social causes and the development of the sisters' home at Gregynog Hall into a conference center and venue for the Gregynog Festival of Music and Poetry. Gwendoline made her final art purchase in March 1926. Margaret also stopped collecting around this time, but started again in the 1930s acquiring, on a relatively small scale, work by contemporary British artists." },
+            { "text": "The sisters collected French Impressionist paintings at a time when such art was routinely ignored by individuals and institutions alike. The Gwendoline and Margaret Davies collection, donated in 1951 and 1963 respectively to the National Museum Wales, contains major examples of work by leading French Impressionists. In collecting paintings that they loved, the sisters created a lasting and meaningful cultural legacy for the people of Wales and beyond.\n\n* philanthropic: seeking to promote the welfare of others, often by charitable funding\n** Old Master: a highly respected artist of great skill who worked in Europe before about 1800\n*** Impressionist: an artist with a style of painting that developed in France in the late 1800s" }
+          ],
+          "groups": [
+            {
+              "id": "ielts21-t1-reading-p1-g1",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nChoose ONE WORD ONLY from the passage for each answer.",
+              "range": [1, 7],
+              "context": "Gwendoline and Margaret Davies\n\nFamily and early life\n• their grandfather's wealth came from 1 _____ and transportation businesses\n• their upbringing gave them a sense of social responsibility\n• their 2 _____ was designed to give them an interest in activities such as collecting art\n• their governess took them on trips to art galleries\n• they took lengthy 3 _____ about the things they saw in art galleries\n\nThe sisters as art collectors\n• their 4 _____ showed they liked Old Master paintings, but they were expensive to buy\n• their early purchases were safe, popular paintings\n• the first Impressionist paintings they bought showed places in 5 _____\n\nImpact of First World War\n• they helped bring artists from Belgium to Wales\n• they worked in a 6 _____ for soldiers in France\n\nOpinions about the sisters as art collectors\n• were not considered typical collectors - they lived in isolation in the countryside and did not have any 7 _____ who were artists",
+              "questions": [
+                { "id": "ielts21-t1-reading-p1-g1-q1", "number": 1, "prompt": "their grandfather's wealth came from _____ and transportation businesses", "answer": "mining" },
+                { "id": "ielts21-t1-reading-p1-g1-q2", "number": 2, "prompt": "their _____ was designed to give them an interest in activities such as collecting art", "answer": "education" },
+                { "id": "ielts21-t1-reading-p1-g1-q3", "number": 3, "prompt": "they took lengthy _____ about the things they saw in art galleries", "answer": "notes" },
+                { "id": "ielts21-t1-reading-p1-g1-q4", "number": 4, "prompt": "their _____ showed they liked Old Master paintings, but they were expensive to buy", "answer": "journals" },
+                { "id": "ielts21-t1-reading-p1-g1-q5", "number": 5, "prompt": "the first Impressionist paintings they bought showed places in _____", "answer": "Venice" },
+                { "id": "ielts21-t1-reading-p1-g1-q6", "number": 6, "prompt": "they worked in a _____ for soldiers in France", "answer": "canteen" },
+                { "id": "ielts21-t1-reading-p1-g1-q7", "number": 7, "prompt": "did not have any _____ who were artists", "answer": "friends" }
+              ]
+            },
+            {
+              "id": "ielts21-t1-reading-p1-g2",
+              "type": "true-false-ng",
+              "instructions": "Do the following statements agree with the information given in Reading Passage 1?\n\nTRUE\tif the statement agrees with the information\nFALSE\tif the statement contradicts the information\nNOT GIVEN\tif there is no information on this",
+              "range": [8, 13],
+              "questions": [
+                { "id": "ielts21-t1-reading-p1-g2-q8", "number": 8, "prompt": "The Davies sisters' childhood influenced the way they decided to use their wealth.", "answer": "TRUE" },
+                { "id": "ielts21-t1-reading-p1-g2-q9", "number": 9, "prompt": "The Jean-Baptiste-Camille Corot paintings in the Davies sisters' collection were purchased from a gallery in France.", "answer": "NOT GIVEN" },
+                { "id": "ielts21-t1-reading-p1-g2-q10", "number": 10, "prompt": "Hugh Blaker opposed the Davies sisters' decision to buy art by French Impressionists.", "answer": "FALSE" },
+                { "id": "ielts21-t1-reading-p1-g2-q11", "number": 11, "prompt": "The exhibition of Cezanne paintings at the Bath gallery was very popular with the public.", "answer": "NOT GIVEN" },
+                { "id": "ielts21-t1-reading-p1-g2-q12", "number": 12, "prompt": "The impact of the First World War encouraged Gwendoline to reconsider her interest in collecting art.", "answer": "TRUE" },
+                { "id": "ielts21-t1-reading-p1-g2-q13", "number": 13, "prompt": "The Davies sisters bought French Impressionist art during a period when very few people were doing so.", "answer": "TRUE" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts21-t1-reading-p2",
+          "title": "Why we need silence",
+          "paragraphs": [
+            { "label": "A", "text": "Humans are finely attuned to noise, and for good reason. From an evolutionary perspective, sounds give us vital information, helping us navigate the world and avoid danger. To help ensure loud or unexpected noises get the attention they deserve, our internal chemistry alters in response to them. Our blood pressure goes up, muscles tense and glands release hormones that prepare us for fight or flight. In the short term, this is a good thing. When we are exposed to too much noise over the long term, however, those responses can lead to a multitude of health issues, from sleep disturbance to even cardiovascular disease." },
+            { "label": "B", "text": "The World Health Organization has recently designated excessive noise as an 'underestimated threat' to public health, and has said that people living in cities such as Mumbai, Tokyo and Buenos Aires are being exposed to far more than the recommended 40 decibels of noise at night. A report from the European Environment Agency concluded that noise was an ongoing and widespread issue in Europe, with at least 1 in 5 people consistently exposed to levels considered harmful to health. 'There are no \"earlids\" that can protect your brain from noise,' says Nick Antonio, an acoustic consultant who has contributed to the British and international standards for noise." },
+            { "label": "C", "text": "The good news is that several cities have been working to turn the volume down. One of the first to do so was London. 'By providing recommendations for quieter buses, reducing noise from roads and also controlling noise from aircraft, they were able to make the city quieter,' says Antonio. Other cities have introduced noise-reducing road coatings, for instance, alongside greenery that muffles sound. Some solutions are more specific: Washington DC's ban on petrol-powered leaf blowers came into effect recently, while in New York City, legislation has been approved to fine people who modify their vehicles to make them noisier. 'People are seeing the benefits of these more quiet environments in their cities,' Antonio says. 'I expect we will see much more of this in the future.'" },
+            { "label": "D", "text": "Researchers are also seeking to understand what aspects of silent experiences are most beneficial to our health. One of the best-researched is the flotation tank: a lightproof, soundproof tank of salt water in which a person floats as a form of deep relaxation. While some people experience altered perception in the tanks, involving subtle humming sounds and visual effects, these effects are benign and do not detract from the benefits of the experience, says Justin Feinstein, a clinical neuropsychologist. 'When you don't have external sensory stimuli coming in, the brain tries to fill the void to make sense of this dark and silent world,' he explains. 'In these tanks, some people can even hear the sound of their eyes blinking,' says Feinstein. 'But it is the ability to focus on the breath that helps people reach a relaxed or meditative state.'" },
+            { "label": "E", "text": "To further explore flotation tanks as a therapeutic tool, Feinstein and his colleagues recruited 50 people with a variety of conditions related to stress and had them answer a questionnaire prior to and following a flotation session. Participants reported decreases in muscle tension, pain and symptoms of their conditions after a single, 1-hour float, alongside an increase in feelings of relaxation and overall wellbeing.\n\nLess is known about what effects sensory deprivation can have on the brain. To investigate, Feinstein's team had 48 people participate in either three 90-minute float sessions or three 90-minute periods of relaxing on a chair which reclined. Participants had their brains scanned using functional magnetic resonance imaging at the beginning and end of the trial. Float sessions uniquely decreased activity in the default mode network (DMN), a collection of brain regions commonly linked with depression. Feinstein says it is an exciting finding, because flotation tanks seem to offer a way of 'resetting' our nervous system to prevent it from getting out of balance." },
+            { "label": "F", "text": "Neurobiologist Tai Dotan Ben-Soussan is also an advocate of silence as a therapy. 'When we find ways to be quiet, we are not only quiet in our environment, but quiet in our inner selves,' she explains. 'This allows us to be more aware of what is happening around us and what the situation may require from us so we can provide [a more] adequate response.'\n\nNot everyone will benefit from silence to the same extent, but Ben-Soussan says one characteristic is key: the person must need to want to engage in the experience. 'We see from animal models and human studies that volition and intentionality is important,' she says. 'When people do not want silence, it can be very distressing.'" },
+            { "label": "G", "text": "Eric Pfeifer, a psychotherapy researcher, also concedes that some people may not benefit from silence, particularly those who are in a heightened state of stress. 'People in these states may not be able to relax or calm down in a silent condition,' he says. Professional guidance can be useful, he adds, allowing people to approach silence slowly so that they can gradually enjoy the benefits. And Pfeifer is convinced that silence is more attainable in everyday life than people think. First, complete silence isn't necessary. In a recent study, he found that participants reported more relaxation and less boredom when they sat quietly in an outdoor garden compared with a completely silent room. Second, Pfeifer believes we don't need a lot of silence to gain benefits. 'You don't need to spend hours in silence,' he says. 'It is likely better to have more frequency of silence for a few minutes at a time than a longer period of silence only once a week. Just finding those places in your daily life where you can find some silence ... can make a big difference.'" }
+          ],
+          "groups": [
+            {
+              "id": "ielts21-t1-reading-p2-g1",
+              "type": "matching",
+              "instructions": "Reading Passage 2 has seven sections, A–G.\n\nWhich section contains the following information?",
+              "range": [14, 17],
+              "options": [
+                { "key": "A", "text": "Section A" },
+                { "key": "B", "text": "Section B" },
+                { "key": "C", "text": "Section C" },
+                { "key": "D", "text": "Section D" },
+                { "key": "E", "text": "Section E" },
+                { "key": "F", "text": "Section F" },
+                { "key": "G", "text": "Section G" }
+              ],
+              "questions": [
+                { "id": "ielts21-t1-reading-p2-g1-q14", "number": 14, "prompt": "examples of strategies to decrease the noise that the public are exposed to", "answer": "C" },
+                { "id": "ielts21-t1-reading-p2-g1-q15", "number": 15, "prompt": "data indicating the extent of the problem of excessive noise", "answer": "B" },
+                { "id": "ielts21-t1-reading-p2-g1-q16", "number": 16, "prompt": "a description of physiological changes in our bodies when we hear sudden noises", "answer": "A" },
+                { "id": "ielts21-t1-reading-p2-g1-q17", "number": 17, "prompt": "evidence that a relatively quiet environment can be more beneficial than a totally silent one", "answer": "G" }
+              ]
+            },
+            {
+              "id": "ielts21-t1-reading-p2-g2",
+              "type": "completion",
+              "instructions": "Complete the summary below.\n\nChoose ONE WORD ONLY from the passage for each answer.",
+              "range": [18, 21],
+              "context": "Flotation Tanks\n\nAccording to Justin Feinstein, flotation tanks allow people to concentrate on their own 18 _____ , which helps them relax and enables them to meditate.\n\nFeinstein and his colleagues conducted an experiment in which 50 people, who were all suffering from stress and related issues, were given a 19 _____ to complete before and after using a flotation tank. Participants reported a reduction in their symptoms after an hour in the tank, together with signs of relaxation and improved general 20 _____ .\n\nIn another experiment, the researchers had 48 people spend periods of 90 minutes either lying back in a chair or floating in a tank. Brain scans then revealed that those people who had been in a tank had decreased activity in parts of the brain associated with 21 _____ .",
+              "questions": [
+                { "id": "ielts21-t1-reading-p2-g2-q18", "number": 18, "prompt": "concentrate on their own _____ , which helps them relax", "answer": "breath" },
+                { "id": "ielts21-t1-reading-p2-g2-q19", "number": 19, "prompt": "were given a _____ to complete before and after using a flotation tank", "answer": "questionnaire" },
+                { "id": "ielts21-t1-reading-p2-g2-q20", "number": 20, "prompt": "together with signs of relaxation and improved general _____ .", "answer": "wellbeing" },
+                { "id": "ielts21-t1-reading-p2-g2-q21", "number": 21, "prompt": "decreased activity in parts of the brain associated with _____ .", "answer": "depression" }
+              ]
+            },
+            {
+              "id": "ielts21-t1-reading-p2-g3",
+              "type": "matching",
+              "instructions": "Look at the following statements (Questions 22–26) and the list of people below.\n\nMatch each statement with the correct person, A, B, C or D.\n\nNB You may use any letter more than once.",
+              "range": [22, 26],
+              "context": "List of People",
+              "options": [
+                { "key": "A", "text": "Nick Antonio" },
+                { "key": "B", "text": "Justin Feinstein" },
+                { "key": "C", "text": "Tai Dotan Ben-Soussan" },
+                { "key": "D", "text": "Eric Pfeifer" }
+              ],
+              "questions": [
+                { "id": "ielts21-t1-reading-p2-g3-q22", "number": 22, "prompt": "It is unpleasant and upsetting for people to be placed in a silent environment against their will.", "answer": "C" },
+                { "id": "ielts21-t1-reading-p2-g3-q23", "number": 23, "prompt": "The trend towards creating quieter urban locations is likely to increase in the coming years.", "answer": "A" },
+                { "id": "ielts21-t1-reading-p2-g3-q24", "number": 24, "prompt": "When our body's senses are completely deprived of input, our minds compensate for this by creating the illusion of images and sounds.", "answer": "B" },
+                { "id": "ielts21-t1-reading-p2-g3-q25", "number": 25, "prompt": "Even a short amount of silent time can have a positive impact.", "answer": "D" },
+                { "id": "ielts21-t1-reading-p2-g3-q26", "number": 26, "prompt": "External and internal quietness makes us more conscious of events occurring in our surroundings and helps us react appropriately to these events.", "answer": "C" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts21-t1-reading-p3",
+          "title": "Book review: The World of Sugar by Ulbe Bosma",
+          "paragraphs": [
+            { "text": "Ulbe Bosma's The World of Sugar is a genuinely global history. Bosma discusses all the sugar-growing places of the world, beginning with Cuba and Java, the largest exporters of the early 20th century. But this is a history not just of cane sugar but also of beet sugar, an equally important form of traded sugar over the last hundred years. Beet sugar is grown mainly in Europe and the United States. It has also been massively subsidised and sold at artificially low prices on world markets, threatening the livelihood of producers of cane sugar." },
+            { "text": "Bosma's discussion of the sugar market in Britain gives a sense of the book's range. The sweet-toothed British first bought cane sugar from their own slavery-dependent colonial plantations. Following the abolition of slavery in the British Empire, cane sugar was imported to Britain from places which retained the practice, such as Cuba and Brazil. Towards the end of the 19th century, the British started to import beet sugar from continental Europe. Only in the 20th century was there a move to develop a national beet sugar industry." },
+            { "text": "The book provides a global labour history, investigating the wide range of labour regimes associated with growing sugar. Contrary to popular belief, cane sugar production was never just restricted to large, dedicated plantations owned by rich men. For example, in Java, a huge exporter of sugar in the early 20th century, sugar cane was grown together with rice in an extraordinarily labour-intensive way by small farmers." },
+            { "text": "The World of Sugar is also a story of similarity and continuity in sugar cultivation. For example, imported labour has been used for much large-scale production. German beet fields employed Polish workers; Mexicans and many others, including Sicilians, were vital to US sugar production. Cane cutting, Bosma shows, remains a poorly paid and brutal business to this day in many places in the world. But as well as this, the book is about the continuity of the use of traditional methods on small farms. In the mid 20th-century, this type of sugar production dominated in South Asia and Latin America." },
+            { "text": "This is also a history of capitalists and sugar dynasties, as well as corporations that in some cases have remained influential over very long periods. Great firms and great interests have had profound influence on the policies of states. In many places - not just the British Caribbean but Cuba and the Philippines too - a powerful sugar bourgeoisie played a major role in politics and their interests were consequently protected by trade barriers and subsidies. In the battle for control of the industry, it was inevitably the poor countries which came off worse. All this is explored by Bosma with wonderful subtlety and control." },
+            { "text": "But sugar production was never just a matter of agriculture. It also involved the extraction, close to the place of harvest, of sucrose from the sugar plant, a process which required machinery powered by humans, animals, wind or steam. Further processes involved boiling (from the 19th century, this often involved vacuum systems) and the separation of sugar from other materials in a process known as refinement. From very early on, sugar production was an energy-intensive industrial process, mostly taking place in the countryside and in refineries in centres of consumption, both small and large. The growth of the industry entailed a very rapid diffusion of ideas and techniques from one country to another. Cuba, for example, developed an extraordinarily dense system of railways to transport workers and cane, as well as steam-powered sugar factories. Particular varieties of cane sugar and beet sugar spread very rapidly across the world, in accordance with local needs and demands." },
+            { "text": "Where once only tiny quantities of sugar could be produced, now new techniques, varieties, fertilisers, irrigation systems and much more have turned gleaming white sugar into a ubiquitous chemical. Over the same time, there has been a massive increase in consumption. Once regarded as a luxury, sugar came to be promoted as a valuable source of energy. But as the consumption of sugar has increased, so has the harm it does, whether to people's teeth or weight. In the face of appalling obstruction from the sugar industry to attempts to reduce consumption, some countries have been forced to tax sugar in order to bring that about. The sugar industry has a history of attacking its critics and, when it comes to obesity, of trying to blame fats, and lack of exercise and self-control. And the recent past has seen worrying new developments in mass sweetening. High-fructose corn syrup made from maize using an enzymatic process invented in Japan in the 1960s has a similar number of calories to table sugar but is far cheaper to produce. It is now widely consumed, having been adopted in the making of soft drinks and a large number of processed foods, and is regarded as a leading cause of obesity." },
+            { "text": "This is a wonderfully rich book, a model of global history, the history of production and the history of capitalism. Bosma avoids outbursts of emotion, celebratory or critical, even if they might have made his analysis of the multiple tragedies involving sugar all the more powerful. He shows that we could always have done without sugar and that today we have many alternative sources of sweetness. Yet many of the poorest people in the world still depend on it to make a living." }
+          ],
+          "groups": [
+            {
+              "id": "ielts21-t1-reading-p3-g1",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter, A, B, C or D.",
+              "range": [27, 30],
+              "choices": {
+                "ielts21-t1-reading-p3-g1-q27": [
+                  { "key": "A", "text": "Sugar has played a major role in international relations." },
+                  { "key": "B", "text": "Beet sugar has been made more internationally competitive." },
+                  { "key": "C", "text": "Cane sugar is thought to be of superior quality to beet sugar." },
+                  { "key": "D", "text": "New locations for cultivating sugar have increased production." }
+                ],
+                "ielts21-t1-reading-p3-g1-q28": [
+                  { "key": "A", "text": "how the sources used changed over time." },
+                  { "key": "B", "text": "how developments in agriculture affected trade." },
+                  { "key": "C", "text": "the increased demand for sugar over the years." },
+                  { "key": "D", "text": "the growing support for ethical methods of cultivation." }
+                ],
+                "ielts21-t1-reading-p3-g1-q29": [
+                  { "key": "A", "text": "describing an efficient approach to sugar cultivation" },
+                  { "key": "B", "text": "explaining why the use of sugar plantations declined" },
+                  { "key": "C", "text": "addressing a misconception about the growing of sugar cane" },
+                  { "key": "D", "text": "evaluating different approaches to the cultivation of sugar cane" }
+                ],
+                "ielts21-t1-reading-p3-g1-q30": [
+                  { "key": "A", "text": "Sugar is a harmful and unnecessary product." },
+                  { "key": "B", "text": "Economic pressure is needed to control sugar production." },
+                  { "key": "C", "text": "Conditions for workers in sugar production should be improved." },
+                  { "key": "D", "text": "Intensive marketing of sugar has had disastrous consequences." }
+                ]
+              },
+              "questions": [
+                { "id": "ielts21-t1-reading-p3-g1-q27", "number": 27, "prompt": "What does the reviewer suggest about the cultivation and trading of sugar in the first paragraph?", "answer": "B" },
+                { "id": "ielts21-t1-reading-p3-g1-q28", "number": 28, "prompt": "In the second paragraph, when discussing the sugar market in Britain, the reviewer stresses", "answer": "A" },
+                { "id": "ielts21-t1-reading-p3-g1-q29", "number": 29, "prompt": "What is the reviewer doing in the third paragraph?", "answer": "C" },
+                { "id": "ielts21-t1-reading-p3-g1-q30", "number": 30, "prompt": "In the final paragraph, what does the reviewer suggest is the overall message of Bosma's book?", "answer": "A" }
+              ]
+            },
+            {
+              "id": "ielts21-t1-reading-p3-g2",
+              "type": "matching",
+              "instructions": "Complete the summary using the list of words, A–I, below.",
+              "range": [31, 36],
+              "context": "Sugar cultivation and production\n\nThe book The World of Sugar points out the similarities in the way that sugar was cultivated around the world. In the big industries in both Germany and the US, sugar farming depended on 31 _____ . However, in other parts of the world such as South Asia and Latin America, 32 _____ continued.\n\nSugar production has also involved 33 _____ who were eager to protect their markets. In countries such as Cuba the sugar industry therefore had a major influence on 34 _____ .\n\nTo support the interests of sugar producers, 35 _____ were established. As a result of this, 36 _____ were penalised.",
+              "options": [
+                { "key": "A", "text": "national governments" },
+                { "key": "B", "text": "agricultural developments" },
+                { "key": "C", "text": "less wealthy nations" },
+                { "key": "D", "text": "untrained workers" },
+                { "key": "E", "text": "small-scale cultivation" },
+                { "key": "F", "text": "outdated methods" },
+                { "key": "G", "text": "financial controls" },
+                { "key": "H", "text": "migrant workers" },
+                { "key": "I", "text": "powerful individuals and businesses" }
+              ],
+              "questions": [
+                { "id": "ielts21-t1-reading-p3-g2-q31", "number": 31, "prompt": "In the big industries in both Germany and the US, sugar farming depended on _____ .", "answer": "H" },
+                { "id": "ielts21-t1-reading-p3-g2-q32", "number": 32, "prompt": "However, in other parts of the world such as South Asia and Latin America, _____ continued.", "answer": "E" },
+                { "id": "ielts21-t1-reading-p3-g2-q33", "number": 33, "prompt": "Sugar production has also involved _____ who were eager to protect their markets.", "answer": "I" },
+                { "id": "ielts21-t1-reading-p3-g2-q34", "number": 34, "prompt": "In countries such as Cuba the sugar industry therefore had a major influence on _____ .", "answer": "A" },
+                { "id": "ielts21-t1-reading-p3-g2-q35", "number": 35, "prompt": "To support the interests of sugar producers, _____ were established.", "answer": "G" },
+                { "id": "ielts21-t1-reading-p3-g2-q36", "number": 36, "prompt": "As a result of this, _____ were penalised.", "answer": "C" }
+              ]
+            },
+            {
+              "id": "ielts21-t1-reading-p3-g3",
+              "type": "yes-no-ng",
+              "instructions": "Do the following statements agree with the views of the writer in Reading Passage 3?\n\nYES\tif the statement agrees with the views of the writer\nNO\tif the statement contradicts the views of the writer\nNOT GIVEN\tif it is impossible to say what the writer thinks about this",
+              "range": [37, 40],
+              "questions": [
+                { "id": "ielts21-t1-reading-p3-g3-q37", "number": 37, "prompt": "Sugar has now become available in large quantities due to a range of agricultural developments.", "answer": "YES" },
+                { "id": "ielts21-t1-reading-p3-g3-q38", "number": 38, "prompt": "Advertisers initially marketed sugar as a luxury product.", "answer": "NOT GIVEN" },
+                { "id": "ielts21-t1-reading-p3-g3-q39", "number": 39, "prompt": "The invention of high-fructose corn syrup was a positive development.", "answer": "NO" },
+                { "id": "ielts21-t1-reading-p3-g3-q40", "number": 40, "prompt": "High-fructose corn syrup is an ingredient in many processed foods.", "answer": "YES" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "kind": "writing",
+      "minutes": 60,
+      "writingTasks": [
+        {
+          "id": "ielts21-t1-writing-1",
+          "task": 1,
+          "minWords": 150,
+          "minutes": 20,
+          "prompt": "The graph below gives information about the number of jobs in four sectors of the economy in the US between 1960 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "imageSrc": "/mock-tests/ielts21/test1-task1.svg"
+        },
+        {
+          "id": "ielts21-t1-writing-2",
+          "task": 2,
+          "minWords": 250,
+          "minutes": 40,
+          "prompt": "The best way to provide enough homes in large cities is to build tall apartment blocks.\n\nTo what extent do you agree or disagree with this statement?"
+        }
+      ]
+    },
+    "speaking": {
+      "kind": "speaking",
+      "minutes": 14,
+      "speakingParts": [
+        {
+          "id": "ielts21-t1-speaking-p1",
+          "part": 1,
+          "title": "Part 1: Hairstyles",
+          "intro": "The examiner asks you about yourself, your home, work or studies and other familiar topics.",
+          "questions": [
+            "Where do you go to get a haircut?",
+            "Have you changed your hairstyle recently?",
+            "Would you ever change the colour of your hair?",
+            "Do you enjoy going to the hairdresser/barber?"
+          ]
+        },
+        {
+          "id": "ielts21-t1-speaking-p2",
+          "part": 2,
+          "title": "Part 2",
+          "intro": "You will have to talk about the topic for 1 to 2 minutes. You have 1 minute to think about what you are going to say. You can make some notes to help you if you wish.",
+          "questions": [],
+          "cueCard": {
+            "topic": "Describe a time when you used information for tourists, for example from a guidebook or online.",
+            "bullets": [
+              "where you got this information",
+              "what place this information was about",
+              "what information you got"
+            ],
+            "closing": "and explain whether this information was very helpful for you."
+          }
+        },
+        {
+          "id": "ielts21-t1-speaking-p3",
+          "part": 3,
+          "title": "Part 3: Different types of holidays & Tourist attractions",
+          "intro": "Discussion topics:",
+          "questions": [
+            "Different types of holidays: What are the most popular kinds of holidays for people from your country to go on?",
+            "Different types of holidays: Do you think most people prefer to have a holiday abroad rather than in their own country?",
+            "Different types of holidays: Why do some people want to do absolutely nothing when they go away on holiday?",
+            "Tourist attractions: What are the kinds of tourist attraction that visitors to your country like to see?",
+            "Tourist attractions: Do you think tourist attractions such as museums should be free for local people to visit?",
+            "Tourist attractions: What can make a tourist attraction disappointing for visitors?"
+          ]
+        }
+      ]
+    }
+  }
+}

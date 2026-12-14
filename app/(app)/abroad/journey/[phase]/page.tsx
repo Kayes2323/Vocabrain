@@ -15,6 +15,7 @@ import { documentsFor, stepDocuments } from '@/lib/abroad/documents';
 import { BUDGET_PHASES, JOURNEY_PHASES, journeyPhases, type JourneyPhaseId } from '@/lib/abroad/phases';
 import { documentViewStatus, markStep, setStepDue, studentRouteContext, type RoadmapStep } from '@/lib/engine';
 import { cn } from '@/lib/utils';
+import { Flag } from '@/components/abroad/Flag';
 
 /** What each phase involves, in plain words (3–4 items). The checklist below is the real, tickable one. */
 const DO_ITEMS: Record<JourneyPhaseId, readonly string[]> = {
@@ -64,7 +65,7 @@ export default function JourneyPhasePage() {
           <span className="flex flex-wrap items-center gap-2">
             {country && (
               <span>
-                <span aria-hidden>{country.flag}</span> {country.name}
+                <Flag country={country} /> {country.name}
               </span>
             )}
             <StatusChip tone={PHASE_TONE[phase.status]}>{t(`sa.phase.status.${phase.status}`)}</StatusChip>

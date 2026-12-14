@@ -8,6 +8,8 @@ const MODEL_NOT_FOUND = 'model not found';
 
 /** The first model in each tier's chain that worked, remembered per server instance. */
 const workingModel = new Map<string, string>();
+/** Models that rejected the `thinkingConfig` field: it is not sent to them again (per server instance). */
+const noThinkingConfig = new Set<string>();
 
 interface GeminiPart {
   text?: string;
@@ -89,6 +91,7 @@ export function createGeminiProvider(apiKey: string): AIProvider {
             maxOutputTokens: req.maxOutputTokens ?? LIMITS.maxOutputTokens,
             temperature: req.json ? 0.2 : 0.6,
             ...(req.json ? { responseMimeType: 'application/json' } : {}),
+            ...(req.minimalThinking && !noThinkingConfig.has(model) ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
           },
           ...(req.tools?.length && round < maxRounds ? { tools: [{ functionDeclarations: req.tools }] } : {}),
         };
@@ -99,6 +102,13 @@ export function createGeminiProvider(apiKey: string): AIProvider {
             data = await call(model, apiKey, body, req.signal, Math.max(5_000, Math.min(timeoutMs, left)));
             break;
           } catch (error) {
+            // A model that does not know `thinkingConfig` answers 400: remember that and ask again without it.
+            if (req.minimalThinking && !noThinkingConfig.has(model) && error instanceof MinoError && error.code === 'unavailable' && error.detail === 'provider 400') {
+              noThinkingConfig.add(model);
+              const g = (body as { generationConfig: Record<string, unknown> }).generationConfig;
+              delete g.thinkingConfig;
+              continue;
+            }
             // Before the conversation has started, move down the model chain when a
             // model is retired (remembered), overloaded or too slow (just this request).
             const next = chain[chain.indexOf(model) + 1];

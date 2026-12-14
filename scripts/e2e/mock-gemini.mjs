@@ -58,6 +58,110 @@ http
           exampleBn: `${word} দিয়ে একটা উদাহরণ।`,
         }) }]);
       }
+      if (b.generationConfig?.responseMimeType === 'application/json' && /Reply with ONLY this JSON: \{"ok":true\}/.test(system)) {
+        return reply([{ text: '{"ok":true}' }]);
+      }
+      if (b.generationConfig?.responseMimeType === 'application/json' && /Set ONE short/.test(system)) {
+        // Word Mission task (lib/ai/server/assess/mission.ts). Never names a target word.
+        const speaking = /Speaking Part 2 cue card/.test(system);
+        return reply([{ text: JSON.stringify(speaking
+          ? { instruction: 'Describe a time when you had to deal with a difficult situation.', points: ['what the situation was', 'what you did', 'who helped you', 'and explain how it felt'] }
+          : { instruction: 'Write a short story about a decision someone had to make and what happened next.', points: [] }) }]);
+      }
+      if (b.generationConfig?.responseMimeType === 'application/json' && /did a short vocabulary mission/.test(system)) {
+        // Word Mission check. Deterministic: a word is "natural" when the student's text contains it, "slip" when it also
+        // contains the marker "slip", and always "missing" when absent. Quotes are real sentences from the text.
+        const text = ((b.contents?.[0]?.parts?.[0]?.text ?? '').match(/<student>([\s\S]*)<\/student>/) ?? [])[1] ?? '';
+        const speaking = /IELTS Speaking coach/.test(system);
+        const lemmas = [...system.matchAll(/^- ([a-z-]+)(?: \([^)]*\))?: /gm)].map((m) => m[1]);
+        const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+        const verdictWords = lemmas.map((lemma) => {
+          const quote = sentences.find((x) => x.toLowerCase().includes(lemma.slice(0, 5)));
+          const present = Boolean(quote);
+          return { lemma, verdict: present ? (/slip/i.test(text) ? 'slip' : 'natural') : 'missing', note: present ? `Good use of ${lemma}.` : `You did not use ${lemma}.`, quote: quote ?? null };
+        });
+        const names = speaking ? ['Fluency & Coherence', 'Lexical Resource', 'Grammatical Range & Accuracy'] : ['Task Response', 'Coherence & Cohesion', 'Lexical Resource', 'Grammatical Range & Accuracy'];
+        return reply([{ text: JSON.stringify({
+          criteria: names.map((criterion, i) => ({ criterion, band: 6 + (i % 2) * 0.5, comment: `Comment on ${criterion}.` })),
+          words: verdictWords,
+          strengths: ['You told a clear story.'],
+          mistakes: sentences[0] ? [{ quote: sentences[0], fix: sentences[0], why: 'Mock check.' }] : [],
+          better: sentences[1] ? { original: sentences[1], improved: sentences[1] + ' (improved)' } : null,
+          next: 'Use each word in a second, longer sentence.',
+        }) }]);
+      }
+      if (b.generationConfig?.responseMimeType === 'application/json' && /Recall answer check/.test(system)) {
+        // My Brain answer check (lib/ai/server/assess/recall.ts): "correct" when the answer says the same thing as the reference
+        // (shares an idea word or is a listed paraphrase), "close" for a hedge, "wrong" otherwise. Deterministic.
+        const text = b.contents?.[0]?.parts?.[0]?.text ?? '';
+        const ref = ((text.match(/<reference>([\s\S]*?)<\/reference>/) ?? [])[1] ?? '').toLowerCase();
+        const ans = ((text.match(/<answer>([\s\S]*?)<\/answer>/) ?? [])[1] ?? '').toLowerCase();
+        const same = /\b(bigger|larger|greater|grow|rise|more)\b/.test(ans) && /larger|grow|rise/.test(ref);
+        const smaller = /\b(smaller|less|decrease|fewer|shrink)\b/.test(ans);
+        const verdict = smaller ? 'wrong' : same ? 'correct' : /something|thing|maybe/.test(ans) ? 'close' : 'wrong';
+        const note = verdict === 'correct' ? 'Yes: that means the same.' : verdict === 'close' ? 'Nearly: be a little more exact.' : 'Not quite: it means to become larger.';
+        return reply([{ text: JSON.stringify({ verdict, note }) }]);
+      }
+      if (b.generationConfig?.responseMimeType === 'application/json' && /checking one student's answer to one guided chart-reading or chart-writing question/.test(system)) {
+        // Writing Studio chart-board answer evaluation (lib/ai/server/assess/chart-answer.ts).
+        // A simple, deterministic keyword-overlap judge: the reference
+        // answer (and any acceptable alternatives) are parsed out of the
+        // system prompt, and the student's answer is "correct" only if it
+        // substantively overlaps with one of them — nonsense, an unrelated
+        // word, or a wrong-but-plausible-looking fact (e.g. the wrong year
+        // or age group) never matches and is always "incorrect". This is
+        // what proves, end to end, that a bad answer can no longer come
+        // back green just because something was submitted.
+        const student = (b.contents?.[0]?.parts?.[0]?.text.match(/<student>([\s\S]*)<\/student>/) ?? [])[1] ?? '';
+        const reference = (system.match(/Reference answer \(the fact\(s\) a correct answer must convey\): ([^\n]*)/) ?? [])[1] ?? '';
+        const alternatives = (system.match(/Other acceptable phrasings\/equivalents: ([^\n]*)/) ?? [])[1] ?? '';
+        const isEnglishProduction = /IELTS WRITING PRODUCTION check/.test(system);
+        const hasBangla = /[ঀ-৿]/.test(student);
+        const words = (s) => new Set((s.toLowerCase().match(/[a-z0-9]{3,}/g) ?? []));
+        const studentWords = words(student);
+        const targetWords = new Set([...words(reference), ...words(alternatives)]);
+        const overlap = [...studentWords].filter((w) => targetWords.has(w)).length;
+        const meaningfulLength = student.trim().length >= 2 && !/^(janinna|xyz|zzz)$/i.test(student.trim());
+        // A classic swap/wrong-figure mistake can share every surrounding WORD with the
+        // reference ("Ownership was 31% in 2001, its peak.") while getting the one number
+        // that matters wrong. Catch that: if the student names a number the reference (or its
+        // alternatives) never mentions at all, the core fact is wrong regardless of word overlap.
+        const numbers = (s) => new Set((s.match(/\d+(\.\d+)?/g) ?? []));
+        const studentNumbers = numbers(student);
+        const targetNumbers = new Set([...numbers(reference), ...numbers(alternatives)]);
+        const hasForeignNumber = [...studentNumbers].some((n) => !targetNumbers.has(n));
+        // Same idea as the swap check above, for the other classic mistake this
+        // heuristic needs to catch: a student can get the NUMBER right while
+        // misstating its unit (e.g. "fell by 18 taka" for a fact that is a
+        // percentage-point difference, never a currency amount). The number
+        // alone would pass the overlap/foreign-number checks above, so check
+        // the unit word separately: a currency word the reference never uses
+        // disqualifies the answer regardless of number/word overlap.
+        const currencyWord = /\b(taka|rupees?|dollars?|pounds?|euros?)\b/i;
+        const hasCurrencyUnit = currencyWord.test(student) && !currencyWord.test(reference) && !currencyWord.test(alternatives);
+        // Same class of mistake, Pie Chart Mastery's own version: the reference
+        // fact is a percentage-POINT difference, but the student describes it
+        // as a plain percentage increase (e.g. "14 percent higher" instead of
+        // "14 percentage points higher") — numerically identical-looking,
+        // semantically wrong, and the word-overlap check above cannot catch it
+        // since "percent"/"percentage" both match loosely.
+        const targetIsPercentagePoints = /percentage points?/i.test(`${reference} ${alternatives}`);
+        const studentSaysPlainPercent = /\bpercent\b(?!age)/i.test(student) && !/percentage points?/i.test(student);
+        const hasPercentPointConfusion = targetIsPercentagePoints && studentSaysPlainPercent;
+        const hasWrongUnit = hasCurrencyUnit || hasPercentPointConfusion;
+        const meaningMatches = meaningfulLength && overlap >= 1 && !hasForeignNumber && !hasWrongUnit;
+        let verdict;
+        if (isEnglishProduction && hasBangla) verdict = meaningMatches ? 'partially_correct' : 'incorrect';
+        else verdict = meaningMatches ? 'correct' : 'incorrect';
+        return reply([{ text: JSON.stringify({
+          verdict,
+          identifiedFacts: verdict !== 'incorrect' ? [`Mentions: ${[...studentWords].filter((w) => targetWords.has(w)).join(', ') || 'the core fact'}`] : [],
+          missingFacts: verdict === 'partially_correct' ? ['Needs to be written as an English sentence.'] : [],
+          incorrectClaims: verdict === 'incorrect' ? [`"${student.slice(0, 80)}" does not match the chart's facts for this question.`] : [],
+          explanationBn: verdict === 'correct' ? 'ঠিক আছে — এটা chart-এর real fact-এর সাথে মিলছে।' : verdict === 'partially_correct' ? 'তথ্যটা ঠিক আছে, কিন্তু এটা English sentence হিসেবে লিখতে হবে।' : 'এই উত্তরটা chart-এ যা দেখানো হয়েছে তার সাথে মিলছে না।',
+          suggestedAnswerEn: reference || 'See the model answer below.',
+        }) }]);
+      }
       if (b.generationConfig?.responseMimeType === 'application/json') {
         const student = (b.contents?.[0]?.parts?.[0]?.text.match(/<student>([\s\S]*)<\/student>/) ?? [])[1] ?? '';
         const bn = /natural Bangla/.test(system);

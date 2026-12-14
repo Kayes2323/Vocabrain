@@ -8,11 +8,15 @@ import { Textarea } from '@/components/ui/textarea';
 import { Callout, Panel, ProgressBar, ScreenSkeleton } from '@/components/ds';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { useSpeechRecognition } from '@/components/practice/useSpeechRecognition';
-import { goTo, setResponse, submit, type PracticeTest, type ProductiveFeedback, type SpeakingSection, type TestSession } from '@/lib/ielts';
+import { examinerLines, examinerScript, goTo, setResponse, submit, type PracticeTest, type ProductiveFeedback, type SpeakingSection, type TestSession } from '@/lib/ielts';
 import { cn } from '@/lib/utils';
+import { ExaminerSpeaking } from './ExaminerSpeaking';
+import { ExaminerVoicePicker, useExaminerVoices } from './ExaminerVoicePicker';
+import { examinerSupported } from './examinerVoice';
 import { FeedbackView, useAssessment } from './FeedbackView';
 import { formatClock } from './labels';
 import { TestIntro } from './TestIntro';
+import { useFullMock } from './useFullMock';
 import { useTestSession } from './useTestSession';
 
 interface Step {
@@ -36,6 +40,64 @@ function stepsFor(section: SpeakingSection): Step[] {
   );
 }
 
+type Mode = 'examiner' | 'practice';
+const MODE_KEY = 'vocabbrain:speakingMode';
+
+/**
+ * Examiner mode runs like the real test (voice, no buttons between questions);
+ * practice mode is the tap-through version. Examiner is the default wherever the
+ * browser can speak, listen and hear, and practice is the fallback everywhere else.
+ */
+function useSpeakingMode() {
+  const [supported, setSupported] = useState<boolean | undefined>(undefined);
+  const [choice, setChoice] = useState<Mode | undefined>(undefined);
+  useEffect(() => {
+    setSupported(examinerSupported());
+    try {
+      const saved = window.localStorage.getItem(MODE_KEY);
+      if (saved === 'examiner' || saved === 'practice') setChoice(saved);
+    } catch {
+      // Storage blocked: the default applies.
+    }
+  }, []);
+  const mode: Mode = supported && choice !== 'practice' ? 'examiner' : 'practice';
+  const choose = (m: Mode) => {
+    setChoice(m);
+    try {
+      window.localStorage.setItem(MODE_KEY, m);
+    } catch {
+      // Not saved; the choice still applies for this visit.
+    }
+  };
+  return { supported, mode, choose };
+}
+
+function ModePicker({ supported, mode, onChoose }: { supported: boolean | undefined; mode: Mode; onChoose: (m: Mode) => void }) {
+  const { t } = useLocale();
+  if (supported === undefined) return null;
+  if (!supported) return <Callout tone="warning">{t('tests.speaking.examiner.unsupported')}</Callout>;
+  return (
+    <div className="space-y-2" data-testid="speaking-mode">
+      <div role="radiogroup" aria-label={t('tests.speaking.examiner.modeLabel')} className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
+        {(['examiner', 'practice'] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            role="radio"
+            aria-checked={mode === m}
+            data-mode={m}
+            onClick={() => onChoose(m)}
+            className={cn('h-10 rounded-lg px-2 text-[13px] font-medium transition-colors', mode === m ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+          >
+            {t(`tests.speaking.examiner.mode.${m}`)}
+          </button>
+        ))}
+      </div>
+      <p className="px-1 text-xs text-muted-foreground">{t(`tests.speaking.examiner.modeHint.${mode}`)}</p>
+    </div>
+  );
+}
+
 export function SpeakingRunner({ test }: { test: PracticeTest }) {
   const section = test.sections.speaking as SpeakingSection;
   const steps = useMemo(() => stepsFor(section), [section]);
@@ -43,6 +105,12 @@ export function SpeakingRunner({ test }: { test: PracticeTest }) {
   const { session, setSession, resumable, start, retry, save, saveFinal } = useTestSession(test, 'speaking');
   const onFeedback = useCallback((feedback: ProductiveFeedback) => setSession((s) => (s ? { ...s, feedback } : s)), [setSession]);
   const { state, retry: retryAssessment } = useAssessment(session, onFeedback);
+  const { supported, mode, choose } = useSpeakingMode();
+  // The student gave up on the voice examiner part-way (or at the check): carry on by tapping and typing.
+  const [typing, setTyping] = useState(false);
+  const script = useMemo(() => examinerScript(section), [section]);
+  const lines = useMemo(() => examinerLines(script), [script]);
+  const voices = useExaminerVoices(lines);
 
   if (!session) {
     if (resumable === undefined) return <ScreenSkeleton />;
@@ -55,9 +123,18 @@ export function SpeakingRunner({ test }: { test: PracticeTest }) {
           [t('tests.speaking.questions'), String(steps.length)],
           [t('tests.speaking.length'), t('common.minutes', { n: 11 })],
         ]}
-        bullets={[t('tests.speaking.introFlow'), t('tests.speaking.introPrivacy')]}
+        bullets={[t(mode === 'examiner' ? 'tests.speaking.examiner.introFlow' : 'tests.speaking.introFlow'), t('tests.speaking.introPrivacy')]}
+        extra={
+          <div className="space-y-4">
+            <ModePicker supported={supported} mode={mode} onChoose={choose} />
+            {supported && mode === 'examiner' && <ExaminerVoicePicker voices={voices.available} voice={voices.voice} sample={script.opening[0]} onChoose={voices.choose} />}
+          </div>
+        }
         resumable={resumable}
-        onStart={start}
+        onStart={(existing) => {
+          setTyping(false);
+          start(existing);
+        }}
       />
     );
   }
@@ -66,6 +143,9 @@ export function SpeakingRunner({ test }: { test: PracticeTest }) {
     return <FeedbackView test={test} session={session} state={state} onRetryAssessment={retryAssessment} onRetryTest={retry} />;
   }
 
+  // Wait until we know what this browser can do, so the right runner starts the first time.
+  if (supported === undefined) return <ScreenSkeleton />;
+  if (mode === 'examiner' && !typing) return <ExaminerSpeaking test={test} session={session} setSession={setSession} save={save} saveFinal={saveFinal} clipFor={voices.clipFor} onUseTyping={() => setTyping(true)} />;
   return <ActiveSpeaking test={test} steps={steps} session={session} setSession={setSession} save={save} saveFinal={saveFinal} />;
 }
 
@@ -88,6 +168,7 @@ function ActiveSpeaking({
 }) {
   const { t } = useLocale();
   const router = useRouter();
+  const fm = useFullMock(test, 'speaking');
   const index = Math.min(Math.max(session.currentNumber - 1, 0), steps.length - 1);
   const step = steps[index];
   const saved = session.responses?.[step.key];
@@ -100,6 +181,8 @@ function ActiveSpeaking({
   }, []);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [micError, setMicError] = useState(false);
+  // The student chose to type this answer instead of speaking it.
+  const [typedMode, setTypedMode] = useState(false);
   const [notes, setNotes] = useState('');
   const speech = useSpeechRecognition('en-US', { keepAlive: true });
   const recorder = useRef<MediaRecorder | null>(null);
@@ -134,7 +217,10 @@ function ActiveSpeaking({
       rec.start();
       recorder.current = rec;
     } catch {
+      // No microphone: do not leave a recording clock running for an answer that cannot be heard. Go to the typing box.
+      speech.stop();
       setMicError(true);
+      setPhase('review');
     }
   }, [speech, setPhase]);
 
@@ -158,6 +244,7 @@ function ActiveSpeaking({
   }, [speech.transcript, phase, setSession, step.key]);
 
   const nextStep = async () => {
+    setTypedMode(false);
     if (index < steps.length - 1) {
       setSession((s) => (s ? goTo(s, index + 2) : s));
       setPhase('ready');
@@ -171,12 +258,12 @@ function ActiveSpeaking({
   };
 
   const transcript = session.responses?.[step.key] ?? '';
-  const canType = !speech.supported || micError;
+  const canType = !speech.supported || micError || typedMode;
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-background">
       <header className="flex h-14 shrink-0 items-center gap-2 border-b px-2 sm:px-4">
-        <Button variant="ghost" size="icon" aria-label={t('tests.exit')} onClick={() => router.push('/ielts/tests')}>
+        <Button variant="ghost" size="icon" aria-label={t('tests.exit')} onClick={() => router.push(fm.full ? fm.overviewHref : '/ielts/tests')}>
           <X />
         </Button>
         <div className="min-w-0 flex-1">
@@ -212,9 +299,14 @@ function ActiveSpeaking({
           )}
 
           {phase === 'ready' && (
-            <Button size="lg" className="w-full" onClick={() => (step.prepSeconds ? setPhase('prep') : void beginRecording())}>
-              <Mic /> {step.prepSeconds ? t('tests.speaking.prep', { time: formatClock(step.prepSeconds) }) : t('tests.speaking.startAnswer')}
-            </Button>
+            <div className="space-y-2">
+              <Button size="lg" className="w-full" onClick={() => (step.prepSeconds ? setPhase('prep') : void beginRecording())}>
+                <Mic /> {step.prepSeconds ? t('tests.speaking.prep', { time: formatClock(step.prepSeconds) }) : t('tests.speaking.startAnswer')}
+              </Button>
+              <Button variant="ghost" className="w-full text-muted-foreground" data-testid="speaking-type-only" onClick={() => { setTypedMode(true); setPhase('review'); }}>
+                {t('tests.speaking.typeOnly')}
+              </Button>
+            </div>
           )}
 
           {phase === 'prep' && (
@@ -271,8 +363,9 @@ function ActiveSpeaking({
                 <Button variant="outline" onClick={() => setPhase('ready')}>
                   <Mic /> {t('tests.tryAgain')}
                 </Button>
-                <Button className="flex-1" onClick={() => void nextStep()}>
-                  {index < steps.length - 1 ? t('tests.speaking.next') : t('tests.speaking.finish')}
+                {/* Nothing said or typed: say so honestly instead of a normal-looking Next. */}
+                <Button className="flex-1" variant={transcript.trim() ? 'default' : 'secondary'} onClick={() => void nextStep()}>
+                  {!transcript.trim() ? t('tests.speaking.skip') : index < steps.length - 1 ? t('tests.speaking.next') : t('tests.speaking.finish')}
                 </Button>
               </div>
             </div>

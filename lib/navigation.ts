@@ -2,24 +2,25 @@
 // these lists; adding a section means adding an entry here plus its copy
 // under `sections.<id>` in lib/i18n/locales.
 import {
+  BadgeCheck,
   BookOpen,
   BookOpenText,
   BrainCircuit,
   BookText,
   Building2,
+  Library,
   Calculator,
   CalendarCheck,
   CalendarClock,
   ClipboardCheck,
-  ClipboardList,
   FileText,
   Globe2,
   GraduationCap,
   Headphones,
   Home,
+  Radar,
   Landmark,
   Layers,
-  Luggage,
   Mic,
   PenLine,
   Plane,
@@ -68,7 +69,7 @@ export const HOME_QUICK_ACCESS: QuickAccessItem[] = [
   { id: 'today', href: '/today', icon: CalendarCheck, tint: 'bg-brand-soft text-brand' },
   { id: 'foundation', href: '/ielts/foundation', icon: Layers, tint: 'bg-tint-lavender text-tint-lavender-fg' },
   { id: 'brain', href: '/ielts/vocabulary/notebook', icon: BrainCircuit, tint: 'bg-tint-blue text-tint-blue-fg' },
-  { id: 'readingVocab', href: '/ielts/vocabulary/reading', icon: BookOpenText, tint: 'bg-tint-green text-tint-green-fg' },
+  { id: 'readingVocab', href: '/ielts/reading', icon: BookOpenText, tint: 'bg-tint-green text-tint-green-fg' },
   { id: 'abroad', href: '/abroad', icon: Plane, tint: 'bg-tint-yellow text-tint-yellow-fg' },
 ];
 
@@ -98,6 +99,7 @@ export const sectionKey = (id: string, field: 'title' | 'description' | 'highlig
 
 export const IELTS_SECTIONS: SectionDef[] = [
   { id: 'foundation', icon: Layers, href: '/ielts/foundation', status: 'available', phase: 2 },
+  { id: 'listening-lab', icon: Radar, href: '/ielts/listening', status: 'available', phase: 6 },
   { id: 'plan', icon: Target, href: '/ielts/plan', status: 'available', phase: 4 },
   { id: 'listening', icon: Headphones, href: '/ielts/practice/listening', status: 'available', phase: 2 },
   { id: 'reading', icon: BookText, href: '/ielts/reading', status: 'available', phase: 3 },
@@ -105,6 +107,8 @@ export const IELTS_SECTIONS: SectionDef[] = [
   { id: 'speaking', icon: Mic, href: '/ielts/practice/speaking', status: 'available', phase: 4 },
   { id: 'vocabulary', icon: BookOpen, href: '/ielts/vocabulary', status: 'available', phase: 1 },
   { id: 'mock-tests', icon: Timer, href: '/ielts/tests', status: 'available', phase: 4 },
+  { id: 'full-mock-test', icon: BadgeCheck, href: '/ielts/full-mock-test', status: 'available', phase: 4 },
+  { id: 'cambridge', icon: Library, href: '/ielts/cambridge', status: 'available', phase: 4 },
 ];
 
 export const IELTS_TOOLS: SectionDef[] = [
@@ -137,17 +141,11 @@ export const ABROAD_SECTION_GROUPS: SectionGroup[] = [
   },
   {
     titleKey: 'abroad.groups.apply',
-    sections: [
-      { id: 'applications', icon: ClipboardList, href: '/abroad/applications', status: 'planned', phase: 5 },
-      { id: 'documents', icon: FileText, href: '/abroad/documents', status: 'available', phase: 5 },
-    ],
+    sections: [{ id: 'documents', icon: FileText, href: '/abroad/documents', status: 'available', phase: 5 }],
   },
   {
     titleKey: 'abroad.groups.go',
-    sections: [
-      { id: 'visa', icon: ClipboardCheck, href: '/abroad/visa', status: 'available', phase: 5 },
-      { id: 'pre-departure', icon: Luggage, href: '/abroad/pre-departure', status: 'planned', phase: 5 },
-    ],
+    sections: [{ id: 'visa', icon: ClipboardCheck, href: '/abroad/visa', status: 'available', phase: 5 }],
   },
 ];
 

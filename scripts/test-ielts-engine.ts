@@ -1,6 +1,9 @@
 /** IELTS engine checks (pure, no network). Run: pnpm test:ielts */
 import assert from 'node:assert/strict';
-import { ALL_BOOKS, BOOKS, getTest } from '../lib/ielts/content/index';
+import { isPractice } from '../lib/ielts/session';
+import { describeBand, gapToTarget, standingForBand } from '../lib/ielts/band-descriptors';
+import { bandLevel, cefrForBand } from '../lib/engine/ielts';
+import { ALL_BOOKS, BOOKS, CAMBRIDGE_BOOKS, getTest } from '../lib/ielts/content/index';
 import {
   analyseTests, answeredNumbers, countWords, createSession, expandAccepted, isPublishable, normalise, questionSlots, rawToBand,
   remainingSeconds, scoreSection, setAnswer, submit, tick, toggleFlag, validateBook, validateTest, withinLimit,
@@ -29,7 +32,7 @@ const KEY: Record<string, string | string[]> = {
 };
 
 test('all library content validates', () => {
-  for (const book of ALL_BOOKS) assert.deepEqual(validateBook(book), []);
+  for (const book of [...ALL_BOOKS, ...CAMBRIDGE_BOOKS]) assert.deepEqual(validateBook(book), []);
 });
 
 test('validator catches broken content', () => {
@@ -191,6 +194,52 @@ test('analysis with no data says so', () => {
   const a = analyseTests([], getTest);
   assert.equal(a.weakAreas.length, 0);
   assert.match(a.dataNote, /No submitted practice tests yet/);
+});
+
+test('CEFR levels follow the published IELTS equivalents, and the level of a band is its whole number', () => {
+  const expected: [number, string | undefined][] = [[9, 'C2'], [8.5, 'C2'], [8, 'C1'], [7, 'C1'], [6.5, 'B2'], [5.5, 'B2'], [5, 'B1'], [4, 'B1'], [3.5, 'A2'], [3, 'A2'], [2.5, 'A1'], [1, 'A1'], [0.5, undefined], [0, undefined]];
+  for (const [band, cefr] of expected) assert.equal(cefrForBand(band), cefr, `band ${band}`);
+  assert.equal(cefrForBand(undefined), undefined);
+  assert.equal(bandLevel(6.5), 6);
+  assert.equal(bandLevel(9), 9);
+  assert.equal(bandLevel(0), 0);
+});
+
+test('every skill explains every band from 2 to 9 in English and Bangla', () => {
+  for (const skill of ['listening', 'reading', 'writing', 'speaking'] as const) {
+    for (const band of [9, 8.5, 8, 7, 6.5, 6, 5.5, 5, 4, 3.5, 3, 2.5, 2, 1]) {
+      const en = describeBand(skill, band, 'en');
+      const bn = describeBand(skill, band, 'bn');
+      assert.ok(en && en.length > 20 && /^You /.test(en), `${skill} ${band} en`);
+      assert.ok(bn && /[\u0980-\u09FF]/.test(bn), `${skill} ${band} bn`);
+    }
+    assert.match(describeBand(skill, 0, 'en')!, /nothing to describe/);
+    assert.match(describeBand(skill, 0.5, 'bn')!, /[\u0980-\u09FF]/);
+    assert.equal(describeBand(skill, undefined, 'bn'), undefined);
+    assert.notEqual(describeBand(skill, 7, 'en'), describeBand(skill, 6, 'en'), `${skill}: neighbouring bands read differently`);
+  }
+});
+
+test('where a score puts the student, and how far the target is', () => {
+  const expected: [number, string][] = [[0, 'none'], [3.5, 'starting'], [4, 'building'], [5, 'building'], [5.5, 'developing'], [6, 'solid'], [6.5, 'solid'], [7, 'strong'], [9, 'strong']];
+  for (const [band, standing] of expected) assert.equal(standingForBand(band), standing, `band ${band}`);
+  assert.equal(gapToTarget(6, 7), 1);
+  assert.equal(gapToTarget(6.5, 7), 0.5);
+  assert.equal(gapToTarget(7.5, 7), 0);
+  assert.equal(gapToTarget(6, undefined), undefined);
+});
+
+test('practice mode: no exam clock, marked without a new stored field, and never counted as a Full Mock attempt', () => {
+  const full = createSession(t1, 'reading');
+  const practice = createSession(t1, 'reading', new Date(), 'practice');
+  assert.equal(isPractice(full), false);
+  assert.equal(isPractice(practice), true);
+  assert.equal(full.timeLimitSeconds, reading.timeLimitMinutes * 60);
+  assert.ok(practice.timeLimitSeconds >= 12 * 3600, 'a practice attempt never runs out of time');
+  assert.equal(remainingSeconds(tick(practice, 7200)) > 0, true);
+  // Stored attempts keep exactly the same fields, which the database rules require.
+  assert.deepEqual(Object.keys(practice).sort(), Object.keys(full).sort());
+  assert.ok(practice.elapsedSeconds <= practice.timeLimitSeconds);
 });
 
 console.log(`\n${passed} passed`);

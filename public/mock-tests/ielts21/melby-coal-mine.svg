@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 560" width="780" height="560" font-family="Arial, Helvetica, sans-serif">
+  <rect width="780" height="560" fill="#ffffff"/>
+  <text x="390" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Melby Coal Mine</text>
+
+  <!-- Compass top-left -->
+  <g transform="translate(110,82)" stroke="#1e293b" stroke-width="1.6" fill="#1e293b">
+    <line x1="0" y1="-20" x2="0" y2="20"/><line x1="-20" y1="0" x2="20" y2="0"/>
+    <polygon points="0,-22 -4,-14 4,-14"/>
+    <polygon points="0,22 -4,14 4,14"/>
+    <polygon points="-22,0 -14,-4 -14,4"/>
+    <polygon points="22,0 14,-4 14,4"/>
+    <text x="0" y="-26" text-anchor="middle" font-size="12" font-weight="bold" stroke="none">N</text>
+    <text x="0" y="34" text-anchor="middle" font-size="12" font-weight="bold" stroke="none">S</text>
+    <text x="-29" y="4" text-anchor="middle" font-size="12" font-weight="bold" stroke="none">W</text>
+    <text x="29" y="4" text-anchor="middle" font-size="12" font-weight="bold" stroke="none">E</text>
+  </g>
+
+  <!-- Covered walkway legend -->
+  <rect x="240" y="62" width="215" height="44" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="254" y1="76" x2="345" y2="76" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="254" y1="92" x2="345" y2="92" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="398" y="80" text-anchor="middle" font-size="13" fill="#0f172a">Covered</text>
+  <text x="398" y="96" text-anchor="middle" font-size="13" fill="#0f172a">walkway</text>
+
+  <!-- Outer boundary wall with bottom-right entrance gap -->
+  <path d="M 35 125 L 745 125 L 745 520 L 660 520 M 590 520 L 35 520 L 35 125" fill="none" stroke="#0f172a" stroke-width="3"/>
+
+  <!-- Covered walkways (drawn first behind rooms or connected cleanly) -->
+  <g stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" fill="none">
+    <!-- Walkway from A east, forking NE to C & SE to F -->
+    <path d="M 162 340 L 218 340 L 290 278"/>
+    <path d="M 162 365 L 228 365 L 308 294"/>
+    <path d="M 244 352 L 320 408 L 320 420"/>
+    <path d="M 225 366 L 298 420"/>
+    <!-- Vertical walkway from G north to E -->
+    <line x1="455" y1="362" x2="455" y2="412"/>
+    <line x1="478" y1="362" x2="478" y2="412"/>
+    <!-- Horizontal walkway from Ticket office east to Car park -->
+    <line x1="505" y1="450" x2="555" y2="450"/>
+    <line x1="505" y1="474" x2="555" y2="474"/>
+    <!-- Vertical walkway from Car park north to I -->
+    <line x1="610" y1="362" x2="610" y2="412"/>
+    <line x1="632" y1="362" x2="632" y2="412"/>
+  </g>
+
+  <!-- Top-left B -->
+  <rect x="85" y="142" width="56" height="44" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+
+  <!-- Engine house + C -->
+  <rect x="85" y="206" width="76" height="72" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="123" y="238" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Engine</text>
+  <text x="123" y="255" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">house</text>
+  <rect x="161" y="206" width="160" height="72" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+
+  <!-- Middle-left L-shape A -->
+  <path d="M 85 310 L 145 310 L 145 322 L 162 322 L 162 490 L 85 490 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+
+  <!-- Top-center D (inverted L/stepped) -->
+  <path d="M 330 138 L 368 138 L 368 158 L 418 158 L 418 198 L 330 198 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+
+  <!-- Center L-shaped building E -->
+  <path d="M 368 232 L 424 232 L 424 300 L 502 300 L 502 362 L 368 362 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+
+  <!-- Top-right H -->
+  <rect x="492" y="150" width="180" height="108" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+
+  <!-- Middle-right I -->
+  <rect x="572" y="294" width="90" height="68" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+
+  <!-- Bottom-center Main visitor centre (F, G, Ticket office) -->
+  <rect x="295" y="420" width="210" height="74" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="360" y1="442" x2="360" y2="494" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="428" y1="442" x2="428" y2="494" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="400" y="438" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Main visitor centre</text>
+  <text x="466" y="464" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">Ticket</text>
+  <text x="466" y="480" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">office</text>
+
+  <!-- Bottom-right Car park -->
+  <path d="M 555 412 L 680 412 L 680 494 L 660 494 L 660 520 L 590 520 L 590 494 L 555 494 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="622" y="458" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Car park</text>
+
+  <!-- Circled labels A - I -->
+  <g font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central">
+    <circle cx="122" cy="436" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/><text x="122" y="436">A</text>
+    <circle cx="113" cy="164" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/><text x="113" y="164">B</text>
+    <circle cx="240" cy="242" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/><text x="240" y="242">C</text>
+    <circle cx="352" cy="176" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/><text x="352" y="176">D</text>
+    <circle cx="398" cy="332" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/><text x="398" y="332">E</text>
+    <circle cx="328" cy="466" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/><text x="328" y="466">F</text>
+    <circle cx="394" cy="466" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/><text x="394" y="466">G</text>
+    <circle cx="582" cy="204" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/><text x="582" y="204">H</text>
+    <circle cx="617" cy="328" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/><text x="617" y="328">I</text>
+  </g>
+</svg>

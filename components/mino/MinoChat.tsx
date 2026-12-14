@@ -11,9 +11,11 @@ import { useSpeechRecognition } from '@/components/practice/useSpeechRecognition
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { useProfile } from '@/components/providers/ProfileProvider';
 import { MinoMark } from '@/components/shell/MinoMark';
+import { MinoCoachMascot } from './MinoCoachMascot';
 import { askMino } from '@/lib/ai/client';
 import { getChallenge } from '@/lib/foundation';
 import { getCountry } from '@/lib/content/countries';
+import { parseInline } from '@/lib/mino/rich-text';
 import { findStepDef } from '@/lib/abroad/roadmap';
 import { documentGuide } from '@/lib/content/documents';
 import { VISA_PART_IDS } from '@/lib/models';
@@ -43,17 +45,19 @@ const PROMPT_CAPABILITY: Partial<Record<MinoPromptId, MinoCapabilityId>> = {
   plan: 'study-planner',
 };
 
-/** Mino's text with **bold** kept; everything else is plain text. */
+/** Mino's text with **bold** and *italic* kept; everything else is plain text. */
 function RichText({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-        part.startsWith('**') && part.endsWith('**') ? (
+      {parseInline(text).map((part, i) =>
+        part.kind === 'bold' ? (
           <strong key={i} className="font-semibold">
-            {part.slice(2, -2)}
+            {part.text}
           </strong>
+        ) : part.kind === 'italic' ? (
+          <em key={i}>{part.text}</em>
         ) : (
-          part
+          part.text
         ),
       )}
     </>
@@ -100,7 +104,10 @@ function Thinking({ slow }: { slow: boolean }) {
   const { t } = useLocale();
   return (
     <div className="flex items-center gap-3 motion-safe:animate-in motion-safe:fade-in" role="status">
-      <MinoMark size="sm" thinking />
+      {/* Mino writing in its notebook while the answer is on its way (the rig's writing state), in the shared violet aura. */}
+      <span className="mino-aura mino-aura--pulse -my-2 shrink-0">
+        <MinoCoachMascot pose="writing" size="sm" />
+      </span>
       {slow ? (
         <span className="text-sm text-muted-foreground">{t('mino.thinkingLonger')}</span>
       ) : (
@@ -342,16 +349,16 @@ export function MinoChat({ context, actions, greeting }: { context: MinoContext;
             <button
               type="button"
               onClick={() => setSheet('today')}
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border bg-card px-3 text-xs font-semibold transition-colors hover:bg-muted xl:hidden"
+              className="relative inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border bg-card px-3 text-xs font-semibold transition-colors after:absolute after:-inset-y-1 after:inset-x-0 hover:bg-muted xl:hidden"
             >
               <span className="size-1.5 rounded-full bg-brand" aria-hidden />
               {t('mino.todayPill', { n: actions.length })}
             </button>
           )}
-          <Button type="button" variant="ghost" size="icon" onClick={newChat} disabled={pending || messages.length === 0} aria-label={t('mino.newChat')} title={t('mino.newChat')}>
+          <Button type="button" variant="ghost" size="icon" className="relative after:absolute after:-inset-0.5" onClick={newChat} disabled={pending || messages.length === 0} aria-label={t('mino.newChat')} title={t('mino.newChat')}>
             <SquarePen />
           </Button>
-          <Button type="button" variant="ghost" size="icon" onClick={() => setSheet('about')} aria-label={t('mino.knows')} title={t('mino.knows')}>
+          <Button type="button" variant="ghost" size="icon" className="relative after:absolute after:-inset-0.5" onClick={() => setSheet('about')} aria-label={t('mino.knows')} title={t('mino.knows')}>
             <UserRound />
           </Button>
         </header>
@@ -360,7 +367,9 @@ export function MinoChat({ context, actions, greeting }: { context: MinoContext;
           {empty && (
             <>
               <div className="flex flex-col items-center gap-2 pt-4 text-center motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-500">
-                <MinoMark size="xl" alive />
+                <span className="mino-aura mino-aura--pulse">
+                  <MinoCoachMascot pose="welcome" size="lg" />
+                </span>
                 <p className="mt-1 text-2xl font-semibold tracking-tight">{MINO.name}</p>
                 <p className="text-[15px] text-muted-foreground">{t('mino.role')}</p>
               </div>
@@ -373,11 +382,12 @@ export function MinoChat({ context, actions, greeting }: { context: MinoContext;
                 <section className="space-y-2.5 xl:hidden" aria-label={t('mino.focusTitle')}>
                   <div className="flex items-center justify-between px-1">
                     <h2 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t('mino.focusTitle')}</h2>
-                    <button type="button" onClick={() => setSheet('today')} className="text-sm font-medium text-brand">
+                    <button type="button" onClick={() => setSheet('today')} className="relative text-sm font-medium text-brand after:absolute after:-inset-x-2 after:-inset-y-3">
                       {t('mino.seeAll')}
                     </button>
                   </div>
-                  <div className="-mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+                  {/* scroll-px-4: snapping aligns a card to the scrollport edge, so without it the first card slides under the page gutter. */}
+                  <div className="-mx-4 flex scroll-px-4 snap-x gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
                     {actions.slice(0, 3).map((a, i) => {
                       const { icon: Icon, tint } = PILLAR_STYLE[a.pillar];
                       return (
@@ -472,7 +482,7 @@ export function MinoChat({ context, actions, greeting }: { context: MinoContext;
         </div>
 
         {/* The composer never moves: docked above the tab bar. */}
-        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 -mx-4 bg-gradient-to-t from-background from-70% to-transparent px-4 pt-3 pb-2 md:bottom-0 md:pb-6">
+        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 -mx-4 bg-gradient-to-t from-background from-70% to-transparent px-4 pt-3 pb-6 md:bottom-0 md:pb-6">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -517,7 +527,7 @@ export function MinoChat({ context, actions, greeting }: { context: MinoContext;
               <ArrowUp />
             </Button>
           </form>
-          <p className="mt-1.5 text-center text-[11px] text-muted-foreground">{t('mino.hint')}</p>
+          <p className="mt-1.5 text-center text-xs text-muted-foreground">{t('mino.hint')}</p>
         </div>
       </div>
 

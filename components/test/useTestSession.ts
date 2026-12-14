@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { createSession, type IELTSSkillId, type PracticeTest, type TestSession } from '@/lib/ielts';
+import { createSession, type IELTSSkillId, type PracticeTest, type TestMode, type TestSession } from '@/lib/ielts';
 import { readJSON } from '@/lib/services/local-store';
 import { useTestSessions } from './useTestSessions';
 
@@ -67,17 +67,20 @@ export function useTestSession(test: PracticeTest, skill: IELTSSkillId) {
     [repository, userId],
   );
 
-  const start = (existing?: TestSession) => {
-    const next = existing ?? createSession(test, skill);
+  // A section taken inside a Full Mock Test keeps that context in the address.
+  const fullParam = () => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('full') === '1' ? '&full=1' : '');
+
+  const start = (existing?: TestSession, mode: TestMode = 'full') => {
+    const next = existing ?? createSession(test, skill, new Date(), mode);
     setSession(next);
     if (!existing) void repository.save(userId, next);
-    router.replace(`/ielts/tests/${test.id}/${skill}?session=${next.id}`, { scroll: false });
+    router.replace(`/ielts/tests/${test.id}/${skill}?session=${next.id}${fullParam()}`, { scroll: false });
   };
 
   const retry = () => {
     setResumable(null);
     setSession(null);
-    router.replace(`/ielts/tests/${test.id}/${skill}`, { scroll: false });
+    router.replace(`/ielts/tests/${test.id}/${skill}${fullParam().replace('&', '?')}`, { scroll: false });
   };
 
   return { session, setSession, resumable, start, retry, save, saveFinal };

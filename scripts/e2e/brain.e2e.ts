@@ -14,7 +14,7 @@ import { LEXICON, LIBRARY } from '../../lib/content/reading-library';
 import { wordId } from '../../lib/engine';
 import { BASE, check, getDoc, launch, noHorizontalScroll, report, shot, signIn, signUp, uidOf, watchErrors } from './helpers';
 
-const FS = 'http://127.0.0.1:8080/v1/projects/demo-vocabbrain/databases/(default)/documents';
+const FS = 'http://127.0.0.1:8080/v1/projects/demo-mino/databases/(default)/documents';
 const errors: string[] = [];
 const stamp = Date.now();
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -80,7 +80,8 @@ async function main() {
     const brainTile = await p.locator('[data-quick="brain"]').innerText();
     const readingTile = await p.locator('[data-quick="readingVocab"]').innerText();
     check('My Brain tile: "Words you have learned"', /My Brain[\s\S]*Words you have learned/.test(brainTile), brainTile);
-    check('Reading Vocabulary tile: "Words from your reading"', /Reading Vocabulary[\s\S]*Words from your reading/.test(readingTile), readingTile);
+    check('Reading Library tile: "Passages, open one now"', /Reading Library[\s\S]*Passages, open one now/.test(readingTile), readingTile);
+    check('Reading Library tile links straight to the passage list', (await p.locator('[data-quick="readingVocab"]').getAttribute('href')) === '/ielts/reading');
     check('new student: no counts on the tiles (nothing to count yet)', (await p.locator('[data-quick-count]').count()) === 0);
     check('Practice Test and Speaking Test are not on Home', (await p.locator('[data-quick="tests"], [data-quick="speaking"]').count()) === 0);
     await p.goto(`${BASE}/ielts`, { waitUntil: 'load' });
@@ -181,11 +182,12 @@ async function main() {
     const second = await answerRecall(p, uid, 'dontknow');
     const w2 = await waitWord(uid, second.id, (w) => w.recallCount === 1);
     check('"I don’t know": not recalled → step 0, due again tomorrow', w2.stage === 0 && w2.consecutiveFailures === 1 && daysFromNow(w2.nextReviewAt) > 0 && daysFromNow(w2.nextReviewAt) <= 1.01);
-    const third = await answerRecall(p, uid, 'easy');
+    // The right-answer question is now plain: "Was this hard?" → "No, it was easy" (data-rating=good) / "Yes, it was hard".
+    const third = await answerRecall(p, uid, 'good');
     const fourth = await answerRecall(p, uid, 'hard');
     const w3 = await waitWord(uid, third.id, (w) => w.recallCount === 1);
     const w4 = await waitWord(uid, fourth.id, (w) => w.recallCount === 1);
-    check('right + Easy is scheduled later than right + Hard', new Date(w3.nextReviewAt).getTime() > new Date(w4.nextReviewAt).getTime() && w4.stage === 1, `${w3.nextReviewAt} vs ${w4.nextReviewAt}`);
+    check('right + "it was easy" is scheduled later than right + "it was hard"', new Date(w3.nextReviewAt).getTime() > new Date(w4.nextReviewAt).getTime() && w4.stage === 1, `${w3.nextReviewAt} vs ${w4.nextReviewAt}`);
     // The missed word comes back once in the same session.
     const retry = await answerRecall(p, uid, 'good');
     check('the missed word comes back once at the end of the session', retry.id === second.id, `${retry.id} vs ${second.id}`);
@@ -220,7 +222,7 @@ async function main() {
     const uidBn = (await uidOf(q))!;
     console.log('\n[9] Bangla mobile');
     await q.getByTestId('quick-access').waitFor({ timeout: 60_000 });
-    check('bn Home: "আপনার শেখা শব্দ" and "Reading থেকে শেখা শব্দ"', /আপনার শেখা শব্দ/.test(await q.locator('[data-quick="brain"]').innerText()) && /Reading থেকে শেখা শব্দ/.test(await q.locator('[data-quick="readingVocab"]').innerText()));
+    check('bn Home: "আপনার শেখা শব্দ" and "Passage গুলো এখনই খুলুন"', /আপনার শেখা শব্দ/.test(await q.locator('[data-quick="brain"]').innerText()) && /Passage গুলো এখনই খুলুন/.test(await q.locator('[data-quick="readingVocab"]').innerText()));
     check('bn Home mobile: no sideways scroll', await noHorizontalScroll(q));
     await shot(q, 'brain-bn-01-home', false);
     await q.goto(`${BASE}/ielts/vocabulary/notebook`, { waitUntil: 'load' });

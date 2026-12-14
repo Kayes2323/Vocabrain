@@ -39,7 +39,7 @@ export function HubBar({ className }: { className?: string }) {
                 href={hub.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'inline-flex h-9 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors',
+                  'inline-flex h-10 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors',
                   active ? 'bg-foreground text-background' : 'bg-muted text-foreground/80 hover:bg-muted/70 hover:text-foreground',
                 )}
               >

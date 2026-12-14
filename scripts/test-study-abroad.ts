@@ -57,6 +57,21 @@ import { CA_GUIDE } from '../lib/content/ca-guide';
 import { NO_GUIDE } from '../lib/content/no-guide';
 import { SE_GUIDE } from '../lib/content/se-guide';
 import { FI_GUIDE } from '../lib/content/fi-guide';
+import { LT_GUIDE } from '../lib/content/lt-guide';
+import { CZ_GUIDE } from '../lib/content/cz-guide';
+import { SI_GUIDE } from '../lib/content/si-guide';
+import { FR_GUIDE } from '../lib/content/fr-guide';
+import { IE_GUIDE } from '../lib/content/ie-guide';
+import { NL_GUIDE } from '../lib/content/nl-guide';
+import { CH_GUIDE } from '../lib/content/ch-guide';
+import { HU_GUIDE } from '../lib/content/hu-guide';
+import { AT_GUIDE } from '../lib/content/at-guide';
+import { DK_GUIDE } from '../lib/content/dk-guide';
+import { ES_GUIDE } from '../lib/content/es-guide';
+import { MY_GUIDE } from '../lib/content/my-guide';
+import { PL_GUIDE } from '../lib/content/pl-guide';
+import { MT_GUIDE } from '../lib/content/mt-guide';
+import { LV_GUIDE } from '../lib/content/lv-guide';
 import { COUNTRY_GUIDES, getCountryGuide } from '../lib/content/country-guides';
 import { KR_ESTIMATES } from '../lib/content/kr-country';
 import { KR_NIIED_GUIDEBOOK } from '../lib/content/kr-sources';
@@ -224,7 +239,8 @@ test('destinations: grouped Europe → Asia → other regions, every country exa
     assert.equal(c.region, 'Europe');
     assert.equal(c.hero?.src, `/images/countries/${file}`, `${code} uses its own photo`);
     assert.ok(groups[0].countries.includes(c), `${code} sits with the other European countries`);
-    assert.equal(getCountryGuide(code), undefined, `${code}: no invented guide`);
+    // Lithuania, the Czech Republic, Slovenia, Hungary, Austria, Poland, Malta and Latvia have since received their own researched guides; every other added country still has none.
+    assert.equal(getCountryGuide(code), code === 'LT' ? LT_GUIDE : code === 'CZ' ? CZ_GUIDE : code === 'SI' ? SI_GUIDE : code === 'HU' ? HU_GUIDE : code === 'AT' ? AT_GUIDE : code === 'PL' ? PL_GUIDE : code === 'MT' ? MT_GUIDE : code === 'LV' ? LV_GUIDE : undefined, `${code}: no invented guide`);
   }
 });
 
@@ -1589,14 +1605,29 @@ test('C1.3 Mino: scope per fact, needs-review with notes, no unverified values, 
 
 // ---------------------------------------------------------------- Country & degree guides
 test('guides: one guide per country, no fallback to another country', () => {
-  assert.deepEqual(Object.keys(COUNTRY_GUIDES), ['KR', 'DE', 'JP', 'IT', 'TR', 'GB', 'AU', 'US', 'NZ', 'CN', 'CA', 'NO', 'SE', 'FI']);
+  assert.deepEqual(Object.keys(COUNTRY_GUIDES), ['KR', 'DE', 'JP', 'IT', 'TR', 'GB', 'AU', 'US', 'NZ', 'CN', 'CA', 'NO', 'SE', 'FI', 'LT', 'CZ', 'SI', 'FR', 'IE', 'NL', 'CH', 'HU', 'AT', 'DK', 'ES', 'MY', 'PL', 'MT', 'LV']);
   assert.equal(getCountryGuide('it')?.code, 'IT');
   assert.equal(getCountryGuide('gb')?.code, 'GB');
   assert.equal(getCountryGuide('tr')?.code, 'TR');
   assert.equal(getCountryGuide('kr')?.code, 'KR');
   assert.equal(getCountryGuide('de')?.code, 'DE');
   assert.equal(getCountryGuide('jp')?.code, 'JP');
-  for (const c of COUNTRIES.filter((x) => !['KR', 'DE', 'JP', 'IT', 'TR', 'GB', 'AU', 'US', 'NZ', 'CN', 'CA', 'NO', 'SE', 'FI'].includes(x.code))) assert.equal(getCountryGuide(c.code), undefined, `${c.code} has no guide (no inheritance)`);
+  assert.equal(getCountryGuide('lt')?.code, 'LT');
+  assert.equal(getCountryGuide('cz')?.code, 'CZ');
+  assert.equal(getCountryGuide('si')?.code, 'SI');
+  assert.equal(getCountryGuide('fr')?.code, 'FR');
+  assert.equal(getCountryGuide('ie')?.code, 'IE');
+  assert.equal(getCountryGuide('nl')?.code, 'NL');
+  assert.equal(getCountryGuide('ch')?.code, 'CH');
+  assert.equal(getCountryGuide('hu')?.code, 'HU');
+  assert.equal(getCountryGuide('at')?.code, 'AT');
+  assert.equal(getCountryGuide('dk')?.code, 'DK');
+  assert.equal(getCountryGuide('es')?.code, 'ES');
+  assert.equal(getCountryGuide('my')?.code, 'MY');
+  assert.equal(getCountryGuide('pl')?.code, 'PL');
+  assert.equal(getCountryGuide('mt')?.code, 'MT');
+  assert.equal(getCountryGuide('lv')?.code, 'LV');
+  for (const c of COUNTRIES.filter((x) => !['KR', 'DE', 'JP', 'IT', 'TR', 'GB', 'AU', 'US', 'NZ', 'CN', 'CA', 'NO', 'SE', 'FI', 'LT', 'CZ', 'SI', 'FR', 'IE', 'NL', 'CH', 'HU', 'AT', 'DK', 'ES', 'MY', 'PL', 'MT', 'LV'].includes(x.code))) assert.equal(getCountryGuide(c.code), undefined, `${c.code} has no guide (no inheritance)`);
   for (const [code, g] of Object.entries(COUNTRY_GUIDES)) assert.ok(getCountry(code), `${code} is a real country`), assert.equal(g.code, code);
 });
 
@@ -1797,7 +1828,7 @@ test('Mino: guide knowledge is labelled and never leaks unverified answers', () 
   assert.match(m.rule, /ESTIMATE = a planning range/);
   const facts = countryFactsForMino(getCountry('DE')!, { degreeLevel: 'phd', now: NOW }) as { guide?: ReturnType<typeof guideForMino> };
   assert.deepEqual(Object.keys(facts.guide!.degrees), ['phd']);
-  assert.ok(!('guide' in countryFactsForMino(getCountry('FR')!, { now: NOW })), 'no guide for a country without one');
+  assert.ok(!('guide' in countryFactsForMino(getCountry('CY')!, { now: NOW })), 'no guide for a country without one');
   assert.ok(!JSON.stringify(guideForMino(DE_GUIDE)).includes('"answer":"Not verified yet'), 'not-verified text is withheld');
 });
 
@@ -2619,6 +2650,69 @@ test('Finland: registries, no scholarship invented, Mino knowledge', () => {
   assert.equal(FI_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 24);
 });
 
+// ---------------------------------------------------------------- Lithuania guide
+const ltPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(LT_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(LT_GUIDE.degrees[l].intro);
+test('Lithuania: its own research from Lithuanian official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(LT_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|NOK |UDI|SEK |Migrationsverket|migri\.fi|Studyinfo\.fi|studyinfinland|Enter Finland|VFS New Delhi|£|AUD |USD|CAD |JPY|KRW|\$\d/);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE]), /MIGRIS|EPIS|migracija\.lrv\.lt|Vytautas Magnus|Kaunas University/);
+  const hosts = new Set(guideSources([...LT_GUIDE.overview, ...LT_GUIDE.faqs, ...(LT_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(LT_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(home-affairs\.ec\.europa\.eu|migracija\.lrv\.lt|www\.ism\.lt|studyin\.lt|www\.vu\.lt)$/, `${h} is an official Lithuanian source`);
+  assert.ok(hosts.has('migracija.lrv.lt') && hosts.has('studyin.lt'));
+});
+
+test('Lithuania: key official figures, Bangladesh not on the state-scholarship quota, nothing invented', () => {
+  const faq = (id: string) => LT_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(LT_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after'], 'most asked first');
+  assert.match(faq('funds').a[0].en, /EUR 7,266/);
+  assert.match(faq('work').a[0].en, /20 hours a week/);
+  assert.match(faq('after').a[0].en, /12-month.*free of charge/);
+  assert.match(faq('visa').a[0].en, /EPIS.*EUR 80/);
+  assert.match(faq('bangladesh').a[0].en, /Vilnius University.*not verified/);
+  assert.match(faq('scholarships').a[0].en, /does not currently name Bangladesh/);
+  assert.equal(faq('hsc').status, 'not-verified', 'HSC treatment not invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = LT_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.equal(x.amount.currency, 'EUR', `${l}/${x.id} in euros`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR/, `${l}/${x.id} not converted`);
+    }
+    assert.equal(c.estimates.find((x) => x.id === 'insurance')!.status, 'needs-review');
+    assert.equal(c.estimates.find((x) => x.id === 'rent')!.status, 'not-verified');
+    assert.ok(!c.estimates.find((x) => x.id === 'insurance')!.amount && !c.estimates.find((x) => x.id === 'rent')!.amount);
+  }
+  assert.deepEqual(LT_GUIDE.degrees.bachelors.costs.official.map((x) => x.amount!.value), [80, 7266, 100]);
+  assert.deepEqual(LT_GUIDE.degrees.phd.costs.official.map((x) => x.amount!.value), [80, 7266], 'PhD applicants pay no university application fee here');
+  assert.equal(LT_GUIDE.degrees.phd.costs.estimates.find((x) => x.id === 'tuition')!.amount!.value, 8400, 'paid PhD places still have a national-average figure');
+});
+
+test('Lithuania: degree isolation and documents', () => {
+  assert.match(ltPage('bachelors'), /HSC/);
+  assert.doesNotMatch(ltPage('bachelors'), /doctoral school|recognised as giving access/);
+  assert.match(ltPage('masters'), /recognised as giving access/);
+  assert.doesNotMatch(ltPage('masters'), /HSC|doctoral school/);
+  assert.match(ltPage('phd'), /doctoral school/);
+  assert.doesNotMatch(ltPage('phd'), /HSC|recognised as giving access/);
+  assert.ok(guideDocumentsFor(LT_GUIDE, 'phd').some((d) => d.id === 'research') && !guideDocumentsFor(LT_GUIDE, 'bachelors').some((d) => d.id === 'research'));
+  const docs = LT_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'country-specific')!.groups.includes('bangladesh'));
+  assert.doesNotMatch(JSON.stringify(docs.filter((d) => !d.degrees)), /doctoral school|recognised as giving access/, 'documents shown on every degree carry no degree-specific rule');
+});
+
+test('Lithuania: registries, no scholarship invented, Mino knowledge', () => {
+  const lt = UNIVERSITIES.filter((u) => u.countryCode === 'LT' && u.id.startsWith('lt-'));
+  assert.deepEqual(lt.map((u) => u.id), ['lt-ism', 'lt-ktu', 'lt-vmu', 'lt-vu']);
+  assert.equal(SCHOLARSHIPS.filter((s) => s.countryCode === 'LT').length, 0);
+  const m = guideForMino(LT_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(LT_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.max, 20);
+  assert.equal(LT_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.value!.min, 7266);
+  assert.equal(LT_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 12);
+  assert.equal(LT_GUIDE.factors!.find((f) => f.id === 'visa-fee')!.value!.min, 80);
+});
+
 // ---------------------------------------------------------------- university → program layer
 
 test('University layer: ranking order, labels and never mixing ranking systems', () => {
@@ -2700,6 +2794,1016 @@ test('Germany university layer: researched values', () => {
   assert.match(getUniversityProfile('de', 'de-stuttgart')!.programs[0].english.text.en, /C1/);
   assert.equal(getUniversityProfile('de', 'nope'), undefined);
   assert.equal(getUniLayer('RO'), undefined, 'card-only countries have no layer');
+});
+
+// ---------------------------------------------------------------- Czech Republic guide
+const czPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(CZ_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(CZ_GUIDE.degrees[l].intro);
+test('Czech Republic: its own research from Czech official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(CZ_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|NOK |UDI|SEK |Migrationsverket|migri\.fi|Studyinfo\.fi|studyinfinland|Enter Finland|VFS New Delhi|MIGRIS|EPIS|migracija\.lrv\.lt|Vytautas Magnus|£|AUD |USD|NZD |CAD |JPY|KRW|EUR \d[\d,]*\s*(hour|month)|\$\d/);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE]), /ipc\.gov\.cz|studyin\.gov\.cz|msmt\.gov\.cz|subsistence minimum|DPP|DPČ|Režim Student/);
+  const hosts = new Set(guideSources([...CZ_GUIDE.overview, ...CZ_GUIDE.faqs, ...(CZ_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(CZ_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(ipc\.gov\.cz|mzv\.gov\.cz|msmt\.gov\.cz|studyin\.gov\.cz|cuni\.cz|www\.cvut\.cz|fit\.cvut\.cz|fel\.cvut\.cz|www\.muni\.cz)$/, `${h} is an official Czech source`);
+  assert.ok(hosts.has('ipc.gov.cz') && hosts.has('msmt.gov.cz'));
+});
+
+test('Czech Republic: key official figures, Bangladesh named on the government scholarship, nothing invented', () => {
+  const faq = (id: string) => CZ_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(CZ_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after'], 'most asked first');
+  assert.match(faq('funds').a[0].en, /CZK 115,810/);
+  assert.match(faq('work').a[0].en, /full-time accredited university programme/);
+  assert.match(faq('after').a[0].en, /9-month residence permit/);
+  assert.match(faq('visa').a[0].en, /CZK 2,500/);
+  assert.match(faq('bangladesh').a[0].en, /names Bangladesh as eligible/);
+  assert.match(faq('scholarships').a[0].en, /names Bangladesh as eligible/);
+  assert.equal(faq('hsc').status, 'not-verified', 'HSC treatment not invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = CZ_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.ok(['CZK', 'EUR'].includes(x.amount.currency), `${l}/${x.id} in CZK or EUR, as the source states it`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR/, `${l}/${x.id} not converted`);
+    }
+    assert.equal(c.estimates.find((x) => x.id === 'living')!.status, 'not-verified');
+    assert.equal(c.estimates.find((x) => x.id === 'rent')!.status, 'not-verified');
+    assert.ok(!c.estimates.find((x) => x.id === 'living')!.amount && !c.estimates.find((x) => x.id === 'rent')!.amount);
+  }
+  assert.deepEqual(CZ_GUIDE.degrees.bachelors.costs.official.map((x) => x.amount!.value), [2500, 115810, 950]);
+  assert.deepEqual(CZ_GUIDE.degrees.phd.costs.official.map((x) => x.amount!.value), [2500, 115810], 'PhD applicants pay no university application fee here');
+  assert.equal(CZ_GUIDE.degrees.phd.costs.estimates.find((x) => x.id === 'tuition')!.amount!.value, 1000, 'paid PhD places still have an example figure');
+});
+
+test('Czech Republic: degree isolation and documents', () => {
+  assert.match(czPage('bachelors'), /HSC/);
+  assert.doesNotMatch(czPage('bachelors'), /doctoral school|recognised as giving access/);
+  assert.match(czPage('masters'), /recognised as giving access/);
+  assert.doesNotMatch(czPage('masters'), /HSC|doctoral school/);
+  assert.match(czPage('phd'), /doctoral school/);
+  assert.doesNotMatch(czPage('phd'), /HSC|recognised as giving access/);
+  assert.ok(guideDocumentsFor(CZ_GUIDE, 'phd').some((d) => d.id === 'research') && !guideDocumentsFor(CZ_GUIDE, 'bachelors').some((d) => d.id === 'research'));
+  const docs = CZ_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'funds')!.groups.includes('bangladesh'));
+  assert.doesNotMatch(JSON.stringify(docs.filter((d) => !d.degrees)), /doctoral school|recognised as giving access/, 'documents shown on every degree carry no degree-specific rule');
+});
+
+test('Czech Republic: registries, no scholarship invented, Mino knowledge', () => {
+  const cz = UNIVERSITIES.filter((u) => u.countryCode === 'CZ' && u.id.startsWith('cz-'));
+  assert.deepEqual(cz.map((u) => u.id), ['cz-but', 'cz-ctu', 'cz-cuni', 'cz-muni']);
+  assert.equal(SCHOLARSHIPS.filter((s) => s.countryCode === 'CZ').length, 0);
+  const m = guideForMino(CZ_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(CZ_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.value!.min, 115810);
+  assert.equal(CZ_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 9);
+  assert.equal(CZ_GUIDE.factors!.find((f) => f.id === 'visa-fee')!.value!.min, 2500);
+});
+
+test('Czech Republic university layer: researched values, QS 2027 ranks, and faculty-level sourcing stays honest', () => {
+  const cz = getUniLayer('cz')!;
+  assert.deepEqual(byRanking(cz.universities).map((u) => u.id), ['cz-cuni', 'cz-ctu', 'cz-muni', 'cz-but']);
+  assert.deepEqual(byRanking(cz.universities).map((u) => u.ranking.rank), ['=273', '=432', '=454', '=588']);
+  const cuni = getUniversityProfile('cz', 'cz-cuni')!;
+  assert.match(cuni.tuition.text.en, /EUR 40.*EUR 30,620/);
+  assert.equal(cuni.deadlines.status, 'not-verified', 'Charles University has no single central deadline');
+  const ctu = getUniversityProfile('cz', 'cz-ctu')!;
+  assert.equal(ctu.programs[0].tuition.money!.amount, 64000);
+  assert.match(ctu.tuition.text.en, /CZK 64,000.*CZK 110,000.*CZK 132,000.*CZK 1,000/);
+  const but = getUniversityProfile('cz', 'cz-but')!;
+  assert.equal(but.deadlines.status, 'needs-review', 'BUT deadlines vary sharply by faculty and many were already closed');
+  assert.equal(getUniversityProfile('cz', 'nope'), undefined);
+  assert.ok(cz.unverified.some((x) => x.id === 'cz-bd-visa-approval-rate' && x.status === 'not-verified'));
+});
+
+// ---------------------------------------------------------------- Slovenia guide
+const siPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(SI_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(SI_GUIDE.degrees[l].intro);
+test('Slovenia: its own research from Slovenian official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(SI_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|NOK |UDI|SEK |Migrationsverket|migri\.fi|Studyinfo\.fi|studyinfinland|Enter Finland|VFS New Delhi|MIGRIS|EPIS|migracija\.lrv\.lt|Vytautas Magnus|ipc\.gov\.cz|studyin\.gov\.cz|msmt\.gov\.cz|subsistence minimum|DPP|DPČ|Režim Student|£|AUD |USD|NZD |CAD |JPY|KRW|CZK |\$\d/);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE]), /infotujci\.si|srips-rs\.si|studyinslovenia\.si|Ad Futura|eVŠ|napotnice/);
+  const hosts = new Set(guideSources([...SI_GUIDE.overview, ...SI_GUIDE.faqs, ...(SI_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(SI_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(infotujci\.si|home-affairs\.ec\.europa\.eu|studyinslovenia\.si|www\.srips-rs\.si|moja\.um\.si|www\.uni-lj\.si)$/, `${h} is an official Slovenian (or EU institutional) source`);
+  assert.ok(hosts.has('infotujci.si') && hosts.has('www.srips-rs.si'));
+});
+
+test('Slovenia: key official figures, Bangladesh not named on the Ad Futura scholarship, nothing invented', () => {
+  const faq = (id: string) => SI_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(SI_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after'], 'most asked first');
+  assert.match(faq('funds').a[0].en, /EUR 494\.09/);
+  assert.match(faq('after').a[0].en, /9-month residence permit/);
+  assert.match(faq('visa').a[0].en, /EUR 50.*102/);
+  assert.match(faq('bangladesh').a[0].en, /not named as eligible/);
+  assert.match(faq('scholarships').a[0].en, /Not from Ad Futura/);
+  assert.equal(faq('hsc').status, 'not-verified', 'HSC treatment not invented');
+  assert.equal(faq('ielts').status, 'not-verified', 'no single national IELTS minimum invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = SI_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.equal(x.amount.currency, 'EUR', `${l}/${x.id} in EUR, as the source states it`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR/, `${l}/${x.id} not converted`);
+    }
+    assert.equal(c.estimates.find((x) => x.id === 'living')!.status, 'not-verified');
+    assert.equal(c.estimates.find((x) => x.id === 'rent')!.status, 'not-verified');
+    assert.ok(!c.estimates.find((x) => x.id === 'living')!.amount && !c.estimates.find((x) => x.id === 'rent')!.amount);
+  }
+  assert.equal(SI_GUIDE.degrees.bachelors.costs.estimates.find((x) => x.id === 'tuition')!.amount!.value, 2000);
+  assert.equal(SI_GUIDE.degrees.masters.costs.estimates.find((x) => x.id === 'tuition')!.amount!.max, 15000);
+  assert.equal(SI_GUIDE.degrees.phd.costs.estimates.find((x) => x.id === 'tuition')!.amount!.max, 6000);
+});
+
+test('Slovenia: degree isolation and documents', () => {
+  assert.match(siPage('bachelors'), /HSC/);
+  assert.doesNotMatch(siPage('bachelors'), /doctoral school|giving access to the programme/);
+  assert.match(siPage('masters'), /giving access to the programme/);
+  assert.doesNotMatch(siPage('masters'), /HSC|doctoral school/);
+  assert.match(siPage('phd'), /doctoral school/);
+  assert.doesNotMatch(siPage('phd'), /HSC|giving access to the programme/);
+  const docs = SI_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'funds')!.groups.includes('bangladesh'));
+  assert.ok(docs.find((d) => d.id === 'interview')!.groups.includes('bangladesh'));
+});
+
+test('Slovenia: registries, Ad Futura ineligibility for Bangladesh, Mino knowledge', () => {
+  const si = UNIVERSITIES.filter((u) => u.countryCode === 'SI' && u.id.startsWith('si-'));
+  assert.deepEqual(si.map((u) => u.id), ['si-ul', 'si-um', 'si-ung', 'si-up']);
+  assert.equal(SCHOLARSHIPS.filter((s) => s.countryCode === 'SI').length, 0, 'Ad Futura is Western-Balkan-only and names no scholarship record for Bangladesh');
+  const m = guideForMino(SI_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(SI_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.value!.min, 494.09);
+  assert.equal(SI_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 9);
+  assert.equal(SI_GUIDE.factors!.find((f) => f.id === 'visa-fee')!.value!.min, 50);
+});
+
+test('Slovenia university layer: researched values, QS 2027 ranks (Nova Gorica unranked in that edition), and sourcing stays honest', () => {
+  const si = getUniLayer('si')!;
+  assert.deepEqual(byRanking(si.universities).map((u) => u.id), ['si-ul', 'si-um', 'si-up', 'si-ung']);
+  assert.deepEqual(byRanking(si.universities).map((u) => u.ranking.rank), ['=530', '901-950', '1201-1400', null]);
+  const ul = getUniversityProfile('si', 'si-ul')!;
+  assert.match(ul.tuition.text.en, /No tuition.*Everyone else/);
+  assert.equal(ul.deadlines.status, 'not-verified', 'University of Ljubljana has no single all-faculty deadline on the page read');
+  const um = getUniversityProfile('si', 'si-um')!;
+  assert.match(um.admission.text.en, /Schengen visa/);
+  const ung = getUniversityProfile('si', 'si-ung')!;
+  assert.equal(ung.ranking.rank, null, 'Nova Gorica is not ranked in QS World University Rankings 2027');
+  assert.match(ung.admission.text.en, /EUR 30\.00/);
+  assert.equal(getUniversityProfile('si', 'nope'), undefined);
+  assert.ok(si.unverified.some((x) => x.id === 'si-bd-visa-approval-rate' && x.status === 'not-verified'));
+});
+
+// ---------------------------------------------------------------- France guide
+const frPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(FR_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(FR_GUIDE.degrees[l].intro);
+test('France: its own research from French official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(FR_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|NOK |UDI|SEK |Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|subsistence minimum|DPP|DPČ|Režim Student|£|AUD |USD|NZD |CAD |JPY|KRW|CZK |\$\d/);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE]), /VLS-TS|Études en France|Campus France|droits différenciés|recherche d.emploi ou création d.entreprise|CVEC/);
+  const hosts = new Set(guideSources([...FR_GUIDE.overview, ...FR_GUIDE.faqs, ...(FR_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(FR_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(www\.service-public\.gouv\.fr|www\.service-public\.fr|administration-etrangers-en-france\.interieur\.gouv\.fr|demarche\.numerique\.gouv\.fr|www\.campusfrance\.org|www\.bangladesh\.campusfrance\.org|www\.universite-paris-saclay\.fr|www\.sciencespo\.fr|www\.sorbonne-universite\.fr|programmes\.polytechnique\.edu)$/, `${h} is an official French source`);
+  assert.ok(hosts.has('www.service-public.gouv.fr') && hosts.has('www.campusfrance.org'));
+});
+
+test('France: key official figures, Bangladesh’s own route (not the bilateral APS), nothing invented', () => {
+  const faq = (id: string) => FR_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(FR_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after'], 'most asked first');
+  assert.match(faq('funds').a[0].en, /EUR 877\.50/);
+  assert.match(faq('work').a[0].en, /964 hours/);
+  assert.match(faq('visa').a[0].en, /EUR 100/);
+  assert.match(faq('after').a[0].en, /master.s-or-above|RECE/);
+  assert.match(faq('bangladesh').a[0].en, /75 countries/);
+  assert.equal(faq('hsc').status, 'not-verified', 'HSC treatment not invented');
+  assert.equal(faq('ielts').status, 'not-verified', 'no single national IELTS minimum invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = FR_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.equal(x.amount.currency, 'EUR', `${l}/${x.id} in EUR, as the source states it`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR/, `${l}/${x.id} not converted`);
+    }
+  }
+  assert.equal(FR_GUIDE.degrees.bachelors.costs.official.find((x) => x.id === 'national-fee')!.amount!.value, 178);
+  assert.equal(FR_GUIDE.degrees.masters.costs.official.find((x) => x.id === 'national-fee')!.amount!.value, 255);
+  assert.equal(FR_GUIDE.degrees.phd.costs.official.find((x) => x.id === 'national-fee')!.amount!.value, 398);
+  assert.equal(FR_GUIDE.degrees.bachelors.costs.official.find((x) => x.id === 'funds-living')!.amount!.value, 877.5);
+});
+
+test('France: degree isolation and documents', () => {
+  assert.match(frPage('bachelors'), /HSC|Baccalaureate/);
+  assert.doesNotMatch(frPage('bachelors'), /doctoral school|giving access to the programme/);
+  assert.match(frPage('masters'), /giving access to the programme/);
+  assert.doesNotMatch(frPage('masters'), /HSC|doctoral school/);
+  assert.match(frPage('phd'), /doctoral school/);
+  assert.doesNotMatch(frPage('phd'), /HSC|giving access to the programme/);
+  const docs = FR_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'funds')!.groups.includes('bangladesh'));
+});
+
+test('France: registries, RECE card (not the bilateral APS) for Bangladesh, Mino knowledge', () => {
+  const fr = UNIVERSITIES.filter((u) => u.countryCode === 'FR' && u.id.startsWith('fr-'));
+  assert.deepEqual(fr.map((u) => u.id), ['fr-polytechnique', 'fr-saclay', 'fr-sciencespo', 'fr-sorbonne']);
+  assert.equal(SCHOLARSHIPS.filter((s) => s.countryCode === 'FR').length, 0, 'the Eiffel Excellence Scholarship is institution-nominated, not a fixed open record for Bangladesh');
+  const m = guideForMino(FR_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(FR_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.value!.min, 877.5);
+  assert.equal(FR_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.max, 964);
+  assert.equal(FR_GUIDE.factors!.find((f) => f.id === 'visa-fee')!.value!.min, 100);
+  assert.equal(FR_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 12);
+});
+
+test('France university layer: researched values, QS 2027 ranks (École Polytechnique via Institut Polytechnique de Paris), and sourcing stays honest', () => {
+  const fr = getUniLayer('fr')!;
+  assert.deepEqual(byRanking(fr.universities).map((u) => u.id), ['fr-polytechnique', 'fr-sorbonne', 'fr-saclay', 'fr-sciencespo']);
+  assert.deepEqual(byRanking(fr.universities).map((u) => u.ranking.rank), ['=43', '73', '76', '=354']);
+  const sciencespo = getUniversityProfile('fr', 'fr-sciencespo')!;
+  assert.match(sciencespo.tuition.text.en, /EUR 14,900.*EUR 20,640/);
+  assert.equal(sciencespo.deadlines.status, 'not-verified', 'Sciences Po has no single confirmed deadline on the page read');
+  const sorbonne = getUniversityProfile('fr', 'fr-sorbonne')!;
+  assert.match(sorbonne.tuition.text.en, /exemption to every non-EU applicant/);
+  const polytechnique = getUniversityProfile('fr', 'fr-polytechnique')!;
+  assert.equal(polytechnique.ranking.rank, '=43', 'École Polytechnique shows Institut Polytechnique de Paris’s 2027 QS rank, not its own stale 2021 figure');
+  assert.equal(polytechnique.programs[0]?.id, 'fr-polytechnique-bsc');
+  assert.equal(getUniversityProfile('fr', 'nope'), undefined);
+  assert.ok(fr.unverified.some((x) => x.id === 'fr-bd-visa-approval-rate' && x.status === 'not-verified'));
+});
+
+// ---------------------------------------------------------------- Ireland guide
+const iePage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(IE_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(IE_GUIDE.degrees[l].intro);
+test('Ireland: its own research from Irish official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(IE_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|NOK |UDI|SEK |Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|subsistence minimum|DPP|DPČ|Režim Student|VLS-TS|Études en France|Campus France|droits différenciés|£|AUD |USD|NZD |CAD |JPY|KRW|CZK |\$\d/);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE, FR_GUIDE]), /Stamp 1G|Third Level Graduate Programme|irishimmigration\.ie|IRP card|AVATS/);
+  const hosts = new Set(guideSources([...IE_GUIDE.overview, ...IE_GUIDE.faqs, ...(IE_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(IE_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(www\.irishimmigration\.ie|www\.ireland\.ie|hea\.ie|www\.tcd\.ie|www\.ucd\.ie|www\.ucc\.ie|www\.universityofgalway\.ie)$/, `${h} is an official Irish source`);
+  assert.ok(hosts.has('www.irishimmigration.ie') && hosts.has('hea.ie'));
+});
+
+test('Ireland: key official figures, Bangladesh’s own route, nothing invented', () => {
+  const faq = (id: string) => IE_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(IE_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after'], 'most asked first');
+  assert.match(faq('funds').a[0].en, /EUR 10,000/);
+  assert.match(faq('work').a[0].en, /20 hours/);
+  assert.match(faq('visa').a[0].en, /AVATS/);
+  assert.match(faq('after').a[0].en, /Stamp 1G/);
+  assert.match(faq('bangladesh').a[0].en, /visa-required/);
+  assert.equal(faq('hsc').status, 'not-verified', 'HSC-equivalence rule not invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = IE_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.equal(x.amount.currency, 'EUR', `${l}/${x.id} in EUR, as the source states it`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR/, `${l}/${x.id} not converted`);
+    }
+  }
+  assert.equal(IE_GUIDE.degrees.bachelors.costs.official.find((x) => x.id === 'funds-living')!.amount!.value, 10000);
+  assert.equal(IE_GUIDE.degrees.bachelors.costs.official.find((x) => x.id === 'registration-fee')!.amount!.value, 300);
+});
+
+test('Ireland: degree isolation and documents', () => {
+  assert.match(iePage('bachelors'), /HSC|ILEP/);
+  assert.doesNotMatch(iePage('bachelors'), /doctoral school|2\.1 honours/);
+  assert.match(iePage('masters'), /2\.1 honours/);
+  assert.doesNotMatch(iePage('masters'), /HSC|doctoral school/);
+  assert.match(iePage('phd'), /doctoral|structured PhD/);
+  assert.doesNotMatch(iePage('phd'), /HSC|2\.1 honours/);
+  const docs = IE_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'funds')!.groups.includes('bangladesh'));
+});
+
+test('Ireland: registries, GOI-IES scholarship genuinely open to Bangladesh, Mino knowledge', () => {
+  const ie = UNIVERSITIES.filter((u) => u.countryCode === 'IE' && u.id.startsWith('ie-'));
+  assert.deepEqual(ie.map((u) => u.id).sort(), ['ie-galway', 'ie-tcd', 'ie-ucc', 'ie-ucd']);
+  const goi = SCHOLARSHIPS.find((s) => s.countryCode === 'IE' && s.id === 'ie-goi-ies')!;
+  assert.ok(goi, 'GOI-IES is a genuinely open, directly-applied scholarship record, unlike France’s institution-nominated Eiffel scholarship');
+  assert.match(goi.eligibility.value, /domiciliary of origin outside the EU\/EEA/);
+  const m = guideForMino(IE_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(IE_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.value!.min, 10000);
+  assert.equal(IE_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.max, 40);
+  assert.equal(IE_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.min, 12);
+  assert.equal(IE_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 24);
+});
+
+test('Ireland university layer: researched values, QS 2027 ranks, and sourcing stays honest', () => {
+  const ie = getUniLayer('ie')!;
+  assert.deepEqual(byRanking(ie.universities).map((u) => u.id), ['ie-tcd', 'ie-ucd', 'ie-ucc', 'ie-galway']);
+  assert.deepEqual(byRanking(ie.universities).map((u) => u.ranking.rank), ['75', '=100', '220', '275']);
+  const ucc = getUniversityProfile('ie', 'ie-ucc')!;
+  assert.match(ucc.tuition.text.en, /EUR 16,300.*EUR 27,000/);
+  assert.equal(ucc.programs[0]?.id, 'ie-ucc-cs');
+  const tcd = getUniversityProfile('ie', 'ie-tcd')!;
+  assert.equal(tcd.deadlines.status, 'partly-verified');
+  assert.equal(getUniversityProfile('ie', 'nope'), undefined);
+  assert.ok(ie.unverified.some((x) => x.id === 'ie-bd-visa-approval-rate' && x.status === 'not-verified'));
+});
+
+// ---------------------------------------------------------------- Netherlands guide
+const nlPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(NL_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(NL_GUIDE.degrees[l].intro);
+test('Netherlands: its own research from Dutch official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(NL_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|NOK |UDI|SEK |Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|subsistence minimum|DPP|DPČ|Režim Student|VLS-TS|Études en France|Campus France|droits différenciés|Stamp 1G|irishimmigration\.ie|£|AUD |USD|NZD |CAD |JPY|KRW|CZK |\$\d/);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE, FR_GUIDE, IE_GUIDE]), /zoekjaar|MVV|study norm|Studielink|ind\.nl|nllabourauthority/);
+  const hosts = new Set(guideSources([...NL_GUIDE.overview, ...NL_GUIDE.faqs, ...(NL_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(NL_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(ind\.nl|www\.netherlandsworldwide\.nl|www\.nllabourauthority\.nl|www\.studyinnl\.org|www\.uva\.nl|www\.tudelft\.nl|www\.uu\.nl)$/, `${h} is an official Dutch source`);
+  assert.ok(hosts.has('ind.nl') && hosts.has('www.studyinnl.org'));
+});
+
+test('Netherlands: key official figures, Bangladesh’s own route, nothing invented', () => {
+  const faq = (id: string) => NL_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(NL_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after'], 'most asked first');
+  assert.match(faq('funds').a[0].en, /1,130\.77/);
+  assert.match(faq('work').a[0].en, /16 hours/);
+  assert.match(faq('visa').a[0].en, /MVV/);
+  assert.match(faq('after').a[0].en, /zoekjaar/);
+  assert.match(faq('bangladesh').a[0].en, /MVV/);
+  assert.equal(faq('hsc').status, 'not-verified', 'HSC-equivalence rule not invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = NL_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.equal(x.amount.currency, 'EUR', `${l}/${x.id} in EUR, as the source states it`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR/, `${l}/${x.id} not converted`);
+    }
+  }
+  assert.equal(NL_GUIDE.degrees.bachelors.costs.official.find((x) => x.id === 'funds-living')!.amount!.value, 1130.77);
+  assert.equal(NL_GUIDE.degrees.bachelors.costs.official.find((x) => x.id === 'visa-fee')!.amount!.value, 254);
+});
+
+test('Netherlands: degree isolation and documents', () => {
+  assert.match(nlPage('bachelors'), /HSC|VWO/);
+  assert.doesNotMatch(nlPage('bachelors'), /motivation letter\/CV|employed position/);
+  assert.match(nlPage('masters'), /motivation letter/);
+  assert.doesNotMatch(nlPage('masters'), /HSC|employed position/);
+  assert.match(nlPage('phd'), /employed position|doctoral/);
+  assert.doesNotMatch(nlPage('phd'), /HSC|Studielink.*numerus fixus/);
+  const docs = NL_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'funds')!.groups.includes('bangladesh'));
+});
+
+test('Netherlands: registries, NL Scholarship genuinely open to Bangladesh, Mino knowledge', () => {
+  const nl = UNIVERSITIES.filter((u) => u.countryCode === 'NL' && u.id.startsWith('nl-'));
+  assert.deepEqual(nl.map((u) => u.id).sort(), ['nl-eur', 'nl-leiden', 'nl-tudelft', 'nl-uu', 'nl-uva']);
+  const scholarship = SCHOLARSHIPS.find((s) => s.countryCode === 'NL' && s.id === 'nl-scholarship')!;
+  assert.ok(scholarship, 'NL Scholarship is a genuinely open, nationality-eligible scholarship record, like Ireland’s GOI-IES');
+  assert.match(scholarship.eligibility.value, /outside the European Economic Area/);
+  const m = guideForMino(NL_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(NL_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.value!.min, 13569);
+  assert.equal(NL_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.min, 16);
+  assert.equal(NL_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.min, 12);
+  assert.equal(NL_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 12);
+});
+
+test('Netherlands university layer: researched values, QS 2027 ranks, and sourcing stays honest', () => {
+  const nl = getUniLayer('nl')!;
+  assert.deepEqual(byRanking(nl.universities).map((u) => u.id), ['nl-tudelft', 'nl-uva', 'nl-uu', 'nl-leiden', 'nl-eur']);
+  assert.deepEqual(byRanking(nl.universities).map((u) => u.ranking.rank), ['48', '60', '=113', '=119', '148']);
+  const tudelft = getUniversityProfile('nl', 'nl-tudelft')!;
+  assert.match(tudelft.tuition.text.en, /EUR 19,906.*EUR 25,633/);
+  const eur = getUniversityProfile('nl', 'nl-eur')!;
+  assert.equal(eur.programs[0]?.id, 'nl-eur-ibeb');
+  const uu = getUniversityProfile('nl', 'nl-uu')!;
+  assert.equal(uu.tuition.status, 'partly-verified');
+  assert.equal(getUniversityProfile('nl', 'nope'), undefined);
+  assert.ok(nl.unverified.some((x) => x.id === 'nl-bd-visa-approval-rate' && x.status === 'not-verified'));
+});
+
+// ---------------------------------------------------------------- Switzerland guide
+const chPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(CH_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(CH_GUIDE.degrees[l].intro);
+test('Switzerland: its own research from Swiss official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(CH_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|NOK |UDI|SEK |Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|subsistence minimum|DPP|DPČ|Režim Student|VLS-TS|Études en France|Campus France|droits différenciés|Stamp 1G|irishimmigration\.ie|zoekjaar|MVV|Studielink|ind\.nl|£|AUD |USD|NZD |CAD |JPY|KRW|CZK |EUR |\$\d/);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE, FR_GUIDE, IE_GUIDE, NL_GUIDE]), /schweiz-bangladesch|sem\.admin\.ch|ESKAS|canton(al)?\b/);
+  const hosts = new Set(guideSources([...CH_GUIDE.overview, ...CH_GUIDE.faqs, ...(CH_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(CH_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(www\.sem\.admin\.ch|www\.schweiz-bangladesch\.eda\.admin\.ch|www\.schweiz-kanada\.eda\.admin\.ch|www\.bag\.admin\.ch|www\.sbfi\.admin\.ch|ethz\.ch|www\.epfl\.ch|www\.uzh\.ch|www\.unige\.ch)$/, `${h} is an official Swiss source`);
+  assert.ok(hosts.has('www.sem.admin.ch') && hosts.has('www.schweiz-bangladesch.eda.admin.ch'));
+});
+
+test('Switzerland: key official figures, Bangladesh’s own route, nothing invented', () => {
+  const faq = (id: string) => CH_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(CH_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after'], 'most asked first');
+  assert.match(faq('work').a[0].en, /15 hours/);
+  assert.match(faq('visa').a[0].en, /visa D/);
+  assert.match(faq('after').a[0].en, /six months/);
+  assert.match(faq('bangladesh').a[0].en, /Embassy of Switzerland/);
+  assert.equal(faq('hsc').status, 'not-verified', 'HSC-equivalence rule not invented');
+  assert.equal(faq('funds').status, 'not-verified', 'no single official minimum-funds figure invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = CH_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.equal(x.amount.currency, 'CHF', `${l}/${x.id} in CHF, as the source states it`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR/, `${l}/${x.id} not converted`);
+    }
+  }
+});
+
+test('Switzerland: degree isolation and documents', () => {
+  assert.match(chPage('bachelors'), /German|French|HSC/);
+  assert.doesNotMatch(chPage('bachelors'), /doctoral-assistant|academic year \(at EPFL\)/);
+  assert.match(chPage('masters'), /Bachelor’s degree \(or equivalent\)/);
+  assert.doesNotMatch(chPage('masters'), /HSC|doctoral-assistant/);
+  assert.match(chPage('phd'), /doctoral-assistant|supervisor/);
+  assert.doesNotMatch(chPage('phd'), /HSC|CEFR B2/);
+  const docs = CH_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'funds')!.groups.includes('bangladesh'));
+});
+
+test('Switzerland: registries, Swiss Government Excellence Scholarship honestly scoped to Bangladesh, Mino knowledge', () => {
+  const ch = UNIVERSITIES.filter((u) => u.countryCode === 'CH' && u.id.startsWith('ch-'));
+  assert.deepEqual(ch.map((u) => u.id).sort(), ['ch-epfl', 'ch-ethz', 'ch-unige', 'ch-uzh']);
+  const sgs = SCHOLARSHIPS.find((s) => s.countryCode === 'CH' && s.id === 'ch-sgs')!;
+  assert.ok(sgs, 'SGS is a genuinely open scholarship record for Bangladesh, but PhD/research only — unlike NL/IE’s Bachelor’s/Master’s-eligible scholarships');
+  assert.deepEqual(sgs.degreeLevels, ['phd']);
+  assert.match(sgs.eligibility.value, /Bangladesh/);
+  const m = guideForMino(CH_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(CH_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.min, 15);
+  assert.equal(CH_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.min, 6);
+  assert.equal(CH_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 6);
+  assert.equal(CH_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.status, 'not-verified');
+});
+
+test('Switzerland university layer: researched values, QS 2027 ranks, and sourcing stays honest', () => {
+  const ch = getUniLayer('ch')!;
+  assert.deepEqual(byRanking(ch.universities).map((u) => u.id), ['ch-ethz', 'ch-epfl', 'ch-uzh', 'ch-unige']);
+  assert.deepEqual(byRanking(ch.universities).map((u) => u.ranking.rank), ['=8', '=22', '=98', '168']);
+  const ethz = getUniversityProfile('ch', 'ch-ethz')!;
+  assert.match(ethz.tuition.text.en, /CHF 730.*CHF 2,190/);
+  const epfl = getUniversityProfile('ch', 'ch-epfl')!;
+  assert.equal(epfl.programs[0]?.id, 'ch-epfl-cs');
+  const unige = getUniversityProfile('ch', 'ch-unige')!;
+  assert.equal(unige.deadlines.status, 'not-verified');
+  assert.equal(getUniversityProfile('ch', 'nope'), undefined);
+  assert.ok(ch.unverified.some((x) => x.id === 'ch-bd-visa-approval-rate' && x.status === 'not-verified'));
+});
+
+// ---------------------------------------------------------------- Hungary guide
+const huPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(HU_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(HU_GUIDE.degrees[l].intro);
+test('Hungary: its own research from Hungarian official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(HU_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|NOK |UDI|SEK |Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|DPP|DPČ|Režim Student|VLS-TS|Études en France|Campus France|droits différenciés|Stamp 1G|irishimmigration\.ie|zoekjaar|MVV|Studielink|ind\.nl|schweiz-bangladesch|sem\.admin\.ch|ESKAS|canton(al)?\b|£|AUD |CAD |JPY|KRW|CZK |CHF /);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE, FR_GUIDE, IE_GUIDE, NL_GUIDE, CH_GUIDE]), /oif\.gov\.hu|stipendiumhungaricum|NDGAP|HUF \d|Secondary and Higher Education Division/);
+  const hosts = new Set(guideSources([...HU_GUIDE.overview, ...HU_GUIDE.faqs, ...(HU_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(HU_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(oif\.gov\.hu|studyinhungary\.hu|stipendiumhungaricum\.hu|www\.bme\.hu|xplore\.bme\.hu|edu\.unideb\.hu|www\.elte\.hu|ttk\.elte\.hu|semmelweis\.hu)$/, `${h} is an official Hungarian source`);
+  assert.ok(hosts.has('oif.gov.hu') && hosts.has('stipendiumhungaricum.hu'));
+});
+
+test('Hungary: key official figures, Bangladesh’s own route, nothing invented', () => {
+  const faq = (id: string) => HU_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(HU_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after']);
+  assert.match(faq('work').a[0].en, /30 hours/);
+  assert.match(faq('visa').a[0].en, /residence-permit application/);
+  assert.match(faq('after').a[0].en, /9 months/);
+  assert.match(faq('bangladesh').a[0].en, /Stipendium Hungaricum/);
+  assert.equal(faq('funds').status, 'not-verified', 'no single official minimum-funds figure invented');
+  assert.equal(faq('phd').status, 'not-verified', 'no general national PhD rule invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = HU_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.ok(['EUR', 'USD'].includes(x.amount.currency), `${l}/${x.id} in the source's own currency`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR/, `${l}/${x.id} not converted`);
+    }
+  }
+});
+
+test('Hungary: degree isolation and documents', () => {
+  assert.match(huPage('bachelors'), /HSC/);
+  assert.doesNotMatch(huPage('bachelors'), /doctoral school|research-topic proposal/);
+  assert.match(huPage('masters'), /Bachelor’s degree \(or equivalent\)/);
+  assert.doesNotMatch(huPage('masters'), /HSC|doctoral school/);
+  assert.match(huPage('phd'), /doctoral school|research-topic proposal/);
+  assert.doesNotMatch(huPage('phd'), /HSC/);
+  const docs = HU_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'funds')!.groups.includes('bangladesh'));
+});
+
+test('Hungary: registries, Stipendium Hungaricum honestly scoped to Bangladesh, Mino knowledge', () => {
+  const hu = UNIVERSITIES.filter((u) => u.countryCode === 'HU' && u.id.startsWith('hu-'));
+  assert.deepEqual(hu.map((u) => u.id).sort(), ['hu-bme', 'hu-debrecen', 'hu-elte', 'hu-semmelweis']);
+  const sh = SCHOLARSHIPS.find((s) => s.countryCode === 'HU' && s.id === 'hu-stipendium-hungaricum')!;
+  assert.ok(sh, 'Stipendium Hungaricum is a genuinely open, verified scholarship record for Bangladesh');
+  assert.deepEqual(sh.degreeLevels, ['bachelors', 'masters', 'phd']);
+  assert.match(sh.eligibility.value, /Bangladesh/);
+  assert.match(sh.applicationMethod!.value, /Sending Partner/);
+  const m = guideForMino(HU_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(HU_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.min, 30);
+  assert.equal(HU_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.min, 9);
+  assert.equal(HU_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 9);
+  assert.equal(HU_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.status, 'not-verified');
+});
+
+test('Hungary university layer: researched values, QS 2027 ranks, and sourcing stays honest', () => {
+  const hu = getUniLayer('hu')!;
+  assert.deepEqual(byRanking(hu.universities).map((u) => u.id), ['hu-elte', 'hu-debrecen', 'hu-bme', 'hu-semmelweis']);
+  assert.deepEqual(byRanking(hu.universities).map((u) => u.ranking.rank), ['=595', '=600', '751-760', null]);
+  const bme = getUniversityProfile('hu', 'hu-bme')!;
+  assert.match(bme.tuition.text.en, /EUR 3,200.*EUR 3,800/);
+  const debrecen = getUniversityProfile('hu', 'hu-debrecen')!;
+  assert.equal(debrecen.programs[0]?.id, 'hu-debrecen-medicine');
+  const elte = getUniversityProfile('hu', 'hu-elte')!;
+  assert.equal(elte.tuition.status, 'not-verified');
+  const semmelweis = getUniversityProfile('hu', 'hu-semmelweis')!;
+  assert.equal(semmelweis.ranking.rank, null, 'Semmelweis is not in the QS 2027 overall ranking');
+  assert.equal(getUniversityProfile('hu', 'nope'), undefined);
+  assert.ok(hu.unverified.some((x) => x.id === 'hu-bd-visa-approval-rate' && x.status === 'not-verified'));
+});
+
+// ---------------------------------------------------------------- Austria guide
+const atPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(AT_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(AT_GUIDE.degrees[l].intro);
+test('Austria: its own research from Austrian official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(AT_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|UDI|Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|DPP|DPČ|Režim Student|VLS-TS|Études en France|Campus France|droits différenciés|Stamp 1G|irishimmigration\.ie|zoekjaar|MVV|Studielink|ind\.nl|schweiz-bangladesch|sem\.admin\.ch|ESKAS|oif\.gov\.hu|stipendiumhungaricum|NDGAP|HUF \d|£|AUD |CAD |JPY|KRW|CZK |CHF |SEK |NOK /);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE, FR_GUIDE, IE_GUIDE, NL_GUIDE, CH_GUIDE, HU_GUIDE]), /migration\.gv\.at|oead\.at|bmfwf\.gv\.at|Aufenthaltsbewilligung|Residence Permit – Student|Red-White-Red/);
+  const hosts = new Set(guideSources([...AT_GUIDE.overview, ...AT_GUIDE.faqs, ...(AT_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(AT_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(www\.migration\.gv\.at|www\.bmfwf\.gv\.at|oead\.at|studieren\.univie\.ac\.at|www\.tuwien\.at|www\.uibk\.ac\.at|www\.tugraz\.at|www\.jku\.at)$/, `${h} is an official Austrian source`);
+  assert.ok(hosts.has('www.migration.gv.at') && hosts.has('oead.at'));
+});
+
+test('Austria: key official figures, Bangladesh’s own situation, nothing invented', () => {
+  const faq = (id: string) => AT_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(AT_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after']);
+  assert.match(faq('work').a[0].en, /20 hours/);
+  assert.match(faq('visa').a[0].en, /Residence Permit – Student/);
+  assert.match(faq('after').a[0].en, /12 months/);
+  assert.match(faq('bangladesh').a[0].en, /Least Developed Country/);
+  assert.equal(faq('funds').status, 'not-verified', 'no single official minimum-funds figure invented');
+  assert.equal(faq('phd').status, 'not-verified', 'no general national PhD rule invented');
+  assert.equal(faq('scholarships').status, 'partly-verified', 'no Bangladesh-specific full-degree scholarship invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = AT_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.equal(x.amount.currency, 'EUR', `${l}/${x.id} in the source's own currency`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR|HUF|CHF/, `${l}/${x.id} not converted`);
+    }
+  }
+});
+
+test('Austria: degree isolation and documents', () => {
+  assert.match(atPage('bachelors'), /Matura/);
+  assert.doesNotMatch(atPage('bachelors'), /doctoral school|research-topic proposal/);
+  assert.match(atPage('masters'), /180 ECTS/);
+  assert.doesNotMatch(atPage('masters'), /Matura|doctoral school/);
+  assert.match(atPage('phd'), /doctoral school/);
+  assert.doesNotMatch(atPage('phd'), /Matura/);
+  const docs = AT_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'funds')!.groups.includes('bangladesh'));
+});
+
+test('Austria: registries, no invented Bangladesh-specific full-degree scholarship, Mino knowledge', () => {
+  const at = UNIVERSITIES.filter((u) => u.countryCode === 'AT' && u.id.startsWith('at-'));
+  assert.deepEqual(at.map((u) => u.id).sort(), ['at-jku-linz', 'at-tu-graz', 'at-tu-wien', 'at-uibk', 'at-univie']);
+  const ernstMach = SCHOLARSHIPS.filter((s) => s.countryCode === 'AT');
+  assert.ok(ernstMach.length > 0, 'Austria’s Ernst Mach grants are recorded honestly');
+  for (const s of ernstMach) assert.match(s.coverage!.value, /not funding|not a complete|not full-degree|short research|study.?period/i, `${s.id}: honestly scoped as a short grant, not a full degree`);
+  const m = guideForMino(AT_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(AT_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.min, 20);
+  assert.equal(AT_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.min, 12);
+  assert.equal(AT_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 12);
+  assert.equal(AT_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.status, 'not-verified');
+});
+
+test('Austria university layer: researched values, QS 2027 ranks, national tuition, and sourcing stays honest', () => {
+  const at = getUniLayer('at')!;
+  assert.deepEqual(byRanking(at.universities).map((u) => u.id), ['at-univie', 'at-tu-wien', 'at-uibk', 'at-tu-graz', 'at-jku-linz']);
+  assert.deepEqual(byRanking(at.universities).map((u) => u.ranking.rank), ['=140', '=191', '333', '=409', '=458']);
+  for (const u of at.universities) assert.equal(u.tuition.money?.amount, 726.72, `${u.id}: national tuition figure, not institution-specific`);
+  const tuwien = getUniversityProfile('at', 'at-tu-wien')!;
+  assert.match(tuwien.tuition.text.en, /726\.72/);
+  assert.equal(tuwien.programs[0]?.id, 'at-tuwien-masters-english');
+  assert.equal(getUniversityProfile('at', 'nope'), undefined);
+  assert.ok(at.unverified.some((x) => x.id === 'at-bd-visa-approval-rate' && x.status === 'not-verified'));
+  assert.ok(at.unverified.some((x) => x.id === 'at-ldc-waiver-bangladesh-confirmed' && x.status === 'needs-review'));
+});
+
+// ---------------------------------------------------------------- Denmark guide
+const dkPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(DK_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(DK_GUIDE.degrees[l].intro);
+test('Denmark: its own research from Danish official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(DK_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|UDI|Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|DPP|DPČ|Režim Student|VLS-TS|Études en France|Campus France|droits différenciés|Stamp 1G|irishimmigration\.ie|zoekjaar|MVV|Studielink|ind\.nl|schweiz-bangladesch|sem\.admin\.ch|ESKAS|oif\.gov\.hu|stipendiumhungaricum|NDGAP|migration\.gv\.at|oead\.at|bmfwf\.gv\.at|Aufenthaltsbewilligung|Red-White-Red|HUF \d|£|AUD |CAD |JPY|KRW|CZK |CHF |SEK |NOK /);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE, FR_GUIDE, IE_GUIDE, NL_GUIDE, CH_GUIDE, HU_GUIDE, AT_GUIDE]), /nyidanmark\.dk|SIRI|yellow card|job seeking permit|CPR number/);
+  const hosts = new Set(guideSources([...DK_GUIDE.overview, ...DK_GUIDE.faqs, ...(DK_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(DK_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(www\.nyidanmark\.dk|nyidanmark\.dk|um\.dk|studyindenmark\.dk|lifeindenmark\.borger\.dk|www\.ku\.dk|www\.dtu\.dk|masters\.au\.dk|www\.cbs\.dk|www\.en\.aau\.dk)$/, `${h} is an official Danish source`);
+  assert.ok(hosts.has('nyidanmark.dk') && hosts.has('studyindenmark.dk'));
+});
+
+test('Denmark: key official figures, the 1 October 2026 rule change, nothing invented', () => {
+  const faq = (id: string) => DK_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(DK_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after']);
+  assert.match(faq('work').a[0].en, /90 hours/);
+  assert.match(faq('visa').a[0].en, /SIRI/);
+  assert.match(faq('after').a[0].en, /6 months or 1 year/);
+  assert.match(faq('after').a[0].en, /1 October 2026/);
+  assert.match(faq('bangladesh').a[0].en, /Royal Danish Embassy in Dhaka/);
+  assert.equal(faq('hsc').status, 'not-verified', 'no nationwide HSC-conversion rule invented');
+  assert.equal(faq('phd').status, 'not-verified', 'no general national PhD rule invented');
+  assert.equal(faq('scholarships').status, 'partly-verified', 'no Bangladesh-specific full-degree scholarship invented');
+  assert.equal(faq('funds').status, 'verified', 'SIRI gives a specific nationwide funds figure');
+  for (const l of GUIDE_DEGREES) {
+    const c = DK_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.match(x.amount.currency, /^(DKK|EUR)$/, `${l}/${x.id} in the source's own currency`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR|HUF|CHF/, `${l}/${x.id} not converted`);
+    }
+  }
+});
+
+test('Denmark: degree isolation and documents', () => {
+  assert.match(dkPage('bachelors'), /HSC/);
+  assert.doesNotMatch(dkPage('bachelors'), /doctoral school|180 ECTS/);
+  assert.match(dkPage('masters'), /DTU|CBS|Aalborg/);
+  assert.doesNotMatch(dkPage('masters'), /HSC|doctoral school/);
+  assert.match(dkPage('phd'), /doctoral school/);
+  assert.doesNotMatch(dkPage('phd'), /HSC/);
+  const docs = DK_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'funds')!.groups.includes('bangladesh'));
+});
+
+test('Denmark: registries, no invented Bangladesh-specific scholarship, Mino knowledge', () => {
+  const dk = UNIVERSITIES.filter((u) => u.countryCode === 'DK' && u.id.startsWith('dk-'));
+  assert.deepEqual(dk.map((u) => u.id).sort(), ['dk-aalborg', 'dk-au', 'dk-cbs', 'dk-dtu', 'dk-ku']);
+  const govScholarship = SCHOLARSHIPS.filter((s) => s.countryCode === 'DK');
+  assert.ok(govScholarship.length > 0, 'Denmark’s Danish Government Scholarship is recorded honestly');
+  for (const s of govScholarship) assert.match(s.eligibility.value, /non-EU\/EEA|not.*Bangladesh/i, `${s.id}: honestly scoped, not Bangladesh-specific`);
+  const m = guideForMino(DK_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(DK_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.min, 90);
+  assert.equal(DK_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.min, 6);
+  assert.equal(DK_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 12);
+  assert.equal(DK_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.value!.min, 7426);
+});
+
+test('Denmark university layer: researched values, QS 2027 ranks (CBS unranked overall), per-university tuition, and sourcing stays honest', () => {
+  const dk = getUniLayer('dk')!;
+  assert.deepEqual(byRanking(dk.universities).map((u) => u.id), ['dk-ku', 'dk-dtu', 'dk-au', 'dk-aalborg', 'dk-cbs']);
+  assert.deepEqual(byRanking(dk.universities).map((u) => u.ranking.rank), ['=90', '105', '=128', '=329', null]);
+  const dtu = getUniversityProfile('dk', 'dk-dtu')!;
+  assert.equal(dtu.tuition.money?.amount, 7500);
+  assert.equal(dtu.tuition.money?.currency, 'EUR');
+  const cbs = getUniversityProfile('dk', 'dk-cbs')!;
+  assert.equal(cbs.ranking.rank, null, 'CBS is not ranked in the overall QS World University Rankings 2027');
+  assert.equal(dtu.programs[0]?.id, 'dk-dtu-msc-general');
+  assert.equal(getUniversityProfile('dk', 'nope'), undefined);
+  assert.ok(dk.unverified.some((x) => x.id === 'dk-bd-visa-approval-rate' && x.status === 'not-verified'));
+  assert.ok(dk.unverified.some((x) => x.id === 'dk-embassy-dhaka-residence-permit-role' && x.status === 'needs-review'));
+});
+
+// ---------------------------------------------------------------- Spain guide
+const esPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(ES_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(ES_GUIDE.degrees[l].intro);
+test('Spain: its own research from Spanish official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(ES_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|UDI|Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|DPP|DPČ|Režim Student|VLS-TS|Études en France|Campus France|droits différenciés|Stamp 1G|irishimmigration\.ie|zoekjaar|MVV|Studielink|ind\.nl|schweiz-bangladesch|sem\.admin\.ch|ESKAS|oif\.gov\.hu|stipendiumhungaricum|NDGAP|migration\.gv\.at|oead\.at|bmfwf\.gv\.at|Aufenthaltsbewilligung|Red-White-Red|nyidanmark\.dk|SIRI|yellow card|CPR number|HUF \d|£|AUD |CAD |JPY|KRW|CZK |CHF |SEK |NOK |DKK /);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE, FR_GUIDE, IE_GUIDE, NL_GUIDE, CH_GUIDE, HU_GUIDE, AT_GUIDE, DK_GUIDE]), /IPREM|autorización de estancia|Embassy of Spain in Dhaka|Ley de Startups|\bTIE\b/);
+  const hosts = new Set(guideSources([...ES_GUIDE.overview, ...ES_GUIDE.faqs, ...(ES_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(ES_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(www\.inclusion\.gob\.es|www\.exteriores\.gob\.es|www\.aecid\.es|www\.ucm\.es|www\.uam\.es|www\.uab\.cat|www\.ie\.edu)$/, `${h} is an official Spanish source`);
+  assert.ok(hosts.has('www.inclusion.gob.es') && hosts.has('www.exteriores.gob.es'));
+});
+
+test('Spain: key official figures, the post-2023 work-rights reform, nothing invented', () => {
+  const faq = (id: string) => ES_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(ES_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after']);
+  assert.match(faq('work').a[0].en, /30 hours/);
+  assert.match(faq('visa').a[0].en, /Embassy of Spain in Dhaka/);
+  assert.match(faq('after').a[0].en, /24-month/);
+  assert.match(faq('funds').a[0].en, /IPREM/);
+  assert.match(faq('bangladesh').a[0].en, /Embassy in Dhaka/);
+  assert.equal(faq('hsc').status, 'not-verified', 'no nationwide HSC-conversion rule invented');
+  assert.equal(faq('phd').status, 'not-verified', 'no general national PhD rule invented');
+  assert.equal(faq('scholarships').status, 'not-verified', 'no Bangladesh-specific AECID eligibility invented');
+  assert.equal(faq('cost').status, 'partly-verified', 'public tuition figures not independently confirmed per credit');
+  for (const l of GUIDE_DEGREES) {
+    const c = ES_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.match(x.amount.currency, /^EUR$/, `${l}/${x.id} in the source's own currency`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR|HUF|CHF|DKK/, `${l}/${x.id} not converted`);
+    }
+  }
+});
+
+test('Spain: degree isolation and documents', () => {
+  assert.match(esPage('bachelors'), /HSC/);
+  assert.doesNotMatch(esPage('bachelors'), /doctoral school|equivalence study/);
+  assert.match(esPage('masters'), /equivalence study/);
+  assert.doesNotMatch(esPage('masters'), /HSC|doctoral school/);
+  assert.match(esPage('phd'), /doctoral school/);
+  assert.doesNotMatch(esPage('phd'), /HSC|equivalence study/);
+  const docs = ES_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'funds')!.groups.includes('bangladesh'));
+});
+
+test('Spain: registries, no invented Bangladesh-specific AECID eligibility, Mino knowledge', () => {
+  const es = UNIVERSITIES.filter((u) => u.countryCode === 'ES' && u.id.startsWith('es-'));
+  assert.deepEqual(es.map((u) => u.id).sort(), ['es-ie-university', 'es-uab', 'es-uam', 'es-ub', 'es-ucm']);
+  const aecid = SCHOLARSHIPS.filter((s) => s.countryCode === 'ES');
+  assert.ok(aecid.length > 0, 'Spain’s AECID scholarship convocatoria is recorded honestly');
+  for (const s of aecid) assert.equal(s.eligibility.status, 'not-verified', `${s.id}: Bangladesh eligibility honestly not claimed`);
+  const m = guideForMino(ES_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(ES_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.min, 30);
+  assert.equal(ES_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.min, 24);
+  assert.equal(ES_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.max, 24);
+  assert.equal(ES_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.value!.min, 600);
+});
+
+test('Spain university layer: researched values, QS 2027 ranks, IE University tuition, and sourcing stays honest', () => {
+  const es = getUniLayer('es')!;
+  assert.deepEqual(byRanking(es.universities).map((u) => u.id), ['es-ub', 'es-ucm', 'es-uab', 'es-uam', 'es-ie-university']);
+  assert.deepEqual(byRanking(es.universities).map((u) => u.ranking.rank), ['165', '199', '211', '226', '446']);
+  const ieu = getUniversityProfile('es', 'es-ie-university')!;
+  assert.equal(ieu.tuition.money?.amount, 27300);
+  assert.equal(ieu.tuition.money?.currency, 'EUR');
+  assert.equal(ieu.programs[0]?.id, 'es-ieu-bachelor-international-relations');
+  assert.equal(getUniversityProfile('es', 'nope'), undefined);
+  assert.ok(es.unverified.some((x) => x.id === 'es-bd-visa-approval-rate' && x.status === 'not-verified'));
+  assert.ok(es.unverified.some((x) => x.id === 'es-aecid-bangladesh-eligibility' && x.status === 'not-verified'));
+});
+
+// ---------------------------------------------------------------- Malaysia guide
+const myPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(MY_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(MY_GUIDE.degrees[l].intro);
+test('Malaysia: its own research from Malaysian official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(MY_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|UDI|Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|DPP|DPČ|Režim Student|VLS-TS|Études en France|Campus France|droits différenciés|Stamp 1G|irishimmigration\.ie|zoekjaar|MVV|Studielink|ind\.nl|schweiz-bangladesch|sem\.admin\.ch|ESKAS|oif\.gov\.hu|stipendiumhungaricum|NDGAP|migration\.gv\.at|oead\.at|bmfwf\.gv\.at|Aufenthaltsbewilligung|Red-White-Red|nyidanmark\.dk|SIRI|yellow card|CPR number|HUF \d|£|AUD |CAD |JPY|KRW|CZK |CHF |SEK |NOK |DKK |IPREM|autorización de estancia|Ley de Startups|\bTIE\b/);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE, FR_GUIDE, IE_GUIDE, NL_GUIDE, CH_GUIDE, HU_GUIDE, AT_GUIDE, DK_GUIDE, ES_GUIDE]), /EMGS|eVAL|Single Entry Visa|Graduate Pass|Student Pass|biasiswa\.mohe/);
+  const hosts = new Set(guideSources([...MY_GUIDE.overview, ...MY_GUIDE.faqs, ...(MY_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(MY_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(www\.imi\.gov\.my|visa\.educationmalaysia\.gov\.my|educationmalaysia\.gov\.my|hub\.emgs\.com\.my|www\.kln\.gov\.my|biasiswa\.mohe\.gov\.my|study\.um\.edu\.my|eng\.upm\.edu\.my|akademik\.upm\.edu\.my)$/, `${h} is an official Malaysian source`);
+  assert.ok(hosts.has('visa.educationmalaysia.gov.my') || hosts.has('educationmalaysia.gov.my'));
+  assert.ok(hosts.has('www.imi.gov.my'));
+});
+
+test('Malaysia: key official figures, the EMGS/Immigration process, nothing invented', () => {
+  const faq = (id: string) => MY_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(MY_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after']);
+  assert.match(faq('work').a[0].en, /20 hours/);
+  assert.match(faq('visa').a[0].en, /EMGS/);
+  assert.match(faq('after').a[0].en, /Graduate Pass/);
+  assert.match(faq('after').a[0].en, /not among them/);
+  assert.match(faq('bangladesh').a[0].en, /Single Entry Visa/);
+  assert.equal(faq('hsc').status, 'partly-verified', 'no single nationwide HSC-conversion rule invented');
+  assert.equal(faq('phd').status, 'not-verified', 'no general national PhD rule invented');
+  assert.equal(faq('scholarships').status, 'not-verified', 'no Bangladesh-specific MIS eligibility invented');
+  assert.equal(faq('funds').status, 'not-verified', 'no minimum-funds figure invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = MY_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.match(x.amount.currency, /^(RM|USD)$/, `${l}/${x.id} in the source's own currency`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR|EUR|HUF|CHF|DKK/, `${l}/${x.id} not converted`);
+    }
+  }
+});
+
+test('Malaysia: degree isolation and documents', () => {
+  assert.match(myPage('bachelors'), /HSC/);
+  assert.doesNotMatch(myPage('bachelors'), /research proposal/);
+  assert.match(myPage('masters'), /regardless of nationality/);
+  assert.doesNotMatch(myPage('masters'), /\bHSC\b/);
+  assert.match(myPage('phd'), /research proposal/);
+  assert.doesNotMatch(myPage('phd'), /\bHSC\b/);
+  const docs = MY_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'sev')!.groups.includes('bangladesh'));
+});
+
+test('Malaysia: registries, no invented Bangladesh-specific MIS/Graduate-Pass eligibility, Mino knowledge', () => {
+  const my = UNIVERSITIES.filter((u) => u.countryCode === 'MY' && u.id.startsWith('my-'));
+  assert.deepEqual(my.map((u) => u.id).sort(), ['my-monash', 'my-ukm', 'my-um', 'my-upm', 'my-utm']);
+  const mis = SCHOLARSHIPS.filter((s) => s.countryCode === 'MY');
+  assert.ok(mis.length > 0, 'Malaysia’s MIS scholarship is recorded honestly');
+  for (const s of mis) assert.equal(s.eligibility.status, 'not-verified', `${s.id}: Bangladesh eligibility honestly not claimed`);
+  const m = guideForMino(MY_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(MY_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.min, 20);
+  assert.equal(MY_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.min, 0);
+  assert.equal(MY_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.status, 'not-verified');
+});
+
+test('Malaysia university layer: researched values, QS 2027 ranks (Monash unranked separately), per-university tuition, and sourcing stays honest', () => {
+  const my = getUniLayer('my')!;
+  assert.deepEqual(byRanking(my.universities).map((u) => u.id), ['my-um', 'my-ukm', 'my-upm', 'my-utm', 'my-monash']);
+  assert.deepEqual(byRanking(my.universities).map((u) => u.ranking.rank), ['56', '130', '138', '=158', null]);
+  const monash = getUniversityProfile('my', 'my-monash')!;
+  assert.equal(monash.tuition.money?.amount, 57600);
+  assert.equal(monash.tuition.money?.currency, 'RM');
+  assert.equal(monash.ranking.rank, null, 'QS does not rank the Monash Malaysia campus separately from the parent Monash University');
+  assert.equal(monash.programs[0]?.id, 'my-monash-bachelor-computer-science');
+  assert.equal(getUniversityProfile('my', 'nope'), undefined);
+  assert.ok(my.unverified.some((x) => x.id === 'my-bd-visa-approval-rate' && x.status === 'not-verified'));
+  assert.ok(my.unverified.some((x) => x.id === 'my-minimum-funds-figure' && x.status === 'not-verified'));
+});
+
+// ---------------------------------------------------------------- Poland guide
+const plPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(PL_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(PL_GUIDE.degrees[l].intro);
+test('Poland: its own research from Polish official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(PL_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|UDI|Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|DPP|DPČ|Režim Student|VLS-TS|Études en France|Campus France|droits différenciés|Stamp 1G|irishimmigration\.ie|zoekjaar|MVV|Studielink|ind\.nl|schweiz-bangladesch|sem\.admin\.ch|ESKAS|oif\.gov\.hu|stipendiumhungaricum|NDGAP|migration\.gv\.at|oead\.at|bmfwf\.gv\.at|Aufenthaltsbewilligung|Red-White-Red|nyidanmark\.dk|SIRI|yellow card|CPR number|HUF \d|AUD |CAD |JPY|KRW|CZK |CHF |SEK |NOK |DKK |IPREM|autorización de estancia|Ley de Startups|\bTIE\b|EMGS|eVAL|Single Entry Visa|Graduate Pass|Student Pass|biasiswa\.mohe/);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE, FR_GUIDE, IE_GUIDE, NL_GUIDE, CH_GUIDE, HU_GUIDE, AT_GUIDE, DK_GUIDE, ES_GUIDE, MY_GUIDE]), /UDSC|Voivodeship|Banach NAWA|mos\.cudzoziemcy|e-Konsulat/);
+  const hosts = new Set(guideSources([...PL_GUIDE.overview, ...PL_GUIDE.faqs, ...(PL_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(PL_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(www\.)?(gov\.pl|study\.gov\.pl|mos\.cudzoziemcy\.gov\.pl|nawa\.gov\.pl|amu\.edu\.pl|rekrutacja\.uw\.edu\.pl|students\.pw\.edu\.pl|international\.agh\.edu\.pl|welcome\.uj\.edu\.pl)$/, `${h} is an official Polish source`);
+  assert.ok(hosts.has('www.gov.pl'));
+  assert.ok(hosts.has('study.gov.pl'));
+});
+
+test('Poland: key official figures, the D-type visa/residence-permit process, nothing invented', () => {
+  const faq = (id: string) => PL_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(PL_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after']);
+  assert.match(faq('visa').a[0].en, /New Delhi/);
+  assert.match(faq('work').a[0].en, /approved by, or not prohibited by/);
+  assert.match(faq('after').a[0].en, /9 months/);
+  assert.match(faq('bangladesh').a[0].en, /New Delhi/);
+  assert.equal(faq('hsc').status, 'not-verified', 'no single nationwide HSC-conversion rule invented');
+  assert.equal(faq('phd').status, 'not-verified', 'no general national PhD rule invented');
+  assert.equal(faq('scholarships').status, 'not-verified', 'no Bangladesh-specific Banach eligibility invented');
+  assert.equal(faq('funds').status, 'partly-verified', 'no Bangladesh-specific return-trip figure invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = PL_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.match(x.amount.currency, /^(EUR|PLN)$/, `${l}/${x.id} in the source's own currency`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR|RM\b|HUF|CHF|DKK/, `${l}/${x.id} not converted`);
+    }
+  }
+});
+
+test('Poland: degree isolation and documents', () => {
+  assert.match(plPage('bachelors'), /HSC/);
+  assert.doesNotMatch(plPage('bachelors'), /doctoral school/);
+  assert.match(plPage('masters'), /Banach/);
+  assert.doesNotMatch(plPage('masters'), /\bHSC\b/);
+  assert.match(plPage('phd'), /doctoral school/);
+  assert.doesNotMatch(plPage('phd'), /\bHSC\b/);
+  const docs = PL_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'proof-of-funds')!.groups.includes('bangladesh'));
+});
+
+test('Poland: registries, no invented Bangladesh-specific Banach NAWA eligibility, Mino knowledge', () => {
+  const pl = UNIVERSITIES.filter((u) => u.countryCode === 'PL' && u.id.startsWith('pl-'));
+  assert.deepEqual(pl.map((u) => u.id).sort(), ['pl-agh', 'pl-amu', 'pl-uj', 'pl-uw', 'pl-wut']);
+  const banach = SCHOLARSHIPS.filter((s) => s.countryCode === 'PL');
+  assert.ok(banach.length > 0, 'Poland’s Banach NAWA scholarship is recorded honestly');
+  for (const s of banach) assert.equal(s.eligibility.status, 'not-verified', `${s.id}: Bangladesh eligibility honestly not claimed`);
+  const m = guideForMino(PL_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(PL_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.min, 9);
+  assert.equal(PL_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.value!.min, 1086);
+  assert.equal(PL_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.status, 'partly-verified');
+});
+
+test('Poland university layer: researched values, QS 2027 ranks, per-university tuition, and sourcing stays honest', () => {
+  const pl = getUniLayer('pl')!;
+  assert.deepEqual(byRanking(pl.universities).map((u) => u.id), ['pl-uw', 'pl-uj', 'pl-wut', 'pl-amu', 'pl-agh']);
+  assert.deepEqual(byRanking(pl.universities).map((u) => u.ranking.rank), ['=289', '=329', '=504', '731-740', '761-770']);
+  const wut = getUniversityProfile('pl', 'pl-wut')!;
+  assert.equal(wut.tuition.money?.currency, 'EUR');
+  assert.equal(wut.programs[0]?.id, 'pl-wut-msc-computer-science');
+  assert.equal(getUniversityProfile('pl', 'nope'), undefined);
+  assert.ok(pl.unverified.some((x) => x.id === 'pl-bd-visa-approval-rate' && x.status === 'not-verified'));
+  assert.ok(pl.unverified.some((x) => x.id === 'pl-bd-return-trip-funds' && x.status === 'not-verified'));
+});
+
+// ---------------------------------------------------------------- Malta guide
+const mtPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(MT_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(MT_GUIDE.degrees[l].intro);
+test('Malta: its own research from Maltese official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(MT_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|UDI|Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|DPP|DPČ|Režim Student|VLS-TS|Études en France|Campus France|droits différenciés|Stamp 1G|irishimmigration\.ie|zoekjaar|MVV|Studielink|ind\.nl|schweiz-bangladesch|sem\.admin\.ch|ESKAS|oif\.gov\.hu|stipendiumhungaricum|NDGAP|migration\.gv\.at|oead\.at|bmfwf\.gv\.at|Aufenthaltsbewilligung|Red-White-Red|nyidanmark\.dk|SIRI|yellow card|CPR number|HUF \d|AUD |CAD |JPY|KRW|CZK |CHF |SEK |NOK |DKK |IPREM|autorización de estancia|Ley de Startups|\bTIE\b|EMGS|eVAL|Single Entry Visa|Graduate Pass|Student Pass|biasiswa\.mohe|UDSC|Voivodeship|Banach NAWA|mos\.cudzoziemcy|e-Konsulat/);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE, FR_GUIDE, IE_GUIDE, NL_GUIDE, CH_GUIDE, HU_GUIDE, AT_GUIDE, DK_GUIDE, ES_GUIDE, MY_GUIDE, PL_GUIDE]), /Identità|Jobsplus|MFHEA|MQF Level|eltcouncil|myscholarship\.gov\.mt/);
+  const hosts = new Set(guideSources([...MT_GUIDE.overview, ...MT_GUIDE.faqs, ...(MT_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(MT_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(www\.)?(identita\.gov\.mt|eltcouncil\.gov\.mt|mfhea\.mt|qualifications\.mfhea\.gov\.mt|myscholarship\.gov\.mt|um\.edu\.mt|mcast\.edu\.mt)$/, `${h} is an official Maltese source`);
+  assert.ok(hosts.has('identita.gov.mt'));
+  assert.ok(hosts.has('www.um.edu.mt'));
+});
+
+test('Malta: key official figures, the Type D visa/study-permit process, nothing invented', () => {
+  const faq = (id: string) => MT_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(MT_GUIDE.faqs.slice(0, 8).map((f) => f.id), ['requirements', 'hsc', 'cost', 'ielts', 'visa', 'work', 'scholarships', 'after']);
+  assert.match(faq('visa').a[0].en, /Type D/);
+  assert.match(faq('work').a[0].en, /20 hours\/week/);
+  assert.match(faq('after').a[0].en, /9-month/);
+  assert.match(faq('bangladesh').a[0].en, /Foundation Studies/);
+  assert.equal(faq('hsc').status, 'partly-verified', 'no direct UM Bachelor’s entry for HSC invented');
+  assert.equal(faq('scholarships').status, 'not-verified', 'no Bangladesh-specific UM/government scholarship invented');
+  assert.equal(faq('funds').status, 'partly-verified', 'no exact euro funds figure invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = MT_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.equal(x.amount.currency, 'EUR', `${l}/${x.id} in the source's own currency`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR|PLN|RM\b|HUF|CHF|DKK/, `${l}/${x.id} not converted`);
+    }
+  }
+});
+
+test('Malta: degree isolation and documents', () => {
+  assert.match(mtPage('bachelors'), /Foundation Studies/);
+  assert.doesNotMatch(mtPage('bachelors'), /Doctoral School/);
+  assert.match(mtPage('masters'), /classification\/GPA/);
+  assert.doesNotMatch(mtPage('masters'), /Foundation Studies/);
+  assert.match(mtPage('phd'), /Doctoral School/);
+  assert.doesNotMatch(mtPage('phd'), /Foundation Studies/);
+  const docs = MT_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'proof-of-funds')!.groups.includes('bangladesh'));
+});
+
+test('Malta: registries, no invented Bangladesh-specific scholarship, Mino knowledge', () => {
+  const mt = UNIVERSITIES.filter((u) => u.countryCode === 'MT' && u.id.startsWith('mt-'));
+  assert.deepEqual(mt.map((u) => u.id).sort(), ['mt-mcast', 'mt-um']);
+  const mtScholarships = SCHOLARSHIPS.filter((s) => s.countryCode === 'MT');
+  assert.equal(mtScholarships.length, 0, 'Malta’s scholarship registry is honestly empty — no real programme covering Bangladesh was found');
+  const m = guideForMino(MT_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(MT_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.min, 9);
+  assert.equal(MT_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.max, 20);
+  assert.equal(MT_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.status, 'not-verified');
+});
+
+test('Malta university layer: researched values, QS 2027 rank, per-university tuition, and sourcing stays honest', () => {
+  const mt = getUniLayer('mt')!;
+  assert.deepEqual(byRanking(mt.universities).map((u) => u.id), ['mt-um', 'mt-mcast']);
+  assert.deepEqual(byRanking(mt.universities).map((u) => u.ranking.rank), ['=696', null]);
+  const um = getUniversityProfile('mt', 'mt-um')!;
+  assert.equal(um.tuition.money?.currency, 'EUR');
+  assert.equal(getUniversityProfile('mt', 'nope'), undefined);
+  assert.ok(mt.unverified.some((x) => x.id === 'mt-bd-visa-approval-rate' && x.status === 'not-verified'));
+  assert.ok(mt.unverified.some((x) => x.id === 'mt-minimum-funds-figure' && x.status === 'not-verified'));
+});
+
+// ---------------------------------------------------------------- Latvia guide
+const lvPage = (l: 'bachelors' | 'masters' | 'phd') => JSON.stringify(LV_GUIDE.degrees[l].sections, (k, v) => (k === 'sources' ? undefined : v)) + JSON.stringify(LV_GUIDE.degrees[l].intro);
+test('Latvia: its own research from Latvian official sources, other guides untouched', () => {
+  assert.doesNotMatch(JSON.stringify(LV_GUIDE, (k, v) => (k === 'sources' || k === 'source' ? undefined : v)), /TOPIK|Sperrkonto|MEXT|Chevening|UCAS|CRICOS|SEVIS|I-20|NZD|Manaaki|PGWP|IRCC|HSK|UDI|Migrationsverket|migri\.fi|infotujci\.si|srips-rs\.si|Ad Futura|eVŠ|napotnice|DPP|DPČ|Režim Student|VLS-TS|Études en France|Campus France|droits différenciés|Stamp 1G|irishimmigration\.ie|zoekjaar|MVV|Studielink|ind\.nl|schweiz-bangladesch|sem\.admin\.ch|ESKAS|oif\.gov\.hu|stipendiumhungaricum|NDGAP|migration\.gv\.at|oead\.at|bmfwf\.gv\.at|Aufenthaltsbewilligung|Red-White-Red|nyidanmark\.dk|SIRI|yellow card|CPR number|HUF \d|AUD |CAD |JPY|KRW|CZK |CHF |SEK |NOK |DKK |IPREM|autorización de estancia|Ley de Startups|\bTIE\b|EMGS|eVAL|Single Entry Visa|Graduate Pass|Student Pass|biasiswa\.mohe|UDSC|Voivodeship|Banach NAWA|mos\.cudzoziemcy|e-Konsulat|Identità|Jobsplus|MFHEA|MQF Level|eltcouncil|myscholarship\.gov\.mt/);
+  assert.doesNotMatch(JSON.stringify([KR_GUIDE, DE_GUIDE, JP_GUIDE, IT_GUIDE, TR_GUIDE, GB_GUIDE, AU_GUIDE, US_GUIDE, NZ_GUIDE, CN_GUIDE, CA_GUIDE, NO_GUIDE, SE_GUIDE, FI_GUIDE, LT_GUIDE, CZ_GUIDE, SI_GUIDE, FR_GUIDE, IE_GUIDE, NL_GUIDE, CH_GUIDE, HU_GUIDE, AT_GUIDE, DK_GUIDE, ES_GUIDE, MY_GUIDE, PL_GUIDE, MT_GUIDE]), /PMLP|OCMA|pmlp\.gov\.lv|additional assessment|Rīga Stradiņš|studyinlatvia/);
+  const hosts = new Set(guideSources([...LV_GUIDE.overview, ...LV_GUIDE.faqs, ...(LV_GUIDE.life ?? []), ...GUIDE_DEGREES.flatMap((l) => degreeAnswers(LV_GUIDE.degrees[l]))]).map((s) => new URL(s.url!).host));
+  for (const h of hosts) assert.match(h, /^(www2?\.)?(pmlp\.gov\.lv|mfa\.gov\.lv|lu\.lv|rtu\.lv|apply\.rtu\.lv|rsu\.lv|studyinlatvia\.eu|studyinlatvia\.lv|cms\.studyinlatvia\.lv)$/, `${h} is an official Latvian source`);
+  assert.ok(hosts.has('www.pmlp.gov.lv') || hosts.has('pmlp.gov.lv'));
+  assert.ok(hosts.has('www.lu.lv') || hosts.has('lu.lv'));
+});
+
+test('Latvia: key official figures, the "additional assessment" visa process, nothing invented', () => {
+  const faq = (id: string) => LV_GUIDE.faqs.find((f) => f.id === id)!;
+  assert.deepEqual(LV_GUIDE.faqs.slice(0, 5).map((f) => f.id), ['requirements', 'additional-assessment', 'cost', 'ielts', 'visa']);
+  assert.match(faq('additional-assessment').a[0].en, /Embassy of Latvia in India/);
+  assert.match(faq('work').a[0].en, /20 hours\/week/);
+  assert.match(faq('after').a[0].en, /4 months/);
+  assert.match(faq('bangladesh').a[0].en, /additional assessment/);
+  assert.equal(faq('funds').status, 'needs-review', 'the EUR 500 vs EUR 780 discrepancy is never silently resolved');
+  assert.equal(faq('scholarships').status, 'not-verified', 'no Bangladesh-specific scholarship invented');
+  for (const l of GUIDE_DEGREES) {
+    const c = LV_GUIDE.degrees[l].costs;
+    for (const x of [...c.official, ...c.estimates]) {
+      if (x.amount) assert.equal(x.amount.currency, 'EUR', `${l}/${x.id} in the source's own currency`);
+      assert.doesNotMatch(x.value.en, /BDT|taka|≈|INR|PLN|RM\b|HUF|CHF|DKK/, `${l}/${x.id} not converted`);
+    }
+  }
+});
+
+test('Latvia: degree isolation and documents', () => {
+  assert.match(lvPage('bachelors'), /English-taught programmes/);
+  assert.doesNotMatch(lvPage('masters'), /English-taught programmes/);
+  assert.doesNotMatch(lvPage('phd'), /English-taught programmes/);
+  assert.match(lvPage('phd'), /entrance examination/);
+  assert.doesNotMatch(lvPage('bachelors'), /entrance examination/);
+  assert.doesNotMatch(lvPage('masters'), /entrance examination/);
+  const docs = LV_GUIDE.documents!;
+  assert.equal(new Set(docs.map((d) => d.id)).size, docs.length);
+  for (const g of DOC_GROUPS) assert.ok(docs.some((d) => d.groups.includes(g)), `group ${g}`);
+  for (const d of docs) for (const f of [d.name, d.why, d.who, d.when, d.where, d.prepare]) assert.ok(f.en && /[ঀ-৿]/.test(f.bn), `${d.id}: bilingual`);
+  assert.ok(docs.find((d) => d.id === 'proof-of-funds')!.groups.includes('bangladesh'));
+});
+
+test('Latvia: registries, no invented Bangladesh-specific scholarship, Mino knowledge', () => {
+  const lv = UNIVERSITIES.filter((u) => u.countryCode === 'LV' && u.id.startsWith('lv-'));
+  assert.deepEqual(lv.map((u) => u.id).sort(), ['lv-rsu', 'lv-rtu', 'lv-ul']);
+  const lvScholarships = SCHOLARSHIPS.filter((s) => s.countryCode === 'LV');
+  assert.equal(lvScholarships.length, 0, 'Latvia’s scholarship registry is honestly empty — the 39 eligible countries for the Latvian state scholarship do not include Bangladesh');
+  const m = guideForMino(LV_GUIDE, 'bachelors');
+  assert.ok([...m.mostAsked, ...m.degrees.bachelors.answers].filter((i) => i.label === 'NOT VERIFIED').every((i) => !('answer' in i)));
+  assert.equal(LV_GUIDE.factors!.find((f) => f.id === 'work-during-study')!.value!.max, 20);
+  assert.equal(LV_GUIDE.factors!.find((f) => f.id === 'funds-to-show')!.status, 'needs-review');
+  assert.equal(LV_GUIDE.factors!.find((f) => f.id === 'post-study-stay')!.value!.min, 4);
+});
+
+test('Latvia university layer: researched values, QS 2027 ranks, per-university tuition, and sourcing stays honest', () => {
+  const lv = getUniLayer('lv')!;
+  assert.deepEqual(byRanking(lv.universities).map((u) => u.id), ['lv-rtu', 'lv-ul', 'lv-rsu']);
+  assert.deepEqual(byRanking(lv.universities).map((u) => u.ranking.rank), ['751-760', '781-790', '1001-1200']);
+  const rsu = getUniversityProfile('lv', 'lv-rsu')!;
+  assert.equal(rsu.tuition.money?.currency, 'EUR');
+  assert.equal(getUniversityProfile('lv', 'nope'), undefined);
+  assert.ok(lv.unverified.some((x) => x.id === 'lv-bd-visa-approval-rate' && x.status === 'not-verified'));
+  assert.ok(lv.unverified.some((x) => x.id === 'lv-subsistence-figure-discrepancy' && x.status === 'needs-review'));
 });
 
 console.log(`\n${passed} passed`);

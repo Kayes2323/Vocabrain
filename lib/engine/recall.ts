@@ -92,11 +92,16 @@ export function evaluateRecall(word: BrainWord, exercise: RecallExercise, answer
     return 'check';
   }
 
-  // Meaning: accept an answer that shares key words with the meaning, a synonym or the Bangla meaning.
-  const answerWords = new Set(contentWords(trimmed).map(stem));
+  // Meaning: only a clear match is graded here (instant). Anything else returns 'check' and Mino judges it, so a
+  // wrong answer that merely shares one word with the meaning ("become smaller in size" vs "become larger in size")
+  // is no longer accepted.
+  const answerWordList = contentWords(trimmed).map(stem);
   const answerRaw = normalize(trimmed);
-  const reference = [word.meaning, ...word.synonyms].flatMap(contentWords).map(stem);
-  if (reference.some((r) => answerWords.has(r))) return 'correct';
+  const refPhrases = [word.meaning, ...word.synonyms].filter(Boolean).map((m) => normalize(m!));
+  if (refPhrases.some((p) => p === answerRaw || (p.length >= 4 && ` ${answerRaw} `.includes(` ${p} `)))) return 'correct';
+  const reference = new Set([word.meaning, ...word.synonyms].flatMap(contentWords).map(stem));
+  const matched = answerWordList.filter((w) => reference.has(w)).length;
+  if (matched >= 1 && matched / answerWordList.length >= 0.75) return 'correct';
   if (word.meaningBn) {
     const bnParts = word.meaningBn.split(/[\/,،]/).map((p) => p.trim()).filter((p) => p.length >= 2);
     if (bnParts.some((p) => answerRaw.includes(normalize(p)))) return 'correct';

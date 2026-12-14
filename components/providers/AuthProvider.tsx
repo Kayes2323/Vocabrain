@@ -23,6 +23,9 @@ import { withTimeout } from '@/lib/async';
 import { useLocale } from './LocaleProvider';
 
 /** App-level user, decoupled from the Firebase SDK type. */
+/** Set when the student signs out, so the login screen can open on "Sign in". Read once by LoginView. */
+export const SIGNED_OUT_KEY = 'mino.signedOut';
+
 export interface AppUser {
   uid: string;
   email: string | null;
@@ -170,9 +173,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!canSignIn) return;
       rememberGuest(false);
       setUser(null);
+      try {
+        window.history.replaceState(null, '', '/');
+      } catch {
+        // ignore
+      }
       return;
     }
+    // Someone who just signed out already has an account: the login screen opens on "Sign in", not "Sign up".
+    try {
+      sessionStorage.setItem(SIGNED_OUT_KEY, '1');
+    } catch {
+      // private mode: the login screen simply opens on its default
+    }
     if (auth) await firebaseSignOut(auth);
+    // The login screen shows at any address; do not leave the old page (e.g. /profile) in the address bar.
+    try {
+      window.history.replaceState(null, '', '/');
+    } catch {
+      // ignore
+    }
   }, [user, canSignIn]);
 
   const value = useMemo<AuthState>(

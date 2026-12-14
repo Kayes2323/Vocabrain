@@ -7,9 +7,11 @@ import { Button } from '@/components/ui/button';
 import { Callout, Panel, ProgressBar, Section, StatusChip } from '@/components/ds';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { formatBand } from '@/lib/engine';
-import type { ObjectiveSection, PracticeTest, Question, QuestionResult, TestSession } from '@/lib/ielts';
+import { isPractice, type ObjectiveSection, type PracticeTest, type Question, type QuestionResult, type TestSession } from '@/lib/ielts';
 import { cn } from '@/lib/utils';
 import { formatClock, QUESTION_TYPE_LABELS } from './labels';
+import { FullMockNext } from './FullMockNext';
+import { ResultSheet } from './ResultSheet';
 
 /** Every accepted answer, readable: "(rubber) tyres" → "rubber tyres"; all letters for choose-TWO groups. */
 const displayAnswer = (r: QuestionResult) =>
@@ -51,6 +53,10 @@ export function ResultView({ test, section, session, onRetry }: { test: Practice
         {session.timedOut && <StatusChip tone="warning">{t('tests.timedOut')}</StatusChip>}
       </header>
 
+      {isPractice(session) && <Callout>{t('tests.practice.note')}</Callout>}
+
+      <ResultSheet testTitle={test.title} date={session.submittedAt} scores={[{ skill: section.skill, taken: true, band: result.estimatedBand }]} />
+
       {weakest && (
         <Callout tone="brand" title={t('tests.focusTitle')}>
           {t('tests.focusBody', { type: QUESTION_TYPE_LABELS[weakest.type], correct: weakest.correct, total: weakest.total })}
@@ -64,6 +70,8 @@ export function ResultView({ test, section, session, onRetry }: { test: Practice
           <Sparkles /> {t('tests.askMino')}
         </Link>
       </Button>
+
+      <FullMockNext test={test} skill={section.skill} />
 
       <Section title={t(section.skill === 'reading' ? 'tests.byPassage' : 'tests.byPart')}>
         <Panel className="space-y-4">

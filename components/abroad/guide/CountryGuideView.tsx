@@ -11,6 +11,7 @@ import type { Country } from '@/lib/models';
 import { getUniLayer } from '@/lib/content/university-layers';
 import { TopUniversities, VisaData } from '@/components/abroad/uni/UniParts';
 import { AnswerBody, AnswerTags, Discrepancy, GuideQA, GuideSources, SectionSources } from './GuideParts';
+import { Flag } from '@/components/abroad/Flag';
 
 /** The country guide: a short introduction, the overview, the degree choice and the most asked questions. */
 export function CountryGuideView({ country, guide }: { country: Country; guide: CountryGuide }) {
@@ -37,7 +38,7 @@ export function CountryGuideView({ country, guide }: { country: Country; guide: 
         <CountryImage country={country} priority sizes="(min-width: 1024px) 768px, 100vw" className="aspect-[16/9] rounded-3xl" />
         <div className="space-y-3">
           <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            <span aria-hidden>{country.flag}</span> {t('sa.landing.studyIn', { country: country.name })}
+            <Flag country={country} /> {t('sa.landing.studyIn', { country: country.name })}
           </h1>
           <p className="text-lg leading-8 text-foreground/80">{text(guide.intro)}</p>
         </div>

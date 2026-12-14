@@ -29,6 +29,11 @@ export function authErrorKey(error: unknown): string {
       return 'auth.errors.popupBlocked';
     case 'auth/operation-not-allowed':
       return 'auth.errors.notEnabled';
+    case 'auth/unauthorized-domain':
+      return 'auth.errors.domain';
+    case 'auth/operation-not-supported-in-this-environment':
+    case 'auth/web-storage-unsupported':
+      return 'auth.errors.environment';
     case 'auth/user-disabled':
       return 'auth.errors.disabled';
     default:

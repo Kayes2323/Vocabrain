@@ -1,0 +1,190 @@
+'use client';
+
+import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAxis, YAxis } from 'recharts';
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
+import type { ChartDataset } from '@/lib/writing-studio/types';
+
+// Okabe-Ito: a colour-blind-accessible categorical palette. Indexed by
+// category (not series), so the same meal/segment keeps the same colour
+// across every pie in a multi-pie dataset (Pie Chart Mastery's own
+// requirement) — unlike bar/line charts, which colour by series.
+const CATEGORY_PALETTE = ['#E69F00', '#56B4E9', '#009E73', '#CC79A7', '#0072B2', '#D55E00', '#999999'];
+
+/** Renders a Task 1 chart dataset as a line, bar, (one-per-series) pie chart or data table, for the Chart Analysis Board and the exam/material panels. */
+export function WSChart({ dataset, height }: { dataset: ChartDataset; height?: number }) {
+  if (dataset.kind === 'pie') return <WSPieCharts dataset={dataset} />;
+  if (dataset.kind === 'table') return <WSTable dataset={dataset} />;
+
+  const rows = dataset.categories.map((cat, i) => {
+    const row: Record<string, string | number> = { category: cat };
+    dataset.series.forEach((s) => { row[s.name] = s.values[i]; });
+    return row;
+  });
+  const config: ChartConfig = Object.fromEntries(dataset.series.map((s) => [s.name, { label: s.name, color: s.color }]));
+  const horizontal = dataset.kind === 'bar' && dataset.orientation === 'horizontal';
+  // A horizontal chart needs one row of vertical room per category, so it
+  // always sizes itself from the category count rather than a caller's
+  // generic height prop (callers pass a fixed height tuned for the old,
+  // single-row vertical layout, which would crush eight category rows).
+  // Every existing vertical bar/line chart keeps its previous height
+  // exactly as before.
+  const resolvedHeight = horizontal ? dataset.categories.length * 44 + 40 : (height ?? 260);
+
+  return (
+    <div className="w-full space-y-2">
+    <ChartContainer config={config} className="w-full" style={{ height: resolvedHeight }}>
+      {dataset.kind === 'line' ? (
+        <LineChart data={rows} margin={{ left: 4, right: 12, top: 8, bottom: 0 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="category" tickLine={false} axisLine={false} tickMargin={8} />
+          <YAxis tickLine={false} axisLine={false} tickMargin={8} width={32} unit={dataset.unit.includes('%') ? '%' : undefined} />
+          <ChartTooltip content={<ChartTooltipContent />} />
+          {dataset.series.map((s) => (
+            <Line key={s.name} type="monotone" dataKey={s.name} stroke={s.color} strokeWidth={2.5} dot={{ r: 3, fill: s.color }} />
+          ))}
+        </LineChart>
+      ) : horizontal ? (
+        <BarChart
+          data={rows}
+          layout="vertical"
+          margin={{ left: 4, right: 16, top: 8, bottom: 0 }}
+          barCategoryGap="20%"
+        >
+          <CartesianGrid horizontal={false} />
+          <XAxis
+            type="number"
+            domain={dataset.axisDomain ?? [0, 'auto']}
+            ticks={dataset.axisDomain && dataset.axisTickInterval
+              ? Array.from({ length: Math.floor((dataset.axisDomain[1] - dataset.axisDomain[0]) / dataset.axisTickInterval) + 1 }, (_, i) => dataset.axisDomain![0] + i * dataset.axisTickInterval!)
+              : undefined}
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            unit={dataset.unit.includes('%') ? '%' : undefined}
+          />
+          <YAxis type="category" dataKey="category" tickLine={false} axisLine={false} tickMargin={8} width={132} />
+          <ChartTooltip content={<ChartTooltipContent />} />
+          {dataset.series.map((s) => (
+            <Bar key={s.name} dataKey={s.name} fill={s.color} radius={[0, 4, 4, 0]} />
+          ))}
+        </BarChart>
+      ) : (
+        <BarChart data={rows} margin={{ left: 4, right: 12, top: 8, bottom: 0 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="category" tickLine={false} axisLine={false} tickMargin={8} />
+          <YAxis tickLine={false} axisLine={false} tickMargin={8} width={32} />
+          <ChartTooltip content={<ChartTooltipContent />} />
+          {dataset.series.map((s) => (
+            <Bar key={s.name} dataKey={s.name} fill={s.color} radius={[4, 4, 0, 0]} />
+          ))}
+        </BarChart>
+      )}
+    </ChartContainer>
+    {/* With two or more series the reader must be able to tell which colour is which (e.g. 2010 vs 2023). */}
+    {dataset.series.length > 1 && (
+      <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5" role="list" aria-label="Legend" data-testid="chart-legend">
+        {dataset.series.map((s) => (
+          <span key={s.name} role="listitem" className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="size-2.5 shrink-0 rounded-sm" style={{ backgroundColor: s.color }} aria-hidden />
+            {s.name}
+          </span>
+        ))}
+      </div>
+    )}
+    </div>
+  );
+}
+
+/**
+ * One small pie per series, sharing one category→colour mapping and one
+ * legend (Pie Chart Mastery Part 4: "do not create three charts with
+ * different category colour mappings"). Each pie's own slice values are
+ * read straight off its series — never recomputed — so a dataset whose
+ * per-pie total isn't exactly 100 (a data error) is never silently
+ * renormalised into looking correct.
+ */
+function WSPieCharts({ dataset }: { dataset: ChartDataset }) {
+  const config: ChartConfig = Object.fromEntries(
+    dataset.categories.map((cat, i) => [cat, { label: cat, color: CATEGORY_PALETTE[i % CATEGORY_PALETTE.length] }]),
+  );
+  // Up to 3 pies sit in one row; 4 or more go 2-per-row (a 2x2 grid for the
+  // 4-pie case this lesson introduces) rather than squeezing into one row.
+  const gridCols = dataset.series.length >= 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3';
+  return (
+    <div className="w-full space-y-3">
+      <div className={`grid gap-3 ${gridCols}`}>
+        {dataset.series.map((s) => {
+          const rows = dataset.categories.map((cat, i) => ({ category: cat, value: s.values[i] }));
+          return (
+            <div key={s.name} className="space-y-1.5">
+              <p className="text-center text-sm font-medium">{s.name}</p>
+              {/* Room around the pie for the outside % labels, which must never be cut off by the frame or the title. */}
+              <ChartContainer config={config} className="mx-auto aspect-square w-full max-w-[260px] [&_.recharts-surface]:overflow-visible">
+                <PieChart margin={{ top: 22, right: 30, bottom: 22, left: 30 }}>
+                  <ChartTooltip content={<ChartTooltipContent nameKey="category" />} />
+                  <Pie data={rows} dataKey="value" nameKey="category" outerRadius="62%" label={({ value }: { value: number }) => `${value}%`} labelLine>
+                    {rows.map((r, i) => (
+                      <Cell key={r.category} fill={CATEGORY_PALETTE[i % CATEGORY_PALETTE.length]} />
+                    ))}
+                  </Pie>
+                </PieChart>
+              </ChartContainer>
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5" role="list" aria-label="Legend">
+        {dataset.categories.map((cat, i) => (
+          <span key={cat} role="listitem" className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: CATEGORY_PALETTE[i % CATEGORY_PALETTE.length] }} aria-hidden />
+            {cat}
+          </span>
+        ))}
+      </div>
+      {/* Accessible text description: the same figures as the visual, for screen readers and the colour-independent record. */}
+      <p className="sr-only">
+        {dataset.title}.{' '}
+        {dataset.series
+          .map((s) => `${s.name}: ${dataset.categories.map((cat, i) => `${cat} ${s.values[i]}%`).join(', ')}.`)
+          .join(' ')}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * A real IELTS Task 1 data table — never converted into a chart. Rows are
+ * `dataset.series` (e.g. countries), columns are `dataset.categories`.
+ * Plain semantic HTML (`<table>`/`<th scope>`), horizontally scrollable on
+ * narrow screens rather than shrinking past readability, so it never causes
+ * page-level sideways scroll at a 390px viewport.
+ */
+function WSTable({ dataset }: { dataset: ChartDataset }) {
+  return (
+    <div className="w-full space-y-1.5">
+      <div className="w-full overflow-x-auto rounded-md border">
+        <table className="w-full min-w-[480px] border-collapse text-sm">
+          <caption className="sr-only">{dataset.title}</caption>
+          <thead>
+            <tr className="border-b bg-muted/40">
+              <th scope="col" className="px-3 py-2 text-left font-medium text-muted-foreground">{dataset.rowHeader ?? 'Country'}</th>
+              {dataset.categories.map((cat) => (
+                <th key={cat} scope="col" className="px-3 py-2 text-right font-medium text-muted-foreground">{cat}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {dataset.series.map((row) => (
+              <tr key={row.name} className="border-b last:border-b-0">
+                <th scope="row" className="px-3 py-2 text-left font-medium">{row.name}</th>
+                {row.values.map((v, i) => (
+                  <td key={dataset.categories[i]} className="px-3 py-2 text-right tabular-nums">{dataset.plainNumberColumns?.includes(i) ? v : v.toLocaleString('en-US')}{dataset.columnUnits?.[i] ?? dataset.unit}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

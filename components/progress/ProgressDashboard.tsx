@@ -42,7 +42,7 @@ function Stat({ label, value, testId }: { label: string; value: string; testId?:
   return (
     <div className="rounded-xl bg-muted/60 px-2 py-2.5 text-center" data-testid={testId}>
       <p className="text-base font-semibold tabular-nums">{value}</p>
-      <p className="mt-0.5 text-[11px] leading-tight text-muted-foreground">{label}</p>
+      <p className="mt-0.5 text-xs leading-tight text-muted-foreground">{label}</p>
     </div>
   );
 }

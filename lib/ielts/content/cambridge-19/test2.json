@@ -1,0 +1,1006 @@
+{
+  "id": "ielts19-t2",
+  "title": "Test 2",
+  "sections": {
+    "listening": {
+      "kind": "listening",
+      "minutes": 30,
+      "missingAssets": [
+        "Official Cambridge IELTS 19 Listening audio tracks are not bundled with the PDF; add MP3 files and set audioSrc on each ListeningPart when available."
+      ],
+      "listeningParts": [
+        {
+          "id": "ielts19-t2-listening-p1",
+          "part": 1,
+          "groups": [
+            {
+              "id": "ielts19-t2-listening-p1-g1",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+              "range": [1, 6],
+              "context": "Guitar Group\n\nCoordinator: Gary 1 _____\nLevel: 2 _____\nPlace: the 3 _____\n4 _____ Street\nFirst floor, Room T347\nTime: Thursday morning at 5 _____\nRecommended website: 'The perfect 6 _____'",
+              "questions": [
+                {
+                  "id": "ielts19-t2-listening-p1-g1-q1",
+                  "number": 1,
+                  "prompt": "Coordinator: Gary _____",
+                  "answer": "Mathieson"
+                },
+                {
+                  "id": "ielts19-t2-listening-p1-g1-q2",
+                  "number": 2,
+                  "prompt": "Level: _____",
+                  "answer": "beginners"
+                },
+                {
+                  "id": "ielts19-t2-listening-p1-g1-q3",
+                  "number": 3,
+                  "prompt": "Place: the _____",
+                  "answer": "college"
+                },
+                {
+                  "id": "ielts19-t2-listening-p1-g1-q4",
+                  "number": 4,
+                  "prompt": "_____ Street",
+                  "answer": "New"
+                },
+                {
+                  "id": "ielts19-t2-listening-p1-g1-q5",
+                  "number": 5,
+                  "prompt": "Time: Thursday morning at _____",
+                  "answer": "11",
+                  "alternatives": ["eleven", "11 am", "eleven am", "11am"]
+                },
+                {
+                  "id": "ielts19-t2-listening-p1-g1-q6",
+                  "number": 6,
+                  "prompt": "Recommended website: 'The perfect _____'",
+                  "answer": "instrument"
+                }
+              ]
+            },
+            {
+              "id": "ielts19-t2-listening-p1-g2",
+              "type": "completion",
+              "instructions": "Complete the table below.\n\nWrite ONE WORD ONLY for each answer.",
+              "range": [7, 10],
+              "context": "A typical 45-minute guitar lesson\n\n| Time | Activity | Notes |\n| --- | --- | --- |\n| 5 minutes | tuning guitars | using an app or by 7 _____ |\n| 10 minutes | strumming chords using our thumbs | keeping time while the teacher is 8 _____ |\n| 15 minutes | playing songs | often listening to a 9 _____ of a song |\n| 10 minutes | playing single notes and simple tunes | playing together, then 10 _____ |\n| 5 minutes | noting things to practise at home | |",
+              "questions": [
+                {
+                  "id": "ielts19-t2-listening-p1-g2-q7",
+                  "number": 7,
+                  "prompt": "tuning guitars: using an app or by _____",
+                  "answer": "ear"
+                },
+                {
+                  "id": "ielts19-t2-listening-p1-g2-q8",
+                  "number": 8,
+                  "prompt": "strumming chords: keeping time while the teacher is _____",
+                  "answer": "clapping"
+                },
+                {
+                  "id": "ielts19-t2-listening-p1-g2-q9",
+                  "number": 9,
+                  "prompt": "playing songs: often listening to a _____ of a song",
+                  "answer": "recording"
+                },
+                {
+                  "id": "ielts19-t2-listening-p1-g2-q10",
+                  "number": 10,
+                  "prompt": "playing single notes and simple tunes: playing together, then _____",
+                  "answer": "alone"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts19-t2-listening-p2",
+          "part": 2,
+          "groups": [
+            {
+              "id": "ielts19-t2-listening-p2-g1",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter, A, B or C.",
+              "range": [11, 16],
+              "context": "Working as a lifeboat volunteer",
+              "choices": {
+                "ielts19-t2-listening-p2-g1-q11": [
+                  { "key": "A", "text": "He was eager to develop a hobby." },
+                  { "key": "B", "text": "He wanted to work shorter hours." },
+                  { "key": "C", "text": "He found his job in website design unsatisfying." }
+                ],
+                "ielts19-t2-listening-p2-g1-q12": [
+                  { "key": "A", "text": "a local organisation." },
+                  { "key": "B", "text": "a local resident." },
+                  { "key": "C", "text": "the local council." }
+                ],
+                "ielts19-t2-listening-p2-g1-q13": [
+                  { "key": "A", "text": "might be colour blind." },
+                  { "key": "B", "text": "was rather short-sighted." },
+                  { "key": "C", "text": "had undergone eye surgery." }
+                ],
+                "ielts19-t2-listening-p2-g1-q14": [
+                  { "key": "A", "text": "five minutes." },
+                  { "key": "B", "text": "six to eight minutes." },
+                  { "key": "C", "text": "eight and a half minutes." }
+                ],
+                "ielts19-t2-listening-p2-g1-q15": [
+                  { "key": "A", "text": "who will be the members of his crew." },
+                  { "key": "B", "text": "what equipment it will be necessary to take." },
+                  { "key": "C", "text": "if the lifeboat should be launched." }
+                ],
+                "ielts19-t2-listening-p2-g1-q16": [
+                  { "key": "A", "text": "gives talks on safety at sea." },
+                  { "key": "B", "text": "helps with fundraising." },
+                  { "key": "C", "text": "recruits new volunteers." }
+                ]
+              },
+              "questions": [
+                {
+                  "id": "ielts19-t2-listening-p2-g1-q11",
+                  "number": 11,
+                  "prompt": "What made David leave London and move to Northsea?",
+                  "answer": "A"
+                },
+                {
+                  "id": "ielts19-t2-listening-p2-g1-q12",
+                  "number": 12,
+                  "prompt": "The Lifeboat Institution in Northsea was built with money provided by",
+                  "answer": "B"
+                },
+                {
+                  "id": "ielts19-t2-listening-p2-g1-q13",
+                  "number": 13,
+                  "prompt": "In his health assessment, the doctor was concerned about the fact that David",
+                  "answer": "A"
+                },
+                {
+                  "id": "ielts19-t2-listening-p2-g1-q14",
+                  "number": 14,
+                  "prompt": "After arriving at the lifeboat station, they aim to launch the boat within",
+                  "answer": "B"
+                },
+                {
+                  "id": "ielts19-t2-listening-p2-g1-q15",
+                  "number": 15,
+                  "prompt": "As a 'helmsman', David has the responsibility of deciding",
+                  "answer": "C"
+                },
+                {
+                  "id": "ielts19-t2-listening-p2-g1-q16",
+                  "number": 16,
+                  "prompt": "As well as going out on the lifeboat, David",
+                  "answer": "A"
+                }
+              ]
+            },
+            {
+              "id": "ielts19-t2-listening-p2-g2",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.\n\nWhich TWO things does David say about the lifeboat volunteer training?",
+              "range": [17, 18],
+              "selectCount": 2,
+              "options": [
+                { "key": "A", "text": "The residential course developed his leadership skills." },
+                { "key": "B", "text": "The training in use of ropes and knots was quite brief." },
+                { "key": "C", "text": "The training exercises have built up his mental strength." },
+                { "key": "D", "text": "The casualty care activities were particularly challenging for him." },
+                { "key": "E", "text": "The wave tank activities provided practice in survival techniques." }
+              ],
+              "questions": [
+                {
+                  "id": "ielts19-t2-listening-p2-g2-q17",
+                  "number": 17,
+                  "prompt": "Which TWO things does David say about the lifeboat volunteer training? (First point)",
+                  "answer": ["C", "E"]
+                },
+                {
+                  "id": "ielts19-t2-listening-p2-g2-q18",
+                  "number": 18,
+                  "prompt": "Which TWO things does David say about the lifeboat volunteer training? (Second point)",
+                  "answer": ["C", "E"]
+                }
+              ]
+            },
+            {
+              "id": "ielts19-t2-listening-p2-g3",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.\n\nWhich TWO things does David find most motivating about the work he does?",
+              "range": [19, 20],
+              "selectCount": 2,
+              "options": [
+                { "key": "A", "text": "working as part of a team" },
+                { "key": "B", "text": "experiences when working in winter" },
+                { "key": "C", "text": "being thanked by those he has helped" },
+                { "key": "D", "text": "the fact that it keeps him fit" },
+                { "key": "E", "text": "the chance to develop new equipment" }
+              ],
+              "questions": [
+                {
+                  "id": "ielts19-t2-listening-p2-g3-q19",
+                  "number": 19,
+                  "prompt": "Which TWO things does David find most motivating about the work he does? (First point)",
+                  "answer": ["A", "B"]
+                },
+                {
+                  "id": "ielts19-t2-listening-p2-g3-q20",
+                  "number": 20,
+                  "prompt": "Which TWO things does David find most motivating about the work he does? (Second point)",
+                  "answer": ["A", "B"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts19-t2-listening-p3",
+          "part": 3,
+          "groups": [
+            {
+              "id": "ielts19-t2-listening-p3-g1",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter, A, B or C.",
+              "range": [21, 24],
+              "choices": {
+                "ielts19-t2-listening-p3-g1-q21": [
+                  { "key": "A", "text": "limited in scope." },
+                  { "key": "B", "text": "hard to research." },
+                  { "key": "C", "text": "boring for listeners." }
+                ],
+                "ielts19-t2-listening-p3-g1-q22": [
+                  { "key": "A", "text": "how popular they are among young people." },
+                  { "key": "B", "text": "how suitable they are for school." },
+                  { "key": "C", "text": "how quickly they wear out." }
+                ],
+                "ielts19-t2-listening-p3-g1-q23": [
+                  { "key": "A", "text": "they no longer fit." },
+                  { "key": "B", "text": "she no longer likes them." },
+                  { "key": "C", "text": "they are no longer in fashion." }
+                ],
+                "ielts19-t2-listening-p3-g1-q24": [
+                  { "key": "A", "text": "Public consumption of footwear has risen." },
+                  { "key": "B", "text": "Less footwear is recycled now than in the past." },
+                  { "key": "C", "text": "People dispose of more footwear than they used to." }
+                ]
+              },
+              "questions": [
+                {
+                  "id": "ielts19-t2-listening-p3-g1-q21",
+                  "number": 21,
+                  "prompt": "At first, Don thought the topic of recycling footwear might be too",
+                  "answer": "A"
+                },
+                {
+                  "id": "ielts19-t2-listening-p3-g1-q22",
+                  "number": 22,
+                  "prompt": "When discussing trainers, Bella and Don disagree about",
+                  "answer": "B"
+                },
+                {
+                  "id": "ielts19-t2-listening-p3-g1-q23",
+                  "number": 23,
+                  "prompt": "Bella says that she sometimes recycles shoes because",
+                  "answer": "B"
+                },
+                {
+                  "id": "ielts19-t2-listening-p3-g1-q24",
+                  "number": 24,
+                  "prompt": "What did the article say that confused Don?",
+                  "answer": "B"
+                }
+              ]
+            },
+            {
+              "id": "ielts19-t2-listening-p3-g2",
+              "type": "matching",
+              "instructions": "What reasons did the recycling manager give for rejecting the shoes below?\n\nChoose FOUR answers from the box and write the correct letter, A–F, next to Questions 25–28.",
+              "range": [25, 28],
+              "context": "Reasons\nA one shoe was missing\nB the colour of one shoe had faded\nC one shoe had a hole in it\nD the shoes were brand new\nE the shoes were too dirty\nF the stitching on the shoes was broken",
+              "options": [
+                { "key": "A", "text": "one shoe was missing" },
+                { "key": "B", "text": "the colour of one shoe had faded" },
+                { "key": "C", "text": "one shoe had a hole in it" },
+                { "key": "D", "text": "the shoes were brand new" },
+                { "key": "E", "text": "the shoes were too dirty" },
+                { "key": "F", "text": "the stitching on the shoes was broken" }
+              ],
+              "questions": [
+                {
+                  "id": "ielts19-t2-listening-p3-g2-q25",
+                  "number": 25,
+                  "prompt": "the high-heeled shoes",
+                  "answer": "E"
+                },
+                {
+                  "id": "ielts19-t2-listening-p3-g2-q26",
+                  "number": 26,
+                  "prompt": "the ankle boots",
+                  "answer": "B"
+                },
+                {
+                  "id": "ielts19-t2-listening-p3-g2-q27",
+                  "number": 27,
+                  "prompt": "the baby shoes",
+                  "answer": "A"
+                },
+                {
+                  "id": "ielts19-t2-listening-p3-g2-q28",
+                  "number": 28,
+                  "prompt": "the trainers",
+                  "answer": "C"
+                }
+              ]
+            },
+            {
+              "id": "ielts19-t2-listening-p3-g3",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter, A, B or C.",
+              "range": [29, 30],
+              "choices": {
+                "ielts19-t2-listening-p3-g3-q29": [
+                  { "key": "A", "text": "People believed the 'new' pairs of shoes were unhygienic." },
+                  { "key": "B", "text": "There were not enough good parts to use in the old shoes." },
+                  { "key": "C", "text": "The shoes in the 'new' pairs were not completely alike." }
+                ],
+                "ielts19-t2-listening-p3-g3-q30": [
+                  { "key": "A", "text": "from a new angle." },
+                  { "key": "B", "text": "with relevant images." },
+                  { "key": "C", "text": "in a straightforward way." }
+                ]
+              },
+              "questions": [
+                {
+                  "id": "ielts19-t2-listening-p3-g3-q29",
+                  "number": 29,
+                  "prompt": "Why did the project to make 'new' shoes out of old shoes fail?",
+                  "answer": "C"
+                },
+                {
+                  "id": "ielts19-t2-listening-p3-g3-q30",
+                  "number": 30,
+                  "prompt": "Bella and Don agree that they can present their topic",
+                  "answer": "A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts19-t2-listening-p4",
+          "part": 4,
+          "groups": [
+            {
+              "id": "ielts19-t2-listening-p4-g1",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nWrite ONE WORD ONLY for each answer.",
+              "range": [31, 40],
+              "context": "Tardigrades\n\n• more than 1,000 species, 0.05–1.2 millimetres long\n• also known as water 'bears' (due to how they 31 _____) and 'moss piglets'\n\nPhysical features\n• a 32 _____ round body and four pairs of legs\n• claws or 33 _____ for gripping\n• absence of respiratory organs\n• body filled with a liquid that carries both 34 _____ and blood\n• mouth shaped like a 35 _____ with teeth called stylets\n\nHabitat\n• often found at the bottom of a lake or on plants\n• very resilient and can exist in very low or high 36 _____\n\nCryptobiosis\n• In dry conditions, they roll into a ball called a 'tun'.\n• They stay alive with a much lower metabolism than usual.\n• A type of 37 _____ ensures their DNA is not damaged.\n• Research is underway to find out how many days they can stay alive in 38 _____.\n\nFeeding\n• consume liquids, e.g., those found in moss or 39 _____\n• may eat other tardigrades\n\nConservation status\n• They are not considered to be 40 _____.",
+              "questions": [
+                {
+                  "id": "ielts19-t2-listening-p4-g1-q31",
+                  "number": 31,
+                  "prompt": "also known as water 'bears' (due to how they _____) and 'moss piglets'",
+                  "answer": "move"
+                },
+                {
+                  "id": "ielts19-t2-listening-p4-g1-q32",
+                  "number": 32,
+                  "prompt": "a _____ round body and four pairs of legs",
+                  "answer": "short"
+                },
+                {
+                  "id": "ielts19-t2-listening-p4-g1-q33",
+                  "number": 33,
+                  "prompt": "claws or _____ for gripping",
+                  "answer": "discs"
+                },
+                {
+                  "id": "ielts19-t2-listening-p4-g1-q34",
+                  "number": 34,
+                  "prompt": "body filled with a liquid that carries both _____ and blood",
+                  "answer": "oxygen"
+                },
+                {
+                  "id": "ielts19-t2-listening-p4-g1-q35",
+                  "number": 35,
+                  "prompt": "mouth shaped like a _____ with teeth called stylets",
+                  "answer": "tube"
+                },
+                {
+                  "id": "ielts19-t2-listening-p4-g1-q36",
+                  "number": 36,
+                  "prompt": "very resilient and can exist in very low or high _____",
+                  "answer": "temperatures"
+                },
+                {
+                  "id": "ielts19-t2-listening-p4-g1-q37",
+                  "number": 37,
+                  "prompt": "A type of _____ ensures their DNA is not damaged.",
+                  "answer": "protein"
+                },
+                {
+                  "id": "ielts19-t2-listening-p4-g1-q38",
+                  "number": 38,
+                  "prompt": "Research is underway to find out how many days they can stay alive in _____.",
+                  "answer": "space"
+                },
+                {
+                  "id": "ielts19-t2-listening-p4-g1-q39",
+                  "number": 39,
+                  "prompt": "consume liquids, e.g., those found in moss or _____",
+                  "answer": "seaweed"
+                },
+                {
+                  "id": "ielts19-t2-listening-p4-g1-q40",
+                  "number": 40,
+                  "prompt": "They are not considered to be _____.",
+                  "answer": "endangered"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "kind": "reading",
+      "minutes": 60,
+      "passages": [
+        {
+          "id": "ielts19-t2-reading-p1",
+          "title": "The Industrial Revolution in Britain",
+          "paragraphs": [
+            {
+              "text": "The Industrial Revolution began in Britain in the mid-1700s and by the 1830s and 1840s had spread to many other parts of the world, including the United States. In Britain, it was a period when a largely rural, agrarian* society was transformed into an industrialised, urban one. Goods that had once been crafted by hand started to be produced in mass quantities by machines in factories, thanks to the invention of steam power and the introduction of new machines and manufacturing techniques in textiles, iron-making and other industries."
+            },
+            {
+              "text": "The foundations of the Industrial Revolution date back to the early 1700s, when the English inventor Thomas Newcomen designed the first modern steam engine. Called the 'atmospheric steam engine', Newcomen's invention was originally used to power machines that pumped water out of mines. In the 1760s, the Scottish engineer James Watt started to adapt one of Newcomen's models, and succeeded in making it far more efficient. Watt later worked with the English manufacturer Matthew Boulton to invent a new steam engine driven by both the forward and backward strokes of the piston, while the gear mechanism it was connected to produced rotary motion. It was a key innovation that would allow steam power to spread across British industries."
+            },
+            {
+              "text": "The demand for coal, which was a relatively cheap energy source, grew rapidly during the Industrial Revolution, as it was needed to run not only the factories used to produce manufactured goods, but also steam-powered transportation. In the early 1800s, the English engineer Richard Trevithick built a steam-powered locomotive, and by 1830 goods and passengers were being transported between the industrial centres of Manchester and Liverpool. In addition, steam-powered boats and ships were widely used to carry goods along Britain's canals as well as across the Atlantic."
+            },
+            {
+              "text": "Britain had produced textiles like wool, linen and cotton, for hundreds of years, but prior to the Industrial Revolution, the British textile business was a true 'cottage industry', with the work performed in small workshops or even homes by individual spinners, weavers and dyers. Starting in the mid-1700s, innovations like the spinning jenny and the power loom made weaving cloth and spinning yarn and thread much easier. With these machines, relatively little labour was required to produce cloth, and the new, mechanised textile factories that opened around the country were quickly able to meet customer demand for cloth both at home and abroad."
+            },
+            {
+              "text": "The British iron industry also underwent major change as it adopted new innovations. Chief among the new techniques was the smelting of iron ore with coke (a material made by heating coal) instead of the traditional charcoal. This method was cheaper and produced metals that were of a higher quality, enabling Britain's iron and steel production to expand in response to demand created by the Napoleonic Wars (1803–15) and the expansion of the railways from the 1830s."
+            },
+            {
+              "text": "The latter part of the Industrial Revolution also saw key advances in communication methods, as people increasingly saw the need to communicate efficiently over long distances. In 1837, British inventors William Cooke and Charles Wheatstone patented the first commercial telegraphy system. In the 1830s and 1840s, Samuel Morse and other inventors worked on their own versions in the United States. Cooke and Wheatstone's system was soon used for railway signalling in the UK. As the speed of the new locomotives increased, it was essential to have a fast and effective means of avoiding collisions."
+            },
+            {
+              "text": "The impact of the Industrial Revolution on people's lives was immense. Although many people in Britain had begun moving to the cities from rural areas before the Industrial Revolution, this accelerated dramatically with industrialisation, as the rise of large factories turned smaller towns into major cities in just a few decades. This rapid urbanisation brought significant challenges, as overcrowded cities suffered from pollution and inadequate sanitation."
+            },
+            {
+              "text": "Although industrialisation increased the country's economic output overall and improved the standard of living for the middle and upper classes, many poor people continued to struggle. Factory workers had to work long hours in dangerous conditions for extremely low wages. These conditions along with the rapid pace of change fuelled opposition to industrialisation. A group of British workers who became known as 'Luddites' were British weavers and textile workers who objected to the increased use of mechanised looms and knitting frames. Many had spent years learning their craft, and they feared that unskilled machine operators were robbing them of their livelihood. A few desperate weavers began breaking into factories and smashing textile machines. They called themselves Luddites after Ned Ludd, a young apprentice who was rumoured to have wrecked a textile machine in 1779."
+            },
+            {
+              "text": "The first major instances of machine breaking took place in 1811 in the city of Nottingham, and the practice soon spread across the country. Machine-breaking Luddites attacked and burned factories, and in some cases they even exchanged gunfire with company guards and soldiers. The workers wanted employers to stop installing new machinery, but the British government responded to the uprisings by making machine-breaking punishable by death. The unrest finally reached its peak in April 1812, when a few Luddites were shot during an attack on a mill near Huddersfield. In the days that followed, other Luddites were arrested, and dozens were hanged or transported to Australia. By 1813, the Luddite resistance had all but vanished."
+            },
+            {
+              "text": "* agrarian: relating to the land, especially the use of land for farming"
+            }
+          ],
+          "groups": [
+            {
+              "id": "ielts19-t2-reading-p1-g1",
+              "type": "completion",
+              "instructions": "Complete the notes below.\n\nChoose ONE WORD ONLY from the passage for each answer.\n\nWrite your answers in boxes 1–7 on your answer sheet.",
+              "range": [1, 7],
+              "context": "Britain's Industrial Revolution\n\nSteam power\n• Newcomen's steam engine was used in mines to remove water.\n• In Watt and Boulton's steam engine, the movement of the 1 .................. was linked to a gear system.\n• A greater supply of 2 .................. was required to power steam engines.\n\nTextile industry\n• Before the Industrial Revolution, spinners and weavers worked at home and in 3 .................. .\n• Not as much 4 .................. was needed to produce cloth once the spinning jenny and power loom were invented.\n\nIron industry\n• Smelting of iron ore with coke resulted in material that was better 5 .................. .\n• Demand for iron increased with the growth of the 6 .................. .\n\nCommunications\n• Cooke and Wheatstone patented the first telegraphy system.\n• The telegraphy system was used to prevent locomotives colliding.\n\nUrbanisation\n• Small towns turned into cities very quickly.\n• The new cities were dirty, crowded and lacked sufficient 7 .................. .",
+              "questions": [
+                {
+                  "id": "ielts19-t2-reading-p1-g1-q1",
+                  "number": 1,
+                  "prompt": "In Watt and Boulton's steam engine, the movement of the ________ was linked to a gear system.",
+                  "answer": "piston"
+                },
+                {
+                  "id": "ielts19-t2-reading-p1-g1-q2",
+                  "number": 2,
+                  "prompt": "A greater supply of ________ was required to power steam engines.",
+                  "answer": "coal"
+                },
+                {
+                  "id": "ielts19-t2-reading-p1-g1-q3",
+                  "number": 3,
+                  "prompt": "Before the Industrial Revolution, spinners and weavers worked at home and in ________ .",
+                  "answer": "workshops"
+                },
+                {
+                  "id": "ielts19-t2-reading-p1-g1-q4",
+                  "number": 4,
+                  "prompt": "Not as much ________ was needed to produce cloth once the spinning jenny and power loom were invented.",
+                  "answer": "labour",
+                  "alternatives": ["labor"]
+                },
+                {
+                  "id": "ielts19-t2-reading-p1-g1-q5",
+                  "number": 5,
+                  "prompt": "Smelting of iron ore with coke resulted in material that was better ________ .",
+                  "answer": "quality"
+                },
+                {
+                  "id": "ielts19-t2-reading-p1-g1-q6",
+                  "number": 6,
+                  "prompt": "Demand for iron increased with the growth of the ________ .",
+                  "answer": "railway",
+                  "alternatives": ["railways"]
+                },
+                {
+                  "id": "ielts19-t2-reading-p1-g1-q7",
+                  "number": 7,
+                  "prompt": "The new cities were dirty, crowded and lacked sufficient ________ .",
+                  "answer": "sanitation"
+                }
+              ]
+            },
+            {
+              "id": "ielts19-t2-reading-p1-g2",
+              "type": "true-false-ng",
+              "instructions": "Do the following statements agree with the information given in Reading Passage 1?\n\nIn boxes 8–13 on your answer sheet, write\n\nTRUE\tif the statement agrees with the information\nFALSE\tif the statement contradicts the information\nNOT GIVEN\tif there is no information on this",
+              "range": [8, 13],
+              "questions": [
+                {
+                  "id": "ielts19-t2-reading-p1-g2-q8",
+                  "number": 8,
+                  "prompt": "Britain's canal network grew rapidly so that more goods could be transported around the country.",
+                  "answer": "NOT GIVEN"
+                },
+                {
+                  "id": "ielts19-t2-reading-p1-g2-q9",
+                  "number": 9,
+                  "prompt": "Costs in the iron industry rose when the technique of smelting iron ore with coke was introduced.",
+                  "answer": "FALSE"
+                },
+                {
+                  "id": "ielts19-t2-reading-p1-g2-q10",
+                  "number": 10,
+                  "prompt": "Samuel Morse's communication system was more reliable than that developed by William Cooke and Charles Wheatstone.",
+                  "answer": "NOT GIVEN"
+                },
+                {
+                  "id": "ielts19-t2-reading-p1-g2-q11",
+                  "number": 11,
+                  "prompt": "The economic benefits of industrialisation were limited to certain sectors of society.",
+                  "answer": "TRUE"
+                },
+                {
+                  "id": "ielts19-t2-reading-p1-g2-q12",
+                  "number": 12,
+                  "prompt": "Some skilled weavers believed that the introduction of the new textile machines would lead to job losses.",
+                  "answer": "TRUE"
+                },
+                {
+                  "id": "ielts19-t2-reading-p1-g2-q13",
+                  "number": 13,
+                  "prompt": "There was some sympathy among local people for the Luddites who were arrested near Huddersfield.",
+                  "answer": "NOT GIVEN"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts19-t2-reading-p2",
+          "title": "Athletes and stress",
+          "paragraphs": [
+            {
+              "label": "A",
+              "text": "It isn't easy being a professional athlete. Not only are the physical demands greater than most people could handle, athletes also face intense psychological pressure during competition. This is something that British tennis player Emma Raducanu wrote about on social media following her withdrawal from the 2021 Wimbledon tournament. Though the young player had been doing well in the tournament, she began having difficulty regulating her breathing and heart rate during a match, which she later attributed to 'the accumulation of the excitement and the buzz'."
+            },
+            {
+              "label": "B",
+              "text": "For athletes, some level of performance stress is almost unavoidable. But there are many different factors that dictate just how people's minds and bodies respond to stressful events. Typically, stress is the result of an exchange between two factors: demands and resources. An athlete may feel stressed about an event if they feel the demands on them are greater than they can handle. These demands include the high level of physical and mental effort required to succeed, and also the athlete's concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury. Resources, on the other hand, are a person's ability to cope with these demands. These include factors such as the competitor's degree of confidence, how much they believe they can control the situation's outcome, and whether they're looking forward to the event or not."
+            },
+            {
+              "label": "C",
+              "text": "Each new demand or change in circumstances affects whether a person responds positively or negatively to stress. Typically, the more resources a person feels they have in handling the situation, the more positive their stress response. This positive stress response is called a challenge state. But should the person feel there are too many demands placed on them, the more likely they are to experience a negative stress response – known as a threat state. Research shows that the challenge states lead to good performance, while threat states lead to poorer performance. So, in Emma Raducanu's case, a much larger audience, higher expectations and facing a more skilful opponent, may all have led her to feel there were greater demands being placed on her at Wimbledon – but she didn't have the resources to tackle them. This led to her experiencing a threat response."
+            },
+            {
+              "label": "D",
+              "text": "Our challenge and threat responses essentially influence how our body responds to stressful situations, as both affect the production of adrenaline and cortisol – also known as 'stress hormones'. During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood vessels, which allows more energy to be delivered to the muscles and brain. This increase of blood and decrease of pressure in the blood vessels has been consistently related to superior sport performance in everything from cricket batting, to golf putting and football penalty taking. But during a threat state, cortisol inhibits the positive effect of adrenaline, resulting in tighter blood vessels, higher blood pressure, slower psychological responses, and a faster heart rate. In short, a threat state makes people more anxious – they make worse decisions and perform more poorly. In tennis players, cortisol has been associated with more unsuccessful serves and greater anxiety."
+            },
+            {
+              "label": "E",
+              "text": "That said, anxiety is also a common experience for athletes when they're under pressure. Anxiety can increase heart rate and perspiration, cause heart palpitations, muscle tremors and shortness of breath, as well as headaches, nausea, stomach pain, weakness and a desire to escape in more extreme cases. Anxiety can also reduce concentration and self-control and cause overthinking. The intensity with which a person experiences anxiety depends on the demands and resources they have. Anxiety may also manifest itself in the form of excitement or nervousness depending on the stress response. Negative stress responses can be damaging to both physical and mental health – and repeated episodes of anxiety coupled with negative responses can increase risk of heart disease and depression."
+            },
+            {
+              "label": "F",
+              "text": "But there are many ways athletes can ensure they respond positively under pressure. Positive stress responses can be promoted through the language that they and others – such as coaches or parents – use. Psychologists can also help athletes change how they see their physiological responses – such as helping them see a higher heart rate as excitement, rather than nerves. Developing psychological skills, such as visualisation, can also help decrease physiological responses to threat. Visualisation may involve the athlete recreating a mental picture of a time when they performed well, or picturing themselves doing well in the future. This can help create a feeling of control over the stressful event. Recreating competitive pressure during training can also help athletes learn how to deal with stress. An example of this might be scoring athletes against their peers to create a sense of competition. This would increase the demands which players experience compared to a normal training session, while still allowing them to practise coping with stress."
+            }
+          ],
+          "groups": [
+            {
+              "id": "ielts19-t2-reading-p2-g1",
+              "type": "matching",
+              "instructions": "Reading Passage 2 has six paragraphs, A–F.\n\nWhich paragraph contains the following information?\n\nWrite the correct letter, A–F, in boxes 14–18 on your answer sheet.\n\nNB  You may use any letter more than once.",
+              "range": [14, 18],
+              "options": [
+                { "key": "A", "text": "Paragraph A" },
+                { "key": "B", "text": "Paragraph B" },
+                { "key": "C", "text": "Paragraph C" },
+                { "key": "D", "text": "Paragraph D" },
+                { "key": "E", "text": "Paragraph E" },
+                { "key": "F", "text": "Paragraph F" }
+              ],
+              "questions": [
+                {
+                  "id": "ielts19-t2-reading-p2-g1-q14",
+                  "number": 14,
+                  "prompt": "reference to two chemical compounds which impact on performance",
+                  "answer": "D"
+                },
+                {
+                  "id": "ielts19-t2-reading-p2-g1-q15",
+                  "number": 15,
+                  "prompt": "examples of strategies for minimising the effects of stress",
+                  "answer": "F"
+                },
+                {
+                  "id": "ielts19-t2-reading-p2-g1-q16",
+                  "number": 16,
+                  "prompt": "how a sportsperson accounted for their own experience of stress",
+                  "answer": "A"
+                },
+                {
+                  "id": "ielts19-t2-reading-p2-g1-q17",
+                  "number": 17,
+                  "prompt": "study results indicating links between stress responses and performance",
+                  "answer": "C"
+                },
+                {
+                  "id": "ielts19-t2-reading-p2-g1-q18",
+                  "number": 18,
+                  "prompt": "mention of people who can influence how athletes perceive their stress responses",
+                  "answer": "F"
+                }
+              ]
+            },
+            {
+              "id": "ielts19-t2-reading-p2-g2",
+              "type": "completion",
+              "instructions": "Complete the sentences below.\n\nChoose ONE WORD ONLY from the passage for each answer.\n\nWrite your answers in boxes 19–22 on your answer sheet.",
+              "range": [19, 22],
+              "questions": [
+                {
+                  "id": "ielts19-t2-reading-p2-g2-q19",
+                  "number": 19,
+                  "prompt": "Performance stress involves many demands on the athlete, for example, coping with the possible risk of ________ .",
+                  "answer": "injury"
+                },
+                {
+                  "id": "ielts19-t2-reading-p2-g2-q20",
+                  "number": 20,
+                  "prompt": "Cortisol can cause tennis players to produce fewer good ________ .",
+                  "answer": "serves"
+                },
+                {
+                  "id": "ielts19-t2-reading-p2-g2-q21",
+                  "number": 21,
+                  "prompt": "Psychologists can help athletes to view their physiological responses as the effect of a positive feeling such as ________ .",
+                  "answer": "excitement"
+                },
+                {
+                  "id": "ielts19-t2-reading-p2-g2-q22",
+                  "number": 22,
+                  "prompt": "________ is an example of a psychological technique which can reduce an athlete's stress responses.",
+                  "answer": "Visualisation",
+                  "alternatives": ["Visualization", "visualisation", "visualization"]
+                }
+              ]
+            },
+            {
+              "id": "ielts19-t2-reading-p2-g3",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.\n\nWrite the correct letters in boxes 23 and 24 on your answer sheet.",
+              "range": [23, 24],
+              "selectCount": 2,
+              "context": "Which TWO facts about Emma Raducanu's withdrawal from the Wimbledon tournament are mentioned in the text?",
+              "options": [
+                { "key": "A", "text": "the stage at which she dropped out of the tournament" },
+                { "key": "B", "text": "symptoms of her performance stress at the tournament" },
+                { "key": "C", "text": "measures which she had taken to manage her stress levels" },
+                { "key": "D", "text": "aspects of the Wimbledon tournament which increased her stress levels" },
+                { "key": "E", "text": "reactions to her social media posts about her experience at Wimbledon" }
+              ],
+              "questions": [
+                {
+                  "id": "ielts19-t2-reading-p2-g3-q23",
+                  "number": 23,
+                  "prompt": "Which TWO facts about Emma Raducanu's withdrawal from the Wimbledon tournament are mentioned in the text?",
+                  "answer": ["B", "D"]
+                },
+                {
+                  "id": "ielts19-t2-reading-p2-g3-q24",
+                  "number": 24,
+                  "prompt": "Which TWO facts about Emma Raducanu's withdrawal from the Wimbledon tournament are mentioned in the text?",
+                  "answer": ["B", "D"]
+                }
+              ]
+            },
+            {
+              "id": "ielts19-t2-reading-p2-g4",
+              "type": "multiple-select",
+              "instructions": "Choose TWO letters, A–E.\n\nWrite the correct letters in boxes 25 and 26 on your answer sheet.",
+              "range": [25, 26],
+              "selectCount": 2,
+              "context": "Which TWO facts about anxiety are mentioned in Paragraph E of the text?",
+              "options": [
+                { "key": "A", "text": "the factors which determine how severe it may be" },
+                { "key": "B", "text": "how long it takes for its effects to become apparent" },
+                { "key": "C", "text": "which of its symptoms is most frequently encountered" },
+                { "key": "D", "text": "the types of athletes who are most likely to suffer from it" },
+                { "key": "E", "text": "the harm that can result if athletes experience it too often" }
+              ],
+              "questions": [
+                {
+                  "id": "ielts19-t2-reading-p2-g4-q25",
+                  "number": 25,
+                  "prompt": "Which TWO facts about anxiety are mentioned in Paragraph E of the text?",
+                  "answer": ["A", "E"]
+                },
+                {
+                  "id": "ielts19-t2-reading-p2-g4-q26",
+                  "number": 26,
+                  "prompt": "Which TWO facts about anxiety are mentioned in Paragraph E of the text?",
+                  "answer": ["A", "E"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts19-t2-reading-p3",
+          "title": "An inquiry into the existence of the gifted child",
+          "paragraphs": [
+            {
+              "text": "Let us start by looking at a modern 'genius', Maryam Mirzakhani, who died at the early age of 40. She was the only woman to win the Fields Medal – the mathematical equivalent of a Nobel prize. It would be easy to assume that someone as special as Mirzakhani must have been one of those 'gifted' children, those who have an extraordinary ability in a specific sphere of activity or knowledge. But look closer and a different story emerges. Mirzakhani was born in Tehran, Iran. She went to a highly selective girls' school but maths wasn't her interest – reading was. She loved novels and would read anything she could lay her hands on. As for maths, she did rather poorly at it for the first couple of years in her middle school, but became interested when her elder brother told her about what he'd learned. He shared a famous maths problem from a magazine that fascinated her – and she was hooked."
+            },
+            {
+              "text": "In adult life it is clear that she was curious, excited by what she did and also resolute in the face of setbacks. One of her comments sums it up. 'Of course, the most rewarding part is the \"Aha\" moment, the excitement of discovery and enjoyment of understanding something new . . . But most of the time, doing mathematics for me is like being on a long hike with no trail and no end in sight.' That trail took her to the heights of original research into mathematics."
+            },
+            {
+              "text": "Is her background unusual? Apparently not. Most Nobel prize winners were unexceptional in childhood. Einstein was slow to talk as a baby. He failed the general part of the entry test to Zurich Polytechnic – though they let him in because of high physics and maths scores. He struggled at work initially, but he kept plugging away and eventually rewrote the laws of Newtonian mechanics with his theory of relativity."
+            },
+            {
+              "text": "There has been a considerable amount of research on high performance over the last century that suggests it goes way beyond tested intelligence. On top of that, research is clear that brains are flexible, new neural pathways can be created, and IQ isn't fixed. For example, just because you can read stories with hundreds of pages at the age of five doesn't mean you will still be ahead of your contemporaries in your teens."
+            },
+            {
+              "text": "While the jury is out on giftedness being innate and other factors potentially making the difference, what is certain is that the behaviours associated with high levels of performance are replicable and most can be taught – even traits such as curiosity."
+            },
+            {
+              "text": "According to my colleague Prof Deborah Eyre, with whom I've collaborated on the book Great Minds and How to Grow Them, the latest neuroscience and psychological research suggests most individuals can reach levels of performance associated in school with the gifted and talented. However, they must be taught the right attitudes and approaches to their learning and develop the attributes of high performers – curiosity, persistence and hard work, for example – an approach Eyre calls 'high performance learning'. Critically, they need the right support in developing those approaches at home as well as at school."
+            },
+            {
+              "text": "Prof Anders Ericsson, an eminent education psychologist at Florida State University, US, is the co-author of Peak: Secrets from the New Science of Expertise. After research going back to 1980 into diverse achievements, from music to memory to sport, he doesn't think unique and innate talents are at the heart of performance. Deliberate practice, that stretches you every step of the way, and around 10,000 hours of it, is what produces the goods. It's not a magic number – the highest performers move on to doing a whole lot more, of course. Ericsson's memory research is particularly interesting because random students, trained in memory techniques for the study, went on to outperform others thought to have innately superior memories – those who you might call gifted."
+            },
+            {
+              "text": "But it is perhaps the work of Benjamin Bloom, another distinguished American educationist working in the 1980s, that gives the most pause for thought. Bloom's team looked at a group of extraordinarily high achieving people in disciplines as varied as ballet, swimming, piano, tennis, maths, sculpture and neurology. He found a pattern of parents encouraging and supporting their children, often in areas they enjoyed themselves. Bloom's outstanding people had worked very hard and consistently at something they had become hooked on when at a young age, and their parents all emerged as having strong work ethics themselves."
+            },
+            {
+              "text": "Eyre says we know how high performers learn. From that she has developed a high performing learning approach. She is working on this with a group of schools, both in Britain and abroad. Some spin-off research, which looked in detail at 24 of the 3,000 children being studied who were succeeding despite difficult circumstances, found something remarkable. Half were getting free school meals because of poverty, more than half were living with a single parent, and four in five were living in disadvantaged areas. Interviews uncovered strong evidence of an adult or adults in the child's life who valued and supported education, either in the immediate or extended family or in the child's wider community. Children talked about the need to work hard at school, to listen in class and keep trying."
+            },
+            {
+              "text": "Let us end with Einstein, the epitome of a genius. He clearly had curiosity, character and determination. He struggled against rejection in early life but was undeterred. Did he think he was a genius or even gifted? He once wrote: 'It's not that I'm so smart, it's just that I stay with problems longer. Most people say it is the intellect which makes a great scientist. They are wrong: it is character.'"
+            }
+          ],
+          "groups": [
+            {
+              "id": "ielts19-t2-reading-p3-g1",
+              "type": "matching",
+              "instructions": "Complete the summary using the list of phrases, A–K, below.\n\nWrite the correct letter, A–K, in boxes 27–32 on your answer sheet.",
+              "range": [27, 32],
+              "context": "Maryam Mirzakhani\n\nMaryam Mirzakhani is regarded as 27 .................. in the field of mathematics because she was the only female holder of the prestigious Fields Medal – a record that she retained at the time of her death. However, maths held little 28 .................. for her as a child and in fact her performance was below average until she was 29 .................. by a difficult puzzle that one of her siblings showed her.\n\nLater, as a professional mathematician, she had an inquiring mind and proved herself to be 30 .................. when things did not go smoothly. She said she got the greatest 31 .................. from making ground-breaking discoveries and in fact she was responsible for some extremely 32 .................. mathematical studies.",
+              "options": [
+                { "key": "A", "text": "appeal" },
+                { "key": "B", "text": "determined" },
+                { "key": "C", "text": "intrigued" },
+                { "key": "D", "text": "single" },
+                { "key": "E", "text": "achievement" },
+                { "key": "F", "text": "devoted" },
+                { "key": "G", "text": "involved" },
+                { "key": "H", "text": "unique" },
+                { "key": "I", "text": "innovative" },
+                { "key": "J", "text": "satisfaction" },
+                { "key": "K", "text": "intent" }
+              ],
+              "questions": [
+                {
+                  "id": "ielts19-t2-reading-p3-g1-q27",
+                  "number": 27,
+                  "prompt": "Maryam Mirzakhani is regarded as ________ in the field of mathematics because she was the only female holder of the prestigious Fields Medal – a record that she retained at the time of her death.",
+                  "answer": "H"
+                },
+                {
+                  "id": "ielts19-t2-reading-p3-g1-q28",
+                  "number": 28,
+                  "prompt": "However, maths held little ________ for her as a child",
+                  "answer": "A"
+                },
+                {
+                  "id": "ielts19-t2-reading-p3-g1-q29",
+                  "number": 29,
+                  "prompt": "and in fact her performance was below average until she was ________ by a difficult puzzle that one of her siblings showed her.",
+                  "answer": "C"
+                },
+                {
+                  "id": "ielts19-t2-reading-p3-g1-q30",
+                  "number": 30,
+                  "prompt": "Later, as a professional mathematician, she had an inquiring mind and proved herself to be ________ when things did not go smoothly.",
+                  "answer": "B"
+                },
+                {
+                  "id": "ielts19-t2-reading-p3-g1-q31",
+                  "number": 31,
+                  "prompt": "She said she got the greatest ________ from making ground-breaking discoveries",
+                  "answer": "J"
+                },
+                {
+                  "id": "ielts19-t2-reading-p3-g1-q32",
+                  "number": 32,
+                  "prompt": "and in fact she was responsible for some extremely ________ mathematical studies.",
+                  "answer": "I"
+                }
+              ]
+            },
+            {
+              "id": "ielts19-t2-reading-p3-g2",
+              "type": "yes-no-ng",
+              "instructions": "Do the following statements agree with the claims of the writer in Reading Passage 3?\n\nIn boxes 33–37 on your answer sheet, write\n\nYES\tif the statement agrees with the claims of the writer\nNO\tif the statement contradicts the claims of the writer\nNOT GIVEN\tif it is impossible to say what the writer thinks about this",
+              "range": [33, 37],
+              "questions": [
+                {
+                  "id": "ielts19-t2-reading-p3-g2-q33",
+                  "number": 33,
+                  "prompt": "Many people who ended up winning prestigious intellectual prizes only reached an average standard when young.",
+                  "answer": "YES"
+                },
+                {
+                  "id": "ielts19-t2-reading-p3-g2-q34",
+                  "number": 34,
+                  "prompt": "Einstein's failures as a young man were due to his lack of confidence.",
+                  "answer": "NOT GIVEN"
+                },
+                {
+                  "id": "ielts19-t2-reading-p3-g2-q35",
+                  "number": 35,
+                  "prompt": "It is difficult to reach agreement on whether some children are actually born gifted.",
+                  "answer": "YES"
+                },
+                {
+                  "id": "ielts19-t2-reading-p3-g2-q36",
+                  "number": 36,
+                  "prompt": "Einstein was upset by the public's view of his life's work.",
+                  "answer": "NOT GIVEN"
+                },
+                {
+                  "id": "ielts19-t2-reading-p3-g2-q37",
+                  "number": 37,
+                  "prompt": "Einstein put his success down to the speed at which he dealt with scientific questions.",
+                  "answer": "NO"
+                }
+              ]
+            },
+            {
+              "id": "ielts19-t2-reading-p3-g3",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter, A, B, C or D.\n\nWrite the correct letter in boxes 38–40 on your answer sheet.",
+              "range": [38, 40],
+              "choices": {
+                "ielts19-t2-reading-p3-g3-q38": [
+                  { "key": "A", "text": "strict discipline from the teaching staff" },
+                  { "key": "B", "text": "assistance from their peers in the classroom" },
+                  { "key": "C", "text": "the development of a spirit of inquiry towards their studies" },
+                  { "key": "D", "text": "the determination to surpass everyone else's achievements" }
+                ],
+                "ielts19-t2-reading-p3-g3-q39": [
+                  { "key": "A", "text": "Very gifted students do not need to work on improving memory skills." },
+                  { "key": "B", "text": "Being born with a special gift is not the key factor in becoming expert." },
+                  { "key": "C", "text": "Including time for physical exercise is crucial in raising performance." },
+                  { "key": "D", "text": "10,000 hours of relevant and demanding work will create a genius." }
+                ],
+                "ielts19-t2-reading-p3-g3-q40": [
+                  { "key": "A", "text": "a regular and nourishing diet at home." },
+                  { "key": "B", "text": "the loving support of more than one parent." },
+                  { "key": "C", "text": "a community which has well-funded facilities for learning." },
+                  { "key": "D", "text": "the guidance of someone who recognises the benefits of learning." }
+                ]
+              },
+              "questions": [
+                {
+                  "id": "ielts19-t2-reading-p3-g3-q38",
+                  "number": 38,
+                  "prompt": "What does Eyre believe is needed for children to equal 'gifted' standards?",
+                  "answer": "C"
+                },
+                {
+                  "id": "ielts19-t2-reading-p3-g3-q39",
+                  "number": 39,
+                  "prompt": "What is the result of Ericsson's research?",
+                  "answer": "B"
+                },
+                {
+                  "id": "ielts19-t2-reading-p3-g3-q40",
+                  "number": 40,
+                  "prompt": "In the penultimate paragraph, it is stated the key to some deprived children's success is",
+                  "answer": "D"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "kind": "writing",
+      "minutes": 60,
+      "writingTasks": [
+        {
+          "id": "ielts19-t2-writing-1",
+          "task": 1,
+          "minWords": 150,
+          "minutes": 20,
+          "prompt": "The plans below show a harbour in 2000 and how it looks today.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "imageSrc": "/mock-tests/ielts19/test2-task1.svg"
+        },
+        {
+          "id": "ielts19-t2-writing-2",
+          "task": 2,
+          "minWords": 250,
+          "minutes": 40,
+          "prompt": "The working week should be shorter and workers should have a longer weekend.\n\nDo you agree or disagree?"
+        }
+      ]
+    },
+    "speaking": {
+      "kind": "speaking",
+      "minutes": 14,
+      "speakingParts": [
+        {
+          "id": "ielts19-t2-speaking-p1",
+          "part": 1,
+          "title": "Part 1: Travelling by plane",
+          "intro": "The examiner asks you about yourself, your home, work or studies and other familiar topics.",
+          "questions": [
+            "Have you travelled a lot by plane? [To where?/Why not?]",
+            "Why do you think some people enjoy travelling by plane?",
+            "Would you like to live near an airport? [Why/Why not?]",
+            "In the future, do you think that you will travel by plane more often? [Why/Why not?]"
+          ]
+        },
+        {
+          "id": "ielts19-t2-speaking-p2",
+          "part": 2,
+          "title": "Part 2",
+          "intro": "You will have to talk about the topic for one to two minutes. You have one minute to think about what you are going to say. You can make some notes to help you if you wish.",
+          "questions": [],
+          "cueCard": {
+            "topic": "Describe a person from your country who has won a prize, award or medal.",
+            "bullets": [
+              "who this person is",
+              "which prize, award or medal they received",
+              "what they did to win this"
+            ],
+            "closing": "and explain whether you think it was right that this person received this prize, award or medal."
+          }
+        },
+        {
+          "id": "ielts19-t2-speaking-p3",
+          "part": 3,
+          "title": "Part 3: Rewards for children at school & Rewards for sportspeople",
+          "intro": "Discussion topics:",
+          "questions": [
+            "Rewards for children at school: What types of school prizes do children in your country receive?",
+            "Rewards for children at school: What do you think are the advantages of rewarding schoolchildren for good work?",
+            "Rewards for children at school: Do you agree that it's more important for children to receive rewards from their parents than from teachers?",
+            "Rewards for sportspeople: Do you think that some sportspeople (e.g., top footballers) are paid too much money?",
+            "Rewards for sportspeople: Should everyone on a team get the same prize money when they win?",
+            "Rewards for sportspeople: Do you agree with the view that, in sport, taking part is more important than winning?"
+          ]
+        }
+      ]
+    }
+  }
+}
