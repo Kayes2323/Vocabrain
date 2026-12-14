@@ -61,10 +61,17 @@ export interface UnifiedFeedback {
   skillFocus?: string;
 }
 
+/**
+ * Below this many words there is not enough writing to estimate any band
+ * (same floor the server uses before it will assess). An empty or near-empty
+ * answer must never be given a number.
+ */
+export const MIN_WORDS_FOR_BAND = 15;
+
 export function fromLocal(e: EssayFeedback, fallbackReason?: UnifiedFeedback['fallbackReason'], skillFocus?: string): UnifiedFeedback {
   return {
     source: 'local',
-    band: e.indicativeBand,
+    band: e.wordCount < MIN_WORDS_FOR_BAND ? null : e.indicativeBand,
     wordCount: e.wordCount,
     minWords: e.minWords,
     meetsLength: e.meetsLength,

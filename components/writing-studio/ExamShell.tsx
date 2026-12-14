@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Clock, RotateCcw, Sparkles } from 'lucide-react';
+import { Clock, LogOut, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Callout, Panel, Section, StatusChip } from '@/components/ds';
 import { MinoMark } from '@/components/shell/MinoMark';
+import { useRouter } from 'next/navigation';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { useProfile } from '@/components/providers/ProfileProvider';
 import { writingStudioFeedback } from '@/lib/ai/client';
@@ -14,7 +15,7 @@ import { writingOverall } from '@/lib/ielts';
 import { cn } from '@/lib/utils';
 import { CHART_DATASETS, chartToTable } from '@/lib/writing-studio/charts';
 import { EXAM_CONTENT } from '@/lib/writing-studio/content';
-import { checkEssay, fromAI, fromLocal, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
+import { checkEssay, fromAI, fromLocal, MIN_WORDS_FOR_BAND, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
 import { recordExam, recordMistakes } from '@/lib/writing-studio/progress';
 import type { ExamMode } from '@/lib/writing-studio/types';
 import { FeedbackPanel } from './FeedbackPanel';
@@ -40,8 +41,12 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
   const [taskIndex, setTaskIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>(Object.fromEntries(tasks.map((t) => [t.task, ''])));
   const [remaining, setRemaining] = useState(totalMinutes * 60);
+  const [started, setStarted] = useState(false);
   const [assessing, setAssessing] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  // 'empty': nothing written yet; 'short': under the minimum; 'leave': leaving the exam.
+  const [notice, setNotice] = useState<null | 'empty' | 'short' | 'leave'>(null);
+  const router = useRouter();
   const [results, setResults] = useState<Record<string, UnifiedFeedback> | null>(null);
   const latest = useRef(answers);
   latest.current = answers;
@@ -58,6 +63,11 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
         const local = checkEssay(text, t.minWords, t.task, 'full');
         const taskNum: 1 | 2 = t.task === 'task1' ? 1 : 2;
         const chart = t.chartId ? CHART_DATASETS[t.chartId] : undefined;
+        // Nothing (or almost nothing) written: no AI call and no band.
+        if (local.wordCount < MIN_WORDS_FOR_BAND) {
+          out[t.task] = fromLocal(local);
+          return;
+        }
         const res = await writingStudioFeedback(
           { task: taskNum, prompt: `${t.instructions} ${t.prompt}`, minWords: t.minWords, chart: chart ? chartToTable(chart) : undefined },
           text,
@@ -90,8 +100,23 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
     });
   };
 
+  const wordsOf = (key: string) => (answers[key] ?? '').trim().match(/\S+/g)?.length ?? 0;
+
+  /** Submit button: never score an empty page, and ask before submitting a short answer. */
+  const requestSubmit = () => {
+    if (tasks.every((t) => wordsOf(t.task) === 0)) {
+      setNotice('empty');
+      return;
+    }
+    if (tasks.some((t) => wordsOf(t.task) < t.minWords)) {
+      setNotice('short');
+      return;
+    }
+    void finish();
+  };
+
   useEffect(() => {
-    if (submitted || assessing) return;
+    if (!started || submitted || assessing) return;
     const id = window.setInterval(() => {
       setRemaining((r) => {
         if (r <= 1) {
@@ -104,7 +129,27 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
     }, 1000);
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [submitted, assessing]);
+  }, [started, submitted, assessing]);
+
+  if (!started && !submitted) {
+    return (
+      <div className="mx-auto flex max-w-xl flex-col items-center gap-5 px-4 py-20 text-center">
+        <Clock className="size-10 text-brand" aria-hidden />
+        <h1 className="text-2xl font-semibold">Exam Simulation · {mode === 'full' ? 'Full Writing test' : tasks[0].title}</h1>
+        <p className="text-muted-foreground">
+          You have {totalMinutes} minutes. The clock starts as soon as you tap Start. There are no hints while it runs, just like the real test, and you can submit early at any time.
+        </p>
+        <div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-center">
+          <Button onClick={() => setStarted(true)} size="lg">
+            <Play /> Start exam
+          </Button>
+          <Button variant="outline" size="lg" onClick={() => router.back()}>
+            Not now
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   if (assessing) {
     return (
@@ -133,6 +178,8 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
               feedback={results[t.task]}
               onRetry={() => {
                 setSubmitted(false);
+                setStarted(false);
+                setNotice(null);
                 setRemaining(totalMinutes * 60);
                 finishing.current = false;
               }}
@@ -169,8 +216,36 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
         >
           <Clock className="size-4" /> {formatClock(remaining)}
         </div>
-        <Button size="sm" onClick={finish}>Submit</Button>
+        <Button size="sm" variant="ghost" onClick={() => setNotice('leave')}>
+          <LogOut /> Leave
+        </Button>
+        <Button size="sm" onClick={requestSubmit}>Submit</Button>
       </header>
+
+      {notice && (
+        <div role="alertdialog" aria-live="assertive" className="shrink-0 border-b bg-muted/60 px-4 py-3">
+          {notice === 'empty' && (
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="flex-1 text-sm">You have not written anything yet. Write your answer first, then submit.</p>
+              <Button size="sm" onClick={() => setNotice(null)}>Keep writing</Button>
+            </div>
+          )}
+          {notice === 'short' && (
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="flex-1 text-sm">Your answer is under the minimum word count. A short answer will lose marks. Submit anyway?</p>
+              <Button size="sm" variant="outline" onClick={() => setNotice(null)}>Keep writing</Button>
+              <Button size="sm" onClick={() => { setNotice(null); void finish(); }}>Submit anyway</Button>
+            </div>
+          )}
+          {notice === 'leave' && (
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="flex-1 text-sm">Leave the exam? Your answer will not be saved or scored.</p>
+              <Button size="sm" variant="outline" onClick={() => setNotice(null)}>Stay</Button>
+              <Button size="sm" variant="destructive" onClick={() => router.push('/ielts/writing-studio')}>Leave exam</Button>
+            </div>
+          )}
+        </div>
+      )}
 
       {tasks.length > 1 && (
         <div className="flex shrink-0 gap-1 border-b p-1.5">

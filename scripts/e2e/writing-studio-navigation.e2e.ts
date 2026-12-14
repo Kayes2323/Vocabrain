@@ -232,6 +232,8 @@ async function run(p: Page, lang: Lang, tag: string, mobile: boolean) {
   await p.goto(BASE + `${WS}/task1`, { waitUntil: 'load' });
   await p.locator(`[data-testid="ws-mode-cards"] a[href="${WS}/exam/task1"]`).click();
   await p.waitForURL(`**${WS}/exam/task1`, { timeout: 30_000 });
+  check(`${tag}: the exam clock does not start until the student taps Start exam`, (await p.getByRole('timer').count()) === 0);
+  await p.getByRole('button', { name: /Start exam/ }).click();
   await p.getByRole('timer').waitFor({ timeout: 60_000 });
   check(`${tag}: Exam Simulation opens the 20-minute Task 1 exam`, /^(20:00|19:5\d)/.test((await p.getByRole('timer').innerText()).trim()), await p.getByRole('timer').innerText());
 
@@ -310,6 +312,7 @@ async function run(p: Page, lang: Lang, tag: string, mobile: boolean) {
   await p.locator('main h1').first().waitFor({ timeout: 60_000 });
   check(`${tag}: Task 2 Practice Mode opens the existing Idea Development Board`, path(p) === `${WS}/task2/idea-development-board`);
   await p.goto(BASE + `${WS}/exam/task2`, { waitUntil: 'load' });
+  await p.getByRole('button', { name: /Start exam/ }).click();
   await p.getByRole('timer').waitFor({ timeout: 60_000 });
   check(`${tag}: Task 2 Exam Simulation is the 40-minute exam`, /^(40:00|39:5\d)/.test((await p.getByRole('timer').innerText()).trim()));
 
@@ -322,7 +325,7 @@ async function run(p: Page, lang: Lang, tag: string, mobile: boolean) {
     [`${WS}/task2/lesson/idea-development`, (q) => q.getByRole('progressbar').first().waitFor({ timeout: 60_000 })],
     [`${WS}/task1/chart-analysis-board`, (q) => q.getByText('Visual Analysis Board').first().waitFor({ timeout: 60_000 })],
     [`${WS}/exam`, (q) => q.getByText('Exam Simulation').first().waitFor({ timeout: 60_000 })],
-    [`${WS}/exam/full`, (q) => q.getByRole('timer').waitFor({ timeout: 60_000 })],
+    [`${WS}/exam/full`, async (q) => { await q.getByRole('button', { name: /Start exam/ }).click(); await q.getByRole('timer').waitFor({ timeout: 60_000 }); }],
     [`${WS}/progress`, (q) => q.getByText('Progress & Learning Profile').waitFor({ timeout: 60_000 })],
   ];
   for (const [href, ready] of direct) {

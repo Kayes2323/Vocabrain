@@ -8,9 +8,6 @@
 import { SOUND_GYM_STAGE_ORDER, type Lesson, type Module, type Stage } from './model';
 import { audioAssetsForLesson } from './audio-manifest';
 
-const speakerLine = (asset: ReturnType<typeof audioAssetsForLesson>[number]) =>
-  (asset.speakers ?? []).map((s) => `${s.identity}${s.role ? ` (${s.role})` : ''}`).join(' + ');
-
 const SOUND_GYM_LESSON_DEFS: { number: number; code: string; title: string; titleBn: string; skill: string; skillBn: string }[] = [
   { number: 1, code: 'SG-01', title: 'Word Boundary Detective', titleBn: 'Word Boundary Detective', skill: 'Speech segmentation and word-boundary recognition.', skillBn: 'কথার মধ্যে একটা শব্দ কোথায় শেষ আর পরেরটা কোথায় শুরু, সেটা ধরা।' },
   { number: 2, code: 'SG-02', title: 'Connected Speech Decoder', titleBn: 'Connected Speech Decoder', skill: 'Linking, assimilation, elision, and connected speech.', skillBn: 'Linking, assimilation, elision — শব্দ জোড়া লাগা স্বাভাবিক কথা বোঝা।' },
@@ -32,12 +29,13 @@ function buildSoundGymLesson(def: (typeof SOUND_GYM_LESSON_DEFS)[number]): Lesso
       audioAssetId: asset?.assetId,
       // Real audio is delivered and wired in (see lib/listening/audio-manifest.ts); the script,
       // questions and answer key for this stage have not been delivered, so `content` stays
-      // unset rather than invented. `instructions` carries only facts the production report
-      // actually states (speaker, QA status) — never a transcript.
+      // unset rather than invented. `instructions` is a plain student-facing line; production
+      // QA notes (speaker, "not aurally verified") stay in audio-manifest.ts for the owner and
+      // must never be shown to students.
       contentStatus: 'audio-delivered',
       content: asset
         ? {
-            instructions: `Voice: ${speakerLine(asset)}. ${asset.productionQA === 'passed' ? 'Production checks passed' : 'Audio delivered, pending a human listening check'} — ${asset.qaNote}`,
+            instructions: 'Listen carefully. You can replay the clip, drag the bar to any point, or slow it down.',
           }
         : undefined,
     };

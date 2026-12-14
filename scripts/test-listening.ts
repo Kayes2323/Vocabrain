@@ -208,13 +208,14 @@ test('no stage or lesson claims "complete": audio is delivered but no script/que
   }
 });
 
-test('each stage\'s shown instructions name its real speaker and come from the asset\'s own QA note, never invented teaching text', () => {
+test('students see a plain instruction on each Sound Gym stage, never production QA notes or speaker/QA wording', () => {
   for (const lesson of findModule('sound-gym')!.lessons) {
     for (const stage of lesson.stages) {
       const asset = findAudioAsset(stage.audioAssetId!)!;
       const instructions = stage.content?.instructions ?? '';
-      for (const speaker of asset.speakers!) assert.ok(instructions.includes(speaker.identity), `${stage.id}: instructions do not name ${speaker.identity}`);
-      assert.ok(instructions.includes(asset.qaNote!), `${stage.id}: instructions do not include the real QA note`);
+      assert.ok(instructions.length > 0, `${stage.id}: has a student instruction`);
+      assert.ok(!instructions.includes(asset.qaNote!), `${stage.id}: the production QA note is not shown to students`);
+      assert.ok(!/aurally|production|QA|listening check|verified/i.test(instructions), `${stage.id}: no developer wording in instructions`);
     }
   }
 });
