@@ -8,6 +8,7 @@ import { useBilingual } from './useBilingual';
 import { countryHref, countryIndicators } from '@/lib/abroad/countries';
 import type { Country } from '@/lib/models';
 import { cn } from '@/lib/utils';
+import { Flag } from '@/components/abroad/Flag';
 
 /** How wide a card image is drawn, so the browser downloads the right file (1 column on phones, 2 from sm, 3 from xl). */
 const CARD_SIZES = '(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw';
@@ -61,9 +62,7 @@ export function CountryImage({ country, className, priority, sizes = CARD_SIZES 
   }
   return (
     <div className={cn('relative flex items-center justify-center overflow-hidden bg-muted', className)} data-placeholder>
-      <span className="text-5xl leading-none opacity-90 select-none" aria-hidden>
-        {country.flag}
-      </span>
+      <Flag country={country} className="text-5xl leading-none opacity-90 select-none" />
       <span className="absolute right-2.5 bottom-2 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">{t('sa.card.photoComing')}</span>
     </div>
   );
@@ -102,7 +101,7 @@ export function CountryCard({ country, shortlisted, dream, onToggleShortlist }: 
         <div className="min-w-0">
           <h3 className="text-lg font-semibold tracking-tight">
             <Link href={href} className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none">
-              <span aria-hidden>{country.flag}</span> <span data-testid="study-in">{t('sa.landing.studyIn', { country: country.name })}</span>
+              <Flag country={country} /> <span data-testid="study-in">{t('sa.landing.studyIn', { country: country.name })}</span>
             </Link>
           </h3>
           {country.capital && <p className="text-sm text-muted-foreground">{country.capital}</p>}

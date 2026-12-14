@@ -2339,7 +2339,7 @@ export const bn: LocaleDictionary = {
       popup: 'Google sign-in শেষ হওয়ার আগেই বন্ধ হয়ে গেছে।',
       popupBlocked: 'Browser Google window block করেছে। Pop-up allow করে আবার চেষ্টা করুন।',
       notEnabled: 'এই sign-in method এখনো চালু করা হয়নি।',
-      domain: 'এই ঠিকানা থেকে sign-in অনুমোদিত নয়। vocabrain.vercel.app ঠিকানায় অ্যাপ খুলে আবার চেষ্টা করুন।',
+      domain: 'এই ঠিকানা থেকে sign-in অনুমোদিত নয়। অনুগ্রহ করে Mino-র মূল লিংক থেকে অ্যাপ খুলুন, সমস্যা চলতে থাকলে আমাদের জানান।',
       environment: 'এই browser এখানে sign-in শেষ করতে পারছে না (এটা কোনো অ্যাপের ভিতরের browser হতে পারে)। লিংকটি Chrome বা Safari-তে খুলে আবার চেষ্টা করুন।',
       disabled: 'এই account বন্ধ করা আছে।',
       generic: 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।',

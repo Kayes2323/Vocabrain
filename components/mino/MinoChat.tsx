@@ -15,6 +15,7 @@ import { MinoCoachMascot } from './MinoCoachMascot';
 import { askMino } from '@/lib/ai/client';
 import { getChallenge } from '@/lib/foundation';
 import { getCountry } from '@/lib/content/countries';
+import { parseInline } from '@/lib/mino/rich-text';
 import { findStepDef } from '@/lib/abroad/roadmap';
 import { documentGuide } from '@/lib/content/documents';
 import { VISA_PART_IDS } from '@/lib/models';
@@ -44,17 +45,19 @@ const PROMPT_CAPABILITY: Partial<Record<MinoPromptId, MinoCapabilityId>> = {
   plan: 'study-planner',
 };
 
-/** Mino's text with **bold** kept; everything else is plain text. */
+/** Mino's text with **bold** and *italic* kept; everything else is plain text. */
 function RichText({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-        part.startsWith('**') && part.endsWith('**') ? (
+      {parseInline(text).map((part, i) =>
+        part.kind === 'bold' ? (
           <strong key={i} className="font-semibold">
-            {part.slice(2, -2)}
+            {part.text}
           </strong>
+        ) : part.kind === 'italic' ? (
+          <em key={i}>{part.text}</em>
         ) : (
-          part
+          part.text
         ),
       )}
     </>

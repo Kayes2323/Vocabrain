@@ -14,6 +14,7 @@ import { getCountry } from '@/lib/content/countries';
 import { abroadAlerts, formatIntake } from '@/lib/engine';
 import { journeyPhases } from '@/lib/abroad/phases';
 import { daysUntil } from '@/lib/abroad/status';
+import { Flag } from '@/components/abroad/Flag';
 
 /**
  * The student's journey: a compact card computed from the profile (never
@@ -84,7 +85,7 @@ export function JourneyHome() {
               <p className="text-sm text-muted-foreground">
                 {dream && (
                   <span className="font-medium text-foreground">
-                    <span aria-hidden>{dream.flag}</span> {dream.name}
+                    <Flag country={dream} /> {dream.name}
                     {goalParts.length > 0 && ' · '}
                   </span>
                 )}

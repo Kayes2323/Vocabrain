@@ -22,6 +22,13 @@ export function formatNumber(n: number, locale: Locale): string {
 
 function interpolate(text: string, vars: MessageVars | undefined, locale: Locale): string {
   if (!vars) return text;
+  // English plurals: `{n|lesson|lessons}` picks the first form when the variable is exactly 1, else the second.
+  // (Bangla has no plural form, so its strings never use this.)
+  text = text.replace(/\{(\w+)\|([^|}]*)\|([^}]*)\}/g, (match, name: string, one: string, other: string) => {
+    const value = vars[name];
+    if (value === undefined) return match;
+    return Number(value) === 1 ? one : other;
+  });
   return text.replace(/\{(\w+)\}/g, (match, name: string) => {
     const value = vars[name];
     if (value === undefined) return match;
