@@ -72,6 +72,8 @@ export interface AcademyStats {
   lessonsTotal: number;
   practiceSessions: number;
   mockTestsTaken: number;
+  /** Finished lessons of this task that are not one of the core modules (e.g. the chart-type courses: Bar, Pie, Tables). */
+  extraLessonsCompleted: number;
   currentLevel: IndependenceLevel;
   focusAreas: string[];
 }

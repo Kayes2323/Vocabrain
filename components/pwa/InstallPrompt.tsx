@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { MinoMark } from '@/components/shell/MinoMark';
 import { useLocale } from '@/components/providers/LocaleProvider';
@@ -20,8 +21,15 @@ import {
  * (beforeinstallprompt), never when already installed or running as the app,
  * and not again soon after "Not now". "Install" opens the browser's own prompt.
  */
+/**
+ * Only on calm hub screens. It must never sit over a working screen: the Mino chat composer (its Send button is at the
+ * bottom right), lessons, tests and exams all have controls where the card appears.
+ */
+const CALM_SCREENS = ['/', '/ielts', '/profile', '/abroad'];
+
 export function InstallPrompt() {
   const { t } = useLocale();
+  const pathname = usePathname();
   const [ready, setReady] = useState(false);
   const [tick, setTick] = useState(0);
   const [open, setOpen] = useState(false);
@@ -50,7 +58,7 @@ export function InstallPrompt() {
     );
   }, [ready, tick]);
 
-  if (!open) return null;
+  if (!open || !CALM_SCREENS.includes(pathname.replace(/\/$/, '') || '/')) return null;
 
   const notNow = () => {
     writeInstallState(afterDismiss(readInstallState(), Date.now()));

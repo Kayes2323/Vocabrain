@@ -478,6 +478,11 @@ export function ExaminerSpeaking({
           </Panel>
         )}
 
+        {/* The way out the setup screen promised: stays available for the whole test, not only before it. */}
+        <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={onUseTyping} data-testid="examiner-type-live">
+          {t('tests.speaking.examiner.typeInstead')}
+        </Button>
+
         {turn.cueCard && who === 'prep' && (
           <label className="block w-full space-y-1.5">
             <span className="flex items-center gap-1.5 text-sm font-medium">
