@@ -22,6 +22,7 @@ export function WSChart({ dataset, height }: { dataset: ChartDataset; height?: n
   if (dataset.kind === 'pie') return <WSPieCharts dataset={dataset} />;
   if (dataset.kind === 'table') return <WSTable dataset={dataset} />;
   if (dataset.kind === 'map') return <WSMap dataset={dataset} />;
+  if (dataset.kind === 'mixed') return <WSMixed dataset={dataset} />;
 
   const rows = dataset.categories.map((cat, i) => {
     const row: Record<string, string | number> = { category: cat };
@@ -251,6 +252,27 @@ function WSMap({ dataset }: { dataset: ChartDataset }) {
       <p className="sr-only">
         {dataset.title}. {describe(beforeSites)}
       </p>
+    </div>
+  );
+}
+
+/**
+ * A Mixed Charts dataset: two or more sub-charts of different kinds shown
+ * together as one Task 1 task (e.g. a bar chart of totals over time
+ * alongside a pie chart of one year's breakdown). Stacked vertically, each
+ * recursively rendered by WSChart itself, each with its own caption — a
+ * student must read both as one combined story, not two separate charts.
+ */
+function WSMixed({ dataset }: { dataset: ChartDataset }) {
+  const charts = dataset.mixedCharts ?? [];
+  return (
+    <div className="w-full space-y-4">
+      {charts.map(({ label, dataset: sub }) => (
+        <div key={sub.id} className="space-y-1.5 rounded-md border p-2">
+          <p className="text-center text-sm font-medium">{label}</p>
+          <WSChart dataset={sub} height={200} />
+        </div>
+      ))}
     </div>
   );
 }

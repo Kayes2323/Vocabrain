@@ -109,9 +109,11 @@ export interface MapFeature {
 
 export interface ChartDataset {
   id: string;
-  kind: 'line' | 'bar' | 'pie' | 'table' | 'map';
+  kind: 'line' | 'bar' | 'pie' | 'table' | 'map' | 'mixed';
   title: string;
   unit: string;
+  /** For 'mixed' only: two or more sub-charts of different kinds shown together as one Task 1 "mixed chart" task (e.g. a bar chart of totals over time alongside a pie chart of one year's breakdown). Rendered stacked, each with its own label, by recursively calling WSChart on each sub-dataset. */
+  mixedCharts?: { label: string; dataset: ChartDataset }[];
   /** For 'map' only: the labelled points (e.g. proposed sites) shown on the diagram. Becomes the "before" panel when `mapAfter` is also set (a before/after map-change lesson). */
   mapSites?: MapSite[];
   /** For 'map' only: roads, railways, rivers and named areas shown on the diagram. Becomes the "before" panel when `mapAfter` is also set. */
