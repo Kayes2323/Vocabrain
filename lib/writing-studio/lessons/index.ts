@@ -37,6 +37,8 @@ import { mixedChartMasteryLesson } from './mixed-chart-mastery';
 import { mixedChartMasteryLesson2 } from './mixed-chart-mastery-2';
 import { mixedChartMasteryLesson3 } from './mixed-chart-mastery-3';
 import { processDiagramMasteryLesson } from './process-diagram-mastery';
+import { processDiagramMasteryLesson2 } from './process-diagram-mastery-2';
+import { processDiagramMasteryLesson3 } from './process-diagram-mastery-3';
 
 export const LESSONS: Record<string, Lesson> = {
   [overviewWritingLesson.id]: overviewWritingLesson,
@@ -77,6 +79,8 @@ export const LESSONS: Record<string, Lesson> = {
   [mixedChartMasteryLesson2.id]: mixedChartMasteryLesson2,
   [mixedChartMasteryLesson3.id]: mixedChartMasteryLesson3,
   [processDiagramMasteryLesson.id]: processDiagramMasteryLesson,
+  [processDiagramMasteryLesson2.id]: processDiagramMasteryLesson2,
+  [processDiagramMasteryLesson3.id]: processDiagramMasteryLesson3,
 };
 
 export function getLesson(id: string): Lesson | undefined {

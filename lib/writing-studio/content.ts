@@ -104,7 +104,11 @@ export const TASK1_VISUALS: VisualTrainingArea[] = [
     title: 'Process Diagrams',
     description: 'Describing stages, sequence language, and passive voice.',
     courseLessonId: 'process-diagram-mastery-01-reading-a-process-diagram',
-    courseLessonIds: ['process-diagram-mastery-01-reading-a-process-diagram'],
+    courseLessonIds: [
+      'process-diagram-mastery-01-reading-a-process-diagram',
+      'process-diagram-mastery-02-a-cyclic-process',
+      'process-diagram-mastery-03-challenge',
+    ],
   },
 ];
 
