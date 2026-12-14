@@ -63,13 +63,13 @@ export const tableMasteryLesson4: Lesson = {
       kind: 'guided',
       title: { en: 'Understand the Question', bn: 'প্রশ্ন বোঝা' },
       trainerMessage: {
-        en: 'Before reading any figures, be clear about what each of the three tables measures, and how they relate to each other.',
-        bn: 'কোনো figure পড়ার আগে, পরিষ্কার হোন তিনটা table আসলে কী measure করে, আর তাদের মধ্যে সম্পর্ক কী।',
+        en: 'Before reading any figures, be clear about what each of the three tables measures, and how they relate to each other. The figures of all three tables are shown together below, so you can see them side by side.',
+        bn: 'কোনো figure পড়ার আগে, পরিষ্কার হোন তিনটা table আসলে কী measure করে, আর তাদের মধ্যে সম্পর্ক কী। তিনটা table-এর figure নিচে একসাথে দেখানো হয়েছে, যাতে পাশাপাশি দেখতে পারেন।',
       },
-      material: { type: 'chart-board', dataset: CAMBRIDGE_20_T1_NYC_TOTAL_POPULATION, tasks: TM4_UNDERSTAND_TASKS },
+      material: { type: 'chart-board', dataset: CAMBRIDGE_20_T1_NYC_POPULATION_COMBINED, tasks: TM4_UNDERSTAND_TASKS },
       hint: {
-        en: 'Table 2 (Manhattan) plus Table 3 (the other four districts combined) will always equal Table 1 (the NYC total), for every year.',
-        bn: 'Table 2 (Manhattan) আর Table 3 (বাকি চার district মিলিয়ে) যোগ করলে সবসময় Table 1 (NYC total) পাওয়া যাবে, প্রতি সালের জন্যই।',
+        en: 'Read the column headings of the table below. Each group of columns comes from a different one of the three tables in the question. Compare the figures in one year across those columns.',
+        bn: 'নিচের table-এর column heading পড়ুন। প্রতিটা column-গুচ্ছ প্রশ্নের তিনটা table-এর আলাদা একটা থেকে এসেছে। একই বছরের figure-গুলো ওই column জুড়ে তুলনা করুন।',
       },
     },
 

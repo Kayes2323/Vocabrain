@@ -181,6 +181,8 @@ function ActiveSpeaking({
   }, []);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [micError, setMicError] = useState(false);
+  // The student chose to type this answer instead of speaking it.
+  const [typedMode, setTypedMode] = useState(false);
   const [notes, setNotes] = useState('');
   const speech = useSpeechRecognition('en-US', { keepAlive: true });
   const recorder = useRef<MediaRecorder | null>(null);
@@ -215,7 +217,10 @@ function ActiveSpeaking({
       rec.start();
       recorder.current = rec;
     } catch {
+      // No microphone: do not leave a recording clock running for an answer that cannot be heard. Go to the typing box.
+      speech.stop();
       setMicError(true);
+      setPhase('review');
     }
   }, [speech, setPhase]);
 
@@ -239,6 +244,7 @@ function ActiveSpeaking({
   }, [speech.transcript, phase, setSession, step.key]);
 
   const nextStep = async () => {
+    setTypedMode(false);
     if (index < steps.length - 1) {
       setSession((s) => (s ? goTo(s, index + 2) : s));
       setPhase('ready');
@@ -252,7 +258,7 @@ function ActiveSpeaking({
   };
 
   const transcript = session.responses?.[step.key] ?? '';
-  const canType = !speech.supported || micError;
+  const canType = !speech.supported || micError || typedMode;
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-background">
@@ -293,9 +299,14 @@ function ActiveSpeaking({
           )}
 
           {phase === 'ready' && (
-            <Button size="lg" className="w-full" onClick={() => (step.prepSeconds ? setPhase('prep') : void beginRecording())}>
-              <Mic /> {step.prepSeconds ? t('tests.speaking.prep', { time: formatClock(step.prepSeconds) }) : t('tests.speaking.startAnswer')}
-            </Button>
+            <div className="space-y-2">
+              <Button size="lg" className="w-full" onClick={() => (step.prepSeconds ? setPhase('prep') : void beginRecording())}>
+                <Mic /> {step.prepSeconds ? t('tests.speaking.prep', { time: formatClock(step.prepSeconds) }) : t('tests.speaking.startAnswer')}
+              </Button>
+              <Button variant="ghost" className="w-full text-muted-foreground" data-testid="speaking-type-only" onClick={() => { setTypedMode(true); setPhase('review'); }}>
+                {t('tests.speaking.typeOnly')}
+              </Button>
+            </div>
           )}
 
           {phase === 'prep' && (
@@ -352,8 +363,9 @@ function ActiveSpeaking({
                 <Button variant="outline" onClick={() => setPhase('ready')}>
                   <Mic /> {t('tests.tryAgain')}
                 </Button>
-                <Button className="flex-1" onClick={() => void nextStep()}>
-                  {index < steps.length - 1 ? t('tests.speaking.next') : t('tests.speaking.finish')}
+                {/* Nothing said or typed: say so honestly instead of a normal-looking Next. */}
+                <Button className="flex-1" variant={transcript.trim() ? 'default' : 'secondary'} onClick={() => void nextStep()}>
+                  {!transcript.trim() ? t('tests.speaking.skip') : index < steps.length - 1 ? t('tests.speaking.next') : t('tests.speaking.finish')}
                 </Button>
               </div>
             </div>

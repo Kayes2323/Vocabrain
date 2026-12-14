@@ -81,6 +81,8 @@ export function deriveAcademyStats(progress: WritingStudioProgress, taskId: Task
   const task = TASK_NUM[taskId];
   const lessonsCompleted = modules.filter((m) => m.builtLessonId && progress.lessons[m.builtLessonId]).length;
   const practiceSessions = progress.practice.filter((p) => p.task === task).length;
+  const coreIds = new Set(modules.map((m) => m.builtLessonId).filter(Boolean));
+  const extraLessonsCompleted = Object.entries(progress.lessons).filter(([id, l]) => l.task === task && !coreIds.has(id)).length;
   const mockTestsTaken = progress.exams.filter((e) => e.mode === taskId || e.mode === 'full').length;
 
   const counts = new Map<string, number>();
@@ -94,6 +96,7 @@ export function deriveAcademyStats(progress: WritingStudioProgress, taskId: Task
     lessonsTotal: modules.length,
     practiceSessions,
     mockTestsTaken,
+    extraLessonsCompleted,
     currentLevel: deriveIndependenceLevel(progress, task, lessonsCompleted),
     focusAreas,
   };

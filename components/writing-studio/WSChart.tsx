@@ -31,6 +31,7 @@ export function WSChart({ dataset, height }: { dataset: ChartDataset; height?: n
   const resolvedHeight = horizontal ? dataset.categories.length * 44 + 40 : (height ?? 260);
 
   return (
+    <div className="w-full space-y-2">
     <ChartContainer config={config} className="w-full" style={{ height: resolvedHeight }}>
       {dataset.kind === 'line' ? (
         <LineChart data={rows} margin={{ left: 4, right: 12, top: 8, bottom: 0 }}>
@@ -79,6 +80,18 @@ export function WSChart({ dataset, height }: { dataset: ChartDataset; height?: n
         </BarChart>
       )}
     </ChartContainer>
+    {/* With two or more series the reader must be able to tell which colour is which (e.g. 2010 vs 2023). */}
+    {dataset.series.length > 1 && (
+      <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5" role="list" aria-label="Legend" data-testid="chart-legend">
+        {dataset.series.map((s) => (
+          <span key={s.name} role="listitem" className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="size-2.5 shrink-0 rounded-sm" style={{ backgroundColor: s.color }} aria-hidden />
+            {s.name}
+          </span>
+        ))}
+      </div>
+    )}
+    </div>
   );
 }
 
@@ -105,10 +118,11 @@ function WSPieCharts({ dataset }: { dataset: ChartDataset }) {
           return (
             <div key={s.name} className="space-y-1.5">
               <p className="text-center text-sm font-medium">{s.name}</p>
-              <ChartContainer config={config} className="mx-auto aspect-square w-full max-w-[220px]">
-                <PieChart>
+              {/* Room around the pie for the outside % labels, which must never be cut off by the frame or the title. */}
+              <ChartContainer config={config} className="mx-auto aspect-square w-full max-w-[260px] [&_.recharts-surface]:overflow-visible">
+                <PieChart margin={{ top: 22, right: 30, bottom: 22, left: 30 }}>
                   <ChartTooltip content={<ChartTooltipContent nameKey="category" />} />
-                  <Pie data={rows} dataKey="value" nameKey="category" outerRadius="85%" label={({ value }: { value: number }) => `${value}%`}>
+                  <Pie data={rows} dataKey="value" nameKey="category" outerRadius="62%" label={({ value }: { value: number }) => `${value}%`} labelLine>
                     {rows.map((r, i) => (
                       <Cell key={r.category} fill={CATEGORY_PALETTE[i % CATEGORY_PALETTE.length]} />
                     ))}

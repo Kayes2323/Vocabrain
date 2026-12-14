@@ -32,6 +32,8 @@ export const WS_COPY = {
   modeMistakesSub: t('Practise from your own recorded mistakes', 'আপনার নিজের ভুল থেকে practice'),
   summaryLessons: t('Lessons', 'Lesson'),
   summaryPractice: t('Practice', 'Practice'),
+  summaryExtra: t('Chart lessons', 'Chart lesson'),
+  summaryExams: t('Exams', 'Exam'),
   summaryLevel: t('Level', 'Level'),
   viewProgress: t('View full progress', 'পুরো progress দেখুন'),
 

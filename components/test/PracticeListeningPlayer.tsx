@@ -77,9 +77,12 @@ export function PracticeListeningPlayer({ section, onPartStart }: { section: Obj
   const readLeft = cue?.kind === 'read' ? READ_SECONDS - (clock.t - cue.at) : 0;
   const nextListen = cues.find((c) => c.kind === 'listen' && c.at > clock.t);
   const finished = clock.d > 0 && clock.t >= clock.d - 0.3;
-  let label = t('tests.listening.playing', { n: current.number });
-  if (readLeft > 0) label = t('tests.listening.prep', { time: formatClock(Math.ceil(readLeft)) });
-  else if (cue?.kind === 'check') label = t('tests.listening.check', { time: formatClock(Math.max(0, Math.ceil(clock.d - clock.t))) });
+  // Say "playing" only while audio is really playing; before Play it is "press Play", after Pause it is "paused".
+  let label = playing ? t('tests.listening.playing', { n: current.number }) : clock.t > 0.3 ? t('tests.practice.partPaused', { n: current.number }) : t('tests.practice.partReady', { n: current.number });
+  if (playing) {
+    if (readLeft > 0) label = t('tests.listening.prep', { time: formatClock(Math.ceil(readLeft)) });
+    else if (cue?.kind === 'check') label = t('tests.listening.check', { time: formatClock(Math.max(0, Math.ceil(clock.d - clock.t))) });
+  }
   if (finished) label = t('tests.practice.partEnded', { n: current.number });
 
   return (

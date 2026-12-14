@@ -49,6 +49,27 @@ async function main() {
     await p.waitForURL('**/ielts/writing-studio', { timeout: 30_000 });
     check('Leave exam goes back to the Writing Studio', true);
 
+    // Install card must not cover the Mino chat composer.
+    await p.evaluate(() => localStorage.setItem('mino.installDelayMs', '1000'));
+    await p.goto(BASE + '/mino', { waitUntil: 'load' });
+    await p.evaluate(() => {
+      const e = new Event('beforeinstallprompt', { cancelable: true }) as Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string; platform: string }> };
+      e.prompt = async () => {};
+      e.userChoice = Promise.resolve({ outcome: 'dismissed', platform: 'web' });
+      window.dispatchEvent(e);
+    });
+    await p.waitForTimeout(3000);
+    check('the Install card never appears over the Mino chat', (await p.getByTestId('install-prompt').count()) === 0);
+    await p.goto(BASE + '/', { waitUntil: 'load' });
+    await p.evaluate(() => {
+      const e = new Event('beforeinstallprompt', { cancelable: true }) as Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string; platform: string }> };
+      e.prompt = async () => {};
+      e.userChoice = Promise.resolve({ outcome: 'dismissed', platform: 'web' });
+      window.dispatchEvent(e);
+    });
+    await p.getByTestId('install-prompt').waitFor({ timeout: 15_000 });
+    check('... but still appears on Home', true);
+
     check('no console errors', errors.filter((e) => !/Failed to load resource|favicon/i.test(e)).length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   } finally {

@@ -18,6 +18,7 @@ const CHROME = {
     checkMyAnswer: 'Check my answer',
     checking: 'Mino is checking…',
     retry: 'Retry',
+    tryAgain: 'Edit and try again',
     unavailableTitle: "Mino couldn't check this just now",
     unavailableBody: 'Evaluation is temporarily unavailable — your answer has been kept. Try again in a moment.',
     modelAnswer: 'Model answer:',
@@ -40,6 +41,7 @@ const CHROME = {
     checkMyAnswer: 'আমার উত্তর চেক করো',
     checking: 'Mino চেক করছে…',
     retry: 'আবার চেষ্টা করো',
+    tryAgain: 'উত্তর ঠিক করে আবার চেক করো',
     unavailableTitle: 'Mino এখন চেক করতে পারল না',
     unavailableBody: 'Evaluation সাময়িকভাবে unavailable — তোমার উত্তরটা রাখা আছে। একটু পরে আবার চেষ্টা করো।',
     modelAnswer: 'Model answer:',
@@ -254,6 +256,20 @@ export function ChartAnalysisBoard({
                       <p>
                         <span className="font-medium">{c.modelAnswer}</span> <span lang="en">{task.modelAnswer}</span>
                       </p>
+                      {(taskStatus === 'incorrect' || taskStatus === 'partial') && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          data-testid="board-try-again"
+                          onClick={() => {
+                            // The answer stays as typed; only the verdict is cleared so it can be edited and checked again.
+                            setStatus((st) => ({ ...st, [task.id]: 'unanswered' }));
+                            setResults((r) => { const { [task.id]: _drop, ...rest } = r; return rest; });
+                          }}
+                        >
+                          <RotateCcw /> {c.tryAgain}
+                        </Button>
+                      )}
                       <p className="text-muted-foreground">
                         {c.belongsIn(
                           <span className={cn('font-medium', task.belongsIn === 'body' ? 'text-tint-green-fg' : 'text-brand')}>

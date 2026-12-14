@@ -47,7 +47,7 @@ export function TaskModes({ task }: { task: TaskId }) {
 
       {/* A summary, not an entry point: plain figures, no chevron. */}
       <Panel className="space-y-3" data-testid="ws-progress-summary">
-        <div className="grid grid-cols-2 gap-3 text-center">
+        <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
           <div>
             <p className="text-xl font-semibold tabular-nums" data-testid="ws-sum-lessons">{stats.lessonsCompleted}/{stats.lessonsTotal}</p>
             <p className="text-xs text-muted-foreground">{text('summaryLessons')}</p>
@@ -55,6 +55,14 @@ export function TaskModes({ task }: { task: TaskId }) {
           <div>
             <p className="text-xl font-semibold tabular-nums" data-testid="ws-sum-practice">{stats.practiceSessions}</p>
             <p className="text-xs text-muted-foreground">{text('summaryPractice')}</p>
+          </div>
+          <div>
+            <p className="text-xl font-semibold tabular-nums" data-testid="ws-sum-extra">{stats.extraLessonsCompleted}</p>
+            <p className="text-xs text-muted-foreground">{text('summaryExtra')}</p>
+          </div>
+          <div>
+            <p className="text-xl font-semibold tabular-nums" data-testid="ws-sum-exams">{stats.mockTestsTaken}</p>
+            <p className="text-xs text-muted-foreground">{text('summaryExams')}</p>
           </div>
         </div>
         <div className="flex items-center justify-between gap-3 border-t pt-3">
