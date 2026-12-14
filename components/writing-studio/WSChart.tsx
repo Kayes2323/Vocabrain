@@ -4,6 +4,13 @@ import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAx
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
 import type { ChartDataset } from '@/lib/writing-studio/types';
 
+const MAP_FEATURE_STYLE: Record<string, { stroke?: string; strokeDasharray?: string; fill?: string }> = {
+  road: { stroke: '#8a8f98', strokeDasharray: undefined },
+  railway: { stroke: '#44403c', strokeDasharray: '2 3' },
+  river: { stroke: '#56B4E9', strokeDasharray: undefined },
+  area: { fill: 'rgba(0,114,178,0.08)' },
+};
+
 // Okabe-Ito: a colour-blind-accessible categorical palette. Indexed by
 // category (not series), so the same meal/segment keeps the same colour
 // across every pie in a multi-pie dataset (Pie Chart Mastery's own
@@ -14,6 +21,7 @@ const CATEGORY_PALETTE = ['#E69F00', '#56B4E9', '#009E73', '#CC79A7', '#0072B2',
 export function WSChart({ dataset, height }: { dataset: ChartDataset; height?: number }) {
   if (dataset.kind === 'pie') return <WSPieCharts dataset={dataset} />;
   if (dataset.kind === 'table') return <WSTable dataset={dataset} />;
+  if (dataset.kind === 'map') return <WSMap dataset={dataset} />;
 
   const rows = dataset.categories.map((cat, i) => {
     const row: Record<string, string | number> = { category: cat };
@@ -147,6 +155,68 @@ function WSPieCharts({ dataset }: { dataset: ChartDataset }) {
         {dataset.series
           .map((s) => `${s.name}: ${dataset.categories.map((cat, i) => `${cat} ${s.values[i]}%`).join(', ')}.`)
           .join(' ')}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * A MINO-drawn map diagram (never a copy of any copyrighted exam artwork) —
+ * roads, railways, rivers and named areas as simple lines/rectangles on a
+ * 0-100 percentage canvas, with labelled sites on top and a compass rose.
+ * Used for the Maps course: proposed-site comparisons and (later) before/
+ * after town-plan lessons.
+ */
+function WSMap({ dataset }: { dataset: ChartDataset }) {
+  const sites = dataset.mapSites ?? [];
+  const features = dataset.mapFeatures ?? [];
+  return (
+    <div className="w-full space-y-2">
+      <div className="relative w-full overflow-hidden rounded-md border bg-card">
+        <svg viewBox="0 0 100 100" className="h-auto w-full" role="img" aria-labelledby="map-title">
+          <title id="map-title">{dataset.title}</title>
+          <rect x={0} y={0} width={100} height={100} className="fill-muted/20" />
+          {features.map((f) => {
+            const style = MAP_FEATURE_STYLE[f.kind] ?? {};
+            if (f.kind === 'area' && f.rect) {
+              return (
+                <g key={f.id}>
+                  <rect x={f.rect.x} y={f.rect.y} width={f.rect.width} height={f.rect.height} fill={style.fill} stroke="none" />
+                  {f.label && (
+                    <text x={f.rect.x + f.rect.width / 2} y={f.rect.y + f.rect.height / 2} textAnchor="middle" fontSize={3.2} className="fill-muted-foreground">
+                      {f.label}
+                    </text>
+                  )}
+                </g>
+              );
+            }
+            if (f.points && f.points.length > 1) {
+              const d = f.points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+              return (
+                <path key={f.id} d={d} fill="none" stroke={style.stroke} strokeDasharray={style.strokeDasharray} strokeWidth={1.4} strokeLinecap="round" />
+              );
+            }
+            return null;
+          })}
+          {sites.map((s) => (
+            <g key={s.id}>
+              <circle cx={s.x} cy={s.y} r={3.2} className="fill-destructive stroke-background" strokeWidth={0.8} />
+              <text x={s.x} y={s.y - 5} textAnchor="middle" fontSize={4} fontWeight={600} className="fill-foreground">
+                {s.label}
+              </text>
+            </g>
+          ))}
+          {/* Compass rose, fixed top-right */}
+          <g transform="translate(90,10)">
+            <circle r={6} className="fill-background stroke-border" strokeWidth={0.6} />
+            <path d="M 0 -5 L 1.6 0 L 0 5 L -1.6 0 Z" className="fill-muted-foreground" />
+            <text y={-7.5} textAnchor="middle" fontSize={3.5} className="fill-muted-foreground">N</text>
+          </g>
+        </svg>
+      </div>
+      <p className="sr-only">
+        {dataset.title}.{' '}
+        {sites.map((s) => `${s.label}: ${s.description ?? ''}`).join(' ')}
       </p>
     </div>
   );

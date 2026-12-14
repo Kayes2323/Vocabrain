@@ -86,11 +86,36 @@ export interface ChartSeries {
   values: number[];
 }
 
+/** A single labelled point on a 'map' dataset (e.g. a proposed site). Coordinates are percentages (0-100) of the map canvas, so the SVG scales to any width. */
+export interface MapSite {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  /** Plain description of what is at/near this point, used for the accessible text description. */
+  description?: string;
+}
+
+/** A linear feature (road/railway/river) or an area feature (residential zone, town centre) on a 'map' dataset. */
+export interface MapFeature {
+  id: string;
+  kind: 'road' | 'railway' | 'river' | 'area';
+  label?: string;
+  /** For 'road' | 'railway' | 'river': an ordered polyline, in the same 0-100 percentage space as MapSite coordinates. */
+  points?: { x: number; y: number }[];
+  /** For 'area': a rectangle in the same 0-100 percentage space. */
+  rect?: { x: number; y: number; width: number; height: number };
+}
+
 export interface ChartDataset {
   id: string;
-  kind: 'line' | 'bar' | 'pie' | 'table';
+  kind: 'line' | 'bar' | 'pie' | 'table' | 'map';
   title: string;
   unit: string;
+  /** For 'map' only: the labelled points (e.g. proposed sites) shown on the diagram. */
+  mapSites?: MapSite[];
+  /** For 'map' only: roads, railways, rivers and named areas shown on the diagram. */
+  mapFeatures?: MapFeature[];
   /** For 'table': the column headers (the categories/variables measured). */
   categories: string[];
   /** For 'table': one series per ROW of the table (e.g. one per country) — series.name is the row label, series.values line up with `categories` as the columns. */
