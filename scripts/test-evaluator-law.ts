@@ -1,0 +1,87 @@
+// Evaluator law for the Writing Studio (P0): no band without evidence, empty never scores, unavailable is never success,
+// ungraded work is labelled and not counted. Pure decision logic only; the screens are covered by scripts/e2e/p0-evaluator-matrix.e2e.ts.
+import assert from 'node:assert/strict';
+import { checkEssay, examOverall, fromAI, fromLocal, isGraded, isRetryableFailure, precheckSubmission, MIN_WORDS_FOR_BAND } from '../lib/writing-studio/feedback';
+import { deriveAcademyStats, recordExam, recordLesson } from '../lib/writing-studio/progress';
+import { TASK1_MODULES } from '../lib/writing-studio/content';
+import type { WritingStudioProgress } from '../lib/models';
+import { writingOverall } from '../lib/ielts/feedback';
+import { roundHalf } from '../lib/ielts/feedback';
+
+let passed = 0;
+const test = (name: string, fn: () => void) => { fn(); passed++; console.log('PASS', name); };
+const empty = (): WritingStudioProgress => ({ lessons: {}, practice: [], mistakes: [], exams: [] });
+const essay = (words: number) => Array.from({ length: words }, (_, i) => `word${i}`).join(' ') + '.';
+const aiTask = (band: number | null) => ({ band, criteria: [], strengths: [], mistakes: [], actions: [], vocabulary: [], betterSentences: [] }) as unknown as Parameters<typeof fromAI>[0];
+
+test('precheck: empty, whitespace and newlines are empty; under the minimum is short; enough is ok', () => {
+  assert.equal(precheckSubmission('', 150), 'empty');
+  assert.equal(precheckSubmission('   \n\t ', 150), 'empty');
+  assert.equal(precheckSubmission(essay(4), 150), 'short');
+  assert.equal(precheckSubmission(essay(150), 150), 'ok');
+});
+
+test('the local checker never produces a band, for any length, language or scope', () => {
+  for (const words of [0, 3, 14, 15, 60, 160, 300]) {
+    for (const reason of [undefined, 'unauthenticated', 'timeout', 'unavailable'] as const) {
+      const f = fromLocal(checkEssay(essay(words), 150, 'task1', 'full'), reason);
+      assert.equal(f.band, null, `${words} words / ${reason}`);
+      assert.equal(isGraded(f), false);
+    }
+  }
+});
+
+test('only Mino with a real band counts as graded; an AI answer with no band (too little writing) does not', () => {
+  assert.equal(isGraded(fromAI(aiTask(6.5), 160, 150)), true);
+  assert.equal(isGraded(fromAI(aiTask(null), 10, 150)), false);
+});
+
+test('which failures may be retried: busy/timeout/unavailable/rate limit yes; signed out, not configured, invalid no', () => {
+  for (const r of ['timeout', 'provider_busy', 'unavailable', 'rate_limited']) assert.equal(isRetryableFailure(r), true, r);
+  for (const r of ['unauthenticated', 'not_configured', 'invalid_request', undefined]) assert.equal(isRetryableFailure(r), false, String(r));
+});
+
+test('MIN_WORDS_FOR_BAND matches the server floor', () => {
+  assert.equal(MIN_WORDS_FOR_BAND, 15);
+});
+
+test('full test overall needs BOTH tasks assessed; one task alone is not an overall; single-task modes use their own band', () => {
+  assert.equal(examOverall('full', 6, null), null);
+  assert.equal(examOverall('full', null, 6.5), null);
+  assert.equal(examOverall('full', null, null), null);
+  assert.equal(examOverall('full', 6, 7), writingOverall(6, 7));
+  assert.equal(examOverall('full', 6.5, 5.5), roundHalf((6.5 + 2 * 5.5) / 3));
+  assert.equal(examOverall('task1', 6, null), 6);
+  assert.equal(examOverall('task2', null, 5.5), 5.5);
+  assert.equal(examOverall('task1', null, null), null);
+});
+
+test('progress: an ungraded lesson attempt is recorded as ungraded; a later graded one upgrades it; a later failure never downgrades it', () => {
+  let p = recordLesson(empty(), 'x', 1, null, false);
+  assert.equal(p.lessons.x.graded, false);
+  assert.equal(p.lessons.x.attempts, 1);
+  p = recordLesson(p, 'x', 1, 6.5, true);
+  assert.equal(p.lessons.x.graded, true);
+  p = recordLesson(p, 'x', 1, null, false);
+  assert.equal(p.lessons.x.graded, true, 'a graded result is not erased by a later failed assessment');
+  assert.equal(p.lessons.x.bestBand, 6.5);
+});
+
+test('progress: an old lesson record with no graded field is read as graded (backward compatible)', () => {
+  const old: WritingStudioProgress = { ...empty(), lessons: { y: { task: 1, completedAt: '2026-01-01T00:00:00.000Z', attempts: 1, lastBand: 6, bestBand: 6 } } };
+  const next = recordLesson(old, 'y', 1, null, false);
+  assert.equal(next.lessons.y.graded, true);
+});
+
+test('progress: ungraded exams are kept in the history but not counted as exams taken; old exam records count', () => {
+  let p = recordExam(empty(), 'task1', null, null, null, false);
+  assert.equal(p.exams.length, 1);
+  assert.equal(p.exams[0].graded, false);
+  assert.equal(deriveAcademyStats(p, 'task1', TASK1_MODULES).mockTestsTaken, 0);
+  p = recordExam(p, 'task1', 6, null, 6, true);
+  assert.equal(deriveAcademyStats(p, 'task1', TASK1_MODULES).mockTestsTaken, 1);
+  const old: WritingStudioProgress = { ...empty(), exams: [{ at: '2026-01-01T00:00:00.000Z', mode: 'task1', task1Band: 6, task2Band: null, overallBand: 6 }] };
+  assert.equal(deriveAcademyStats(old, 'task1', TASK1_MODULES).mockTestsTaken, 1);
+});
+
+console.log(`${passed} passed`);

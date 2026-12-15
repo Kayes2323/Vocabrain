@@ -659,6 +659,7 @@ export const en = {
       minimum: 'Minimum words',
       introTimer: 'The timer runs for 60 minutes and pauses if you leave the page. Your writing saves automatically.',
       introFeedback: 'After you submit, Mino gives practice feedback on the four IELTS criteria (an estimate, not an official score).',
+      nothingWritten: 'You have not written anything yet, so there is nothing to submit. Write your answer first.',
       submitWarn: 'Some tasks are under the minimum word count. Short answers lose marks in IELTS.',
       question: 'Question',
     },

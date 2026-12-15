@@ -2,7 +2,7 @@ import { ArrowRight, CheckCircle2, RotateCcw, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Callout, Panel, Section, StatusChip } from '@/components/ds';
 import { cn } from '@/lib/utils';
-import type { UnifiedFeedback } from '@/lib/writing-studio/feedback';
+import { RETRYABLE_REASONS, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
 
 const CATEGORY_TONE: Record<string, 'brand' | 'warning' | 'danger' | 'neutral'> = {
   'Task response': 'brand',
@@ -18,13 +18,13 @@ const CATEGORY_TONE: Record<string, 'brand' | 'warning' | 'danger' | 'neutral'> 
 };
 
 const FALLBACK_COPY: Record<NonNullable<UnifiedFeedback['fallbackReason']>, string> = {
-  unauthenticated: "Mino's real feedback needs you to be signed in — showing this prototype's local practice check instead.",
-  not_configured: "Mino's AI feedback isn't configured on this deployment yet — showing this prototype's local practice check instead.",
-  rate_limited: "You've used up Mino's feedback requests for now — showing this prototype's local practice check instead.",
-  timeout: 'Mino took too long to respond — showing this prototype\'s local practice check instead.',
-  provider_busy: "Mino's AI model is busy right now — showing this prototype's local practice check instead.",
-  unavailable: "Mino's real feedback wasn't available right now — showing this prototype's local practice check instead.",
-  invalid_request: "Mino couldn't assess this answer — showing this prototype's local practice check instead.",
+  unauthenticated: "Mino's band needs you to be signed in. Your answer is kept. Below are local checks (word count, linking words, common slips). They are not a band.",
+  not_configured: "Mino's AI feedback is not set up on this deployment yet. Below are local checks. They are not a band.",
+  rate_limited: "You have used up Mino's feedback requests for now. Your answer is kept, so you can ask again later. Below are local checks, not a band.",
+  timeout: 'Mino took too long to respond. Your answer is kept, so you can ask again. Below are local checks, not a band.',
+  provider_busy: "Mino's AI model is busy right now. Your answer is kept, so you can ask again in a moment. Below are local checks, not a band.",
+  unavailable: "Mino's feedback was not available right now. Your answer is kept, so you can ask again. Below are local checks, not a band.",
+  invalid_request: "Mino could not assess this answer. Below are local checks, not a band.",
 };
 
 /**
@@ -38,11 +38,16 @@ export function FeedbackPanel({
   feedback,
   onRetry,
   onContinue,
+  onRetryAssessment,
 }: {
   feedback: UnifiedFeedback;
   onRetry: () => void;
   onContinue?: () => void;
+  /** Ask Mino to assess the same, unchanged answer again (only offered when the failure may pass). */
+  onRetryAssessment?: () => void;
 }) {
+  const canRetryAssessment =
+    !!onRetryAssessment && feedback.source === 'local' && !!feedback.fallbackReason && (RETRYABLE_REASONS as readonly string[]).includes(feedback.fallbackReason);
   const isSkillCheck = !!feedback.skillFocus;
   const skillVerdict = isSkillCheck
     ? feedback.mistakes.length === 0
@@ -68,15 +73,23 @@ export function FeedbackPanel({
           model, never an official examiner's result.
         </Callout>
       ) : (
-        <Callout tone="neutral" icon={Sparkles} title="Local practice check, not a real IELTS score">
-          {feedback.fallbackReason ? FALLBACK_COPY[feedback.fallbackReason] : "These checks run locally in your browser — word count, linking words, a clear position, and a few common grammar slips."}
+        <div data-testid="feedback-unavailable" data-reason={feedback.fallbackReason ?? 'local'}>
+        <Callout tone="warning" icon={Sparkles} title="Not assessed by Mino: no band">
+          {feedback.fallbackReason ? FALLBACK_COPY[feedback.fallbackReason] : 'These checks run locally in your browser: word count, linking words, a clear position, and a few common grammar slips. They are not a band.'}
         </Callout>
+        </div>
+      )}
+
+      {canRetryAssessment && (
+        <Button onClick={onRetryAssessment} data-testid="retry-assessment" className="w-full sm:w-auto">
+          <RotateCcw /> Ask Mino to assess this answer again
+        </Button>
       )}
 
       <Panel className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm text-muted-foreground">{isSkillCheck ? 'Skill check result' : feedback.source === 'ai' ? "Mino's estimated band" : 'Indicative band (practice only)'}</p>
-          <p className={cn('font-semibold', isSkillCheck ? 'text-lg' : 'text-2xl')}>{isSkillCheck ? skillVerdict : feedback.band !== null ? feedback.band.toFixed(1) : '—'}</p>
+          <p className="text-sm text-muted-foreground">{isSkillCheck ? 'Skill check result' : feedback.source === 'ai' ? "Mino's estimated band" : 'Band'}</p>
+          <p className={cn('font-semibold', isSkillCheck ? 'text-lg' : 'text-2xl')} data-testid="feedback-band">{isSkillCheck ? skillVerdict : feedback.band !== null ? feedback.band.toFixed(1) : 'Not assessed'}</p>
         </div>
         {/* A skillFocus drill's word count is a guideline, not a hard minimum (the AI/local
             checks below never penalise it) — so the chip must never warn purely for being

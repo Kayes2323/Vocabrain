@@ -11,11 +11,10 @@ import { useRouter } from 'next/navigation';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { useProfile } from '@/components/providers/ProfileProvider';
 import { writingStudioFeedback } from '@/lib/ai/client';
-import { writingOverall } from '@/lib/ielts';
 import { cn } from '@/lib/utils';
 import { CHART_DATASETS, chartToTable } from '@/lib/writing-studio/charts';
 import { EXAM_CONTENT } from '@/lib/writing-studio/content';
-import { checkEssay, fromAI, fromLocal, MIN_WORDS_FOR_BAND, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
+import { checkEssay, examOverall, fromAI, fromLocal, isRetryableFailure, MIN_WORDS_FOR_BAND, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
 import { recordExam, recordMistakes } from '@/lib/writing-studio/progress';
 import type { ExamMode } from '@/lib/writing-studio/types';
 import { FeedbackPanel } from './FeedbackPanel';
@@ -52,39 +51,17 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
   latest.current = answers;
   const finishing = useRef(false);
 
-  const finish = async () => {
-    if (finishing.current) return;
-    finishing.current = true;
-    setAssessing(true);
-    const out: Record<string, UnifiedFeedback> = {};
-    await Promise.all(
-      tasks.map(async (t) => {
-        const text = latest.current[t.task] ?? '';
-        const local = checkEssay(text, t.minWords, t.task, 'full');
-        const taskNum: 1 | 2 = t.task === 'task1' ? 1 : 2;
-        const chart = t.chartId ? CHART_DATASETS[t.chartId] : undefined;
-        // Nothing (or almost nothing) written: no AI call and no band.
-        if (local.wordCount < MIN_WORDS_FOR_BAND) {
-          out[t.task] = fromLocal(local);
-          return;
-        }
-        const res = await writingStudioFeedback(
-          { task: taskNum, prompt: `${t.instructions} ${t.prompt}`, minWords: t.minWords, chart: chart ? chartToTable(chart) : undefined },
-          text,
-          locale === 'bn' ? 'bn' : 'en',
-        );
-        out[t.task] = res.ok ? fromAI(res.feedback, local.wordCount, t.minWords) : fromLocal(local, res.error);
-      }),
-    );
-    setResults(out);
-    setAssessing(false);
-    setSubmitted(true);
-
+  /** Records the attempt once. Ungraded attempts are kept in the history but are not counted as exams taken. */
+  const committed = useRef(false);
+  const commit = (out: Record<string, UnifiedFeedback>) => {
+    if (committed.current) return;
+    committed.current = true;
+    const graded = tasks.every((t) => out[t.task].source === 'ai' || !out[t.task].fallbackReason);
     const t1 = mode !== 'task2' ? out[EXAM_CONTENT.task1.task]?.band ?? null : null;
     const t2 = mode !== 'task1' ? out[EXAM_CONTENT.task2.task]?.band ?? null : null;
-    const overall = mode === 'full' ? writingOverall(t1, t2) : (t1 ?? t2);
+    const overall = examOverall(mode, t1, t2);
     updateProfile((p) => {
-      let next = recordExam(p.writingStudio, mode, t1, t2, overall ?? null);
+      let next = recordExam(p.writingStudio, mode, t1, t2, overall, graded);
       tasks.forEach((t) => {
         const taskNum: 1 | 2 = t.task === 'task1' ? 1 : 2;
         const r = out[t.task];
@@ -98,6 +75,53 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
       });
       return { ...p, writingStudio: next };
     });
+  };
+
+  const hasRetryable = (out: Record<string, UnifiedFeedback>) =>
+    tasks.some((t) => out[t.task].source === 'local' && isRetryableFailure(out[t.task].fallbackReason));
+
+  /** Asks Mino about one task. Nothing (or almost nothing) written is never sent and never gets a band. */
+  const evaluateTask = async (t: (typeof tasks)[number]): Promise<UnifiedFeedback> => {
+    const text = latest.current[t.task] ?? '';
+    const local = checkEssay(text, t.minWords, t.task, 'full');
+    if (local.wordCount < MIN_WORDS_FOR_BAND) return fromLocal(local);
+    const taskNum: 1 | 2 = t.task === 'task1' ? 1 : 2;
+    const chart = t.chartId ? CHART_DATASETS[t.chartId] : undefined;
+    const res = await writingStudioFeedback(
+      { task: taskNum, prompt: `${t.instructions} ${t.prompt}`, minWords: t.minWords, chart: chart ? chartToTable(chart) : undefined },
+      text,
+      locale === 'bn' ? 'bn' : 'en',
+    );
+    return res.ok ? fromAI(res.feedback, local.wordCount, t.minWords) : fromLocal(local, res.error);
+  };
+
+  const finish = async () => {
+    if (finishing.current) return;
+    finishing.current = true;
+    setAssessing(true);
+    const out: Record<string, UnifiedFeedback> = {};
+    await Promise.all(
+      tasks.map(async (t) => {
+        out[t.task] = await evaluateTask(t);
+      }),
+    );
+    setResults(out);
+    setAssessing(false);
+    setSubmitted(true);
+    // A failure that may pass by asking again is not recorded yet: the learner can retry, or leave without a grade.
+    if (!hasRetryable(out)) commit(out);
+  };
+
+  /** Asks Mino again about one task, using exactly the answer that was written. */
+  const retryTask = async (key: string) => {
+    const t = tasks.find((x) => x.task === key);
+    if (!t || !results) return;
+    setAssessing(true);
+    const fresh = await evaluateTask(t);
+    const out = { ...results, [key]: fresh };
+    setResults(out);
+    setAssessing(false);
+    if (!hasRetryable(out)) commit(out);
   };
 
   const wordsOf = (key: string) => (answers[key] ?? '').trim().match(/\S+/g)?.length ?? 0;
@@ -164,28 +188,42 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
   if (submitted && results) {
     const t1 = mode !== 'task2' ? results[EXAM_CONTENT.task1.task]?.band ?? null : null;
     const t2 = mode !== 'task1' ? results[EXAM_CONTENT.task2.task]?.band ?? null : null;
-    const overall = mode === 'full' ? writingOverall(t1, t2) : (t1 ?? t2);
+    const overall = examOverall(mode, t1, t2);
+    const unresolved = hasRetryable(results);
     return (
       <div className="mx-auto max-w-2xl space-y-6 px-4 py-8">
         <header className="space-y-1.5 text-center">
           <p className="text-sm text-muted-foreground">Exam Simulation · {mode === 'full' ? 'Full Writing test (60 min)' : tasks[0].title}</p>
-          <h1 className="text-3xl font-semibold">Indicative estimate: {overall !== null ? overall.toFixed(1) : '—'}</h1>
+          <h1 className="text-3xl font-semibold">{overall !== null ? `Indicative estimate: ${overall.toFixed(1)}` : 'Indicative estimate: —'}</h1>
+          {overall === null && <p className="text-sm text-muted-foreground" data-testid="exam-no-overall">{mode === 'full' ? 'A Writing band needs both tasks assessed by Mino.' : 'No band for this attempt.'}</p>}
           <p className="text-sm text-muted-foreground">Unofficial and indicative — a practice tool, not a real examiner's score.</p>
         </header>
         {tasks.map((t) => (
           <Section key={t.task} title={t.title} variant="label">
             <FeedbackPanel
               feedback={results[t.task]}
+              onRetryAssessment={() => void retryTask(t.task)}
               onRetry={() => {
                 setSubmitted(false);
                 setStarted(false);
                 setNotice(null);
                 setRemaining(totalMinutes * 60);
                 finishing.current = false;
+                committed.current = false;
               }}
             />
           </Section>
         ))}
+        {unresolved && (
+          <Callout tone="neutral" icon={Sparkles}>
+            Your answer is kept. You can ask Mino again above, or finish now without a grade. An ungraded attempt is not counted as an exam taken.
+            <div className="mt-3">
+              <Button variant="outline" data-testid="finish-ungraded" onClick={() => commit(results)}>
+                Finish without a grade
+              </Button>
+            </div>
+          </Callout>
+        )}
         <Button asChild variant="outline" className="w-full">
           <Link href={mode === 'full' ? '/ielts/writing-studio' : `/ielts/writing-studio/${mode}`}>
             <RotateCcw /> {mode === 'full' ? 'Back to the Writing Studio' : `Back to Writing ${mode === 'task1' ? 'Task 1' : 'Task 2'}`}
@@ -232,7 +270,9 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
           )}
           {notice === 'short' && (
             <div className="flex flex-wrap items-center gap-3">
-              <p className="flex-1 text-sm">Your answer is under the minimum word count. A short answer will lose marks. Submit anyway?</p>
+              <p className="flex-1 text-sm" data-testid="short-warning">
+                {tasks.filter((t) => wordsOf(t.task) < t.minWords).map((t) => `${t.title}: ${wordsOf(t.task)} of ${t.minWords} words`).join('; ')}. An answer under the minimum loses marks in the real test, and a very short one cannot be given a band. Submit anyway?
+              </p>
               <Button size="sm" variant="outline" onClick={() => setNotice(null)}>Keep writing</Button>
               <Button size="sm" onClick={() => { setNotice(null); void finish(); }}>Submit anyway</Button>
             </div>

@@ -125,6 +125,8 @@ function ActiveWriting({
   }, [remaining, finish]);
 
   const under = section.tasks.some((x) => wordsIn(session.responses?.[x.id] ?? '') < x.minWords);
+  // Nothing written anywhere: there is nothing to submit, so Submit stays off instead of starting an empty attempt.
+  const allEmpty = section.tasks.every((x) => wordsIn(session.responses?.[x.id] ?? '') === 0);
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-background">
@@ -238,12 +240,16 @@ function ActiveWriting({
               {section.tasks.map((x) => `${t('tests.writing.taskN', { n: x.task })}: ${wordsIn(session.responses?.[x.id] ?? '')}/${x.minWords}`).join(' · ')}
             </DialogDescription>
           </DialogHeader>
-          {under && <p className="text-sm text-amber-700 dark:text-amber-400">{t('tests.writing.submitWarn')}</p>}
+          {allEmpty ? (
+            <p className="text-sm text-amber-700 dark:text-amber-400" data-testid="writing-nothing-written">{t('tests.writing.nothingWritten')}</p>
+          ) : (
+            under && <p className="text-sm text-amber-700 dark:text-amber-400">{t('tests.writing.submitWarn')}</p>
+          )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirm(false)}>
               {t('tests.keepWorking')}
             </Button>
-            <Button onClick={() => void finish()}>{t('tests.submit')}</Button>
+            <Button onClick={() => void finish()} disabled={allEmpty}>{t('tests.submit')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

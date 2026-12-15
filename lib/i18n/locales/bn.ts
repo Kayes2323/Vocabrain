@@ -661,6 +661,7 @@ export const bn: LocaleDictionary = {
       minimum: 'কমপক্ষে word',
       introTimer: 'Timer ৬০ মিনিট চলবে, page ছেড়ে গেলে থেমে থাকবে। আপনার লেখা নিজে থেকেই save হয়।',
       introFeedback: 'Submit করলে Mino চারটা IELTS criteria ধরে practice feedback দেবে (estimate, official score না)।',
+      nothingWritten: 'আপনি এখনো কিছু লেখেননি, তাই জমা দেওয়ার কিছু নেই। আগে উত্তর লিখুন।',
       submitWarn: 'কিছু task minimum word-এর কম। IELTS-এ ছোট উত্তরে নম্বর কাটা যায়।',
       question: 'Question',
     },

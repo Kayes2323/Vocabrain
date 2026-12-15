@@ -18,6 +18,8 @@ const CHROME = {
     checkMyAnswer: 'Check my answer',
     checking: 'Mino is checking…',
     retry: 'Retry',
+    skipUnchecked: 'Skip, see the model answer (not checked)',
+    skippedNote: 'Not checked by Mino. This does not count as a correct answer.',
     tryAgain: 'Edit and try again',
     unavailableTitle: "Mino couldn't check this just now",
     unavailableBody: 'Evaluation is temporarily unavailable — your answer has been kept. Try again in a moment.',
@@ -41,6 +43,8 @@ const CHROME = {
     checkMyAnswer: 'আমার উত্তর চেক করো',
     checking: 'Mino চেক করছে…',
     retry: 'আবার চেষ্টা করো',
+    skipUnchecked: 'বাদ দিন, model answer দেখুন (চেক হয়নি)',
+    skippedNote: 'Mino এটা চেক করেনি। এটা সঠিক উত্তর হিসেবে গণ্য হবে না।',
     tryAgain: 'উত্তর ঠিক করে আবার চেক করো',
     unavailableTitle: 'Mino এখন চেক করতে পারল না',
     unavailableBody: 'Evaluation সাময়িকভাবে unavailable — তোমার উত্তরটা রাখা আছে। একটু পরে আবার চেষ্টা করো।',
@@ -103,6 +107,8 @@ export function ChartAnalysisBoard({
   const [status, setStatus] = useState<Record<string, ChartAnswerStatus>>({});
   const [results, setResults] = useState<Record<string, ChartAnswerFeedback>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  // Tasks the learner moved past because Mino could not check them. They are never marked correct.
+  const [skipped, setSkipped] = useState<Record<string, boolean>>({});
 
   const checkedCount = Object.keys(revealed).length;
   const allDone = checkedCount >= ordered.length;
@@ -119,6 +125,16 @@ export function ChartAnalysisBoard({
     // onComplete sets state in the parent (LessonRunner), so it must run in the event
     // handler, not inside a setState updater — React warns about updating another
     // component while rendering, and (in StrictMode) the updater can run twice.
+    const { next: nextRevealed, completedNow } = revealTask(revealedRef.current, task.id, ordered.length);
+    if (nextRevealed === revealedRef.current) return;
+    revealedRef.current = nextRevealed;
+    setRevealed(nextRevealed);
+    if (completedNow) onComplete?.();
+  };
+
+  /** Mino could not check this answer. The learner may move on and read the model answer; the task stays unchecked. */
+  const skip = (task: ChartBoardTask) => {
+    setSkipped((k) => ({ ...k, [task.id]: true }));
     const { next: nextRevealed, completedNow } = revealTask(revealedRef.current, task.id, ordered.length);
     if (nextRevealed === revealedRef.current) return;
     revealedRef.current = nextRevealed;
@@ -218,14 +234,28 @@ export function ChartAnalysisBoard({
                       {isPending ? <Loader2 className="animate-spin" /> : <Check />} {isPending ? c.checking : c.checkMyAnswer}
                     </Button>
                   ) : taskStatus === 'unavailable' ? (
-                    <div className="space-y-2 rounded-lg bg-muted/50 p-3 text-sm">
+                    <div className="space-y-2 rounded-lg bg-muted/50 p-3 text-sm" data-testid="board-unavailable">
                       <p className="flex items-center gap-1.5 font-medium text-muted-foreground">
                         <AlertTriangle className="size-3.5 shrink-0" /> {c.unavailableTitle}
                       </p>
                       <p className="text-muted-foreground">{c.unavailableBody}</p>
-                      <Button size="sm" variant="outline" onClick={() => check(task)} disabled={value.trim().length < 2}>
-                        <RotateCcw /> {c.retry}
-                      </Button>
+                      {skipped[task.id] ? (
+                        <div className="space-y-1.5" data-testid="board-skipped">
+                          <p className="text-muted-foreground">{c.skippedNote}</p>
+                          <p>
+                            <span className="font-medium">{c.modelAnswer}</span> <span lang="en">{task.modelAnswer}</span>
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="flex flex-wrap gap-2">
+                          <Button size="sm" variant="outline" onClick={() => check(task)} disabled={value.trim().length < 2}>
+                            <RotateCcw /> {c.retry}
+                          </Button>
+                          <Button size="sm" variant="ghost" data-testid="board-skip" onClick={() => skip(task)}>
+                            {c.skipUnchecked}
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <div className="space-y-1.5 rounded-lg bg-muted/50 p-3 text-sm">

@@ -68,10 +68,33 @@ export interface UnifiedFeedback {
  */
 export const MIN_WORDS_FOR_BAND = 15;
 
+/** Whether the text may be submitted for assessment: nothing written, under the minimum, or fine. */
+export function precheckSubmission(text: string, minWords: number): 'empty' | 'short' | 'ok' {
+  const words = (text.trim().match(/\S+/g) ?? []).length;
+  if (words === 0) return 'empty';
+  return words < minWords ? 'short' : 'ok';
+}
+
+/** A band the learner may rely on: only Mino's own assessment of a real answer. Local checks are never a band. */
+export const isGraded = (f: Pick<UnifiedFeedback, 'source' | 'band'>): boolean => f.source === 'ai' && f.band !== null;
+
+/** Reasons for which asking again can work (the answer was fine, the service was not). */
+export const RETRYABLE_REASONS = ['timeout', 'provider_busy', 'unavailable', 'rate_limited'] as const;
+
+export const isRetryableFailure = (reason: string | undefined): boolean => !!reason && (RETRYABLE_REASONS as readonly string[]).includes(reason);
+
+/** A full Writing test has an overall band only when both tasks were assessed; one task alone is not an overall. */
+export function examOverall(mode: 'task1' | 'task2' | 'full', t1: number | null, t2: number | null): number | null {
+  if (mode === 'full') return t1 !== null && t2 !== null ? Math.round(((t1 + 2 * t2) / 3) * 2) / 2 : null;
+  return t1 ?? t2;
+}
+
 export function fromLocal(e: EssayFeedback, fallbackReason?: UnifiedFeedback['fallbackReason'], skillFocus?: string): UnifiedFeedback {
   return {
     source: 'local',
-    band: e.wordCount < MIN_WORDS_FOR_BAND ? null : e.indicativeBand,
+    // The local checker is a handful of word-count and pattern rules. It never produces a band: a number from it would be
+    // a score without evidence (evaluator law). It still reports what it found.
+    band: null,
     wordCount: e.wordCount,
     minWords: e.minWords,
     meetsLength: e.meetsLength,
