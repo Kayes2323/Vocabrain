@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check, PartyPopper, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -13,7 +13,7 @@ import { writingStudioFeedback } from '@/lib/ai/client';
 import { cn } from '@/lib/utils';
 import { findLessonStepAudio } from '@/lib/writing-studio/audio-manifest';
 import { CHART_DATASETS, chartToTable } from '@/lib/writing-studio/charts';
-import { checkEssay, deriveScope, fromAI, fromLocal, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
+import { checkEssay, deriveScope, fromAI, fromLocal, isGraded, isRetryableFailure, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
 import { recordLesson, recordMistakes } from '@/lib/writing-studio/progress';
 import { localize, type Lesson } from '@/lib/writing-studio/types';
 import { FeedbackPanel } from './FeedbackPanel';
@@ -134,9 +134,38 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
 
   const taskNum: 1 | 2 = lesson.task === 'task1' ? 1 : 2;
 
-  const submit = async () => {
+  // Progress is written once per answer: when Mino graded it, when the failure cannot pass by asking again, or when the
+  // learner chooses to continue without a grade. Asking Mino again for the same answer never counts as a second attempt.
+  const committed = useRef(false);
+
+  const commit = (unified: UnifiedFeedback) => {
+    if (committed.current) return;
+    committed.current = true;
+    const weakest = unified.criteria?.slice().sort((a, b) => (a.band ?? 9) - (b.band ?? 9))[0]?.criterion;
+    const mistakeRows = unified.mistakes.map((m) => ({ category: m.category ?? weakest ?? 'General', quote: m.quote, fix: m.fix, why: m.why }));
+    // A skill drill (lesson.finalPrompt.skillFocus set) is never a full Task 1/2
+    // response, so it must never write an IELTS band into the student's lesson
+    // progress — that would silently contaminate bestBand/lastBand and every
+    // trend/independence calculation derived from them. Lesson completion and
+    // attempt counting still happen; only the band is withheld.
+    const graded = isGraded(unified) || (!!lesson.finalPrompt.skillFocus && unified.source === 'ai');
+    updateProfile((p) => ({
+      ...p,
+      writingStudio: recordMistakes(
+        recordLesson(p.writingStudio, lesson.id, taskNum, lesson.finalPrompt.skillFocus ? null : unified.band, graded),
+        taskNum,
+        unified.source,
+        mistakeRows,
+      ),
+    }));
+  };
+
+  const assess = async (isRetry: boolean) => {
     const local = checkEssay(essay, lesson.finalPrompt.minWords, lesson.task, scope, !!lesson.finalPrompt.skillFocus, contentLocale);
-    setSubmissions((n) => n + 1);
+    if (!isRetry) {
+      committed.current = false;
+      setSubmissions((n) => n + 1);
+    }
     setPhase('assessing');
 
     const chart = lesson.finalPrompt.chartId ? CHART_DATASETS[lesson.finalPrompt.chartId] : undefined;
@@ -159,24 +188,10 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
       : fromLocal(local, res.error, lesson.finalPrompt.skillFocus);
     setFeedback(unified);
     setPhase('feedback');
-
-    const weakest = unified.criteria?.slice().sort((a, b) => (a.band ?? 9) - (b.band ?? 9))[0]?.criterion;
-    const mistakeRows = unified.mistakes.map((m) => ({ category: m.category ?? weakest ?? 'General', quote: m.quote, fix: m.fix, why: m.why }));
-    // A skill drill (lesson.finalPrompt.skillFocus set) is never a full Task 1/2
-    // response, so it must never write an IELTS band into the student's lesson
-    // progress — that would silently contaminate bestBand/lastBand and every
-    // trend/independence calculation derived from them. Lesson completion and
-    // attempt counting still happen; only the band is withheld.
-    updateProfile((p) => ({
-      ...p,
-      writingStudio: recordMistakes(
-        recordLesson(p.writingStudio, lesson.id, taskNum, lesson.finalPrompt.skillFocus ? null : unified.band),
-        taskNum,
-        unified.source,
-        mistakeRows,
-      ),
-    }));
+    const retryable = !res.ok && isRetryableFailure(res.error);
+    if (!retryable) commit(unified);
   };
+  const submit = () => assess(false);
 
   if (phase === 'done') {
     return (
@@ -244,7 +259,16 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
               : "Here's what I noticed. Fix what you can, then try again — you'll learn more from the second attempt than from reading a perfect answer."
           }
         />
-        <FeedbackPanel feedback={feedback} onRetry={() => setPhase('write')} onContinue={() => setPhase('done')} />
+        <FeedbackPanel
+          feedback={feedback}
+          onRetry={() => setPhase('write')}
+          onRetryAssessment={() => void assess(true)}
+          onContinue={() => {
+            // Continuing without a grade is allowed, and recorded as ungraded.
+            commit(feedback);
+            setPhase('done');
+          }}
+        />
       </div>
     );
   }

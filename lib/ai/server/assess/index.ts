@@ -36,9 +36,20 @@ const JSON_SHAPE = `Reply with ONLY a JSON object:
  "betterSentences":[{"original":"<exact sentence from the answer>","improved":"<better version>"}]}
 Limits: max 3 strengths, 6 mistakes, 3 actions, 5 vocabulary items, 3 better sentences.`;
 
+/**
+ * Feedback must teach this learner about THIS answer. A comment that would fit any essay unchanged (the swap test) is filler.
+ * These rules are part of every writing and speaking assessment prompt.
+ */
+export const FEEDBACK_QUALITY_RULES = `Feedback quality rules:
+- Every comment, strength and action must refer to something in THIS answer: quote a few of its words or name a figure it uses. If a comment would still be true for a different answer, rewrite it (swap test).
+- Never praise or criticise something that is not in the answer. Never invent data, causes or events. If the answer is too short to judge a criterion, say so and give band null for it.
+- Say what was done, why it matters for the criterion, and one concrete next step. Do not insult, do not flatter, do not use empty praise.
+- Do not offer memorised sentence templates or "Band 9" phrases as the fix. Improve the learner's own idea in the learner's own words.
+- The band is an estimate from the public descriptors, never an official score.`;
+
 function languageRule(language: 'en' | 'bn') {
   return language === 'bn'
-    ? 'Write comments, why, tips, strengths and actions in friendly, respectful Bangla (always "আপনি", never "তুমি"), keeping IELTS terms (Task Response, Coherence & Cohesion, Lexical Resource, collocation...) in English. Quotes, fixes, words and improved sentences stay in English.'
+    ? 'Write comments, why, tips, strengths and actions in friendly, respectful Bangla (always "আপনি", never "তুমি"), keeping IELTS terms (Task Response, Coherence & Cohesion, Lexical Resource, collocation...) in English. Quotes, fixes, words and improved sentences stay in English. Write numbers, years and percentages in full with ASCII digits (for example 2010, 45%) and never shorten or split them. Use simple, natural Bangla sentences; do not translate word for word, and do not invent phrases.'
     : 'Write everything in clear, simple English.';
 }
 
@@ -127,6 +138,7 @@ Criteria (use exactly these names): ${names.join(', ')}.
 The answer has ${words} words; the minimum is ${task.minWords}. ${words < task.minWords ? `It is UNDER the minimum: this must lower ${names[0]}.` : ''}
 ${task.task === 1 ? 'Task 1: check for a clear overview, key features and accurate comparisons of the data; no opinions.' : 'Task 2: check the answer addresses every part of the question with a clear position, developed ideas and support.'}
 ${CALIBRATION}
+${FEEDBACK_QUALITY_RULES}
 ${languageRule(language)}
 Quotes in "mistakes" and "betterSentences.original" MUST be copied exactly from the answer.
 ${JSON_SHAPE}`;
@@ -216,6 +228,7 @@ Do NOT penalise, mention as a weakness, or lower anything for: a missing overvie
     ? `You are Mino, an experienced IELTS Writing coach. The student is doing a short, TARGETED SKILL DRILL inside a teaching module, not a complete Task ${input.task} response. The skill being trained is: "${input.skillFocus}".
 ${drillRules}
 Criteria names to use (exactly): ${names.join(', ')}. This is a skill drill, not a scored task: set every criterion's "band" to null. Put your assessment of the targeted skill in the first criterion's "comment", and your real findings into "mistakes", "strengths" and "actions".
+${FEEDBACK_QUALITY_RULES}
 ${languageRule(language)}
 Quotes in "mistakes" and "betterSentences.original" MUST be copied exactly from the answer.
 ${JSON_SHAPE}`
@@ -224,6 +237,7 @@ Criteria (use exactly these names): ${names.join(', ')}.
 The answer has ${words} words; the minimum is ${input.minWords}. ${words < input.minWords ? `It is UNDER the minimum: this must lower ${names[0]}.` : ''}
 ${input.task === 1 ? 'Task 1: check for a clear overview, key features and accurate comparisons of the data; no opinions.' : 'Task 2: check the answer addresses every part of the question with a clear position, developed ideas and support.'}
 ${CALIBRATION}
+${FEEDBACK_QUALITY_RULES}
 ${languageRule(language)}
 Quotes in "mistakes" and "betterSentences.original" MUST be copied exactly from the answer.
 ${JSON_SHAPE}`;
@@ -268,6 +282,7 @@ export async function assessSpeaking(provider: AIProvider, test: PracticeTest, s
 Criteria (use exactly these names): ${names.join(', ')}.
 Pronunciation cannot be judged from text: give it band null and say so. Judge Fluency & Coherence from answer length, development, words per minute and linking (speech-to-text may drop fillers and punctuation; don't penalise missing punctuation). Short answers that aren't extended lower Fluency & Coherence. Notice memorised-sounding, unnatural phrases.
 ${CALIBRATION.replace('what is written', 'what was said')}
+${FEEDBACK_QUALITY_RULES}
 ${languageRule(language)}
 Quotes in "mistakes" and "betterSentences.original" MUST be copied exactly from the transcript.
 ${JSON_SHAPE}`;

@@ -4,7 +4,7 @@ import { assessChartAnswer, type ChartAnswerFeedback } from '@/lib/ai/server/ass
 import { authenticate } from '@/lib/ai/server/auth';
 import { HTTP_STATUS, MinoError } from '@/lib/ai/server/errors';
 import { getProvider } from '@/lib/ai/server/providers';
-import { checkRateLimit } from '@/lib/ai/server/rate-limit';
+import { checkChartAnswerLimit } from '@/lib/ai/server/rate-limit';
 import type { MinoErrorCode } from '@/lib/ai/types';
 
 export const dynamic = 'force-dynamic';
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
     const parsed = bodySchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return fail('invalid_request');
     const { lessonId, stepId, chartId, questionId, ...input } = parsed.data;
-    checkRateLimit(student.uid);
+    checkChartAnswerLimit(student.uid);
     const provider = getProvider();
     if (!provider) throw new MinoError('not_configured', 'no provider key');
     const feedback = await assessChartAnswer(provider, input);

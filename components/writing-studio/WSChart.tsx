@@ -324,9 +324,13 @@ function WSProcess({ dataset }: { dataset: ChartDataset }) {
  * page-level sideways scroll at a 390px viewport.
  */
 function WSTable({ dataset }: { dataset: ChartDataset }) {
+  const cell = (row: ChartDataset['series'][number], i: number) =>
+    `${dataset.plainNumberColumns?.includes(i) ? row.values[i] : row.values[i].toLocaleString('en-US')}${dataset.columnUnits?.[i] ?? dataset.unit}`;
   return (
     <div className="w-full space-y-1.5">
-      <div className="w-full overflow-x-auto rounded-md border">
+      {/* From the sm breakpoint up: the real table. On a phone it stays in the page for screen readers (sr-only) and the same
+          figures are shown as one card per row, so nothing has to be scrolled sideways to be read. */}
+      <div className="w-full overflow-x-auto rounded-md border max-sm:sr-only">
         <table className="w-full min-w-[480px] border-collapse text-sm">
           <caption className="sr-only">{dataset.title}</caption>
           <thead>
@@ -341,13 +345,31 @@ function WSTable({ dataset }: { dataset: ChartDataset }) {
             {dataset.series.map((row) => (
               <tr key={row.name} className="border-b last:border-b-0">
                 <th scope="row" className="px-3 py-2 text-left font-medium">{row.name}</th>
-                {row.values.map((v, i) => (
-                  <td key={dataset.categories[i]} className="px-3 py-2 text-right tabular-nums">{dataset.plainNumberColumns?.includes(i) ? v : v.toLocaleString('en-US')}{dataset.columnUnits?.[i] ?? dataset.unit}</td>
+                {row.values.map((_, i) => (
+                  <td key={dataset.categories[i]} className="px-3 py-2 text-right tabular-nums">{cell(row, i)}</td>
                 ))}
               </tr>
             ))}
           </tbody>
         </table>
+      </div>
+      <div className="space-y-2 sm:hidden" aria-hidden="true" data-testid="table-cards">
+        {dataset.series.map((row) => (
+          <div key={row.name} className="rounded-md border">
+            <p className="border-b bg-muted/40 px-3 py-1.5 text-sm font-medium">
+              <span className="text-muted-foreground">{dataset.rowHeader ?? 'Country'}: </span>
+              {row.name}
+            </p>
+            <dl className="divide-y text-sm">
+              {dataset.categories.map((cat, i) => (
+                <div key={cat} className="flex items-baseline justify-between gap-3 px-3 py-1.5">
+                  <dt className="min-w-0 text-muted-foreground">{cat}</dt>
+                  <dd className="shrink-0 font-medium tabular-nums">{cell(row, i)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
       </div>
     </div>
   );

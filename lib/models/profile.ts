@@ -449,6 +449,8 @@ export interface WritingStudioLessonRecord {
   attempts: number;
   lastBand: number | null;
   bestBand: number | null;
+  /** false when the answer was never graded by Mino (assessment unavailable or signed out). Absent on older records = graded. */
+  graded?: boolean;
 }
 
 /** One mistake Mino (or this prototype's local checks) found in a Writing Studio answer. */
@@ -471,6 +473,8 @@ export interface WritingStudioExamRecord {
   task1Band: number | null;
   task2Band: number | null;
   overallBand: number | null;
+  /** false when Mino could not assess the attempt. Absent on older records = graded. Ungraded attempts are not counted as taken exams. */
+  graded?: boolean;
 }
 
 /** One finished practice-board session (Chart Analysis Board / Idea Development Trainer). */

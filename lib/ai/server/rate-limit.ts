@@ -81,3 +81,23 @@ export function checkMissionLimit(uid: string, kind: 'task' | 'assess', now = Da
   missionMinute.set(key, [...recent, now]);
   missionDay.set(key, { date: today, count: count + 1 });
 }
+
+/**
+ * Writing Studio board checks: a lesson has dozens of one-sentence answers to check, each one small call. They used to share the
+ * student's Mino chat allowance (8 a minute, 150 a day), so a few lessons used it all up and the next board check, or the next
+ * essay assessment, failed as "unavailable". They have their own limit, and never use the chat or essay allowance.
+ */
+const chartMinute = new Map<string, number[]>();
+const chartDay = new Map<string, { date: string; count: number }>();
+export const CHART_ANSWER_LIMITS = { perMinute: 20, perDay: 400 } as const;
+
+export function checkChartAnswerLimit(uid: string, now = Date.now()) {
+  const recent = (chartMinute.get(uid) ?? []).filter((t) => now - t < 60_000);
+  if (recent.length >= CHART_ANSWER_LIMITS.perMinute) throw new MinoError('rate_limited', 'chart-answer per-minute');
+  const today = new Date(now).toISOString().slice(0, 10);
+  const d = chartDay.get(uid);
+  const count = d?.date === today ? d.count : 0;
+  if (count >= CHART_ANSWER_LIMITS.perDay) throw new MinoError('rate_limited', 'chart-answer per-day');
+  chartMinute.set(uid, [...recent, now]);
+  chartDay.set(uid, { date: today, count: count + 1 });
+}

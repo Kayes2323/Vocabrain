@@ -12,14 +12,16 @@ const PRACTICE_CAP = 60;
 
 const TASK_NUM: Record<TaskId, 1 | 2> = { task1: 1, task2: 2 };
 
-export function recordLesson(progress: WritingStudioProgress, lessonId: string, task: 1 | 2, band: number | null): WritingStudioProgress {
+export function recordLesson(progress: WritingStudioProgress, lessonId: string, task: 1 | 2, band: number | null, graded = true): WritingStudioProgress {
   const prev = progress.lessons[lessonId];
+  // A graded attempt is never downgraded to ungraded by a later failed assessment.
+  const wasGraded = prev ? prev.graded !== false : false;
   const best = band === null ? prev?.bestBand ?? null : prev?.bestBand != null ? Math.max(prev.bestBand, band) : band;
   return {
     ...progress,
     lessons: {
       ...progress.lessons,
-      [lessonId]: { task, completedAt: new Date().toISOString(), attempts: (prev?.attempts ?? 0) + 1, lastBand: band, bestBand: best },
+      [lessonId]: { task, completedAt: new Date().toISOString(), attempts: (prev?.attempts ?? 0) + 1, lastBand: band, bestBand: best, graded: graded || wasGraded },
     },
   };
 }
@@ -42,8 +44,9 @@ export function recordExam(
   task1Band: number | null,
   task2Band: number | null,
   overallBand: number | null,
+  graded = true,
 ): WritingStudioProgress {
-  return { ...progress, exams: [...progress.exams, { at: new Date().toISOString(), mode, task1Band, task2Band, overallBand }].slice(-EXAMS_CAP) };
+  return { ...progress, exams: [...progress.exams, { at: new Date().toISOString(), mode, task1Band, task2Band, overallBand, ...(graded ? {} : { graded: false }) }].slice(-EXAMS_CAP) };
 }
 
 export function recordPractice(progress: WritingStudioProgress, task: 1 | 2, kind: 'chart-board' | 'idea-board'): WritingStudioProgress {
@@ -83,7 +86,7 @@ export function deriveAcademyStats(progress: WritingStudioProgress, taskId: Task
   const practiceSessions = progress.practice.filter((p) => p.task === task).length;
   const coreIds = new Set(modules.map((m) => m.builtLessonId).filter(Boolean));
   const extraLessonsCompleted = Object.entries(progress.lessons).filter(([id, l]) => l.task === task && !coreIds.has(id)).length;
-  const mockTestsTaken = progress.exams.filter((e) => e.mode === taskId || e.mode === 'full').length;
+  const mockTestsTaken = progress.exams.filter((e) => e.graded !== false && (e.mode === taskId || e.mode === 'full')).length;
 
   const counts = new Map<string, number>();
   progress.mistakes.filter((m) => m.task === task).forEach((m) => counts.set(m.category, (counts.get(m.category) ?? 0) + 1));

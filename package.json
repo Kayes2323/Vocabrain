@@ -39,6 +39,8 @@
     "test:ielts-progress": "npx -y tsx scripts/test-ielts-progress.ts",
     "test:assess": "npx -y tsx scripts/test-assess.ts",
     "test:rich-text": "npx -y tsx scripts/test-rich-text.ts",
+    "test:evaluator-law": "npx -y tsx scripts/test-evaluator-law.ts",
+    "test:mock-integrity": "npx -y tsx scripts/test-mock-integrity.ts",
     "test:writing-studio-feedback": "npx -y tsx scripts/test-writing-studio-feedback.ts",
     "test:visual-information": "npx -y tsx scripts/test-visual-information.ts",
     "test:task1-introduction": "npx -y tsx scripts/test-task1-introduction.ts",
