@@ -44,9 +44,9 @@ export interface UnifiedFeedback {
   wordCount: number;
   minWords: number;
   meetsLength: boolean;
-  criteria?: { criterion: string; band: number | null; comment: string }[];
+  criteria?: { criterion: string; band: number | null; comment: string; evidence?: string; strength?: string; weakness?: string; why?: string; next?: string }[];
   strengths: string[];
-  mistakes: { category?: string; quote: string; fix: string; why: string }[];
+  mistakes: { category?: string; quote: string; fix: string; why: string; code?: string }[];
   suggestions: string[];
   vocabulary?: { word: string; tip: string }[];
   betterSentences?: { original: string; improved: string }[];
