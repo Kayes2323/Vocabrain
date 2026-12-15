@@ -41,17 +41,12 @@ Read `docs/DESIGN_SYSTEM.md` and `docs/MINO_MOTION.md` first. Tokens live in `ap
 - Payment / auth / Firestore-rules changes always get an adversarial re-read and a rules test (`pnpm test:rules`) before PR.
 
 ## Known launch blockers (keep this list current; found by the review-an-app audit)
-- `app/api/stripe/webhook/route.ts` still has TODOs: a paying user is **not** upgraded to premium (and a cancelled one is not
-  downgraded). Premium must be written server-side only (rules forbid client writes); that needs server credentials in Vercel env.
-  Until it is done, do not set a live `STRIPE_SECRET_KEY` in production: people would be charged and stay on Free.
-- `app/api/stripe/checkout/route.ts` is unauthenticated and trusts `userId`/`email` from the request body. Require the Firebase ID token
-  (see `lib/ai/server/auth.ts`) and derive the uid from it before payments go live.
+- Stripe webhook and checkout (PR #40, #41): the webhook now writes premium server-side and checkout requires the Firebase ID token (verified by reading the code on 2026-12-15). **Not proven end to end with a real payment.** Stripe is frozen for the learning-process work; any change to it needs the owner's explicit go-ahead.
 - Payment provider fit for Bangladesh-based sellers is unverified (check Stripe's own supported-countries page).
 - Premium and the admin plan are enforced in the browser only; admin is granted by an email string match
   (`lib/subscription-service.ts`) and email/password sign-up has no email verification.
 - Gemini cost: the rate limit is per server instance and sign-up is free, so cost abuse is possible; per-student cost is unmeasured.
-- No privacy policy or terms pages (`/privacy`, `/terms` are 404) while chat, writing and speech transcripts go to Gemini; speaking copy says
-  "never uploaded" but the browser speech service may send audio to its vendor.
+- `/privacy` and `/terms` exist (PR #40) but the contact address `privacy@vocabrain.app` is an unverified placeholder marked `TODO(owner)` and the pages still carry the old name. Chat, writing and speech transcripts go to Gemini; the browser speech service may send audio to its vendor. Speaking recordings are not stored (design in `docs/speaking-recording-storage-design.md`); if they ever are, the privacy copy must change in the same release.
 - Cambridge IELTS 19 content is marked "licensed" in code; confirm the licence. Country photos in `lib/content/country-photos.ts` have no
   licence/source metadata.
 - `pnpm lint` does not run (there is no ESLint config); there is no CI (`.github/` is absent); `next.config.mjs` has `ignoreBuildErrors: true`.
@@ -65,11 +60,11 @@ Read `docs/DESIGN_SYSTEM.md` and `docs/MINO_MOTION.md` first. Tokens live in `ap
 - Firestore rules: `pnpm test:rules` | Mino API: `pnpm test:mino`
 - E2E (Playwright, per area): `pnpm test:e2e:<area>` or `pnpm test:e2e`. Needs `CHROMIUM_PATH` if Chromium is not under /opt/pw-browsers/chromium-*/chrome-linux/.
 - UI audit (phone/tablet/desktop screenshots + checks): `E2E_SHOTS=<dir> bash scripts/e2e/run.sh ui-audit` (on branch claude/ui-polish-and-fixes)
-- Known pre-existing failures on main: e2e `home` (expects `/ielts/vocabulary/reading`), e2e `abroad` (`hub-sections` timeout), `test:plan` (Quick access count)
+- Known pre-existing failures on main (see `docs/mino-learning-process-bug-log.md`): unit `test-study-plan`, `test-task1-complete-writing`, `test-pwa-install`, `test-vocab-foundation`, `test-mino-rig-assets` (needs `sharp`); e2e `home`, `abroad` (`hub-sections` timeout), `listening` (last check, Foundation challenge persistence), `writing-studio-navigation`, `writing-studio-lesson4`
 - Env vars: see `.env.example` (Firebase public keys, `GEMINI_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MINO_*`)
 
 ## Docs map
-`docs/ARCHITECTURE.md` (IA + layout), `docs/MINO.md` (mentor), `docs/DESIGN_SYSTEM.md`, one `*_CURRICULUM.md` per learning area.
+`docs/ARCHITECTURE.md` (IA + layout), `docs/MINO.md` (mentor), `docs/DESIGN_SYSTEM.md`, one `*_CURRICULUM.md` per learning area. Learning-process work (P0 to P5): `docs/mino-learning-process-*-report.md`, `docs/mino-learning-process-bug-log.md`, `docs/mino-learning-process-final-review.md`. Shared error taxonomy: `lib/learning/error-codes.ts`; revision engine and four measures: `lib/learning/revision.ts`, `lib/learning/metrics.ts`.
 
 ## Adding new tools
 When a new skill, plugin, MCP server or template looks useful: review its files first (no `curl | bash`, no surprise hooks,

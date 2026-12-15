@@ -1,7 +1,7 @@
 // P4: Mock Speaking feedback shows evidence/strength/weakness/why/next per criterion and the Bangla error type; Pronunciation is honestly
 // "not assessed" from a transcript; each better sentence is a say-it-again rehearsal (own version first, no score); an empty Speaking
 // attempt is skipped honestly. Mino is stubbed in the browser. Run with `bash scripts/e2e/run.sh p4-speaking`.
-import { BASE, check, launch, report, shot, signUp, watchErrors } from './helpers';
+import { BASE, check, getDoc, launch, report, shot, signUp, uidOf, watchErrors } from './helpers';
 
 const errors: string[] = [];
 const FEEDBACK = {
@@ -72,6 +72,25 @@ async function main() {
     const res = await again.getByTestId('say-again-result').innerText();
     check('then both versions are shown side by side, unscored', res.includes('huge') && res.includes('large and lively') && /not scored/i.test(res), res);
     await shot(p, 'p4-speaking-feedback', false);
+
+    // The assessed attempt feeds revision exactly once, even when the result is opened again.
+    const uid = (await uidOf(p))!;
+    const rev = async () => {
+      for (let i = 0; i < 20; i++) {
+        const d = await getDoc(`users/${uid}`);
+        const r = d?.app?.revision;
+        if (r?.items?.['S-GRA-TENSE']) return r;
+        await p.waitForTimeout(500);
+      }
+      return null;
+    };
+    const r1 = await rev();
+    check('the assessed attempt feeds revision (error code and own phrase)', r1?.items?.['S-GRA-TENSE']?.occurrences === 1 && r1?.phrases?.[0]?.quote === 'it are big', JSON.stringify(r1));
+    await p.reload({ waitUntil: 'load' });
+    await p.getByTestId('say-again').first().waitFor({ timeout: 60_000 }).catch(() => {});
+    await p.waitForTimeout(2000);
+    const r2 = await rev();
+    check('opening the result again does not count it twice', r2?.items?.['S-GRA-TENSE']?.occurrences === 1, JSON.stringify(r2?.items?.['S-GRA-TENSE']));
   } finally {
     await browser.close();
   }

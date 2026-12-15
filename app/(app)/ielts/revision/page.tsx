@@ -143,7 +143,7 @@ export default function RevisionPage() {
   const T = TEXT[locale === 'bn' ? 'bn' : 'en'];
   const [now] = useState(() => new Date().toISOString());
   const [doneToday, setDoneToday] = useState<string[]>([]);
-  const mistakes = profile?.writingStudio.mistakes ?? [];
+  const mistakes = [...(profile?.revision?.phrases ?? []), ...(profile?.writingStudio.mistakes ?? [])];
   // Cards stay on screen after they are answered (so the result can be read); only the next visit drops them.
   const dueCodes = new Set(dueItems(profile?.revision, now, 2).map((i) => i.code));
   const visible = Object.values(profile?.revision?.items ?? {}).filter((i) => dueCodes.has(i.code) || doneToday.includes(i.code));

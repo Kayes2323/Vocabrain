@@ -5,7 +5,7 @@
  * work reopens a mastered item. Everything is a pure function of stored progress, so it is deterministic and testable.
  */
 import type { ISODate } from '@/lib/models/common';
-import type { RevisionItem, RevisionProgress } from '@/lib/models/profile';
+import type { RevisionItem, RevisionProgress, RevisionPhrase } from '@/lib/models/profile';
 import { getErrorCode } from './error-codes';
 
 export const REVISION_INTERVALS_DAYS = [1, 3, 7, 14, 30] as const;
@@ -129,4 +129,27 @@ export function exercisesFor(code: string, mistakes: { quote: string; fix: strin
     if (out.length >= limit) break;
   }
   return out;
+}
+
+const PHRASES_CAP = 40;
+const SEEN_CAP = 60;
+
+/**
+ * Counts one finished, assessed attempt (a mock Writing or Speaking result) exactly once: its error codes feed revision and its
+ * flagged phrases become revision exercises. Reopening the same result does nothing.
+ */
+export function noteAttemptOnce(progress: RevisionProgress | undefined, attemptId: string, mistakes: { quote: string; fix: string; code?: string }[], at: ISODate): RevisionProgress {
+  const base = progress ?? emptyRevision();
+  if (base.seen?.includes(attemptId)) return base;
+  const coded = mistakes.filter((m) => m.code && getErrorCode(m.code));
+  const withErrors = noteErrors(base, coded.map((m) => m.code as string), at);
+  const known = new Set((withErrors.phrases ?? []).map((p) => `${p.code}|${p.quote}`));
+  const added: RevisionPhrase[] = coded
+    .filter((m) => m.quote.trim() && m.fix.trim() && !known.has(`${m.code}|${m.quote}`))
+    .map((m) => ({ code: m.code as string, quote: m.quote, fix: m.fix, at }));
+  return {
+    ...withErrors,
+    phrases: [...(withErrors.phrases ?? []), ...added].slice(-PHRASES_CAP),
+    seen: [...(withErrors.seen ?? []), attemptId].slice(-SEEN_CAP),
+  };
 }

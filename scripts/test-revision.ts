@@ -154,3 +154,17 @@ ok('exercises come only from the learner\'s own mistakes with that code, newest 
   assert.deepEqual(exercisesFor('L-SPELLING', ms), []);
 });
 console.log(`${pass} passed`);
+
+import { noteAttemptOnce } from '../lib/learning/revision';
+ok('a finished attempt is counted once; reopening it changes nothing; its phrases become exercises', () => {
+  const ms = [{ quote: 'it are big', fix: 'it is big', code: 'S-GRA-TENSE' }, { quote: 'x', fix: 'y' }];
+  const a = noteAttemptOnce(undefined, 'sess-1', ms, D(1));
+  assert.equal(a.items['S-GRA-TENSE'].occurrences, 1);
+  assert.equal(a.phrases?.length, 1);
+  const b = noteAttemptOnce(a, 'sess-1', ms, D(2));
+  assert.deepEqual(b, a);
+  const c = noteAttemptOnce(a, 'sess-2', ms, D(3));
+  assert.equal(c.items['S-GRA-TENSE'].occurrences, 2);
+  assert.equal(c.phrases?.length, 1, 'the same phrase is not stored twice');
+});
+console.log(`${pass} passed`);

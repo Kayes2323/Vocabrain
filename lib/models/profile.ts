@@ -546,8 +546,20 @@ export interface RevisionItem {
   lastOutcome?: 'success' | 'fail' | 'unsure';
 }
 
+/** A phrase from the learner's own work that carried an error code: the raw material for a revision exercise. */
+export interface RevisionPhrase {
+  code: string;
+  quote: string;
+  fix: string;
+  at: ISODate;
+}
+
 export interface RevisionProgress {
   items: Record<string, RevisionItem>;
+  /** Own phrases from mock Writing and Speaking feedback (capped). Writing Studio mistakes are read from `writingStudio.mistakes`. */
+  phrases?: RevisionPhrase[];
+  /** Attempt ids already counted, so reopening a result never counts it twice (capped). */
+  seen?: string[];
   schemaVersion?: 1;
 }
 
