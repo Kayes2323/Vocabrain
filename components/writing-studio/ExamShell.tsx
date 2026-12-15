@@ -18,6 +18,7 @@ import { checkEssay, errorCodesOf, examOverall, fromAI, fromLocal, isRetryableFa
 import { recordExam, recordMistakes, recordSubmission } from '@/lib/writing-studio/progress';
 import type { ExamMode } from '@/lib/writing-studio/types';
 import { FeedbackPanel } from './FeedbackPanel';
+import { ImproveFlow } from './ImproveFlow';
 import { WSChart } from './WSChart';
 
 function formatClock(totalSeconds: number): string {
@@ -228,6 +229,14 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
                 committed.current = false;
                 examStamp.current = Date.now().toString(36);
               }}
+            />
+            <ImproveFlow
+              feedback={results[t.task]}
+              essay={(answers[t.task] ?? '').trim()}
+              task={t.task === 'task1' ? 1 : 2}
+              prompt={`${t.instructions} ${t.prompt}`}
+              chartText={t.chartId && CHART_DATASETS[t.chartId] ? [chartToTable(CHART_DATASETS[t.chartId]).caption, chartToTable(CHART_DATASETS[t.chartId]).headers.join(' | '), ...chartToTable(CHART_DATASETS[t.chartId]).rows.map((r) => r.join(' | '))].join('\n') : undefined}
+              submissionId={`exam-${mode}-${t.task}-${examStamp.current}`}
             />
           </Section>
         ))}

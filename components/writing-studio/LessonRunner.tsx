@@ -17,6 +17,7 @@ import { checkEssay, deriveScope, fromAI, fromLocal, errorCodesOf, isGraded, isR
 import { recordLesson, recordMistakes, recordSubmission } from '@/lib/writing-studio/progress';
 import { localize, type Lesson } from '@/lib/writing-studio/types';
 import { FeedbackPanel } from './FeedbackPanel';
+import { ImproveFlow } from './ImproveFlow';
 import { LessonAudioControls } from './LessonAudioControls';
 import { MaterialPanel } from './MaterialPanel';
 import { markLessonStarted } from '@/lib/writing-studio/lesson-activity';
@@ -26,6 +27,9 @@ import { WSChart } from './WSChart';
 import { WritingEditor } from './WritingEditor';
 
 type Phase = 'learn' | 'write' | 'assessing' | 'feedback' | 'done';
+
+/** The chart or table as plain text, so the model can check that no new figure is invented. */
+const chartText = (t: { caption: string; headers: string[]; rows: string[][] }) => [t.caption, t.headers.join(' | '), ...t.rows.map((r) => r.join(' | '))].join('\n');
 
 function CheckBlock({
   question,
@@ -276,6 +280,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
               : "Here's what I noticed. Fix what you can, then try again — you'll learn more from the second attempt than from reading a perfect answer."
           }
         />
+        {/* placed after the panel below */}
         <FeedbackPanel
           feedback={feedback}
           onRetry={() => setPhase('write')}
@@ -286,6 +291,16 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
             setPhase('done');
           }}
         />
+        {!lesson.finalPrompt.skillFocus && (
+          <ImproveFlow
+            feedback={feedback}
+            essay={essay}
+            task={taskNum}
+            prompt={`${localize('en', lesson.finalPrompt.title)}. ${localize('en', lesson.finalPrompt.instructions)}`}
+            chartText={lesson.finalPrompt.chartId && CHART_DATASETS[lesson.finalPrompt.chartId] ? chartText(chartToTable(CHART_DATASETS[lesson.finalPrompt.chartId])) : undefined}
+            submissionId={submissionId.current}
+          />
+        )}
       </div>
     );
   }

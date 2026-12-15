@@ -129,7 +129,7 @@ export function fromAI(
     meetsLength: wordCount >= minWords,
     criteria: task.criteria,
     strengths: task.strengths,
-    mistakes: task.mistakes.map((m) => ({ quote: m.quote, fix: m.fix, why: m.why })),
+    mistakes: task.mistakes.map((m) => ({ quote: m.quote, fix: m.fix, why: m.why, ...(m.code ? { code: m.code } : {}) })),
     suggestions: task.actions,
     vocabulary: task.vocabulary,
     betterSentences: task.betterSentences,
