@@ -8,6 +8,8 @@ import type { WritingStudioProgress } from '../lib/models';
 import { writingOverall } from '../lib/ielts/feedback';
 import { roundHalf } from '../lib/ielts/feedback';
 
+import { FEEDBACK_QUALITY_RULES } from '../lib/ai/server/assess';
+
 let passed = 0;
 const test = (name: string, fn: () => void) => { fn(); passed++; console.log('PASS', name); };
 const empty = (): WritingStudioProgress => ({ lessons: {}, practice: [], mistakes: [], exams: [] });
@@ -82,6 +84,12 @@ test('progress: ungraded exams are kept in the history but not counted as exams 
   assert.equal(deriveAcademyStats(p, 'task1', TASK1_MODULES).mockTestsTaken, 1);
   const old: WritingStudioProgress = { ...empty(), exams: [{ at: '2026-01-01T00:00:00.000Z', mode: 'task1', task1Band: 6, task2Band: null, overallBand: 6 }] };
   assert.equal(deriveAcademyStats(old, 'task1', TASK1_MODULES).mockTestsTaken, 1);
+});
+
+test('the assessment prompt carries the feedback-quality rules (swap test, no invented data, no templates, indicative band)', () => {
+  for (const needle of ['swap test', 'Never invent data', 'memorised sentence templates', 'never an official score', 'THIS answer']) {
+    assert.ok(FEEDBACK_QUALITY_RULES.includes(needle), needle);
+  }
 });
 
 console.log(`${passed} passed`);
