@@ -3,12 +3,13 @@
 // immutable updates saved through useProfile().updateProfile; derive
 // functions turn that history into what the screens show. No sample data.
 
-import type { WritingStudioExamMode, WritingStudioMistakeRecord, WritingStudioProgress } from '@/lib/models';
+import type { WritingStudioExamMode, WritingStudioMistakeRecord, WritingStudioProgress, WritingStudioSubmissionRecord } from '@/lib/models';
 import type { AcademyStats, IndependenceLevel, MistakeCategory, ModuleSummary, ProgressPoint, TaskId } from './types';
 
 const MISTAKES_CAP = 60;
 const EXAMS_CAP = 30;
 const PRACTICE_CAP = 60;
+const SUBMISSIONS_CAP = 20;
 
 const TASK_NUM: Record<TaskId, 1 | 2> = { task1: 1, task2: 2 };
 
@@ -153,4 +154,31 @@ export function deriveProgressTrend(progress: WritingStudioProgress, limit = 10)
     label: i === arr.length - 1 ? 'Latest' : new Date(p.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
     band: p.band,
   }));
+}
+
+/** Adds a handed-in answer to the history (newest last, capped). Reusing an id replaces that record, so a retry never duplicates it. */
+export function recordSubmission(progress: WritingStudioProgress, record: WritingStudioSubmissionRecord): WritingStudioProgress {
+  const rest = (progress.submissions ?? []).filter((s) => s.id !== record.id);
+  return { ...progress, submissions: [...rest, { ...record, schemaVersion: 1 as const }].slice(-SUBMISSIONS_CAP) };
+}
+
+/** Updates one stored submission (self-corrections, improved text, the learner's own rewrite). Unknown id: unchanged. */
+export function updateSubmission(
+  progress: WritingStudioProgress,
+  id: string,
+  patch: Partial<Pick<WritingStudioSubmissionRecord, 'corrections' | 'improvedText' | 'ownRewrite' | 'band' | 'graded' | 'errorCodes'>>,
+): WritingStudioProgress {
+  const list = progress.submissions ?? [];
+  if (!list.some((s) => s.id === id)) return progress;
+  return { ...progress, submissions: list.map((s) => (s.id === id ? { ...s, ...patch } : s)) };
+}
+
+/** Newest first, for the history list. */
+export const submissionsNewestFirst = (progress: WritingStudioProgress): WritingStudioSubmissionRecord[] => [...(progress.submissions ?? [])].reverse();
+
+/** Error codes that keep coming back: seen in at least `min` separate answers. */
+export function recurringErrorCodes(progress: WritingStudioProgress, min = 3): { code: string; answers: number }[] {
+  const counts = new Map<string, number>();
+  for (const s of progress.submissions ?? []) for (const c of new Set(s.errorCodes)) counts.set(c, (counts.get(c) ?? 0) + 1);
+  return [...counts.entries()].filter(([, n]) => n >= min).map(([code, answers]) => ({ code, answers })).sort((a, b) => b.answers - a.answers);
 }

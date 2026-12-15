@@ -1,3 +1,5 @@
+import { CODE_FOR_LOCAL_CATEGORY } from '@/lib/learning/error-codes';
+
 // Mino Writing Studio — prototype feedback engine.
 //
 // This is a small, honest set of local text checks (word count, linking
@@ -80,6 +82,13 @@ export const isGraded = (f: Pick<UnifiedFeedback, 'source' | 'band'>): boolean =
 
 /** Reasons for which asking again can work (the answer was fine, the service was not). */
 export const RETRYABLE_REASONS = ['timeout', 'provider_busy', 'unavailable', 'rate_limited'] as const;
+
+/** Shared error codes found in a feedback: the model's own codes, or the local checker's categories mapped to codes. */
+export function errorCodesOf(f: Pick<UnifiedFeedback, 'mistakes'>): string[] {
+  return f.mistakes
+    .map((m) => m.code ?? (m.category ? CODE_FOR_LOCAL_CATEGORY[m.category] : undefined))
+    .filter((c): c is string => !!c);
+}
 
 export const isRetryableFailure = (reason: string | undefined): boolean => !!reason && (RETRYABLE_REASONS as readonly string[]).includes(reason);
 

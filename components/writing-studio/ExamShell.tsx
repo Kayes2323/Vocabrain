@@ -14,8 +14,8 @@ import { writingStudioFeedback } from '@/lib/ai/client';
 import { cn } from '@/lib/utils';
 import { CHART_DATASETS, chartToTable } from '@/lib/writing-studio/charts';
 import { EXAM_CONTENT } from '@/lib/writing-studio/content';
-import { checkEssay, examOverall, fromAI, fromLocal, isRetryableFailure, MIN_WORDS_FOR_BAND, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
-import { recordExam, recordMistakes } from '@/lib/writing-studio/progress';
+import { checkEssay, errorCodesOf, examOverall, fromAI, fromLocal, isRetryableFailure, MIN_WORDS_FOR_BAND, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
+import { recordExam, recordMistakes, recordSubmission } from '@/lib/writing-studio/progress';
 import type { ExamMode } from '@/lib/writing-studio/types';
 import { FeedbackPanel } from './FeedbackPanel';
 import { WSChart } from './WSChart';
@@ -53,6 +53,7 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
 
   /** Records the attempt once. Ungraded attempts are kept in the history but are not counted as exams taken. */
   const committed = useRef(false);
+  const examStamp = useRef(Date.now().toString(36));
   const commit = (out: Record<string, UnifiedFeedback>) => {
     if (committed.current) return;
     committed.current = true;
@@ -65,6 +66,21 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
       tasks.forEach((t) => {
         const taskNum: 1 | 2 = t.task === 'task1' ? 1 : 2;
         const r = out[t.task];
+        const text = (latest.current[t.task] ?? '').trim();
+        if (text) {
+          next = recordSubmission(next, {
+            id: `exam-${mode}-${t.task}-${examStamp.current}`,
+            at: new Date().toISOString(),
+            task: taskNum,
+            source: `exam:${mode}`,
+            title: t.title,
+            originalText: text,
+            wordCount: r.wordCount,
+            band: r.band,
+            graded: r.source === 'ai' && r.band !== null,
+            errorCodes: errorCodesOf(r),
+          });
+        }
         const weakest = r.criteria?.slice().sort((a, b) => (a.band ?? 9) - (b.band ?? 9))[0]?.criterion;
         next = recordMistakes(
           next,
@@ -210,6 +226,7 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
                 setRemaining(totalMinutes * 60);
                 finishing.current = false;
                 committed.current = false;
+                examStamp.current = Date.now().toString(36);
               }}
             />
           </Section>

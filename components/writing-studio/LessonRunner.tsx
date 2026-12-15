@@ -13,8 +13,8 @@ import { writingStudioFeedback } from '@/lib/ai/client';
 import { cn } from '@/lib/utils';
 import { findLessonStepAudio } from '@/lib/writing-studio/audio-manifest';
 import { CHART_DATASETS, chartToTable } from '@/lib/writing-studio/charts';
-import { checkEssay, deriveScope, fromAI, fromLocal, isGraded, isRetryableFailure, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
-import { recordLesson, recordMistakes } from '@/lib/writing-studio/progress';
+import { checkEssay, deriveScope, fromAI, fromLocal, errorCodesOf, isGraded, isRetryableFailure, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
+import { recordLesson, recordMistakes, recordSubmission } from '@/lib/writing-studio/progress';
 import { localize, type Lesson } from '@/lib/writing-studio/types';
 import { FeedbackPanel } from './FeedbackPanel';
 import { LessonAudioControls } from './LessonAudioControls';
@@ -137,6 +137,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
   // Progress is written once per answer: when Mino graded it, when the failure cannot pass by asking again, or when the
   // learner chooses to continue without a grade. Asking Mino again for the same answer never counts as a second attempt.
   const committed = useRef(false);
+  const submissionId = useRef('');
 
   const commit = (unified: UnifiedFeedback) => {
     if (committed.current) return;
@@ -149,13 +150,28 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
     // trend/independence calculation derived from them. Lesson completion and
     // attempt counting still happen; only the band is withheld.
     const graded = isGraded(unified) || (!!lesson.finalPrompt.skillFocus && unified.source === 'ai');
+    const record = {
+      id: submissionId.current,
+      at: new Date().toISOString(),
+      task: taskNum,
+      source: `lesson:${lesson.id}`,
+      title: localize(contentLocale, lesson.title),
+      originalText: essay,
+      wordCount: unified.wordCount,
+      band: lesson.finalPrompt.skillFocus ? null : unified.band,
+      graded,
+      errorCodes: errorCodesOf(unified),
+    };
     updateProfile((p) => ({
       ...p,
-      writingStudio: recordMistakes(
-        recordLesson(p.writingStudio, lesson.id, taskNum, lesson.finalPrompt.skillFocus ? null : unified.band, graded),
-        taskNum,
-        unified.source,
-        mistakeRows,
+      writingStudio: recordSubmission(
+        recordMistakes(
+          recordLesson(p.writingStudio, lesson.id, taskNum, lesson.finalPrompt.skillFocus ? null : unified.band, graded),
+          taskNum,
+          unified.source,
+          mistakeRows,
+        ),
+        record,
       ),
     }));
   };
@@ -164,6 +180,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
     const local = checkEssay(essay, lesson.finalPrompt.minWords, lesson.task, scope, !!lesson.finalPrompt.skillFocus, contentLocale);
     if (!isRetry) {
       committed.current = false;
+      submissionId.current = `${lesson.id}-${Date.now().toString(36)}`;
       setSubmissions((n) => n + 1);
     }
     setPhase('assessing');

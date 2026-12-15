@@ -2,7 +2,7 @@
 // ungraded work is labelled and not counted. Pure decision logic only; the screens are covered by scripts/e2e/p0-evaluator-matrix.e2e.ts.
 import assert from 'node:assert/strict';
 import { checkEssay, examOverall, fromAI, fromLocal, isGraded, isRetryableFailure, precheckSubmission, MIN_WORDS_FOR_BAND } from '../lib/writing-studio/feedback';
-import { deriveAcademyStats, recordExam, recordLesson } from '../lib/writing-studio/progress';
+import { deriveAcademyStats, recordExam, recordLesson, recordSubmission, recurringErrorCodes, submissionsNewestFirst, updateSubmission } from '../lib/writing-studio/progress';
 import { TASK1_MODULES } from '../lib/writing-studio/content';
 import type { WritingStudioProgress } from '../lib/models';
 import { writingOverall } from '../lib/ielts/feedback';
@@ -102,6 +102,35 @@ test('board checks have their own limit: many of them never use up the chat/essa
   assert.doesNotThrow(() => checkRateLimit(uid, now + 1000));
   // a minute later the board limit has recovered
   assert.doesNotThrow(() => checkChartAnswerLimit(uid, now + 61_000));
+});
+
+const sub = (id: string, codes: string[] = []) => ({ id, at: '2026-12-15T00:00:00.000Z', task: 1 as const, source: 'lesson:x', title: 'T', originalText: 'a b c', wordCount: 3, band: null, graded: false, errorCodes: codes });
+test('submission history: newest first, capped, a repeated id replaces (no duplicate), old profiles without the list work', () => {
+  let p = empty();
+  assert.deepEqual(submissionsNewestFirst(p), []);
+  for (let i = 0; i < 25; i++) p = recordSubmission(p, sub(`s${i}`));
+  assert.equal(p.submissions!.length, 20);
+  assert.equal(submissionsNewestFirst(p)[0].id, 's24');
+  p = recordSubmission(p, { ...sub('s24'), band: 6.5, graded: true });
+  assert.equal(p.submissions!.filter((s) => s.id === 's24').length, 1);
+  assert.equal(p.submissions!.find((s) => s.id === 's24')!.graded, true);
+});
+test('submission history: self-corrections and the improved version are stored on the same record; unknown id changes nothing', () => {
+  let p = recordSubmission(empty(), sub('a'));
+  p = updateSubmission(p, 'a', { corrections: [{ original: 'x', fixed: 'y' }] });
+  p = updateSubmission(p, 'a', { improvedText: 'better', ownRewrite: { improved: 'b', mine: 'c' } });
+  const r = p.submissions![0];
+  assert.deepEqual(r.corrections, [{ original: 'x', fixed: 'y' }]);
+  assert.equal(r.improvedText, 'better');
+  assert.deepEqual(updateSubmission(p, 'nope', { band: 9 }), p);
+});
+test('recurring errors: a code is recurring only when it appears in 3 separate answers (twice in one answer counts once)', () => {
+  let p = empty();
+  p = recordSubmission(p, sub('1', ['W-GRA-SVA', 'W-GRA-SVA']));
+  p = recordSubmission(p, sub('2', ['W-GRA-SVA']));
+  assert.deepEqual(recurringErrorCodes(p), []);
+  p = recordSubmission(p, sub('3', ['W-GRA-SVA', 'W-CC-LINKER']));
+  assert.deepEqual(recurringErrorCodes(p), [{ code: 'W-GRA-SVA', answers: 3 }]);
 });
 
 console.log(`${passed} passed`);

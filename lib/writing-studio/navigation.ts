@@ -28,6 +28,7 @@ export const visualHubHref = () => `${learnHref('task1')}/visual-information`;
 export const chartTypeHref = (chartTypeId: string) => `${visualHubHref()}/${chartTypeId}`;
 export const mistakesHref = (task: TaskId) => `${taskHref(task)}/mistakes`;
 export const progressHref = () => `${WS_ROOT}/progress`;
+export const historyHref = () => `${WS_ROOT}/history`;
 export const practiceHref = (task: TaskId) => (task === 'task1' ? `${taskHref(task)}/chart-analysis-board` : `${taskHref(task)}/idea-development-board`);
 export const examHref = (task: TaskId) => `${WS_ROOT}/exam/${task}`;
 export const EXAM_MINUTES: Record<TaskId, number> = { task1: 20, task2: 40 };
