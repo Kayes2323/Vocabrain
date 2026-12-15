@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Check, ChevronDown, RotateCcw, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,10 @@ import { isPractice, type ObjectiveSection, type PracticeTest, type Question, ty
 import { cn } from '@/lib/utils';
 import { formatClock, QUESTION_TYPE_LABELS } from './labels';
 import { FullMockNext } from './FullMockNext';
+import { EvidencePassage, type EvidenceFocus, type EvidenceItem } from './EvidencePassage';
+import { EvidenceTranscript, type TranscriptItem } from './EvidenceTranscript';
+import { errorCodeForResult, locateInPassage, locateInScript } from '@/lib/ielts/evidence';
+import { getErrorCode } from '@/lib/learning/error-codes';
 import { ResultSheet } from './ResultSheet';
 
 /** Every accepted answer, readable: "(rubber) tyres" → "rubber tyres"; all letters for choose-TWO groups. */
@@ -20,12 +24,37 @@ const displayAnswer = (r: QuestionResult) =>
 const pct = (correct: number, total: number) => (total ? Math.round((correct / total) * 100) : 0);
 
 export function ResultView({ test, section, session, onRetry }: { test: PracticeTest; section: ObjectiveSection; session: TestSession; onRetry: () => void }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const result = session.result!;
   const partKey = section.skill === 'reading' ? 'tests.passageN' : 'tests.partN';
   // Weakest area: lowest-scoring question type with at least two questions (deterministic, not AI).
   const weakest = [...result.byType].filter((x) => x.total >= 2 && x.correct < x.total).sort((a, b) => a.correct / a.total - b.correct / b.total)[0];
   const questionsById = new Map(section.parts.flatMap((p) => p.groups.flatMap((g) => g.questions.map((q) => [q.id, q] as const))));
+  const [focus, setFocus] = useState<EvidenceFocus | null>(null);
+  // Where each answer's evidence sits, per part: computed from the quotes already in the content (no model).
+  const { transcriptItems, passageItems } = useMemo(() => {
+    const tItems = new Map<string, TranscriptItem[]>();
+    const pItems = new Map<string, EvidenceItem[]>();
+    for (const r of result.questions) {
+      const q = questionsById.get(r.questionId);
+      const part = section.parts.find((p) => p.id === r.partId);
+      const ev = q?.explanation?.evidence;
+      if (!q || !part || !ev) continue;
+      const base = { questionId: q.id, number: q.number, prompt: q.prompt, given: r.given, unanswered: r.unanswered, correct: r.correct, expected: displayAnswer(r) };
+      if (section.skill === 'listening' && part.audio?.script?.length) {
+        tItems.set(part.id, [...(tItems.get(part.id) ?? []), { ...base, location: locateInScript(part.audio.script, ev.quote) }]);
+      }
+      if (section.skill === 'reading' && part.passage) {
+        pItems.set(part.id, [...(pItems.get(part.id) ?? []), { ...base, location: locateInPassage(part.passage.paragraphs, ev.quote, ev.paragraphId) }]);
+      }
+    }
+    return { transcriptItems: tItems, passageItems: pItems };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result, section]);
+  const showEvidence = (f: EvidenceFocus) => {
+    setFocus(f);
+    window.setTimeout(() => document.getElementById('evidence-review')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 30);
+  };
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-8 px-4 py-6 md:py-10">
@@ -103,33 +132,39 @@ export function ResultView({ test, section, session, onRetry }: { test: Practice
       </Section>
 
       {section.skill === 'listening' && section.parts.some((p) => p.audio?.script?.length) && (
-        <Section title={t('tests.listening.transcript')}>
-          <div className="space-y-2">
-            {section.parts.map((p) =>
-              p.audio?.script?.length ? (
-                <details key={p.id} className="rounded-xl border px-4 py-3 text-sm">
-                  <summary className="cursor-pointer font-medium">
-                    {t('tests.partN', { n: p.number })}
-                    {p.title && <span className="font-normal text-muted-foreground"> · {p.title}</span>}
-                  </summary>
-                  <div className="mt-3 space-y-2" lang="en">
-                    {p.audio.script.map((line, i) => (
-                      <p key={i}>
-                        <span className="font-semibold">{line.speaker}:</span> {line.text}
-                      </p>
-                    ))}
-                  </div>
-                </details>
-              ) : null,
-            )}
-          </div>
-        </Section>
+        <div id="evidence-review">
+          <Section title={t('tests.listening.transcript')}>
+            <EvidenceTranscript parts={section.parts} itemsByPart={transcriptItems} focus={focus} onFocus={setFocus} />
+          </Section>
+        </div>
+      )}
+
+      {section.skill === 'reading' && section.parts.some((p) => p.passage) && (
+        <div id="evidence-review">
+          <Section title={locale === 'bn' ? 'প্রমাণসহ প্যাসেজ' : 'Passage with evidence'}>
+            <div className="space-y-2">
+              {section.parts.map((p) =>
+                p.passage ? (
+                  <details key={p.id} className="rounded-xl border px-4 py-3" open={focus?.partId === p.id || undefined} data-part={p.id}>
+                    <summary className="cursor-pointer text-sm font-medium">
+                      {t('tests.passageN', { n: p.number })}
+                      <span className="font-normal text-muted-foreground"> · {p.passage.title}</span>
+                    </summary>
+                    <div className="mt-3">
+                      <EvidencePassage part={p} testId={test.id} licenseStatus={test.licenseStatus} items={passageItems.get(p.id) ?? []} focus={focus} onFocus={setFocus} />
+                    </div>
+                  </details>
+                ) : null,
+              )}
+            </div>
+          </Section>
+        </div>
       )}
 
       <Section title={t('tests.answers')}>
         <ol className="divide-y rounded-xl border">
           {result.questions.map((q) => (
-            <AnswerRow key={q.questionId} result={q} question={questionsById.get(q.questionId)} />
+            <AnswerRow key={q.questionId} result={q} question={questionsById.get(q.questionId)} skill={section.skill} onShowEvidence={showEvidence} canShow={(section.skill === 'listening' ? transcriptItems : passageItems).get(q.partId)?.some((i) => i.questionId === q.questionId && i.location.kind !== 'unlocated') ?? false} />
           ))}
         </ol>
       </Section>
@@ -137,8 +172,10 @@ export function ResultView({ test, section, session, onRetry }: { test: Practice
   );
 }
 
-function AnswerRow({ result, question }: { result: QuestionResult; question?: Question }) {
-  const { t } = useLocale();
+function AnswerRow({ result, question, skill, onShowEvidence, canShow }: { result: QuestionResult; question?: Question; skill: 'listening' | 'reading'; onShowEvidence: (f: EvidenceFocus) => void; canShow: boolean }) {
+  const { t, locale } = useLocale();
+  const code = errorCodeForResult(result, skill, question);
+  const codeDef = code ? getErrorCode(code) : undefined;
   const [open, setOpen] = useState(false);
   const explanation = question?.explanation;
   const distractor = result.given && explanation?.distractors?.[result.given];
@@ -180,6 +217,21 @@ function AnswerRow({ result, question }: { result: QuestionResult; question?: Qu
                   {explanation.evidence.paragraphId && <span className="not-italic font-semibold">{t('tests.paragraph', { id: explanation.evidence.paragraphId })} · </span>}
                   “{explanation.evidence.quote}”
                 </blockquote>
+              )}
+              {canShow && (
+                <Button type="button" variant="outline" size="sm" data-testid="show-evidence" onClick={() => onShowEvidence({ partId: result.partId, questionId: result.questionId })}>
+                  {skill === 'listening' ? (locale === 'bn' ? 'ট্রান্সক্রিপ্টে দেখুন' : 'Show in transcript') : locale === 'bn' ? 'প্যাসেজে দেখুন' : 'Show in passage'}
+                </Button>
+              )}
+              {codeDef && locale === 'bn' && (
+                <p data-testid="answer-error-bn" data-code={code}>
+                  <span className="font-medium">{codeDef.bn}:</span> {codeDef.explainBn}
+                </p>
+              )}
+              {codeDef && locale !== 'bn' && (
+                <p data-testid="answer-error-bn" data-code={code} lang="bn">
+                  <span className="font-medium">{codeDef.bn}:</span> {codeDef.explainBn}
+                </p>
               )}
               {distractor && (
                 <p>
