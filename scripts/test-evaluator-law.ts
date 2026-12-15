@@ -9,6 +9,7 @@ import { writingOverall } from '../lib/ielts/feedback';
 import { roundHalf } from '../lib/ielts/feedback';
 
 import { FEEDBACK_QUALITY_RULES } from '../lib/ai/server/assess';
+import { CHART_ANSWER_LIMITS, checkChartAnswerLimit, checkRateLimit } from '../lib/ai/server/rate-limit';
 
 let passed = 0;
 const test = (name: string, fn: () => void) => { fn(); passed++; console.log('PASS', name); };
@@ -90,6 +91,17 @@ test('the assessment prompt carries the feedback-quality rules (swap test, no in
   for (const needle of ['swap test', 'Never invent data', 'memorised sentence templates', 'never an official score', 'THIS answer']) {
     assert.ok(FEEDBACK_QUALITY_RULES.includes(needle), needle);
   }
+});
+
+test('board checks have their own limit: many of them never use up the chat/essay allowance, and the limit is honest when reached', () => {
+  const now = Date.now();
+  const uid = `limit-test-${now}`;
+  for (let i = 0; i < CHART_ANSWER_LIMITS.perMinute; i++) checkChartAnswerLimit(uid, now + i);
+  assert.throws(() => checkChartAnswerLimit(uid, now + 1000), (e: unknown) => (e as { code?: string; detail?: string }).code === 'rate_limited' && /chart-answer per-minute/.test((e as { detail?: string }).detail ?? ''));
+  // the chat/essay allowance for the same student is untouched
+  assert.doesNotThrow(() => checkRateLimit(uid, now + 1000));
+  // a minute later the board limit has recovered
+  assert.doesNotThrow(() => checkChartAnswerLimit(uid, now + 61_000));
 });
 
 console.log(`${passed} passed`);

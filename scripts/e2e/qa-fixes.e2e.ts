@@ -33,7 +33,7 @@ async function main() {
     await p.getByRole('button', { name: 'Keep writing' }).click();
     await p.fill('#exam-answer', 'The chart shows spending.');
     await p.getByRole('button', { name: 'Submit', exact: true }).click();
-    check('a very short answer asks for confirmation first', await p.getByText(/under the minimum word count/i).isVisible());
+    check('a very short answer asks for confirmation first', await p.getByText(/4 of 150 words/i).isVisible());
     await p.getByRole('button', { name: 'Submit anyway' }).click();
     await p.getByText(/Indicative estimate/).waitFor({ timeout: 90_000 });
     const head = await p.locator('h1').first().innerText();
