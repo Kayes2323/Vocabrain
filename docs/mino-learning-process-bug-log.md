@@ -58,3 +58,11 @@ confusing or unreliable, **S3** polish.
 | O-016 | S3 | `RecurringChecklist` is covered by types and the `recurringErrorCodes` unit test only; no e2e seeds three submissions | Add when the P3 revision engine lands |
 
 Fixed in P1: shared error taxonomy; structured criterion feedback (evidence, strength, weakness, why, next) with evidence kept only if it appears in the learner's text; self-correction before the improved version; improved version in three layers with guards (length, no new figures, real quotes); own-words rewrite; submission history with recurring mistakes (3 separate answers); device-local draft autosave for lessons and exams; separate AI allowance for the improve route (4/min, 40/day).
+
+## P2 additions
+
+| ID | Sev | Item | Note |
+| --- | --- | --- | --- |
+| O-017 | S3 | e2e `listening` fails 1 of 34 checks at the last step ("Persistence: a fresh sign-in sees the same progress", waits for the Foundation listening challenge link) | Same failure on `origin/main` (29f7c60) before P2, so not caused by P2. The Foundation Listening challenge page, not the test review |
+| O-018 | S2 | Estimated line start times for narrated recordings are unchecked by ear | Labelled as estimates on screen. Exact times need audio alignment (paid speech-to-text); design only |
+| O-019 | S3 | Per-question Bangla explanation text is not authored (about 1,700 questions); only shared error-type explanations are Bangla | Content work, needs owner review |
