@@ -25,6 +25,7 @@ import { TrainerPanel } from './TrainerPanel';
 import { useLessonStepAudio } from './useLessonStepAudio';
 import { WSChart } from './WSChart';
 import { WritingEditor } from './WritingEditor';
+import { RecurringChecklist } from './RecurringChecklist';
 import { clearDraft, readDraft, writeDraft } from '@/lib/writing-studio/draft';
 
 type Phase = 'learn' | 'write' | 'assessing' | 'feedback' | 'done';
@@ -90,7 +91,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
   // every other screen) keeps following the student's normal locale choice,
   // unchanged, so this never alters Task 2's behaviour.
   const contentLocale: 'en' | 'bn' = lesson.task === 'task1' && !hasChosen ? 'bn' : locale;
-  const { updateProfile } = useProfile();
+  const { profile, updateProfile } = useProfile();
   const [stepIndex, setStepIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>('learn');
   const [checkAnswer, setCheckAnswer] = useState<number | null>(null);
@@ -345,6 +346,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
                 <WSChart dataset={chart} height={200} />
               </Panel>
             )}
+            {!lesson.finalPrompt.skillFocus && <RecurringChecklist progress={profile?.writingStudio} />}
           </div>
           <WritingEditor
             value={essay}
