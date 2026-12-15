@@ -72,13 +72,13 @@ SMALL ADDITION: an unavailable-assessment panel with two buttons, a skip button 
 
 Additive only: `graded?: boolean` on `WritingStudioLessonRecord` and `WritingStudioExamRecord`. Old records read as graded (tested). No
 `schemaVersion` bump because no existing field changed meaning. Production migration plan: none needed. Firestore rules unchanged
-(the profile document already allows these nested fields; `pnpm test:rules` was not re-run, see risks).
+(the profile document already allows these nested fields; `pnpm test:rules` was run after the changes and all 35 cases pass).
 
 ## 9. Risks and unverified
 
 - Stripe, licence, cost: untouched except the registers. A rate-limit change adds a separate board allowance (20 a minute, 400 a day per
   student, per server instance). That raises possible AI cost per student; the per-student cost is still unmeasured.
-- Not run: `pnpm test:rules`, any real model call, real devices, guest full-mock resume.
+- Not run: any real model call, real devices, guest full-mock resume.
 - The Bangla sample (task 7) needs a key. The Writing Studio feedback panel itself is English only (O-011).
 
 ## 10. Next phase starting point
