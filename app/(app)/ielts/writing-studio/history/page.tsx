@@ -10,6 +10,7 @@ import { useProfile } from '@/components/providers/ProfileProvider';
 import { getErrorCode } from '@/lib/learning/error-codes';
 import type { WritingStudioProgress, WritingStudioSubmissionRecord } from '@/lib/models';
 import { recurringErrorCodes, submissionsNewestFirst } from '@/lib/writing-studio/progress';
+import { dueItems } from '@/lib/learning/revision';
 
 const EMPTY: WritingStudioProgress = { lessons: {}, practice: [], mistakes: [], exams: [], submissions: [] };
 
@@ -127,10 +128,16 @@ export default function SubmissionHistoryPage() {
   const progress = profile?.writingStudio ?? EMPTY;
   const list = submissionsNewestFirst(progress);
   const recurring = recurringErrorCodes(progress);
+  const dueCount = dueItems(profile?.revision, new Date().toISOString(), 2).length;
 
   return (
     <div className="mx-auto max-w-2xl space-y-6" data-testid="ws-history">
       <PageHeader title={T.title} subtitle={T.subtitle} backHref="/ielts/writing-studio" backLabel={T.back} />
+      {dueCount > 0 && (
+        <Button asChild variant="brand" className="w-full" data-testid="revise-today-link">
+          <Link href="/ielts/revision">{locale === 'bn' ? `আজকের রিভিশন (${dueCount})` : `Revise today (${dueCount})`}</Link>
+        </Button>
+      )}
       {recurring.length > 0 && (
         <Section title={T.recurring} variant="label">
           <Callout tone="warning">{T.recurringNote}</Callout>

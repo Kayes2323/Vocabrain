@@ -462,6 +462,8 @@ export interface WritingStudioMistakeRecord {
   quote: string;
   fix: string;
   why: string;
+  /** Shared error code (lib/learning/error-codes.ts), when Mino named one. Absent on older records. */
+  code?: string;
 }
 
 export type WritingStudioExamMode = 'task1' | 'task2' | 'full';
@@ -523,6 +525,32 @@ export interface WritingStudioProgress {
   submissions?: WritingStudioSubmissionRecord[];
 }
 
+/** One recurring weakness being revised on a spaced schedule (lib/learning/revision.ts). Keyed by shared error code. */
+export interface RevisionItem {
+  code: string;
+  skill: 'listening' | 'reading' | 'writing' | 'speaking' | 'vocabulary';
+  firstSeenAt: ISODate;
+  lastSeenAt: ISODate;
+  /** Separate answers or attempts in which the error appeared. */
+  occurrences: number;
+  /** Index into the 1, 3, 7, 14, 30 day schedule. */
+  step: number;
+  dueAt: ISODate;
+  /** Consecutive independent successes (no hint, no reveal), on different days. */
+  consecutiveIndependent: number;
+  status: 'active' | 'mastered';
+  masteredAt?: ISODate;
+  reopenedAt?: ISODate;
+  lastAttemptAt?: ISODate;
+  lastSuccessAt?: ISODate;
+  lastOutcome?: 'success' | 'fail' | 'unsure';
+}
+
+export interface RevisionProgress {
+  items: Record<string, RevisionItem>;
+  schemaVersion?: 1;
+}
+
 export interface UserProfile {
   userId: ID;
   displayName?: string;
@@ -538,6 +566,8 @@ export interface UserProfile {
   writingStudio: WritingStudioProgress;
   /** Mino Listening (Sound Gym etc.). See lib/listening/progress.ts for the pure engine that reads/writes it. */
   listening: ListeningProgress;
+  /** Spaced revision of recurring weaknesses. Absent on older profiles. */
+  revision?: RevisionProgress;
   updatedAt: ISODate;
 }
 
