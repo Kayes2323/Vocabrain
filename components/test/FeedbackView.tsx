@@ -9,6 +9,7 @@ import { useAuth } from '@/components/providers/AuthProvider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { assessSession } from '@/lib/ai/client';
 import { formatBand } from '@/lib/engine';
+import { getErrorCode } from '@/lib/learning/error-codes';
 import type { PracticeTest, ProductiveFeedback, TaskFeedback, TestSession } from '@/lib/ielts';
 import { FullMockNext } from './FullMockNext';
 import { ResultSheet } from './ResultSheet';
@@ -48,8 +49,9 @@ function Band({ band }: { band: number | null }) {
   return band === null ? <StatusChip>{t('tests.feedback.notAssessed')}</StatusChip> : <StatusChip tone="brand">{formatBand(band)}</StatusChip>;
 }
 
-function TaskBlock({ task, answer, minWords }: { task: TaskFeedback; answer?: string; minWords?: number }) {
-  const { t } = useLocale();
+function TaskBlock({ task, answer, minWords, speaking }: { task: TaskFeedback; answer?: string; minWords?: number; speaking?: boolean }) {
+  const { t, locale } = useLocale();
+  const bn = locale === 'bn';
   const list = (title: string, items: React.ReactNode[]) =>
     items.length > 0 && (
       <div className="space-y-1.5">
@@ -77,6 +79,20 @@ function TaskBlock({ task, answer, minWords }: { task: TaskFeedback; answer?: st
               <Band band={c.band} />
             </div>
             {c.comment && <p className="text-sm text-muted-foreground">{c.comment}</p>}
+            {(c.evidence || c.strength || c.weakness || c.why || c.next) && (
+              <dl className="space-y-1 pt-1 text-sm" data-testid="criterion-detail" data-criterion={c.criterion}>
+                {c.evidence && (
+                  <div>
+                    <dt className="text-xs font-medium text-muted-foreground uppercase">{bn ? 'আপনার কথা থেকে প্রমাণ' : 'Evidence from your answer'}</dt>
+                    <dd lang="en" className="italic">“{c.evidence}”</dd>
+                  </div>
+                )}
+                {c.strength && <div><dt className="text-xs font-medium text-muted-foreground uppercase">{bn ? 'ভালো দিক' : 'Strength'}</dt><dd>{c.strength}</dd></div>}
+                {c.weakness && <div><dt className="text-xs font-medium text-muted-foreground uppercase">{bn ? 'দুর্বল দিক' : 'Weakness'}</dt><dd>{c.weakness}</dd></div>}
+                {c.why && <div><dt className="text-xs font-medium text-muted-foreground uppercase">{bn ? 'কেন গুরুত্বপূর্ণ' : 'Why it matters'}</dt><dd>{c.why}</dd></div>}
+                {c.next && <div><dt className="text-xs font-medium text-muted-foreground uppercase">{bn ? 'পরের ধাপ' : 'Next step'}</dt><dd className="font-medium">{c.next}</dd></div>}
+              </dl>
+            )}
           </div>
         ))}
       </div>
@@ -89,17 +105,26 @@ function TaskBlock({ task, answer, minWords }: { task: TaskFeedback; answer?: st
               <span className="line-through decoration-destructive/60">{m.quote}</span> → <span className="font-medium">{m.fix}</span>
             </p>
             <p className="text-muted-foreground">{m.why}</p>
+            {m.code && getErrorCode(m.code) && (
+              <p className="pt-0.5 text-xs" data-testid="mistake-code" data-code={m.code}>
+                <StatusChip>{getErrorCode(m.code)!.bn}</StatusChip>
+              </p>
+            )}
           </li>
         )),
       )}
       {list(
         t('tests.feedback.better'),
-        task.betterSentences.map((b, i) => (
-          <li key={i} className="space-y-0.5" lang="en">
-            <p className="text-muted-foreground">{b.original}</p>
-            <p className="font-medium">→ {b.improved}</p>
-          </li>
-        )),
+        task.betterSentences.map((b, i) =>
+          speaking ? (
+            <SayItAgain key={i} original={b.original} improved={b.improved} bn={bn} />
+          ) : (
+            <li key={i} className="space-y-0.5" lang="en">
+              <p className="text-muted-foreground">{b.original}</p>
+              <p className="font-medium">→ {b.improved}</p>
+            </li>
+          ),
+        ),
       )}
       {list(
         t('tests.feedback.vocabulary'),
@@ -122,6 +147,37 @@ function TaskBlock({ task, answer, minWords }: { task: TaskFeedback; answer?: st
         </details>
       )}
     </Panel>
+  );
+}
+
+/**
+ * Speaking: say (or type) your own better version of a sentence BEFORE seeing Mino's. Nothing here is marked or scored; it is a
+ * rehearsal, and the comparison is the learner's to make.
+ */
+function SayItAgain({ original, improved, bn }: { original: string; improved: string; bn: boolean }) {
+  const [mine, setMine] = useState('');
+  const [shown, setShown] = useState(false);
+  return (
+    <li className="space-y-1.5 rounded-lg bg-muted/50 p-2.5" data-testid="say-again">
+      <p lang="en" className="text-muted-foreground">{original}</p>
+      {!shown ? (
+        <>
+          <label className="block space-y-1">
+            <span className="text-xs font-medium text-muted-foreground">{bn ? 'এই কথাটা আরও ভালোভাবে কীভাবে বলতেন? বলুন বা লিখুন, তারপর মিলিয়ে দেখুন।' : 'How would you say this better? Say it aloud or type it, then compare.'}</span>
+            <textarea data-testid="say-again-input" lang="en" rows={2} value={mine} onChange={(e) => setMine(e.target.value)} className="w-full rounded-lg border bg-background p-2 text-[16px]" />
+          </label>
+          <Button type="button" size="sm" variant="outline" data-testid="say-again-compare" onClick={() => setShown(true)}>
+            {bn ? 'Mino-র রূপটা দেখান' : "Show Mino's version"}
+          </Button>
+        </>
+      ) : (
+        <div className="space-y-1" data-testid="say-again-result">
+          {mine.trim() && <p lang="en"><span className="text-xs font-medium text-muted-foreground uppercase">{bn ? 'আপনার' : 'Yours'}: </span>{mine}</p>}
+          <p lang="en" className="font-medium"><span className="text-xs font-medium text-muted-foreground uppercase">Mino: </span>{improved}</p>
+          <p className="text-xs text-muted-foreground">{bn ? 'এটা নম্বর দেওয়া হয় না। নিজে মিলিয়ে দেখুন আর জোরে একবার বলুন।' : 'This is not scored. Compare it yourself, then say it aloud once.'}</p>
+        </div>
+      )}
+    </li>
   );
 }
 
@@ -201,6 +257,7 @@ export function FeedbackView({
                   key={task.taskId}
                   task={task}
                   answer={answers?.[task.taskId]}
+                  speaking={session.skill === 'speaking'}
                   minWords={test.sections.writing?.tasks.find((w) => w.id === task.taskId)?.minWords}
                 />
               ))}
