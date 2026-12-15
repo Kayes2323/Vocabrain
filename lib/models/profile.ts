@@ -484,6 +484,32 @@ export interface WritingStudioPracticeRecord {
   kind: 'chart-board' | 'idea-board';
 }
 
+/** One answer the learner handed in for assessment (lesson final task or exam), kept so it can be reopened and compared. */
+export interface WritingStudioSubmissionRecord {
+  id: string;
+  at: ISODate;
+  task: 1 | 2;
+  /** 'lesson:<id>' or 'exam:<mode>'. */
+  source: string;
+  /** Short title shown in the history list. */
+  title: string;
+  originalText: string;
+  wordCount: number;
+  /** Mino's estimate, null when not assessed. */
+  band: number | null;
+  /** false when Mino could not assess (or the learner was signed out). */
+  graded: boolean;
+  /** Shared error codes found in this answer (lib/learning/error-codes.ts). */
+  errorCodes: string[];
+  /** The learner's own corrections of the flagged sentences, once they made them (original sentence -> their fix). */
+  corrections?: { original: string; fixed: string }[];
+  /** The improved version Mino wrote from the learner's own ideas, shown only after self-correction. */
+  improvedText?: string;
+  /** The learner's own rewrite of one improved sentence. */
+  ownRewrite?: { improved: string; mine: string };
+  schemaVersion?: 1;
+}
+
 /** Mino Writing Studio progress. Stored in the profile (users/{uid}.app), like Foundation. */
 export interface WritingStudioProgress {
   lessons: Record<string, WritingStudioLessonRecord>;
@@ -493,6 +519,8 @@ export interface WritingStudioProgress {
   mistakes: WritingStudioMistakeRecord[];
   /** Most recent exam attempts, newest last (capped). */
   exams: WritingStudioExamRecord[];
+  /** Most recent handed-in answers, newest last (capped). Absent on older profiles. */
+  submissions?: WritingStudioSubmissionRecord[];
 }
 
 export interface UserProfile {

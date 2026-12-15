@@ -13,10 +13,11 @@ import { writingStudioFeedback } from '@/lib/ai/client';
 import { cn } from '@/lib/utils';
 import { findLessonStepAudio } from '@/lib/writing-studio/audio-manifest';
 import { CHART_DATASETS, chartToTable } from '@/lib/writing-studio/charts';
-import { checkEssay, deriveScope, fromAI, fromLocal, isGraded, isRetryableFailure, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
-import { recordLesson, recordMistakes } from '@/lib/writing-studio/progress';
+import { checkEssay, deriveScope, fromAI, fromLocal, errorCodesOf, isGraded, isRetryableFailure, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
+import { recordLesson, recordMistakes, recordSubmission } from '@/lib/writing-studio/progress';
 import { localize, type Lesson } from '@/lib/writing-studio/types';
 import { FeedbackPanel } from './FeedbackPanel';
+import { ImproveFlow } from './ImproveFlow';
 import { LessonAudioControls } from './LessonAudioControls';
 import { MaterialPanel } from './MaterialPanel';
 import { markLessonStarted } from '@/lib/writing-studio/lesson-activity';
@@ -24,8 +25,13 @@ import { TrainerPanel } from './TrainerPanel';
 import { useLessonStepAudio } from './useLessonStepAudio';
 import { WSChart } from './WSChart';
 import { WritingEditor } from './WritingEditor';
+import { RecurringChecklist } from './RecurringChecklist';
+import { clearDraft, readDraft, writeDraft } from '@/lib/writing-studio/draft';
 
 type Phase = 'learn' | 'write' | 'assessing' | 'feedback' | 'done';
+
+/** The chart or table as plain text, so the model can check that no new figure is invented. */
+const chartText = (t: { caption: string; headers: string[]; rows: string[][] }) => [t.caption, t.headers.join(' | '), ...t.rows.map((r) => r.join(' | '))].join('\n');
 
 function CheckBlock({
   question,
@@ -85,12 +91,22 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
   // every other screen) keeps following the student's normal locale choice,
   // unchanged, so this never alters Task 2's behaviour.
   const contentLocale: 'en' | 'bn' = lesson.task === 'task1' && !hasChosen ? 'bn' : locale;
-  const { updateProfile } = useProfile();
+  const { profile, updateProfile } = useProfile();
   const [stepIndex, setStepIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>('learn');
   const [checkAnswer, setCheckAnswer] = useState<number | null>(null);
   const [boardDone, setBoardDone] = useState(false);
   const [essay, setEssay] = useState('');
+  const draftKey = `lesson-${lesson.id}`;
+  const draftLoaded = useRef(false);
+  useEffect(() => {
+    const saved = readDraft(draftKey);
+    if (saved) setEssay(saved);
+    draftLoaded.current = true;
+  }, [draftKey]);
+  useEffect(() => {
+    if (draftLoaded.current) writeDraft(draftKey, essay);
+  }, [draftKey, essay]);
   const [feedback, setFeedback] = useState<UnifiedFeedback | null>(null);
   const [submissions, setSubmissions] = useState(0);
 
@@ -137,10 +153,12 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
   // Progress is written once per answer: when Mino graded it, when the failure cannot pass by asking again, or when the
   // learner chooses to continue without a grade. Asking Mino again for the same answer never counts as a second attempt.
   const committed = useRef(false);
+  const submissionId = useRef('');
 
   const commit = (unified: UnifiedFeedback) => {
     if (committed.current) return;
     committed.current = true;
+    clearDraft(draftKey);
     const weakest = unified.criteria?.slice().sort((a, b) => (a.band ?? 9) - (b.band ?? 9))[0]?.criterion;
     const mistakeRows = unified.mistakes.map((m) => ({ category: m.category ?? weakest ?? 'General', quote: m.quote, fix: m.fix, why: m.why }));
     // A skill drill (lesson.finalPrompt.skillFocus set) is never a full Task 1/2
@@ -149,13 +167,28 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
     // trend/independence calculation derived from them. Lesson completion and
     // attempt counting still happen; only the band is withheld.
     const graded = isGraded(unified) || (!!lesson.finalPrompt.skillFocus && unified.source === 'ai');
+    const record = {
+      id: submissionId.current,
+      at: new Date().toISOString(),
+      task: taskNum,
+      source: `lesson:${lesson.id}`,
+      title: localize(contentLocale, lesson.title),
+      originalText: essay,
+      wordCount: unified.wordCount,
+      band: lesson.finalPrompt.skillFocus ? null : unified.band,
+      graded,
+      errorCodes: errorCodesOf(unified),
+    };
     updateProfile((p) => ({
       ...p,
-      writingStudio: recordMistakes(
-        recordLesson(p.writingStudio, lesson.id, taskNum, lesson.finalPrompt.skillFocus ? null : unified.band, graded),
-        taskNum,
-        unified.source,
-        mistakeRows,
+      writingStudio: recordSubmission(
+        recordMistakes(
+          recordLesson(p.writingStudio, lesson.id, taskNum, lesson.finalPrompt.skillFocus ? null : unified.band, graded),
+          taskNum,
+          unified.source,
+          mistakeRows,
+        ),
+        record,
       ),
     }));
   };
@@ -164,6 +197,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
     const local = checkEssay(essay, lesson.finalPrompt.minWords, lesson.task, scope, !!lesson.finalPrompt.skillFocus, contentLocale);
     if (!isRetry) {
       committed.current = false;
+      submissionId.current = `${lesson.id}-${Date.now().toString(36)}`;
       setSubmissions((n) => n + 1);
     }
     setPhase('assessing');
@@ -259,6 +293,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
               : "Here's what I noticed. Fix what you can, then try again — you'll learn more from the second attempt than from reading a perfect answer."
           }
         />
+        {/* placed after the panel below */}
         <FeedbackPanel
           feedback={feedback}
           onRetry={() => setPhase('write')}
@@ -269,6 +304,16 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
             setPhase('done');
           }}
         />
+        {!lesson.finalPrompt.skillFocus && (
+          <ImproveFlow
+            feedback={feedback}
+            essay={essay}
+            task={taskNum}
+            prompt={`${localize('en', lesson.finalPrompt.title)}. ${localize('en', lesson.finalPrompt.instructions)}`}
+            chartText={lesson.finalPrompt.chartId && CHART_DATASETS[lesson.finalPrompt.chartId] ? chartText(chartToTable(CHART_DATASETS[lesson.finalPrompt.chartId])) : undefined}
+            submissionId={submissionId.current}
+          />
+        )}
       </div>
     );
   }
@@ -301,6 +346,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
                 <WSChart dataset={chart} height={200} />
               </Panel>
             )}
+            {!lesson.finalPrompt.skillFocus && <RecurringChecklist progress={profile?.writingStudio} />}
           </div>
           <WritingEditor
             value={essay}

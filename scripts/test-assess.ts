@@ -1,6 +1,7 @@
 /** Writing/Speaking assessment checks with a fake AI (no network). Run: pnpm test:assess */
 import assert from 'node:assert/strict';
 import { assessSpeaking, assessWriting, assessWritingStudioTask } from '../lib/ai/server/assess';
+import { improveWriting } from '../lib/ai/server/assess/improve';
 import type { AIProvider, AIRunRequest } from '../lib/ai/types';
 import { createSession, setResponse, submit, writingOverall } from '../lib/ielts';
 import { getTest } from '../lib/ielts/content';
@@ -454,6 +455,64 @@ async function main() {
     assert.match(calls[0].system, /UNDER the minimum|Assess ONE Academic Writing Task/, 'the original full-task system prompt is still used');
     assert.ok(!calls[0].system.includes('TARGETED SKILL DRILL'), 'the skill-drill prompt must not leak into a normal task');
     assert.equal(feedback.band, 6.0, 'a real band is still produced and kept when there is no skillFocus');
+  });
+
+  await test('structured criterion feedback: own-word evidence and shared error codes are kept, invented ones are dropped', async () => {
+    const answer = `The chart shows that cars were the most common choice in 2010. Many peoples uses the bus. ${essay(60)}`;
+    const { feedback } = await assessWritingStudioTask(
+      fake(() => ({
+        criteria: ['Task Achievement', 'Coherence & Cohesion', 'Lexical Resource', 'Grammatical Range & Accuracy'].map((criterion) => ({
+          criterion,
+          band: 6,
+          comment: 'ok',
+          evidence: criterion === 'Task Achievement' ? 'cars were the most common choice in 2010' : 'words that the learner never wrote',
+          strength: 'You name the year.',
+          weakness: 'The overview is missing.',
+          why: 'Task Achievement needs an overview.',
+          next: 'Add one overview sentence.',
+        })),
+        strengths: [],
+        mistakes: [
+          { quote: 'Many peoples uses the bus', fix: 'Many people use the bus', why: 'Plural and verb form.', code: 'W-GRA-SVA' },
+          { quote: 'cars were the most common choice', fix: 'same', why: 'x', code: 'NOT-A-REAL-CODE' },
+        ],
+        actions: [],
+        vocabulary: [],
+        betterSentences: [],
+      })),
+      { task: 1, prompt: 'Describe the chart.', minWords: 40 },
+      answer,
+      'bn',
+    );
+    const ta = feedback.criteria.find((c) => c.criterion === 'Task Achievement')!;
+    const cc = feedback.criteria.find((c) => c.criterion === 'Coherence & Cohesion')!;
+    assert.equal(ta.evidence, 'cars were the most common choice in 2010', 'evidence that is the learner\'s own words is kept');
+    assert.equal(cc.evidence, undefined, 'evidence that is not in the answer is dropped, not shown as the learner\'s');
+    assert.equal(ta.next, 'Add one overview sentence.');
+    assert.equal(feedback.mistakes[0].code, 'W-GRA-SVA');
+    assert.equal(feedback.mistakes[1].code, undefined, 'a code outside the shared taxonomy is dropped');
+    assert.match(calls[calls.length - 1].system, /W-GRA-SVA/, 'the prompt lists the shared codes');
+  });
+
+  await test('improved version: keeps the learner\'s figures, drops invented ones, bad lengths and unknown originals', async () => {
+    const original = 'The chart show that 45% of people used cars in 2010. Many peoples uses the bus. Cars was most popular and the bus was second most popular in the city.';
+    const input = { task: 1 as const, prompt: 'Describe.', original, corrections: [{ original: 'The chart show', fixed: 'The chart shows' }] };
+    const good = {
+      improvedText: 'The chart shows that 45% of people used cars in 2010. Many people use the bus. Cars were the most popular choice and the bus was second most popular in the city.',
+      changes: [
+        { original: 'Many peoples uses the bus', improved: 'Many people use the bus', why: 'Plural noun and verb form.', code: 'W-GRA-SVA' },
+        { original: 'a sentence the learner never wrote', improved: 'x', why: 'y' },
+        { original: 'Cars was most popular', improved: 'Cars were the most popular choice', why: 'Verb agreement.', code: 'MADE-UP' },
+      ],
+    };
+    const r = await improveWriting(fake(() => good), input, 'bn');
+    assert.equal(r.changes.length, 2, 'a change about a sentence the learner never wrote is dropped');
+    assert.equal(r.changes[0].code, 'W-GRA-SVA');
+    assert.equal(r.changes[1].code, undefined, 'an unknown code is dropped');
+    assert.match(calls[calls.length - 1].system, /আপনি/);
+    await assert.rejects(() => improveWriting(fake(() => ({ ...good, improvedText: good.improvedText.replace('45%', '52%') })), input, 'en'), (e: unknown) => /added a figure/.test((e as { detail?: string }).detail ?? ''));
+    await assert.rejects(() => improveWriting(fake(() => ({ ...good, improvedText: 'Short.' })), input, 'en'), (e: unknown) => /length/.test((e as { detail?: string }).detail ?? ''));
+    await assert.rejects(() => improveWriting(fake(() => ({ ...good, improvedText: good.improvedText + ' ' + good.improvedText })), input, 'en'), (e: unknown) => /length/.test((e as { detail?: string }).detail ?? ''));
   });
 
   console.log(`\n${passed} passed`);

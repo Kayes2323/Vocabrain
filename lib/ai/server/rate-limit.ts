@@ -101,3 +101,19 @@ export function checkChartAnswerLimit(uid: string, now = Date.now()) {
   chartMinute.set(uid, [...recent, now]);
   chartDay.set(uid, { date: today, count: count + 1 });
 }
+
+/** "Improved version" of a learner's answer: a long, costly call, made once per answer after the learner's own corrections. */
+const improveMinute = new Map<string, number[]>();
+const improveDay = new Map<string, { date: string; count: number }>();
+export const IMPROVE_LIMITS = { perMinute: 4, perDay: 40 } as const;
+
+export function checkImproveLimit(uid: string, now = Date.now()) {
+  const recent = (improveMinute.get(uid) ?? []).filter((t) => now - t < 60_000);
+  if (recent.length >= IMPROVE_LIMITS.perMinute) throw new MinoError('rate_limited', 'improve per-minute');
+  const today = new Date(now).toISOString().slice(0, 10);
+  const d = improveDay.get(uid);
+  const count = d?.date === today ? d.count : 0;
+  if (count >= IMPROVE_LIMITS.perDay) throw new MinoError('rate_limited', 'improve per-day');
+  improveMinute.set(uid, [...recent, now]);
+  improveDay.set(uid, { date: today, count: count + 1 });
+}

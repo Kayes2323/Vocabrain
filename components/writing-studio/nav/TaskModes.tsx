@@ -7,7 +7,7 @@ import { MinoCoachWelcome } from '@/components/mino/MinoCoachWelcome';
 import { LevelBadge } from '@/components/writing-studio/LevelBadge';
 import { TASK1_MODULES, TASK2_MODULES } from '@/lib/writing-studio/content';
 import { deriveAcademyStats } from '@/lib/writing-studio/progress';
-import { examHref, learnHref, mistakesHref, practiceHref, progressHref, WS_ROOT } from '@/lib/writing-studio/navigation';
+import { examHref, learnHref, mistakesHref, practiceHref, historyHref, progressHref, WS_ROOT } from '@/lib/writing-studio/navigation';
 import type { TaskId } from '@/lib/writing-studio/types';
 import { useWsLocale, useWsProgress, WsHeader } from './common';
 
@@ -71,6 +71,9 @@ export function TaskModes({ task }: { task: TaskId }) {
         </div>
         <Link href={progressHref()} data-testid="ws-view-progress" className="flex min-h-11 items-center justify-center rounded-lg text-sm font-medium text-brand hover:underline">
           {text('viewProgress')}
+        </Link>
+        <Link href={historyHref()} data-testid="ws-view-history" className="flex min-h-11 items-center justify-center rounded-lg text-sm font-medium text-brand hover:underline">
+          {text('viewHistory')}
         </Link>
       </Panel>
       <span hidden data-testid="ws-task-number">{n}</span>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { clearDraft, readDraft, writeDraft } from '@/lib/writing-studio/draft';
 import Link from 'next/link';
 import { Clock, LogOut, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -14,10 +15,11 @@ import { writingStudioFeedback } from '@/lib/ai/client';
 import { cn } from '@/lib/utils';
 import { CHART_DATASETS, chartToTable } from '@/lib/writing-studio/charts';
 import { EXAM_CONTENT } from '@/lib/writing-studio/content';
-import { checkEssay, examOverall, fromAI, fromLocal, isRetryableFailure, MIN_WORDS_FOR_BAND, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
-import { recordExam, recordMistakes } from '@/lib/writing-studio/progress';
+import { checkEssay, errorCodesOf, examOverall, fromAI, fromLocal, isRetryableFailure, MIN_WORDS_FOR_BAND, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
+import { recordExam, recordMistakes, recordSubmission } from '@/lib/writing-studio/progress';
 import type { ExamMode } from '@/lib/writing-studio/types';
 import { FeedbackPanel } from './FeedbackPanel';
+import { ImproveFlow } from './ImproveFlow';
 import { WSChart } from './WSChart';
 
 function formatClock(totalSeconds: number): string {
@@ -50,12 +52,34 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
   const latest = useRef(answers);
   latest.current = answers;
   const finishing = useRef(false);
+  // Device-local draft autosave so a refresh or a dropped connection never loses the writing.
+  // The clock is not paused or restored: a restored draft starts a fresh timed attempt.
+  const draftLoaded = useRef(false);
+  useEffect(() => {
+    setAnswers((prev) => {
+      const next = { ...prev };
+      tasks.forEach((t) => {
+        const saved = readDraft(`exam-${mode}-${t.task}`);
+        if (saved) next[t.task] = saved;
+      });
+      return next;
+    });
+    draftLoaded.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode]);
+  useEffect(() => {
+    if (!draftLoaded.current) return;
+    tasks.forEach((t) => writeDraft(`exam-${mode}-${t.task}`, answers[t.task] ?? ''));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answers, mode]);
 
   /** Records the attempt once. Ungraded attempts are kept in the history but are not counted as exams taken. */
   const committed = useRef(false);
+  const examStamp = useRef(Date.now().toString(36));
   const commit = (out: Record<string, UnifiedFeedback>) => {
     if (committed.current) return;
     committed.current = true;
+    tasks.forEach((t) => clearDraft(`exam-${mode}-${t.task}`));
     const graded = tasks.every((t) => out[t.task].source === 'ai' || !out[t.task].fallbackReason);
     const t1 = mode !== 'task2' ? out[EXAM_CONTENT.task1.task]?.band ?? null : null;
     const t2 = mode !== 'task1' ? out[EXAM_CONTENT.task2.task]?.band ?? null : null;
@@ -65,6 +89,21 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
       tasks.forEach((t) => {
         const taskNum: 1 | 2 = t.task === 'task1' ? 1 : 2;
         const r = out[t.task];
+        const text = (latest.current[t.task] ?? '').trim();
+        if (text) {
+          next = recordSubmission(next, {
+            id: `exam-${mode}-${t.task}-${examStamp.current}`,
+            at: new Date().toISOString(),
+            task: taskNum,
+            source: `exam:${mode}`,
+            title: t.title,
+            originalText: text,
+            wordCount: r.wordCount,
+            band: r.band,
+            graded: r.source === 'ai' && r.band !== null,
+            errorCodes: errorCodesOf(r),
+          });
+        }
         const weakest = r.criteria?.slice().sort((a, b) => (a.band ?? 9) - (b.band ?? 9))[0]?.criterion;
         next = recordMistakes(
           next,
@@ -210,7 +249,16 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
                 setRemaining(totalMinutes * 60);
                 finishing.current = false;
                 committed.current = false;
+                examStamp.current = Date.now().toString(36);
               }}
+            />
+            <ImproveFlow
+              feedback={results[t.task]}
+              essay={(answers[t.task] ?? '').trim()}
+              task={t.task === 'task1' ? 1 : 2}
+              prompt={`${t.instructions} ${t.prompt}`}
+              chartText={t.chartId && CHART_DATASETS[t.chartId] ? [chartToTable(CHART_DATASETS[t.chartId]).caption, chartToTable(CHART_DATASETS[t.chartId]).headers.join(' | '), ...chartToTable(CHART_DATASETS[t.chartId]).rows.map((r) => r.join(' | '))].join('\n') : undefined}
+              submissionId={`exam-${mode}-${t.task}-${examStamp.current}`}
             />
           </Section>
         ))}

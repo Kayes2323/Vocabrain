@@ -1,5 +1,9 @@
+'use client';
+
 import { ArrowRight, CheckCircle2, RotateCcw, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useLocale } from '@/components/providers/LocaleProvider';
+import { getErrorCode } from '@/lib/learning/error-codes';
 import { Callout, Panel, Section, StatusChip } from '@/components/ds';
 import { cn } from '@/lib/utils';
 import { RETRYABLE_REASONS, type UnifiedFeedback } from '@/lib/writing-studio/feedback';
@@ -16,6 +20,12 @@ const CATEGORY_TONE: Record<string, 'brand' | 'warning' | 'danger' | 'neutral'> 
   'Lexical Resource': 'warning',
   Mechanics: 'neutral',
 };
+
+/** Labels for the structured parts of the feedback. The learner's own English stays English; our wording follows the app language. */
+const LABELS = {
+  en: { evidence: 'From your answer', strength: 'Done well', weakness: 'To improve', why: 'Why it matters', next: 'Next step', errorType: 'Type of mistake' },
+  bn: { evidence: 'আপনার লেখা থেকে', strength: 'যা ভালো হয়েছে', weakness: 'যা ঠিক করবেন', why: 'কেন গুরুত্বপূর্ণ', next: 'পরের ধাপ', errorType: 'ভুলের ধরন' },
+} as const;
 
 const FALLBACK_COPY: Record<NonNullable<UnifiedFeedback['fallbackReason']>, string> = {
   unauthenticated: "Mino's band needs you to be signed in. Your answer is kept. Below are local checks (word count, linking words, common slips). They are not a band.",
@@ -46,6 +56,8 @@ export function FeedbackPanel({
   /** Ask Mino to assess the same, unchanged answer again (only offered when the failure may pass). */
   onRetryAssessment?: () => void;
 }) {
+  const { locale } = useLocale();
+  const L = LABELS[locale === 'bn' ? 'bn' : 'en'];
   const canRetryAssessment =
     !!onRetryAssessment && feedback.source === 'local' && !!feedback.fallbackReason && (RETRYABLE_REASONS as readonly string[]).includes(feedback.fallbackReason);
   const isSkillCheck = !!feedback.skillFocus;
@@ -109,6 +121,20 @@ export function FeedbackPanel({
                   <span className="text-sm font-semibold tabular-nums">{c.band !== null ? c.band.toFixed(1) : '—'}</span>
                 </div>
                 {c.comment && <p className="text-xs text-muted-foreground">{c.comment}</p>}
+                {c.evidence && (
+                  <p className="text-xs" data-testid="criterion-evidence">
+                    <span className="font-medium">{L.evidence}: </span>
+                    <span lang="en" className="rounded bg-muted px-1 py-0.5">“{c.evidence}”</span>
+                  </p>
+                )}
+                {(['strength', 'weakness', 'why', 'next'] as const).map((k) =>
+                  c[k] ? (
+                    <p key={k} className="text-xs" data-testid={`criterion-${k}`}>
+                      <span className="font-medium">{L[k]}: </span>
+                      <span className="text-muted-foreground">{c[k]}</span>
+                    </p>
+                  ) : null,
+                )}
               </Panel>
             ))}
           </div>
@@ -143,6 +169,13 @@ export function FeedbackPanel({
                   <ArrowRight className="inline size-3.5 text-muted-foreground" /> <span className="font-medium">{m.fix}</span>
                 </p>
                 <p className="text-sm text-muted-foreground">{m.why}</p>
+                {m.code && getErrorCode(m.code) && (
+                  <p className="text-xs" data-testid="mistake-code" data-code={m.code}>
+                    <span className="font-medium">{L.errorType}: </span>
+                    {getErrorCode(m.code)!.bn}
+                    <span className="block text-muted-foreground">{getErrorCode(m.code)!.explainBn}</span>
+                  </p>
+                )}
               </Panel>
             ))}
           </div>

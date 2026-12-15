@@ -36,6 +36,7 @@ export const WS_COPY = {
   summaryExams: t('Exams', 'Exam'),
   summaryLevel: t('Level', 'Level'),
   viewProgress: t('View full progress', 'পুরো progress দেখুন'),
+  viewHistory: t('My submissions', 'আমার জমা দেওয়া লেখা'),
 
   // Level 3: Learn Mode
   learnTitle: t('Learn Mode', 'Learn Mode'),

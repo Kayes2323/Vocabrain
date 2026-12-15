@@ -7,6 +7,14 @@ export interface CriterionFeedback {
   /** Estimated band, or null when it can't be judged (e.g. Pronunciation from a transcript). */
   band: number | null;
   comment: string;
+  /** Words copied from the learner's own answer that this criterion's judgement rests on. */
+  evidence?: string;
+  strength?: string;
+  weakness?: string;
+  /** Why this matters for the criterion. */
+  why?: string;
+  /** One concrete next step. */
+  next?: string;
 }
 
 export interface TaskFeedback {
@@ -16,7 +24,8 @@ export interface TaskFeedback {
   band: number | null;
   criteria: CriterionFeedback[];
   strengths: string[];
-  mistakes: { quote: string; fix: string; why: string }[];
+  /** `code` is from the shared taxonomy (lib/learning/error-codes.ts); absent when the model gave none or an unknown one. */
+  mistakes: { quote: string; fix: string; why: string; code?: string }[];
   actions: string[];
   vocabulary: { word: string; tip: string }[];
   betterSentences: { original: string; improved: string }[];
