@@ -4,7 +4,7 @@
 import type { Page } from 'playwright-core';
 import { pieChartMasteryLesson } from '../../lib/writing-studio/lessons/pie-chart-mastery';
 import { getLesson } from '../../lib/writing-studio/lessons';
-import { localize, type Lesson } from '../../lib/writing-studio/types';
+import { walkStats, walkToWriting } from './lesson-walk';
 import { BASE, check, getDoc, launch, report, shot, signUp, uidOf, watchErrors } from './helpers';
 
 const errors: string[] = [];
@@ -17,42 +17,6 @@ const FEEDBACK = {
   },
 };
 const essay = (n: number) => Array.from({ length: n }, (_, i) => (i % 9 === 8 ? 'and.' : `word${i}`)).join(' ');
-
-let skippedTasks = 0;
-async function walkToWriting(p: Page, lesson: Lesson) {
-  await p.goto(BASE + `/ielts/writing-studio/task1/lesson/${lesson.id}`, { waitUntil: 'load' });
-  const next = () => p.getByRole('button', { name: /^(Continue|Start writing)$/ });
-  await next().waitFor({ timeout: 60_000 });
-  for (let walked = 0; walked < lesson.steps.length; walked++) {
-    const step = lesson.steps[walked];
-    if (step.check) {
-      await p.getByRole('button', { name: step.check.options[step.check.correctIndex], exact: true }).click();
-      await p.getByText(localize('en', step.check.explain).slice(0, 30), { exact: false }).first().waitFor({ timeout: 10_000 }).catch(() => {});
-    }
-    if (step.material?.type === 'chart-board') {
-      for (let t = 0; t < step.material.tasks.length; t++) {
-        // the first enabled textarea that is still empty (a skipped task keeps its own text)
-        const idx = await p.locator('textarea').evaluateAll((els) => els.findIndex((e) => !(e as HTMLTextAreaElement).disabled && (e as HTMLTextAreaElement).value === ''));
-        await p.locator('textarea').nth(idx).fill('My answer based on the chart.');
-        await p.getByRole('button', { name: /Check my answer|আমার উত্তর চেক করো/ }).first().click({ timeout: 15_000 }).catch(async (e) => {
-          throw new Error(`step ${step.id} task ${t}: ${(e as Error).message.split('\n')[0]} | ta=${JSON.stringify(await p.locator('textarea').evaluateAll((els) => els.map((x) => [(x as HTMLTextAreaElement).disabled, (x as HTMLTextAreaElement).value.length])))} | btn=${JSON.stringify(await p.getByRole('button').evaluateAll((els) => els.filter((x) => /Check|Edit|Retry|Skip|Checking/i.test(x.textContent ?? '')).map((x) => [x.textContent, (x as HTMLButtonElement).disabled])))}`);
-        });
-        // Settled (correct/partial/incorrect) or "Mino couldn't check": in the second case the learner skips the task (never marked correct).
-        await p.waitForFunction((n) => {
-          const m = /(\d+)\/(\d+) checked/.exec(document.querySelector('main')?.textContent ?? '');
-          return (m && Number(m[1]) >= n + 1) || !!document.querySelector('[data-testid="board-skip"]');
-        }, t, { timeout: 30_000 });
-        if (await p.getByTestId('board-skip').count()) {
-          await p.getByTestId('board-skip').first().click();
-          skippedTasks++;
-        }
-      }
-    }
-    await next().click();
-    await p.waitForTimeout(150);
-  }
-  await p.locator('#ws-editor').waitFor({ timeout: 20_000 });
-}
 
 async function lessonRecord(p: Page, id: string) {
   await p.waitForTimeout(1500);
@@ -147,7 +111,7 @@ async function main() {
       check('guest / after reload the finished lesson reads back (ungraded work still counts as a finished lesson)', (await p.getByTestId('ws-sum-extra').innerText()) === '1', await p.getByTestId('ws-sum-extra').innerText());
       await ctx.close();
     }
-    console.log(`  (board tasks Mino could not check in the mock, skipped by the learner: ${skippedTasks})`);
+    console.log(`  (board tasks Mino could not check in the mock, skipped by the learner: ${walkStats.skippedTasks})`);
     check('no console errors', errors.filter((e) => !/Failed to load resource|favicon|503/i.test(e)).length === 0, errors.slice(0, 3).join(' | '));
   } finally {
     await browser.close();

@@ -815,6 +815,8 @@ export const en = {
     status: { notStarted: 'Not started', inProgress: 'In progress', done: 'Done' },
     comingSoon: 'Coming soon',
     partialBadge: 'Partial',
+    practiceOnly: 'Practice only (not a full mock)',
+    practiceOnlyNote: 'only {n} of 4 skills, so no overall band',
     partialNote: '{skills} for this test is still being written — only the skills shown above are available right now.',
     start: 'Start',
     resume: 'Continue',

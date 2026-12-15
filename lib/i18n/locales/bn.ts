@@ -817,6 +817,8 @@ export const bn: LocaleDictionary = {
     status: { notStarted: 'শুরু হয়নি', inProgress: 'চলছে', done: 'শেষ' },
     comingSoon: 'আসছে',
     partialBadge: 'আংশিক',
+    practiceOnly: 'শুধু practice (full mock নয়)',
+    practiceOnlyNote: '৪টির মধ্যে মাত্র {n}টি skill, তাই overall band হবে না',
     partialNote: 'এই test-এর {skills} এখনো লেখা হচ্ছে — এখন উপরে যেগুলো দেখা যাচ্ছে শুধু সেগুলোই available।',
     start: 'শুরু করুন',
     resume: 'চালিয়ে যান',
