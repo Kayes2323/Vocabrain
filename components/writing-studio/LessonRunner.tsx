@@ -25,6 +25,7 @@ import { TrainerPanel } from './TrainerPanel';
 import { useLessonStepAudio } from './useLessonStepAudio';
 import { WSChart } from './WSChart';
 import { WritingEditor } from './WritingEditor';
+import { clearDraft, readDraft, writeDraft } from '@/lib/writing-studio/draft';
 
 type Phase = 'learn' | 'write' | 'assessing' | 'feedback' | 'done';
 
@@ -95,6 +96,16 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
   const [checkAnswer, setCheckAnswer] = useState<number | null>(null);
   const [boardDone, setBoardDone] = useState(false);
   const [essay, setEssay] = useState('');
+  const draftKey = `lesson-${lesson.id}`;
+  const draftLoaded = useRef(false);
+  useEffect(() => {
+    const saved = readDraft(draftKey);
+    if (saved) setEssay(saved);
+    draftLoaded.current = true;
+  }, [draftKey]);
+  useEffect(() => {
+    if (draftLoaded.current) writeDraft(draftKey, essay);
+  }, [draftKey, essay]);
   const [feedback, setFeedback] = useState<UnifiedFeedback | null>(null);
   const [submissions, setSubmissions] = useState(0);
 
@@ -146,6 +157,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
   const commit = (unified: UnifiedFeedback) => {
     if (committed.current) return;
     committed.current = true;
+    clearDraft(draftKey);
     const weakest = unified.criteria?.slice().sort((a, b) => (a.band ?? 9) - (b.band ?? 9))[0]?.criterion;
     const mistakeRows = unified.mistakes.map((m) => ({ category: m.category ?? weakest ?? 'General', quote: m.quote, fix: m.fix, why: m.why }));
     // A skill drill (lesson.finalPrompt.skillFocus set) is never a full Task 1/2

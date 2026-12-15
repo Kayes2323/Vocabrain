@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { clearDraft, readDraft, writeDraft } from '@/lib/writing-studio/draft';
 import Link from 'next/link';
 import { Clock, LogOut, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -51,6 +52,26 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
   const latest = useRef(answers);
   latest.current = answers;
   const finishing = useRef(false);
+  // Device-local draft autosave so a refresh or a dropped connection never loses the writing.
+  // The clock is not paused or restored: a restored draft starts a fresh timed attempt.
+  const draftLoaded = useRef(false);
+  useEffect(() => {
+    setAnswers((prev) => {
+      const next = { ...prev };
+      tasks.forEach((t) => {
+        const saved = readDraft(`exam-${mode}-${t.task}`);
+        if (saved) next[t.task] = saved;
+      });
+      return next;
+    });
+    draftLoaded.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode]);
+  useEffect(() => {
+    if (!draftLoaded.current) return;
+    tasks.forEach((t) => writeDraft(`exam-${mode}-${t.task}`, answers[t.task] ?? ''));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answers, mode]);
 
   /** Records the attempt once. Ungraded attempts are kept in the history but are not counted as exams taken. */
   const committed = useRef(false);
@@ -58,6 +79,7 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
   const commit = (out: Record<string, UnifiedFeedback>) => {
     if (committed.current) return;
     committed.current = true;
+    tasks.forEach((t) => clearDraft(`exam-${mode}-${t.task}`));
     const graded = tasks.every((t) => out[t.task].source === 'ai' || !out[t.task].fallbackReason);
     const t1 = mode !== 'task2' ? out[EXAM_CONTENT.task1.task]?.band ?? null : null;
     const t2 = mode !== 'task1' ? out[EXAM_CONTENT.task2.task]?.band ?? null : null;
