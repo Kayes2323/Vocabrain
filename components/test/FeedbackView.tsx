@@ -10,6 +10,8 @@ import { useLocale } from '@/components/providers/LocaleProvider';
 import { assessSession } from '@/lib/ai/client';
 import { formatBand } from '@/lib/engine';
 import { getErrorCode } from '@/lib/learning/error-codes';
+import { noteAttemptOnce } from '@/lib/learning/revision';
+import { useProfile } from '@/components/providers/ProfileProvider';
 import type { PracticeTest, ProductiveFeedback, TaskFeedback, TestSession } from '@/lib/ielts';
 import { FullMockNext } from './FullMockNext';
 import { ResultSheet } from './ResultSheet';
@@ -199,7 +201,16 @@ export function FeedbackView({
   answers?: Record<string, string>;
 }) {
   const { t } = useLocale();
+  const { isGuest } = useAuth();
+  const { updateProfile } = useProfile();
   const f = session.feedback;
+  // An assessed attempt feeds revision once (its error codes and flagged phrases). Guests and unassessed results add nothing.
+  useEffect(() => {
+    if (!f || isGuest || f.model === 'none' || f.overall === null) return;
+    const mistakes = f.tasks.flatMap((task) => task.mistakes);
+    if (!mistakes.some((m) => m.code)) return;
+    updateProfile((p) => ({ ...p, revision: noteAttemptOnce(p.revision, session.id, mistakes, new Date().toISOString()) }));
+  }, [f, isGuest, session.id, updateProfile]);
   return (
     <div className="mx-auto w-full max-w-2xl space-y-8 px-4 py-6 md:py-10">
       <div className="flex items-center justify-between gap-2">
