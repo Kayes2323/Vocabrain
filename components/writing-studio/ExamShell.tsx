@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { clearDraft, readDraft, writeDraft } from '@/lib/writing-studio/draft';
+import { withRevisionFromAnswer } from '@/lib/learning/revision';
 import Link from 'next/link';
 import { Clock, LogOut, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -86,6 +87,7 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
     const overall = examOverall(mode, t1, t2);
     updateProfile((p) => {
       let next = recordExam(p.writingStudio, mode, t1, t2, overall, graded);
+      let withRevision: typeof p = p;
       tasks.forEach((t) => {
         const taskNum: 1 | 2 = t.task === 'task1' ? 1 : 2;
         const r = out[t.task];
@@ -103,16 +105,17 @@ export function ExamShell({ mode }: { mode: ExamMode }) {
             graded: r.source === 'ai' && r.band !== null,
             errorCodes: errorCodesOf(r),
           });
+          withRevision = withRevisionFromAnswer(withRevision, errorCodesOf(r), r.source === 'ai' && r.band !== null, new Date().toISOString());
         }
         const weakest = r.criteria?.slice().sort((a, b) => (a.band ?? 9) - (b.band ?? 9))[0]?.criterion;
         next = recordMistakes(
           next,
           taskNum,
           r.source,
-          r.mistakes.map((m) => ({ category: m.category ?? weakest ?? 'General', quote: m.quote, fix: m.fix, why: m.why })),
+          r.mistakes.map((m) => ({ category: m.category ?? weakest ?? 'General', quote: m.quote, fix: m.fix, why: m.why, ...(m.code ? { code: m.code } : {}) })),
         );
       });
-      return { ...p, writingStudio: next };
+      return { ...withRevision, writingStudio: next };
     });
   };
 

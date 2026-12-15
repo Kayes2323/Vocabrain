@@ -31,7 +31,7 @@ export function recordMistakes(
   progress: WritingStudioProgress,
   task: 1 | 2,
   source: 'ai' | 'local',
-  mistakes: { category: string; quote: string; fix: string; why: string }[],
+  mistakes: { category: string; quote: string; fix: string; why: string; code?: string }[],
 ): WritingStudioProgress {
   if (mistakes.length === 0) return progress;
   const at = new Date().toISOString();

@@ -26,6 +26,7 @@ import { useLessonStepAudio } from './useLessonStepAudio';
 import { WSChart } from './WSChart';
 import { WritingEditor } from './WritingEditor';
 import { RecurringChecklist } from './RecurringChecklist';
+import { withRevisionFromAnswer } from '@/lib/learning/revision';
 import { clearDraft, readDraft, writeDraft } from '@/lib/writing-studio/draft';
 
 type Phase = 'learn' | 'write' | 'assessing' | 'feedback' | 'done';
@@ -160,7 +161,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
     committed.current = true;
     clearDraft(draftKey);
     const weakest = unified.criteria?.slice().sort((a, b) => (a.band ?? 9) - (b.band ?? 9))[0]?.criterion;
-    const mistakeRows = unified.mistakes.map((m) => ({ category: m.category ?? weakest ?? 'General', quote: m.quote, fix: m.fix, why: m.why }));
+    const mistakeRows = unified.mistakes.map((m) => ({ category: m.category ?? weakest ?? 'General', quote: m.quote, fix: m.fix, why: m.why, ...(m.code ? { code: m.code } : {}) }));
     // A skill drill (lesson.finalPrompt.skillFocus set) is never a full Task 1/2
     // response, so it must never write an IELTS band into the student's lesson
     // progress — that would silently contaminate bestBand/lastBand and every
@@ -179,7 +180,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
       graded,
       errorCodes: errorCodesOf(unified),
     };
-    updateProfile((p) => ({
+    updateProfile((p) => withRevisionFromAnswer({
       ...p,
       writingStudio: recordSubmission(
         recordMistakes(
@@ -190,7 +191,7 @@ export function LessonRunner({ lesson, academyHref, backLabel = 'Back to Academy
         ),
         record,
       ),
-    }));
+    }, record.errorCodes, record.graded, record.at));
   };
 
   const assess = async (isRetry: boolean) => {
