@@ -18,22 +18,41 @@ import {
   type TestSession,
 } from '@/lib/ielts';
 import { MinoError } from '../errors';
+import { errorCodesFor, isErrorCode } from '../../../learning/error-codes';
 
 const aiSchema = z.object({
-  criteria: z.array(z.object({ criterion: z.string(), band: z.number().nullable(), comment: z.string() })).min(1),
+  criteria: z
+    .array(
+      z.object({
+        criterion: z.string(),
+        band: z.number().nullable(),
+        comment: z.string(),
+        evidence: z.string().optional(),
+        strength: z.string().optional(),
+        weakness: z.string().optional(),
+        why: z.string().optional(),
+        next: z.string().optional(),
+      }),
+    )
+    .min(1),
   strengths: z.array(z.string()).default([]),
-  mistakes: z.array(z.object({ quote: z.string(), fix: z.string(), why: z.string() })).default([]),
+  mistakes: z.array(z.object({ quote: z.string(), fix: z.string(), why: z.string(), code: z.string().optional() })).default([]),
   actions: z.array(z.string()).default([]),
   vocabulary: z.array(z.object({ word: z.string(), tip: z.string() })).default([]),
   betterSentences: z.array(z.object({ original: z.string(), improved: z.string() })).default([]),
 });
 type AIFeedback = z.infer<typeof aiSchema>;
 
-const JSON_SHAPE = `Reply with ONLY a JSON object:
-{"criteria":[{"criterion":"<name>","band":<0-9 in 0.5 steps or null>,"comment":"<1-2 sentences>"}],
- "strengths":["..."], "mistakes":[{"quote":"<exact words copied from the answer>","fix":"<corrected English>","why":"<short reason>"}],
+/** The reply format. Error codes come only from the shared taxonomy for this skill. */
+const jsonShape = (skill: 'writing' | 'speaking') => `Reply with ONLY a JSON object:
+{"criteria":[{"criterion":"<name>","band":<0-9 in 0.5 steps or null>,"comment":"<1-2 sentences>",
+   "evidence":"<a few words copied exactly from the answer that this judgement rests on, or empty>",
+   "strength":"<one thing done well here, or empty>","weakness":"<the main weakness here, or empty>",
+   "why":"<why it matters for this criterion>","next":"<one concrete next step>"}],
+ "strengths":["..."], "mistakes":[{"quote":"<exact words copied from the answer>","fix":"<corrected English>","why":"<short reason>","code":"<one error code from the list below>"}],
  "actions":["<concrete next practice step>"], "vocabulary":[{"word":"<useful word/collocation>","tip":"<how to use it here>"}],
  "betterSentences":[{"original":"<exact sentence from the answer>","improved":"<better version>"}]}
+Error codes for "mistakes[].code" (use exactly one of these, or omit the field when none fits): ${errorCodesFor(skill).map((c) => c.code).join(', ')}.
 Limits: max 3 strengths, 6 mistakes, 3 actions, 5 vocabulary items, 3 better sentences.`;
 
 /**
@@ -88,7 +107,18 @@ function clean(ai: AIFeedback, expected: readonly string[], source: string, task
   const inText = (q: string) => q.trim().length > 0 && text.includes(normalise(q));
   const criteria: CriterionFeedback[] = expected.map((name) => {
     const found = ai.criteria.find((c) => normalise(c.criterion) === normalise(name)) ?? ai.criteria.find((c) => normalise(name).includes(normalise(c.criterion).split(' ')[0]));
-    return { criterion: name, band: found ? clampBand(found.band) : null, comment: found?.comment ?? '' };
+    const base: CriterionFeedback = { criterion: name, band: found ? clampBand(found.band) : null, comment: found?.comment ?? '' };
+    if (!found) return base;
+    // Evidence must be the learner's own words; anything else is dropped rather than shown as if it were theirs.
+    const evidence = found.evidence && inText(found.evidence) ? found.evidence.trim() : undefined;
+    return {
+      ...base,
+      ...(evidence ? { evidence } : {}),
+      ...(found.strength?.trim() ? { strength: found.strength.trim() } : {}),
+      ...(found.weakness?.trim() ? { weakness: found.weakness.trim() } : {}),
+      ...(found.why?.trim() ? { why: found.why.trim() } : {}),
+      ...(found.next?.trim() ? { next: found.next.trim() } : {}),
+    };
   });
   return {
     taskId,
@@ -97,7 +127,10 @@ function clean(ai: AIFeedback, expected: readonly string[], source: string, task
     band: criteriaBand(criteria),
     criteria,
     strengths: ai.strengths.slice(0, 3),
-    mistakes: ai.mistakes.filter((m) => inText(m.quote)).slice(0, 6),
+    mistakes: ai.mistakes
+      .filter((m) => inText(m.quote))
+      .slice(0, 6)
+      .map(({ code, ...m }) => (code && isErrorCode(code.trim()) ? { ...m, code: code.trim() } : m)),
     actions: ai.actions.slice(0, 3),
     vocabulary: ai.vocabulary.slice(0, 5),
     betterSentences: ai.betterSentences.filter((b) => inText(b.original)).slice(0, 3),
@@ -141,7 +174,7 @@ ${CALIBRATION}
 ${FEEDBACK_QUALITY_RULES}
 ${languageRule(language)}
 Quotes in "mistakes" and "betterSentences.original" MUST be copied exactly from the answer.
-${JSON_SHAPE}`;
+${jsonShape('writing')}`;
       const { data: ai, model: m } = await runJson(provider, system, `Question:\n${task.prompt}${data}\n\nStudent's answer:\n${answer}`);
       model = m;
       return clean(ai, names, answer, task.id, title, words);
@@ -231,7 +264,7 @@ Criteria names to use (exactly): ${names.join(', ')}. This is a skill drill, not
 ${FEEDBACK_QUALITY_RULES}
 ${languageRule(language)}
 Quotes in "mistakes" and "betterSentences.original" MUST be copied exactly from the answer.
-${JSON_SHAPE}`
+${jsonShape('writing')}`
     : `You are Mino, an experienced IELTS Writing coach who knows the examiner criteria. Assess ONE Academic Writing Task ${input.task} answer written as practice inside a teaching module (it may be a short overview or a single paragraph rather than a full essay — judge only what was asked for, never penalise length beyond the stated minimum).
 Criteria (use exactly these names): ${names.join(', ')}.
 The answer has ${words} words; the minimum is ${input.minWords}. ${words < input.minWords ? `It is UNDER the minimum: this must lower ${names[0]}.` : ''}
@@ -240,7 +273,7 @@ ${CALIBRATION}
 ${FEEDBACK_QUALITY_RULES}
 ${languageRule(language)}
 Quotes in "mistakes" and "betterSentences.original" MUST be copied exactly from the answer.
-${JSON_SHAPE}`;
+${jsonShape('writing')}`;
   const { data: ai, model } = await runJson(provider, system, `Task:\n${input.prompt}${data}\n\nStudent's answer:\n${answer}`);
   const feedback = clean(ai, names, answer, 'writing-studio', title, words);
   // Defence in depth: never trust the model's compliance alone for the
@@ -285,7 +318,7 @@ ${CALIBRATION.replace('what is written', 'what was said')}
 ${FEEDBACK_QUALITY_RULES}
 ${languageRule(language)}
 Quotes in "mistakes" and "betterSentences.original" MUST be copied exactly from the transcript.
-${JSON_SHAPE}`;
+${jsonShape('speaking')}`;
   const { data: ai, model } = await runJson(provider, system, answers.join('\n\n'));
   const task = clean(ai, names, allText, 'speaking', 'Speaking');
   const pron = task.criteria.find((c) => c.criterion === 'Pronunciation');

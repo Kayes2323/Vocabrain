@@ -456,6 +456,43 @@ async function main() {
     assert.equal(feedback.band, 6.0, 'a real band is still produced and kept when there is no skillFocus');
   });
 
+  await test('structured criterion feedback: own-word evidence and shared error codes are kept, invented ones are dropped', async () => {
+    const answer = `The chart shows that cars were the most common choice in 2010. Many peoples uses the bus. ${essay(60)}`;
+    const { feedback } = await assessWritingStudioTask(
+      fake(() => ({
+        criteria: ['Task Achievement', 'Coherence & Cohesion', 'Lexical Resource', 'Grammatical Range & Accuracy'].map((criterion) => ({
+          criterion,
+          band: 6,
+          comment: 'ok',
+          evidence: criterion === 'Task Achievement' ? 'cars were the most common choice in 2010' : 'words that the learner never wrote',
+          strength: 'You name the year.',
+          weakness: 'The overview is missing.',
+          why: 'Task Achievement needs an overview.',
+          next: 'Add one overview sentence.',
+        })),
+        strengths: [],
+        mistakes: [
+          { quote: 'Many peoples uses the bus', fix: 'Many people use the bus', why: 'Plural and verb form.', code: 'W-GRA-SVA' },
+          { quote: 'cars were the most common choice', fix: 'same', why: 'x', code: 'NOT-A-REAL-CODE' },
+        ],
+        actions: [],
+        vocabulary: [],
+        betterSentences: [],
+      })),
+      { task: 1, prompt: 'Describe the chart.', minWords: 40 },
+      answer,
+      'bn',
+    );
+    const ta = feedback.criteria.find((c) => c.criterion === 'Task Achievement')!;
+    const cc = feedback.criteria.find((c) => c.criterion === 'Coherence & Cohesion')!;
+    assert.equal(ta.evidence, 'cars were the most common choice in 2010', 'evidence that is the learner\'s own words is kept');
+    assert.equal(cc.evidence, undefined, 'evidence that is not in the answer is dropped, not shown as the learner\'s');
+    assert.equal(ta.next, 'Add one overview sentence.');
+    assert.equal(feedback.mistakes[0].code, 'W-GRA-SVA');
+    assert.equal(feedback.mistakes[1].code, undefined, 'a code outside the shared taxonomy is dropped');
+    assert.match(calls[calls.length - 1].system, /W-GRA-SVA/, 'the prompt lists the shared codes');
+  });
+
   console.log(`\n${passed} passed`);
 }
 void main();
