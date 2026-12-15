@@ -1,6 +1,7 @@
 /** Writing/Speaking assessment checks with a fake AI (no network). Run: pnpm test:assess */
 import assert from 'node:assert/strict';
 import { assessSpeaking, assessWriting, assessWritingStudioTask } from '../lib/ai/server/assess';
+import { improveWriting } from '../lib/ai/server/assess/improve';
 import type { AIProvider, AIRunRequest } from '../lib/ai/types';
 import { createSession, setResponse, submit, writingOverall } from '../lib/ielts';
 import { getTest } from '../lib/ielts/content';
@@ -491,6 +492,27 @@ async function main() {
     assert.equal(feedback.mistakes[0].code, 'W-GRA-SVA');
     assert.equal(feedback.mistakes[1].code, undefined, 'a code outside the shared taxonomy is dropped');
     assert.match(calls[calls.length - 1].system, /W-GRA-SVA/, 'the prompt lists the shared codes');
+  });
+
+  await test('improved version: keeps the learner\'s figures, drops invented ones, bad lengths and unknown originals', async () => {
+    const original = 'The chart show that 45% of people used cars in 2010. Many peoples uses the bus. Cars was most popular and the bus was second most popular in the city.';
+    const input = { task: 1 as const, prompt: 'Describe.', original, corrections: [{ original: 'The chart show', fixed: 'The chart shows' }] };
+    const good = {
+      improvedText: 'The chart shows that 45% of people used cars in 2010. Many people use the bus. Cars were the most popular choice and the bus was second most popular in the city.',
+      changes: [
+        { original: 'Many peoples uses the bus', improved: 'Many people use the bus', why: 'Plural noun and verb form.', code: 'W-GRA-SVA' },
+        { original: 'a sentence the learner never wrote', improved: 'x', why: 'y' },
+        { original: 'Cars was most popular', improved: 'Cars were the most popular choice', why: 'Verb agreement.', code: 'MADE-UP' },
+      ],
+    };
+    const r = await improveWriting(fake(() => good), input, 'bn');
+    assert.equal(r.changes.length, 2, 'a change about a sentence the learner never wrote is dropped');
+    assert.equal(r.changes[0].code, 'W-GRA-SVA');
+    assert.equal(r.changes[1].code, undefined, 'an unknown code is dropped');
+    assert.match(calls[calls.length - 1].system, /আপনি/);
+    await assert.rejects(() => improveWriting(fake(() => ({ ...good, improvedText: good.improvedText.replace('45%', '52%') })), input, 'en'), (e: unknown) => /added a figure/.test((e as { detail?: string }).detail ?? ''));
+    await assert.rejects(() => improveWriting(fake(() => ({ ...good, improvedText: 'Short.' })), input, 'en'), (e: unknown) => /length/.test((e as { detail?: string }).detail ?? ''));
+    await assert.rejects(() => improveWriting(fake(() => ({ ...good, improvedText: good.improvedText + ' ' + good.improvedText })), input, 'en'), (e: unknown) => /length/.test((e as { detail?: string }).detail ?? ''));
   });
 
   console.log(`\n${passed} passed`);

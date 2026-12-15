@@ -63,6 +63,30 @@ export async function writingStudioFeedback(
   }
 }
 
+/** Mino writes an improved version of the learner's own answer, after their own corrections (signed-in students only). */
+export async function writingImprove(input: {
+  task: 1 | 2;
+  prompt: string;
+  chartText?: string;
+  original: string;
+  corrections: { original: string; fixed: string }[];
+  language: 'en' | 'bn';
+}): Promise<{ ok: true; improved: import('./server/assess/improve').ImprovedComposition } | { ok: false; error: import('./types').MinoErrorCode }> {
+  const user = auth?.currentUser;
+  if (!user) return { ok: false, error: 'unauthenticated' };
+  try {
+    const token = await user.getIdToken();
+    const res = await fetch('/api/mino/writing-improve', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(input),
+    });
+    return (await res.json().catch(() => ({ ok: false, error: 'unavailable' }))) as never;
+  } catch {
+    return { ok: false, error: 'unavailable' };
+  }
+}
+
 /** Mino checks one Writing Studio Visual Analysis Board answer (signed-in students only). */
 export async function assessChartAnswer(input: {
   lessonId: string;
