@@ -46,3 +46,15 @@ confusing or unreliable, **S3** polish.
 | O-009 | S2 | "Badge vs progress mismatch" from the 2026-12-14 QA not reproduced or verified | Needs the exact screen |
 | O-010 | S2 | Full-mock Writing runner: AI-down labelling and the empty-Submit dialog have no e2e | Add in P1 with the submission history |
 | O-011 | S3 | New lesson-panel messages are English only (the whole Writing Studio feedback panel is English) | P1 Bangla feedback layer |
+
+## P1 (Writing) additions
+
+| ID | Sev | Item | Note |
+| --- | --- | --- | --- |
+| O-012 | S3 | Unit tests `test-study-plan` (Quick access count) and `test-task1-complete-writing` ("Task 2 modules ... unchanged") fail | Both fail identically on `0625366~1` (before P0): stale pins, not caused by P0 or P1 |
+| O-013 | S2 | Completeness audit of Task 1 and Task 2 lesson content (missing lessons, Stage A source labels) is not done | Deferred out of P1: it needs the owner's review of original MINO content, and no lesson was added without a source label. Carry to P5 completion review |
+| O-014 | S2 | Sentence-level annotation is limited to the improve flow (flagged sentences) and the mistake list with error type; there is no inline highlighting in the learner's text | An inline-highlight view is a UI change to review with the owner |
+| O-015 | S3 | A restored draft in a Mock starts a fresh clock; the clock is not paused or restored for Writing Studio exams | Documented in `ExamShell`; the full-test runner (testSessions) already restores its clock |
+| O-016 | S3 | `RecurringChecklist` is covered by types and the `recurringErrorCodes` unit test only; no e2e seeds three submissions | Add when the P3 revision engine lands |
+
+Fixed in P1: shared error taxonomy; structured criterion feedback (evidence, strength, weakness, why, next) with evidence kept only if it appears in the learner's text; self-correction before the improved version; improved version in three layers with guards (length, no new figures, real quotes); own-words rewrite; submission history with recurring mistakes (3 separate answers); device-local draft autosave for lessons and exams; separate AI allowance for the improve route (4/min, 40/day).
