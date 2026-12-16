@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { MINO_POSTER_SRC } from '@/components/mino/MinoCoachMascot';
-import { AUTOPLAY_MS, advance, goTo, initialCarousel, next, prev, resize, shouldAutoplay, swipeDirection } from '@/lib/home/carousel';
+import { AUTOPLAY_MS, advance, initialCarousel, next, prev, resize, shouldAutoplay, swipeDirection } from '@/lib/home/carousel';
 import { localized } from '@/lib/home/select';
 import { useInstall } from '@/lib/pwa/useInstall';
 import type { HomeSlide, SlideCategory } from '@/lib/home/types';
@@ -20,17 +20,14 @@ const CATEGORY_LABEL: Record<SlideCategory, { en: string; bn: string }> = {
 };
 
 const UI = {
-  en: { region: 'Spotlight', prev: 'Previous slide', next: 'Next slide', dot: (i: number, n: number) => `Go to slide ${i} of ${n}`, },
-  bn: { region: 'স্পটলাইট', prev: 'আগের স্লাইড', next: 'পরের স্লাইড', dot: (i: number, n: number) => `${n}টির মধ্যে ${i} নম্বর স্লাইডে যান` },
+  en: { region: 'Spotlight', prev: 'Previous slide', next: 'Next slide' },
+  bn: { region: 'স্পটলাইট', prev: 'আগের স্লাইড', next: 'পরের স্লাইড' },
 } as const;
 
-/** Up to this many slides get one dot each; more than that (the poster set is large) get a small window of dots (never a "3 / 56" count). */
-const MAX_DOTS = 8;
-
 /**
- * Home's one hero: a calm poster carousel. One slide at a time, moves on every 3 seconds unless the reader hovers, focuses or
- * swipes, the tab is hidden or reduced motion is on; arrows, dots or a counter, swipe and the arrow keys all move it by hand.
- * Finished poster art (`artOnly`) is shown whole, never cropped: a fixed 16:5 frame on desktop and, on a phone, a frame as tall as the current poster needs (1.7:1 to 2.9:1), the
+ * Home's one hero: a calm poster carousel. One slide at a time, moves on every 5 seconds unless the reader hovers, focuses or
+ * swipes, the tab is hidden or reduced motion is on; swipe, the arrow keys and (desktop, on hover) side arrows move it by hand. There is no count and no dots.
+ * Finished poster art (`artOnly`) is shown whole, never cropped: one steady frame (2:1 on a phone, 21:8 from tablet up, at most 360px tall), the
  * picture fitted inside and a blurred copy of it filling any spare space. Only the current slide and its two neighbours load
  * their picture. A slide without art is drawn from the brand with real text, and art that fails to load falls back to that.
  */
@@ -107,10 +104,10 @@ export function SpotlightCarousel({ slides }: { slides: HomeSlide[] }) {
       }}
     >
       <div
-        // Phone: as tall as the current poster needs (so every banner is as big as it can be, whole), kept between 1.7:1 and 2.9:1.
-        // From tablet up: a fixed 16:5 frame. Art-only slides use this; a drawn slide keeps its own height.
-        className={cn('relative overflow-hidden rounded-3xl border border-brand/15 shadow-[0_1px_2px_rgb(15_23_42/0.06)]', artFrame && 'aspect-(--ar) md:aspect-[16/5]')}
-        style={{ touchAction: 'pan-y', ...(artFrame ? ({ '--ar': phoneAspect(slides[state.index]) } as React.CSSProperties) : {}) }}
+        // Finished art: one steady frame (no jumping between slides). Phone 2:1 (about 180px tall), tablet and desktop 21:8 but never
+        // taller than 360px. The art is fitted whole inside; a blurred copy fills any spare edge. A drawn slide keeps its own height.
+        className={cn('relative overflow-hidden rounded-3xl border border-brand/15 shadow-[0_1px_2px_rgb(15_23_42/0.06)]', artFrame && 'aspect-[2/1] md:aspect-[21/8] md:max-h-[360px]')}
+        style={{ touchAction: 'pan-y' }}
         onTouchStart={(e) => {
           touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
         }}
@@ -143,41 +140,6 @@ export function SpotlightCarousel({ slides }: { slides: HomeSlide[] }) {
         )}
       </div>
 
-      {slides.length > 1 && slides.length <= MAX_DOTS && (
-        <div className="mt-3 flex items-center justify-center gap-1" role="group" aria-label={ui.region}>
-          {slides.map((slide, i) => (
-            <button
-              key={slide.id}
-              type="button"
-              aria-label={ui.dot(i + 1, slides.length)}
-              aria-current={i === state.index ? 'true' : undefined}
-              data-testid="spotlight-dot"
-              onClick={() => setState((s) => goTo(s, i, now()))}
-              // A 24px tap target around a small visible dot.
-              className="flex size-6 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span className={cn('block h-1.5 rounded-full transition-all', i === state.index ? 'w-5 bg-brand' : 'w-1.5 bg-foreground/25')} />
-            </button>
-          ))}
-        </div>
-      )}
-
-      {slides.length > MAX_DOTS && (
-        <div className="mt-2 flex items-center justify-center gap-2" role="group" aria-label={ui.region}>
-          <button type="button" aria-label={ui.prev} data-testid="spotlight-prev-compact" onClick={() => setState((s) => prev(s, now()))} className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring md:hidden">
-            <ChevronLeft className="size-5" aria-hidden />
-          </button>
-          {/* A small moving window of five dots: it shows that the loop is alive without telling the reader there are dozens of posters. */}
-          <span className="flex h-6 items-center gap-1.5" aria-hidden data-testid="spotlight-window">
-            {[-2, -1, 0, 1, 2].map((o) => (
-              <span key={o} className={cn('block rounded-full transition-all motion-reduce:transition-none', o === 0 ? 'h-1.5 w-5 bg-brand' : Math.abs(o) === 1 ? 'size-1.5 bg-foreground/25' : 'size-1 bg-foreground/15')} />
-            ))}
-          </span>
-          <button type="button" aria-label={ui.next} data-testid="spotlight-next-compact" onClick={() => setState((s) => next(s, now()))} className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring md:hidden">
-            <ChevronRight className="size-5" aria-hidden />
-          </button>
-        </div>
-      )}
     </section>
   );
 }
@@ -187,11 +149,6 @@ function near(i: number, current: number, count: number): boolean {
   if (count <= 3) return true;
   const d = Math.abs(i - current);
   return d <= 1 || d === count - 1;
-}
-
-/** The phone frame's shape for a poster: its own shape, kept between 1.7:1 and 2.9:1 so it is never tiny and never a tall block. */
-function phoneAspect(slide: HomeSlide | undefined): number {
-  return Math.min(2.9, Math.max(1.7, slide?.imageAspect ?? 2.9));
 }
 
 function Poster({ slide, lang, near, current, onInstall }: { slide: HomeSlide; lang: 'en' | 'bn'; near: boolean; current: boolean; onInstall: () => void }) {
