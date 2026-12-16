@@ -67,8 +67,18 @@ async function main() {
       e.userChoice = Promise.resolve({ outcome: 'dismissed', platform: 'web' });
       window.dispatchEvent(e);
     });
+    await p.getByTestId('install-card').waitFor({ timeout: 15_000 });
+    await p.waitForTimeout(1500);
+    check('on Home the permanent Install card is shown and the popup is not (never two install prompts)', (await p.getByTestId('install-prompt').count()) === 0);
+    await p.goto(BASE + '/ielts', { waitUntil: 'load' });
+    await p.evaluate(() => {
+      const e = new Event('beforeinstallprompt', { cancelable: true }) as Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string; platform: string }> };
+      e.prompt = async () => {};
+      e.userChoice = Promise.resolve({ outcome: 'dismissed', platform: 'web' });
+      window.dispatchEvent(e);
+    });
     await p.getByTestId('install-prompt').waitFor({ timeout: 15_000 });
-    check('... but still appears on Home', true);
+    check('... and the popup still appears on the IELTS hub', true);
 
     // Logout: opens on Sign in (not Sign up) and does not leave /profile in the address bar.
     await p.goto(BASE + '/profile', { waitUntil: 'load' });

@@ -32,7 +32,7 @@ async function main() {
         console.log('BODY:', (await p.locator('body').innerText().catch(() => '?')).slice(0, 400));
         throw e;
       }
-      await p.goto(BASE + '/', { waitUntil: 'load' });
+      await p.goto(BASE + (process.env.HOME_PREVIEW ? '/?homePreview=1' : '/'), { waitUntil: 'load' });
       await p.getByRole('heading', { level: 1 }).waitFor({ timeout: 60_000 });
       for (const s of SIZES) {
         await p.setViewportSize({ width: s.w, height: s.h });

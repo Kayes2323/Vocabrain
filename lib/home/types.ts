@@ -1,0 +1,64 @@
+/**
+ * Home content model. Three separate kinds of content with separate types, so an update never becomes a video catalogue and a
+ * video never becomes an announcement. Only slides are used in Phase 1; updates and videos are shaped here so Home can show them
+ * (and stay hidden when there are none) before their own pages exist.
+ */
+export type ContentStatus = 'draft' | 'scheduled' | 'published' | 'archived';
+
+/** Text in both languages. Bangla may be missing; the reader then shows English and says so (see `localized`). */
+export interface Bilingual {
+  en: string;
+  bn?: string;
+}
+
+export type SlideCategory = 'feature' | 'learning' | 'abroad' | 'video' | 'campaign';
+
+export interface HomeSlide {
+  id: string;
+  title: Bilingual;
+  subtitle?: Bilingual;
+  category: SlideCategory;
+  ctaLabel: Bilingual;
+  /** An in-app route (starts with "/"). External links are not allowed on a slide. */
+  ctaHref: string;
+  /** Optional art supplied later by an admin. Without it the slide is drawn from the brand. */
+  imageUrl?: string;
+  imageAlt?: Bilingual;
+  /** CSS object-position for the image, e.g. "center 30%". */
+  imagePosition?: string;
+  status: ContentStatus;
+  startsAt?: string;
+  endsAt?: string;
+  sortOrder: number;
+}
+
+export type UpdateCategory = 'announcement' | 'feature' | 'system' | 'event' | 'offer';
+
+export interface HomeUpdate {
+  id: string;
+  category: UpdateCategory;
+  title: Bilingual;
+  summary: Bilingual;
+  /** An in-app route or an https link. */
+  ctaHref: string;
+  publishedAt: string;
+  status: ContentStatus;
+  pinned?: boolean;
+  endsAt?: string;
+}
+
+export type VideoCategory = 'ielts' | 'foundation' | 'abroad' | 'getting-started' | 'features';
+
+export interface HomeVideo {
+  id: string;
+  title: Bilingual;
+  description?: Bilingual;
+  category: VideoCategory;
+  /** YouTube video id; the thumbnail and the watch page come from it. */
+  youtubeId: string;
+  /** Only shown when it is real. */
+  durationSeconds?: number;
+  publishedAt: string;
+  status: ContentStatus;
+  pinned?: boolean;
+}

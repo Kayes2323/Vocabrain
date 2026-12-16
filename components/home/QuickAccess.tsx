@@ -34,7 +34,7 @@ export function QuickAccess({ profile }: { profile: UserProfile }) {
 
   return (
     <section aria-labelledby="quick-access-title" className="space-y-3" data-testid="quick-access">
-      <h2 id="quick-access-title" className="px-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+      <h2 id="quick-access-title" className="px-1 text-[17px] font-semibold">
         {t('home.quickAccess')}
       </h2>
 
