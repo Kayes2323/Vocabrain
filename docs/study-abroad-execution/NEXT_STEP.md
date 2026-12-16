@@ -32,7 +32,12 @@ pushed to `claude/busy-meitner-m8oi8v`. The owner has not yet looked at it.
    the country-match engine and programme matcher do not read the new fields yet
    (subscores, test status, funding need, nationality, curriculum, gap, other subjects,
    ranking) — wire them in during Phases 5-7; `targetIntake` still has no inline question.
-4. Phases 4–10 follow the brief's own order (canonical data model → pilot
+4. **Phase 4 (canonical data model) is done** (see `PHASE_4_REPORT.md`): `lib/abroad/catalog/`
+   exposes `buildCatalog()`, `usableValue()`, `coverageByCountry()`, `validateCatalog()`. Phase 5 builds the
+   finder UI/search on top of it; programme data for DE/HU is still `partly-verified`/`not-verified`
+   (research could not read official pages) and must be re-read on each `officialSourceUrl` before
+   promoting anything to `verified`.
+5. Phases 5–10 follow the brief's own order (canonical data model → pilot
    programme search for 3–5 countries → eligibility/match → scholarships/cost
    → applications → Mino co-pilot → regression/security/launch review). Do
    not skip ahead to Phase 5 (programme search) before Phase 4 (canonical

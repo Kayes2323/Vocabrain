@@ -31,6 +31,7 @@
     "test:pwa-install": "npx -y tsx scripts/test-pwa-install.ts",
     "test:journey": "npx -y tsx scripts/test-journey-phases.ts",
     "test:study-options": "npx -y tsx scripts/test-study-options.ts",
+    "test:catalog": "npx -y tsx scripts/test-catalog.ts",
     "test:kr": "npx -y tsx scripts/test-kr-content.ts",
     "test:plan": "npx -y tsx scripts/test-study-plan.ts",
     "test:curriculum": "npx -y tsx scripts/test-curriculum.ts",

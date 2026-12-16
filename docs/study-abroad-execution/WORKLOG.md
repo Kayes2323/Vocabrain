@@ -57,3 +57,20 @@ Append-only. Newest entry on top. See `NEXT_STEP.md` for what to pick up next.
   `test:abroad` 5/5, `test:kr` 13/13, `test:mino-knowledge` 9/9, `tsc` clean (known `sharp`
   error only), `pnpm build` clean.
 - Detail: `PHASE_3_REPORT.md`.
+
+## 2026-12-16 — Phase 4: canonical institution/programme data model
+
+- New canonical record graph in `lib/abroad/catalog/` (types, fact helpers, taxonomy, adapters,
+  catalog builder + live coverage, validator). Read-only adapters over the existing data; no old
+  file, route or test was changed.
+- Every volatile value is a `Fact<T>`: value or explicit null + reason, with source, status, and
+  verbatim `conflict` text (and `alternatives`) where researched sources disagree. `usableValue()`
+  returns a value only when it is present, unconflicted, and verified/partly-verified.
+- Adapters: registry `PROGRAMS` (KR), the nested university-layer programmes (17 countries'
+  layers), and the Phase 5 research drafts (DE, HU). Research statuses carried over unchanged;
+  nothing upgraded; conflicts kept, not resolved.
+- App copies of the research JSON live in `lib/content/catalog/` (raw research log stays in
+  `research/`). Taxonomy loaded as `draft`.
+- New `pnpm test:catalog` (16 tests). Existing `test:study-abroad` 228, `test:kr` 13,
+  `test:abroad` 5, `test:passport` 16 all pass; `tsc` clean (known `sharp` only); `pnpm build` clean.
+- Detail and live coverage matrix: `PHASE_4_REPORT.md`.
