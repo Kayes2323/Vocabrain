@@ -161,14 +161,60 @@ export type KoreanLevel = 'none' | 'beginner' | 'topik-1' | 'topik-2' | 'topik-3
 export type StudyLanguagePreference = 'en' | 'local' | 'either';
 export type UniversityTypePreference = 'public' | 'private' | 'any';
 
+/** Which school system the qualification came from. */
+export type Curriculum = 'bangla-medium' | 'english-medium' | 'madrasa' | 'technical' | 'other';
+/** Whether the English test was taken, is planned, or is not planned yet. */
+export type EnglishTestStatus = 'taken' | 'planned' | 'not-planned';
+export type IeltsSubscores = { listening?: number; reading?: number; writing?: number; speaking?: number };
+/** How much of the cost the student needs covered. */
+export type FundingNeed = 'none' | 'partial' | 'full-tuition' | 'fully-funded';
+export type RankingPreference = 'top-ranked' | 'any';
+/** Readiness only: never a passport number or an upload. */
+export type PassportStatus = 'have' | 'applying' | 'not-yet';
+export type Nationality = 'bangladesh' | 'other';
+
 export interface StudentStudyProfile {
-  education?: { level?: EducationLevel; field?: string; status?: 'studying' | 'graduated'; graduationYear?: number };
+  /** Citizenship drives scholarship and visa rules, so it is asked, never assumed. */
+  nationality?: Nationality;
+  education?: {
+    level?: EducationLevel;
+    field?: string;
+    status?: 'studying' | 'graduated';
+    graduationYear?: number;
+    curriculum?: Curriculum;
+    /** Free text, e.g. "Dhaka board", "Edexcel". */
+    board?: string;
+    /** Whole years between the last qualification and now. */
+    gapYears?: number;
+  };
   result?: { value: number; scale: GradeScale };
-  english?: { level?: EnglishLevel; /** Official IELTS overall, if taken. */ ielts?: number };
+  english?: {
+    level?: EnglishLevel;
+    /** Official IELTS overall, if taken. */
+    ielts?: number;
+    subscores?: IeltsSubscores;
+    testStatus?: EnglishTestStatus;
+    /** YYYY-MM of the test taken. A result is usually valid for two years; the student confirms with each programme. */
+    testDate?: string;
+    /** Target score and month when the test is planned (never shown as an achieved score). */
+    plannedIelts?: number;
+    plannedTestMonth?: string;
+  };
   korean?: KoreanLevel;
-  preferences?: { city?: string; universityType?: UniversityTypePreference; studyLanguage?: StudyLanguagePreference };
+  preferences?: {
+    city?: string;
+    universityType?: UniversityTypePreference;
+    studyLanguage?: StudyLanguagePreference;
+    /** Subjects the student is open to besides the main one (free text, up to 5). */
+    subjects?: string[];
+    ranking?: RankingPreference;
+  };
   /** Planning numbers the student chose: tuition per year, living per month, total money available. */
   budget?: { tuition?: Money; living?: Money; total?: Money };
+  fundingNeed?: FundingNeed;
+  passport?: PassportStatus;
+  /** The student's choice to let Mino use this profile to personalise recommendations. */
+  consent?: { personalisation: boolean; at: ISODate };
   updatedAt?: ISODate;
 }
 

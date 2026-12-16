@@ -1,5 +1,11 @@
 import type {
+  Curriculum,
   EducationLevel,
+  EnglishTestStatus,
+  FundingNeed,
+  Nationality,
+  PassportStatus,
+  RankingPreference,
   EnglishLevel,
   GradeScale,
   KoreanLevel,
@@ -30,6 +36,23 @@ export const PROFILE_QUESTION_IDS = [
   'tuitionBudget',
   'livingBudget',
   'totalBudget',
+  'nationality',
+  'curriculum',
+  'board',
+  'gapYears',
+  'englishTestStatus',
+  'ieltsListening',
+  'ieltsReading',
+  'ieltsWriting',
+  'ieltsSpeaking',
+  'ieltsTestMonth',
+  'plannedIelts',
+  'plannedTestMonth',
+  'fundingNeed',
+  'preferredSubjects',
+  'rankingPreference',
+  'passport',
+  'consent',
 ] as const;
 export type ProfileQuestionId = (typeof PROFILE_QUESTION_IDS)[number];
 
@@ -52,6 +75,23 @@ const SCALES: readonly GradeScale[] = ['cgpa-4', 'cgpa-5', 'percentage', 'other'
 const SCALE_MAX: Record<GradeScale, number> = { 'cgpa-4': 4, 'cgpa-5': 5, percentage: 100, other: Number.POSITIVE_INFINITY };
 const isMoney = (v: ProfileAnswer): v is Money => typeof v === 'object' && 'amount' in v && v.amount > 0 && /^[A-Z]{3}$/.test(v.currency);
 const pref = (s: StudentStudyProfile) => s.preferences ?? {};
+const isBand = (v: ProfileAnswer) => typeof v === 'number' && v >= 0 && v <= 9 && Number.isInteger(v * 2);
+const isMonth = (v: ProfileAnswer) => typeof v === 'string' && /^(19|20)\d{2}-(0[1-9]|1[0-2])$/.test(v.trim());
+const eng = (s: StudentStudyProfile) => s.english ?? {};
+const sub = (s: StudentStudyProfile) => eng(s).subscores ?? {};
+const splitList = (v: ProfileAnswer) =>
+  String(v)
+    .split(/[,;\n]/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+/** One IELTS section band, stored under english.subscores. */
+const subscoreQuestion = (id: 'ieltsListening' | 'ieltsReading' | 'ieltsWriting' | 'ieltsSpeaking', key: 'listening' | 'reading' | 'writing' | 'speaking'): ProfileQuestion => ({
+  id,
+  kind: 'number',
+  read: (s) => sub(s)[key],
+  write: (s, v) => ({ ...s, english: { ...eng(s), subscores: { ...sub(s), [key]: Number(v) } } }),
+  valid: isBand,
+});
 
 export const PROFILE_QUESTIONS: Record<ProfileQuestionId, ProfileQuestion> = {
   studyLanguage: {
@@ -154,6 +194,101 @@ export const PROFILE_QUESTIONS: Record<ProfileQuestionId, ProfileQuestion> = {
     write: (s, v) => ({ ...s, budget: { ...s.budget, total: v as Money } }),
     valid: isMoney,
   },
+  nationality: {
+    id: 'nationality',
+    kind: 'choice',
+    options: ['bangladesh', 'other'],
+    read: (s) => s.nationality,
+    write: (s, v) => ({ ...s, nationality: v as Nationality }),
+  },
+  curriculum: {
+    id: 'curriculum',
+    kind: 'choice',
+    options: ['bangla-medium', 'english-medium', 'madrasa', 'technical', 'other'],
+    read: (s) => s.education?.curriculum,
+    write: (s, v) => ({ ...s, education: { ...s.education, curriculum: v as Curriculum } }),
+  },
+  board: {
+    id: 'board',
+    kind: 'text',
+    read: (s) => s.education?.board,
+    write: (s, v) => ({ ...s, education: { ...s.education, board: String(v).trim() } }),
+    valid: (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
+  },
+  gapYears: {
+    id: 'gapYears',
+    kind: 'number',
+    read: (s) => s.education?.gapYears,
+    write: (s, v) => ({ ...s, education: { ...s.education, gapYears: Number(v) } }),
+    valid: (v) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 30,
+  },
+  englishTestStatus: {
+    id: 'englishTestStatus',
+    kind: 'choice',
+    options: ['taken', 'planned', 'not-planned'],
+    read: (s) => eng(s).testStatus,
+    write: (s, v) => ({ ...s, english: { ...eng(s), testStatus: v as EnglishTestStatus } }),
+  },
+  ieltsListening: subscoreQuestion('ieltsListening', 'listening'),
+  ieltsReading: subscoreQuestion('ieltsReading', 'reading'),
+  ieltsWriting: subscoreQuestion('ieltsWriting', 'writing'),
+  ieltsSpeaking: subscoreQuestion('ieltsSpeaking', 'speaking'),
+  ieltsTestMonth: {
+    id: 'ieltsTestMonth',
+    kind: 'text',
+    read: (s) => eng(s).testDate,
+    write: (s, v) => ({ ...s, english: { ...eng(s), testDate: String(v).trim() } }),
+    valid: isMonth,
+  },
+  plannedIelts: {
+    id: 'plannedIelts',
+    kind: 'number',
+    read: (s) => eng(s).plannedIelts,
+    write: (s, v) => ({ ...s, english: { ...eng(s), plannedIelts: Number(v) } }),
+    valid: isBand,
+  },
+  plannedTestMonth: {
+    id: 'plannedTestMonth',
+    kind: 'text',
+    read: (s) => eng(s).plannedTestMonth,
+    write: (s, v) => ({ ...s, english: { ...eng(s), plannedTestMonth: String(v).trim() } }),
+    valid: isMonth,
+  },
+  fundingNeed: {
+    id: 'fundingNeed',
+    kind: 'choice',
+    options: ['none', 'partial', 'full-tuition', 'fully-funded'],
+    read: (s) => s.fundingNeed,
+    write: (s, v) => ({ ...s, fundingNeed: v as FundingNeed }),
+  },
+  preferredSubjects: {
+    id: 'preferredSubjects',
+    kind: 'text',
+    read: (s) => (pref(s).subjects?.length ? pref(s).subjects!.join(', ') : undefined),
+    write: (s, v) => ({ ...s, preferences: { ...pref(s), subjects: splitList(v) } }),
+    valid: (v) => typeof v === 'string' && splitList(v).length > 0 && splitList(v).length <= 5 && splitList(v).every((x) => x.length <= 60),
+  },
+  rankingPreference: {
+    id: 'rankingPreference',
+    kind: 'choice',
+    options: ['top-ranked', 'any'],
+    read: (s) => pref(s).ranking,
+    write: (s, v) => ({ ...s, preferences: { ...pref(s), ranking: v as RankingPreference } }),
+  },
+  passport: {
+    id: 'passport',
+    kind: 'choice',
+    options: ['have', 'applying', 'not-yet'],
+    read: (s) => s.passport,
+    write: (s, v) => ({ ...s, passport: v as PassportStatus }),
+  },
+  consent: {
+    id: 'consent',
+    kind: 'choice',
+    options: ['yes', 'no'],
+    read: (s) => (s.consent === undefined ? undefined : s.consent.personalisation ? 'yes' : 'no'),
+    write: (s, v) => ({ ...s, consent: { personalisation: v === 'yes', at: new Date().toISOString() } }),
+  },
 };
 
 /** The student's answer, or undefined ("Not provided"). */
@@ -189,6 +324,23 @@ export function clearAnswer(abroad: StudyAbroadProfile, id: ProfileQuestionId, n
     tuitionBudget: () => delete s.budget?.tuition,
     livingBudget: () => delete s.budget?.living,
     totalBudget: () => delete s.budget?.total,
+    nationality: () => delete s.nationality,
+    curriculum: () => delete s.education?.curriculum,
+    board: () => delete s.education?.board,
+    gapYears: () => delete s.education?.gapYears,
+    englishTestStatus: () => delete s.english?.testStatus,
+    ieltsListening: () => delete s.english?.subscores?.listening,
+    ieltsReading: () => delete s.english?.subscores?.reading,
+    ieltsWriting: () => delete s.english?.subscores?.writing,
+    ieltsSpeaking: () => delete s.english?.subscores?.speaking,
+    ieltsTestMonth: () => delete s.english?.testDate,
+    plannedIelts: () => delete s.english?.plannedIelts,
+    plannedTestMonth: () => delete s.english?.plannedTestMonth,
+    fundingNeed: () => delete s.fundingNeed,
+    preferredSubjects: () => delete s.preferences?.subjects,
+    rankingPreference: () => delete s.preferences?.ranking,
+    passport: () => delete s.passport,
+    consent: () => delete s.consent,
   };
   drop[id]();
   return { ...abroad, student: { ...s, updatedAt: now.toISOString() } };

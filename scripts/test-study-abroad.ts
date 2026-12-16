@@ -16,7 +16,7 @@ import { findStepDef } from '../lib/abroad/roadmap';
 import { APPLY_STAGES, markStep as markRoadmapStep, requiredDocuments as requiredDocs, stepsForStages, VISA_STAGES } from '../lib/engine';
 import { visaGuide } from '../lib/content/visa';
 import { countryFactsForMino } from '../lib/abroad/mino';
-import { answerQuestion, clearAnswer, missingQuestions, profileAnswer, PROFILE_QUESTIONS } from '../lib/abroad/profile-questions';
+import { answerQuestion, clearAnswer, missingQuestions, profileAnswer, PROFILE_QUESTIONS, PROFILE_QUESTION_IDS } from '../lib/abroad/profile-questions';
 import { checkFilter, explainMatch, filterPrograms, filtersFromProfile, programRows, universityCities } from '../lib/abroad/programs';
 import { compareUniversities } from '../lib/abroad/compare';
 import { costPlan, officialCosts, perYear } from '../lib/abroad/costs';
@@ -842,7 +842,8 @@ test('B3 profile: every field optional; one question at a time; bad answers igno
   assert.equal(profileAnswer(a, 'studyLanguage'), 'en', 'clearing one answer keeps the others');
   const loaded = withProfileDefaults('u1', JSON.parse(JSON.stringify({ ...base(), abroad: a })) as UserProfile);
   assert.deepEqual(loaded.abroad.student?.result, { value: 3.6, scale: 'cgpa-4' });
-  assert.equal(Object.keys(PROFILE_QUESTIONS).length, 14);
+  assert.equal(Object.keys(PROFILE_QUESTIONS).length, PROFILE_QUESTION_IDS.length, "every question id has a definition");
+  assert.ok(PROFILE_QUESTION_IDS.length >= 14, "the original 14 questions are kept");
 });
 
 test('B3 filters: study language, public/private, city, tuition (same currency only), scholarship — unknown is never guessed', () => {

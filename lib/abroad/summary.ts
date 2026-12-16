@@ -18,7 +18,10 @@ export function studentProfileForMino(a: UserProfile['abroad']): Record<'wantedD
   return {
     wantedDegree: a.degreeLevel ?? 'not provided',
     wantedSubject: a.subject ? `"${a.subject}" (student-entered)` : 'not provided',
-    ...(Object.fromEntries(PROFILE_QUESTION_IDS.map((id) => [id, fmt(profileAnswer(a, id))])) as Record<ProfileQuestionId, string>),
+    // "No" to personalisation means Mino is not given the answers, only that they were withheld.
+    ...(Object.fromEntries(
+      PROFILE_QUESTION_IDS.map((id) => [id, id !== 'consent' && a.student?.consent?.personalisation === false ? 'withheld by the student' : fmt(profileAnswer(a, id))]),
+    ) as Record<ProfileQuestionId, string>),
   };
 }
 

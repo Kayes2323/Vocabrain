@@ -28,11 +28,10 @@ pushed to `claude/busy-meitner-m8oi8v`. The owner has not yet looked at it.
    eligibility, find application route, discover work restrictions, find
    scholarship caveat) and mark it explicitly pending in a
    `PHASE_2_TEST_PLAN.md`; do not fabricate usability findings.
-3. Once Germany + Hungary are stable, move to **Phase 3** (Profile Passport):
-   read `lib/models/profile.ts` and `lib/abroad/profile-questions.ts` first —
-   Phase 0 already found `targetIntake` exists on the model but isn't in the
-   14 progressive questions or read by the matcher; start there rather than
-   duplicating the field.
+3. **Phase 3 (Profile Passport) is done** (see `PHASE_3_REPORT.md`). Open follow-ups:
+   the country-match engine and programme matcher do not read the new fields yet
+   (subscores, test status, funding need, nationality, curriculum, gap, other subjects,
+   ranking) — wire them in during Phases 5-7; `targetIntake` still has no inline question.
 4. Phases 4–10 follow the brief's own order (canonical data model → pilot
    programme search for 3–5 countries → eligibility/match → scholarships/cost
    → applications → Mino co-pilot → regression/security/launch review). Do

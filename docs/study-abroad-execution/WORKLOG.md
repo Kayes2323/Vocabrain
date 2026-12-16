@@ -31,3 +31,29 @@ Append-only. Newest entry on top. See `NEXT_STEP.md` for what to pick up next.
   scholarships, FAQs) from the uploaded zip was reviewed test-by-test against
   `pnpm test:study-abroad` and committed as its own commit before this OS
   rebuild work started, per the owner's explicit instruction.
+
+## 2026-12-16 — Phase 3: Study Profile Passport + progressive onboarding
+
+- Reused the existing profile model (`StudyAbroadProfile` + `StudentStudyProfile`) and
+  question engine (`lib/abroad/profile-questions.ts`); no field duplicated
+  (`degreeLevel`, `subject`, `targetIntake`, `annualBudget`, tuition/living/total budget,
+  `studyLanguage`, `result.scale`, `education.*`, `english.ielts` all stay where they were).
+- Added 19 optional fields/questions: nationality, curriculum, board, study gap, English test
+  status, IELTS L/R/W/S, test month, planned target band + month, funding need, other
+  subjects, ranking preference, passport readiness (have / applying / not-yet only), consent.
+- New pure helper `lib/abroad/profile-passport.ts`: field → group → features map,
+  completeness, per-tool readiness (country match, programme search, eligibility, cost),
+  next-question queue, export, delete. Readiness is "what the tool still needs", never an
+  admission chance.
+- Profile page (`/abroad/profile`) rebuilt as `components/abroad/ProfilePassport.tsx`:
+  completeness bar, one "next question" card with "Not now", readiness per tool with jump chips,
+  five groups, "Why we ask" per field, edit/remove in place, download my answers (JSON),
+  delete my answers (with confirm). Goal fields link to the existing setup flow.
+- Consent "No" now makes `studentProfileForMino` return "withheld by the student".
+- No Firestore rules change needed: the abroad profile lives inside the `app` map, rules
+  whitelist top-level keys only. `pnpm test:rules` not run (rules untouched).
+- Tests: new `pnpm test:passport` (16), `pnpm test:e2e:passport` (25 checks, 390px + desktop + Bangla);
+  `test:study-abroad` 228/228 (question-count pin now derived from `PROFILE_QUESTION_IDS`),
+  `test:abroad` 5/5, `test:kr` 13/13, `test:mino-knowledge` 9/9, `tsc` clean (known `sharp`
+  error only), `pnpm build` clean.
+- Detail: `PHASE_3_REPORT.md`.
