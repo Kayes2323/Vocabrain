@@ -34,7 +34,7 @@ async function main() {
       let wrongLink = 0;
       let cropped = 0;
       const seen: string[] = [];
-      const next = p.getByTestId(width >= 768 ? 'spotlight-next' : 'spotlight-next-compact');
+
       for (let i = 0; i < total; i++) {
         const li = current(p);
         const id = (await li.getAttribute('data-slide')) ?? '';
@@ -55,9 +55,9 @@ async function main() {
         if (!info.inside || info.fit !== 'contain') cropped++;
         await li.locator('a, button').first().evaluate((el) => (el.parentElement as HTMLElement).scrollIntoView({ block: 'nearest' }));
         await p.getByTestId('spotlight').screenshot({ path: `${process.env.E2E_SHOTS ?? '/tmp'}/banner-${width}-${String(i + 1).padStart(2, '0')}-${id.replace('banner-', '')}.png` });
-        if (i < total - 1) { await next.click(); await p.waitForTimeout(650); await p.mouse.move(2, 2); }
+        if (i < total - 1) { await li.locator('a, button').first().focus(); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(650); }
       }
-      check(`${width}px: every poster picture loads (${total} posters)`, broken === 0 && total >= 40, `broken ${broken}, total ${total}`);
+      check(`${width}px: every poster picture loads (${total} posters)`, broken === 0 && total === DEFAULT_SLIDES.length - 1, `broken ${broken}, total ${total}`);
       check(`${width}px: every poster links to its own route`, wrongLink === 0);
       check(`${width}px: every poster is fitted whole inside its frame`, cropped === 0, String(cropped));
       check(`${width}px: no poster appears twice`, new Set(seen).size === seen.length);
@@ -73,13 +73,13 @@ async function main() {
       const order: number[] = [];
       for (let i = 0; i < total * 2 + 1; i++) {
         order.push(await idx(p));
-        await p.clock.runFor(2900);
+        await p.clock.runFor(4900);
         await p.waitForTimeout(20);
       }
       // Sampling a little faster than the timer can see the same poster twice, never a poster skipped: collapse repeats, then compare.
       const seq = order.filter((v, i) => i === 0 || v !== order[i - 1]);
       const expected = Array.from({ length: seq.length }, (_, i) => i % total);
-      check('autoplay shows each poster in turn and wraps around, more than once', seq.length > total + 5 && JSON.stringify(seq) === JSON.stringify(expected), JSON.stringify(seq));
+      check('autoplay shows each poster in turn and wraps around, more than once', seq.length > total + 3 && JSON.stringify(seq) === JSON.stringify(expected), JSON.stringify(seq));
       await ctx.close();
     }
 
@@ -107,24 +107,6 @@ async function main() {
       await ctx.close();
     }
 
-    // ---- the install poster opens the install steps where the browser has no prompt
-    {
-      const { ctx, p } = await enter(browser, 390);
-      const total = await p.getByTestId('spotlight-slide').count();
-      let found = false;
-      for (let i = 0; i < total && !found; i++) {
-        const id = await current(p).getAttribute('data-slide');
-        if (id === 'banner-get-mino-app') { found = true; break; }
-        await p.getByTestId('spotlight-next-compact').click();
-      }
-      check('the install poster is offered on a browser that can install', found);
-      if (found) {
-        await current(p).locator('button').click();
-        await p.getByTestId('install-guide').waitFor({ timeout: 5000 }).catch(() => {});
-        check('tapping it shows the install steps (no promise of a prompt the browser cannot give)', (await p.getByTestId('install-guide').count()) === 1);
-      }
-      await ctx.close();
-    }
   } finally {
     await browser.close();
   }

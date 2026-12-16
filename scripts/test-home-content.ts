@@ -1,6 +1,6 @@
 // Home content rules and the carousel state machine.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { activeSlides, isLive, latestUpdates, latestVideos, localized, MAX_SLIDES } from '../lib/home/select';
 import { AUTOPLAY_MS, MANUAL_PAUSE_MS, advance, goTo, initialCarousel, next, prev, resize, shouldAutoplay, swipeDirection } from '../lib/home/carousel';
@@ -67,6 +67,17 @@ ok('the shipped default content is real: in-app links, published, dated updates,
   for (const u of DEFAULT_UPDATES) { assert.ok(!Number.isNaN(Date.parse(u.publishedAt))); assert.ok(u.title.bn && u.summary.bn); assert.notEqual(u.category, 'offer'); }
   assert.equal(activeSlides(DEFAULT_SLIDES, NOW).length, DEFAULT_SLIDES.length);
 });
+/** A route has a page when its folders exist under app/(app), where a folder named [x] stands for any one segment. */
+function routeExists(href: string): boolean {
+  const path = href.split('?')[0].split('#')[0];
+  const walk = (dir: string, parts: string[]): boolean => {
+    if (parts.length === 0) return existsSync(join(dir, 'page.tsx'));
+    const [head, ...rest] = parts;
+    if (existsSync(join(dir, head)) && walk(join(dir, head), rest)) return true;
+    return readdirSync(dir, { withFileTypes: true }).some((e) => e.isDirectory() && /^\[[^\]]+\]$/.test(e.name) && walk(join(dir, e.name), rest));
+  };
+  return walk(join(process.cwd(), 'app', '(app)'), path.split('/').filter(Boolean));
+}
 ok('every poster has its picture file, alt text, a shape, a unique id and a route that exists in the app', () => {
   const ids = new Set<string>();
   for (const s of DEFAULT_SLIDES) {
@@ -75,23 +86,17 @@ ok('every poster has its picture file, alt text, a shape, a unique id and a rout
     assert.ok(s.imageAlt?.en && s.imageAlt.en.length > 8, `alt for ${s.id}`);
     assert.ok(s.imageAspect && s.imageAspect > 1.5 && s.imageAspect < 8, `aspect for ${s.id}`);
     assert.equal(s.artOnly, true);
-    const route = s.ctaHref === '/' ? 'page.tsx' : join(s.ctaHref.slice(1), 'page.tsx');
-    assert.ok(existsSync(join(process.cwd(), 'app', '(app)', route === 'page.tsx' ? route : route)), `route ${s.ctaHref} has no page`);
+    assert.ok(routeExists(s.ctaHref), `route ${s.ctaHref} has no page`);
   }
 });
-ok('the loop starts with the last sheet poster and never shows the same destination twice in a row', () => {
-  assert.equal(DEFAULT_SLIDES[0].id, 'banner-stay-updated');
-  const sorted = [...DEFAULT_SLIDES].sort((a, b) => a.sortOrder - b.sortOrder);
-  for (let i = 1; i < sorted.length; i++) assert.notEqual(sorted[i].ctaHref, sorted[i - 1].ctaHref, `${sorted[i].id} repeats the route before it`);
-});
-ok('the video poster needs videos and the install poster runs the install action', () => {
-  assert.equal(DEFAULT_SLIDES.find((s) => s.ctaHref === '/videos')?.requires, 'videos');
-  const inst = DEFAULT_SLIDES.find((s) => s.action === 'install');
-  assert.equal(inst?.requires, 'install');
+ok('the posters are the owner\'s eleven, in his order, each with its own page; the video one waits for videos', () => {
+  assert.deepEqual(DEFAULT_SLIDES.map((x) => x.id.replace('banner-', '')), ['listening-practice', 'reading-practice', 'writing-studio', 'my-brain', 'mino-ai-mentor', 'study-abroad', 'ielts-band-calculator', 'video-library', 'reading-passage-library', 'speaking-practice', 'ielts-to-dream-country']);
+  assert.equal(DEFAULT_SLIDES.find((x) => x.ctaHref === '/videos')?.requires, 'videos');
+  assert.equal(DEFAULT_SLIDES.find((x) => x.ctaHref === '/ielts/practice/speaking')?.id, 'banner-speaking-practice');
 });
 
 // ---- carousel
-ok('autoplay interval is 3 seconds', () => assert.equal(AUTOPLAY_MS, 3000));
+ok('autoplay interval is 5 seconds', () => assert.equal(AUTOPLAY_MS, 5000));
 ok('autoplay advances and wraps; it does not start a manual pause', () => {
   let s = initialCarousel(3);
   s = advance(s); s = advance(s); s = advance(s);

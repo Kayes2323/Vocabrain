@@ -48,17 +48,17 @@ async function main() {
       check('the install card is on Home for a browser that has not installed MINO', (await p.getByTestId('install-card').count()) === 1);
       check('the first viewport is not crowded: poster and next step are both visible at 390x844', (await y(p, '[data-testid="next-step"]')) < 844);
 
-      // carousel manual controls. Which posters show depends on the device (the video poster waits for real videos, the install
-      // poster needs an installable browser), so the count is read from the page and compared with the data.
+      // carousel manual controls. The Video Library poster waits for real videos, so it is not a slide yet.
       const total = await p.getByTestId('spotlight-slide').count();
-      const expectedMax = DEFAULT_SLIDES.length;
-      check('every default poster is a slide except those that wait for videos or install (' + total + ' of ' + expectedMax + ')', total >= expectedMax - 2 && total <= expectedMax - 1, String(total));
-      check('starts on slide 1; a small dot window, no "n / total" count', (await idx(p)) === 0 && (await p.getByTestId('spotlight-dot').count()) === 0 && (await p.getByTestId('spotlight-window').count()) === 1 && !/\d+\s*\/\s*\d+/.test(await p.getByTestId('spotlight').innerText()));
-      await p.getByTestId('spotlight-next-compact').click();
-      await p.getByTestId('spotlight-next-compact').click();
-      check('the phone arrows move to the next slide', (await idx(p)) === 2);
-      await p.getByTestId('spotlight-prev-compact').click();
-      check('and back', (await idx(p)) === 1);
+      check('every default poster is a slide except the one that waits for videos (' + total + ' of ' + DEFAULT_SLIDES.length + ')', total === DEFAULT_SLIDES.length - 1, String(total));
+      check('starts on slide 1; no dots, no counter, no "n / total" anywhere', (await idx(p)) === 0 && (await p.getByTestId('spotlight-dot').count()) === 0 && (await p.getByTestId('spotlight-window').count()) === 0 && !/\d+\s*\/\s*\d+/.test(await p.getByTestId('spotlight').innerText()));
+      const focusCurrent = () => p.locator('[data-testid="spotlight-slide"]:not([aria-hidden="true"]) a').first().focus();
+      await focusCurrent();
+      await p.keyboard.press('ArrowRight');
+      await p.keyboard.press('ArrowRight');
+      check('the right arrow key moves on a slide at a time', (await idx(p)) === 2);
+      await p.keyboard.press('ArrowLeft');
+      check('and the left key goes back', (await idx(p)) === 1);
       // art: shown whole (contain), never cropped, only the current slide and its neighbours are loaded
       const art = await p.evaluate(() => {
         const frame = document.querySelector<HTMLElement>('[data-testid="spotlight-slide"] [data-testid="spotlight-cta"]');
@@ -67,11 +67,11 @@ async function main() {
       });
       check('only the current poster and its two neighbours load their picture', art.loaded === 3, JSON.stringify(art));
       check('the poster is fitted whole (contain), not cropped', art.fit === 'contain');
-      check('phone frame follows the poster, between 1.7:1 and 2.9:1 (taller than desktop 16:5)', art.ratio > 1.65 && art.ratio < 2.95, String(art.ratio));
+      check('phone frame is 2:1 and steady (about 180px tall at 390px)', art.ratio > 1.9 && art.ratio < 2.1, String(art.ratio));
       await p.setViewportSize({ width: 1280, height: 900 });
       await p.waitForTimeout(150);
-      const wide = await p.evaluate(() => { const f = document.querySelector<HTMLElement>('[data-testid="spotlight-slide"] [data-testid="spotlight-cta"]')!; const r = f.getBoundingClientRect(); return r.width / r.height; });
-      check('desktop frame is 16:5', Math.abs(wide - 3.2) < 0.05, String(wide));
+      const wide = await p.evaluate(() => { const f = document.querySelector<HTMLElement>('[data-testid="spotlight-slide"] [data-testid="spotlight-cta"]')!; const r = f.getBoundingClientRect(); return { ratio: r.width / r.height, h: r.height }; });
+      check('desktop frame is about 21:8 and never taller than 360px', wide.ratio >= 2.4 && wide.h <= 361, JSON.stringify(wide));
       const current = await p.evaluate(async () => { const el = document.querySelector<HTMLImageElement>('[data-testid="spotlight-slide"]:not([aria-hidden="true"]) [data-testid="spotlight-art"]'); if (!el) return false; if (!el.complete) await new Promise((r) => { el.onload = r; el.onerror = r; setTimeout(r, 4000); }); return el.naturalWidth > 0; });
       check('the current poster picture loads', current);
       await p.getByTestId('spotlight').hover();
@@ -93,8 +93,8 @@ async function main() {
       }
       check('every poster link opens a real page', allOk);
       const hrefs = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-testid="spotlight-slide"]')].map((li) => [li.getAttribute('data-slide'), li.querySelector('a')?.getAttribute('href') ?? null])));
-      check('a poster goes to its own page', hrefs['banner-build-ielts-skills'] === '/ielts/foundation' && hrefs['banner-find-perfect-country'] === '/abroad/country-match' && hrefs['banner-read-smarter-score-better'] === '/ielts/reading');
-      check('the video poster is not offered while there are no videos', !('banner-learn-anytime-anywhere' in hrefs));
+      check('a poster goes to its own page', hrefs['banner-listening-practice'] === '/ielts/practice/listening' && hrefs['banner-writing-studio'] === '/ielts/writing-studio' && hrefs['banner-ielts-band-calculator'] === '/ielts/band-calculator' && hrefs['banner-speaking-practice'] === '/ielts/practice/speaking');
+      check('the video poster is not offered while there are no videos', !('banner-video-library' in hrefs));
       await ctx.close();
     }
 
@@ -103,14 +103,14 @@ async function main() {
       const { ctx, p } = await guest(browser);
       await p.clock.install({ time: new Date('2026-12-16T10:00:00Z') });
       await enterGuest(p);
-      await p.clock.runFor(3300);
-      check('autoplay moves to slide 2 after about 3 seconds', (await idx(p)) === 1, String(await idx(p)));
+      await p.clock.runFor(5300);
+      check('autoplay moves to slide 2 after about 5 seconds', (await idx(p)) === 1, String(await idx(p)));
       await p.setViewportSize({ width: 1280, height: 900 });
       await p.getByTestId('spotlight').hover();
       await p.clock.runFor(12_000);
       check('autoplay pauses while the pointer is over the carousel', (await idx(p)) === 1, String(await idx(p)));
       await p.mouse.move(5, 5);
-      await p.clock.runFor(3300);
+      await p.clock.runFor(5300);
       check('and resumes after the pointer leaves', (await idx(p)) === 2, String(await idx(p)));
       await p.getByTestId('spotlight').hover();
       await p.getByTestId('spotlight-prev').click();
@@ -152,7 +152,8 @@ async function main() {
       await enterGuest(p);
       await p.clock.runFor(20_000);
       check('reduced motion: the carousel never moves by itself', (await idx(p)) === 0);
-      await p.getByTestId('spotlight-next-compact').click();
+      await p.locator('[data-testid="spotlight-slide"]:not([aria-hidden="true"]) a').first().focus();
+      await p.keyboard.press('ArrowRight');
       check('reduced motion: manual controls still work', (await idx(p)) === 1);
       await ctx.close();
     }
