@@ -18,10 +18,10 @@ the nine collage sheets the owner supplied (the earlier 7-asset ZIP was discarde
 ## How the carousel shows them
 - A poster is the picture plus one link; the headline and button are part of the picture. The whole poster is the link, with an
   accessible name made from its description and button label (English and Bangla button labels).
-- Desktop frame is 16:5 (1600x500). Phone frame is 27:10, taller, so wide banners stay readable. The picture is fitted whole
+- Desktop frame is 16:5 (1600x500). Phone frame follows each poster (1.7:1 to 2.9:1), so tall art is big and wide art has no empty bands. The picture is fitted whole
   (`object-fit: contain`), never cropped; a blurred copy of the same picture fills any spare space.
 - Only the current poster and its two neighbours load their picture, so 53 posters cost the page three images.
-- Autoplay every 5.5 s, one slide at a time, wrapping around endlessly. It pauses on hover, keyboard focus, a hidden tab, a manual move
+- Autoplay every 3 s, one slide at a time, wrapping around endlessly. It pauses on hover, keyboard focus, a hidden tab, a manual move
   (10 s) and when reduced motion is on. Arrow buttons (desktop, on hover), swipe, the Left and Right arrow keys, and on a phone a
   counter with arrow buttons. With 8 or fewer slides it shows dots instead of the counter.
 - Two posters are conditional: the Video Library poster shows only while published videos exist (none yet), and the Install poster only

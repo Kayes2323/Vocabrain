@@ -79,6 +79,11 @@ ok('every poster has its picture file, alt text, a shape, a unique id and a rout
     assert.ok(existsSync(join(process.cwd(), 'app', '(app)', route === 'page.tsx' ? route : route)), `route ${s.ctaHref} has no page`);
   }
 });
+ok('the loop starts with the last sheet poster and never shows the same destination twice in a row', () => {
+  assert.equal(DEFAULT_SLIDES[0].id, 'banner-stay-updated');
+  const sorted = [...DEFAULT_SLIDES].sort((a, b) => a.sortOrder - b.sortOrder);
+  for (let i = 1; i < sorted.length; i++) assert.notEqual(sorted[i].ctaHref, sorted[i - 1].ctaHref, `${sorted[i].id} repeats the route before it`);
+});
 ok('the video poster needs videos and the install poster runs the install action', () => {
   assert.equal(DEFAULT_SLIDES.find((s) => s.ctaHref === '/videos')?.requires, 'videos');
   const inst = DEFAULT_SLIDES.find((s) => s.action === 'install');
@@ -86,7 +91,7 @@ ok('the video poster needs videos and the install poster runs the install action
 });
 
 // ---- carousel
-ok('autoplay interval is between 5 and 6 seconds', () => assert.ok(AUTOPLAY_MS >= 5000 && AUTOPLAY_MS <= 6000));
+ok('autoplay interval is 3 seconds', () => assert.equal(AUTOPLAY_MS, 3000));
 ok('autoplay advances and wraps; it does not start a manual pause', () => {
   let s = initialCarousel(3);
   s = advance(s); s = advance(s); s = advance(s);

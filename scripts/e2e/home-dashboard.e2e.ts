@@ -53,7 +53,7 @@ async function main() {
       const total = await p.getByTestId('spotlight-slide').count();
       const expectedMax = DEFAULT_SLIDES.length;
       check('every default poster is a slide except those that wait for videos or install (' + total + ' of ' + expectedMax + ')', total >= expectedMax - 2 && total <= expectedMax - 1, String(total));
-      check('starts on slide 1 and shows a counter (too many slides for dots)', (await idx(p)) === 0 && (await p.getByTestId('spotlight-dot').count()) === 0 && /^1 \/ \d+$/.test(((await p.getByTestId('spotlight-counter').innerText()).trim())));
+      check('starts on slide 1; a small dot window, no "n / total" count', (await idx(p)) === 0 && (await p.getByTestId('spotlight-dot').count()) === 0 && (await p.getByTestId('spotlight-window').count()) === 1 && !/\d+\s*\/\s*\d+/.test(await p.getByTestId('spotlight').innerText()));
       await p.getByTestId('spotlight-next-compact').click();
       await p.getByTestId('spotlight-next-compact').click();
       check('the phone arrows move to the next slide', (await idx(p)) === 2);
@@ -67,7 +67,7 @@ async function main() {
       });
       check('only the current poster and its two neighbours load their picture', art.loaded === 3, JSON.stringify(art));
       check('the poster is fitted whole (contain), not cropped', art.fit === 'contain');
-      check('phone frame is taller than the desktop one (about 2.7:1) so text stays legible', art.ratio > 2.5 && art.ratio < 2.9, String(art.ratio));
+      check('phone frame follows the poster, between 1.7:1 and 2.9:1 (taller than desktop 16:5)', art.ratio > 1.65 && art.ratio < 2.95, String(art.ratio));
       await p.setViewportSize({ width: 1280, height: 900 });
       await p.waitForTimeout(150);
       const wide = await p.evaluate(() => { const f = document.querySelector<HTMLElement>('[data-testid="spotlight-slide"] [data-testid="spotlight-cta"]')!; const r = f.getBoundingClientRect(); return r.width / r.height; });
@@ -103,14 +103,14 @@ async function main() {
       const { ctx, p } = await guest(browser);
       await p.clock.install({ time: new Date('2026-12-16T10:00:00Z') });
       await enterGuest(p);
-      await p.clock.runFor(5700);
-      check('autoplay moves to slide 2 after about 5.5 seconds', (await idx(p)) === 1, String(await idx(p)));
+      await p.clock.runFor(3300);
+      check('autoplay moves to slide 2 after about 3 seconds', (await idx(p)) === 1, String(await idx(p)));
       await p.setViewportSize({ width: 1280, height: 900 });
       await p.getByTestId('spotlight').hover();
       await p.clock.runFor(12_000);
       check('autoplay pauses while the pointer is over the carousel', (await idx(p)) === 1, String(await idx(p)));
       await p.mouse.move(5, 5);
-      await p.clock.runFor(5700);
+      await p.clock.runFor(3300);
       check('and resumes after the pointer leaves', (await idx(p)) === 2, String(await idx(p)));
       await p.getByTestId('spotlight').hover();
       await p.getByTestId('spotlight-prev').click();
