@@ -1,9 +1,10 @@
 # NEXT_STEP
 
-**Done:** Phase 0 audit, Phase 1 Home redesign, Phase 2 Updates Center (see WORKLOG.md).
+**Done:** Phases 0 to 5 and the QA pass of Phase 7 (see WORKLOG.md and FINAL_REPORT.md). Phase 6 is a design only and waits for approval.
 
-**Now:** Phase 3, Video Library: `/videos` (category filters, search, empty state) and `/videos/[id]` (privacy-enhanced YouTube embed that only loads after a tap, never autoplays), Home "Latest videos" fed by the same data, "See all videos" link on. No real videos exist yet, so the library shows an honest empty state; the development preview shows marked samples.
+**Waiting on the founder:**
+1. Visual review of the screenshots in `docs/home-dashboard/screens/`.
+2. Approval of `PHASE_6_DESIGN.md` (collections and rules, server-verified admin, poster images, the first real content).
+3. Permission to push and deploy (not done).
 
-**After:** Phase 4 Install UX (verify and test the Home card in every state; popup no longer on Home), Phase 5 Notification Inbox, Phase 6 Admin Content Studio (stops for approval: rules, server-verified admin, any asset hosting), Phase 7 QA and final report.
-
-**Boundaries:** no push, no deploy, no Stripe, no production data, no new paid service.
+**Next, after approval:** rules and rules tests, server routes with tests, remote read with the in-code default as fallback, the studio screens, QA.

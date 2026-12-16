@@ -52,3 +52,7 @@ Still to do before calling Phase 1 done: existing Home-related e2e regression (r
 - Home bell now opens the inbox and shows the unread count across updates and videos.
 - Checks: `test-home-content` 33/33, `home-notifications` e2e 19/19, `home-updates` e2e 25/25.
 - Not built, by design: push notifications (a provider is a new vendor and cost) and per-student frequency caps (there is nothing to cap while nothing is pushed).
+
+## 2026-12-16 Phase 6 (design only) and Phase 7 (QA): done
+- Phase 6 stopped for approval: `PHASE_6_DESIGN.md`.
+- Phase 7: keyboard, focus-indicator and accessible-name checks added to `home-dashboard` (45/45); final regression green (see FINAL_REPORT.md); final screenshots in `docs/home-dashboard/screens/final-*`.
