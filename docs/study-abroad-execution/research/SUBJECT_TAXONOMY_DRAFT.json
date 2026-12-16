@@ -1,0 +1,93 @@
+{
+  "reviewStatus": "draft",
+  "checkedAt": "2026-12-16",
+  "rule": "Aliases are reviewed spelling/translation variants of the same official programme family. relatedButNotEquivalent entries must NEVER be matched as exact synonyms; they may only be shown as 'related subjects'.",
+  "subjects": [
+    {
+      "id": "business-informatics",
+      "label": { "en": "Business Informatics", "bn": "বিজনেস ইনফরমেটিক্স" },
+      "officialTitleExamples": ["Information Systems (B.Sc., TUM)", "Information Systems (M.Sc., TUM)", "Information Systems Management (Wirtschaftsinformatik) (M.Sc., TU Berlin)", "Business Informatics (BSc, BGE)", "Business Informatics Engineer (BSc, Széchenyi István University)"],
+      "reviewedAliases": ["Wirtschaftsinformatik", "Gazdaságinformatikus"],
+      "relatedButNotEquivalent": ["information-systems-pure", "computer-science", "business-administration"],
+      "levels": ["bachelors", "masters"],
+      "reviewStatus": "draft",
+      "notes": "Title 'Information Systems' at German universities is often the Wirtschaftsinformatik programme but is NOT guaranteed to be; check the curriculum before treating a pure 'Information Systems' degree as Business Informatics."
+    },
+    {
+      "id": "computer-science",
+      "label": { "en": "Computer Science", "bn": "কম্পিউটার সায়েন্স" },
+      "officialTitleExamples": ["Informatics (B.Sc., TUM)", "Computer Science (Informatik) (M.Sc., TU Berlin)", "Computer Science Engineering (BSc, BME)", "Computer Science (BSc, ELTE)", "Computer Science Engineering (BSc, Debrecen)"],
+      "reviewedAliases": ["Informatik", "Informatics"],
+      "relatedButNotEquivalent": ["business-informatics", "scientific-computing", "statistics-data-science", "mechatronics"],
+      "levels": ["bachelors", "masters"],
+      "reviewStatus": "draft",
+      "notes": "'Computer Science Engineering' (engineering-faculty degree) and 'Computer Science' (science-faculty degree) can differ in prerequisites and accreditation; keep the official title on the card."
+    },
+    {
+      "id": "mechatronics",
+      "label": { "en": "Mechatronics", "bn": "মেকাট্রনিক্স" },
+      "officialTitleExamples": ["Mechatronics (B.Sc., University of Stuttgart, German-taught)", "Mechatronics (M.Sc., University of Stuttgart, not offered in English)"],
+      "reviewedAliases": ["Mechatronik"],
+      "relatedButNotEquivalent": ["mechanical-engineering", "electrical-engineering", "control-systems-engineering", "robotics"],
+      "levels": ["bachelors", "masters"],
+      "reviewStatus": "draft",
+      "notes": "Related English-taught options (e.g. Stuttgart's Fundamentals and Applications of Mechanical Engineering) are related, not equivalent degrees."
+    },
+    {
+      "id": "statistics-data-science",
+      "label": { "en": "Statistics / Data Science", "bn": "পরিসংখ্যান / ডেটা সায়েন্স" },
+      "officialTitleExamples": ["Statistics (M.Sc., LMU)", "Data Science (M.Sc., LMU - separate programme)"],
+      "reviewedAliases": ["Statistik"],
+      "relatedButNotEquivalent": ["computer-science", "scientific-computing"],
+      "levels": ["masters"],
+      "reviewStatus": "draft",
+      "notes": "LMU Statistics and LMU Data Science are different programmes with different admission pages."
+    },
+    {
+      "id": "scientific-computing",
+      "label": { "en": "Scientific Computing", "bn": "সায়েন্টিফিক কম্পিউটিং" },
+      "officialTitleExamples": ["International Master Scientific Computing (M.Sc., Heidelberg)"],
+      "reviewedAliases": [],
+      "relatedButNotEquivalent": ["computer-science", "simulation-sciences", "applied-mathematics"],
+      "levels": ["masters"],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "simulation-sciences",
+      "label": { "en": "Simulation Sciences", "bn": "সিমুলেশন সায়েন্সেস" },
+      "officialTitleExamples": ["Simulation Sciences (M.Sc., RWTH Aachen)"],
+      "reviewedAliases": [],
+      "relatedButNotEquivalent": ["scientific-computing", "computational-engineering"],
+      "levels": ["masters"],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "industrial-engineering-and-management",
+      "label": { "en": "Industrial Engineering and Management", "bn": "ইন্ডাস্ট্রিয়াল ইঞ্জিনিয়ারিং অ্যান্ড ম্যানেজমেন্ট" },
+      "officialTitleExamples": ["Industrial Engineering and Management (M.Sc., KIT)"],
+      "reviewedAliases": ["Wirtschaftsingenieurwesen"],
+      "relatedButNotEquivalent": ["business-administration", "mechanical-engineering"],
+      "levels": ["masters"],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "business-administration",
+      "label": { "en": "Business Administration / Management", "bn": "বিজনেস অ্যাডমিনিস্ট্রেশন" },
+      "officialTitleExamples": ["Business Administration and Management (BSc, University of Debrecen)"],
+      "reviewedAliases": ["Business Administration and Management"],
+      "relatedButNotEquivalent": ["business-informatics", "economics", "industrial-engineering-and-management"],
+      "levels": ["bachelors", "masters"],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "general-medicine",
+      "label": { "en": "General Medicine", "bn": "জেনারেল মেডিসিন" },
+      "officialTitleExamples": ["General Medicine (English programme, Semmelweis University)"],
+      "reviewedAliases": ["MD"],
+      "relatedButNotEquivalent": ["dentistry", "pharmacy"],
+      "levels": ["one-tier-master"],
+      "reviewStatus": "draft",
+      "notes": "Recognition of the Hungarian MD for practice in Bangladesh (BM&DC) is NOT researched here."
+    }
+  ]
+}
