@@ -99,6 +99,31 @@ async function main() {
       check('then autoplay continues', (await idx(p)) >= 1);
       await ctx.close();
     }
+    // ---------------- keyboard: reachable, arrows work, keyboard focus pauses autoplay
+    {
+      const { ctx, p } = await guest(browser);
+      await p.clock.install({ time: new Date('2026-12-16T10:00:00Z') });
+      await enterGuest(p);
+      let inside = false;
+      for (let i = 0; i < 25 && !inside; i++) {
+        await p.keyboard.press('Tab');
+        inside = await p.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="spotlight"]')));
+      }
+      check('the carousel controls are reachable with the Tab key', inside);
+      const focusRing = await p.evaluate(() => { const el = document.activeElement as HTMLElement | null; return el ? getComputedStyle(el).outlineStyle !== 'none' || getComputedStyle(el).boxShadow !== 'none' : false; });
+      check('the focused control shows a visible focus indicator', focusRing);
+      await p.clock.runFor(12_000);
+      check('keyboard focus inside the carousel pauses autoplay', (await idx(p)) === 0, String(await idx(p)));
+      await p.keyboard.press('ArrowRight');
+      check('the right arrow key moves to the next slide', (await idx(p)) === 1);
+      await p.keyboard.press('ArrowLeft');
+      check('the left arrow key moves back', (await idx(p)) === 0);
+      const hasHeading = await p.evaluate(() => document.querySelectorAll('h1').length === 1);
+      check('the page has exactly one h1', hasHeading);
+      const unnamed = await p.evaluate(() => [...document.querySelectorAll('button, a')].filter((el) => !(el.textContent ?? '').trim() && !el.getAttribute('aria-label') && !el.querySelector('img[alt]:not([alt=""])')).length);
+      check('every button and link has an accessible name', unnamed === 0, String(unnamed));
+      await ctx.close();
+    }
     {
       const { ctx, p } = await guest(browser, { reducedMotion: 'reduce' });
       await p.clock.install({ time: new Date('2026-12-16T10:00:00Z') });
