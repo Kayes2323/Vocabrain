@@ -110,8 +110,6 @@ export function BandPlanner() {
   };
 
   const askHref = `/mino?ask=band&l=${scores.listening}&r=${scores.reading}&w=${scores.writing}&s=${scores.speaking}&t=${target}`;
-  const lowestBand = Math.min(...IELTS_SKILLS.map((k) => scores[k]));
-  const highestBand = Math.max(...IELTS_SKILLS.map((k) => scores[k]));
 
   return (
     <div className="max-w-3xl space-y-5">
@@ -150,7 +148,6 @@ export function BandPlanner() {
                 label={t(`skills.${k}`)}
                 value={scores[k]}
                 onChange={(b) => setBand(k, b)}
-                highlight={highestBand !== lowestBand && scores[k] === lowestBand}
               />
             ))}
           </Panel>
