@@ -18,8 +18,12 @@ export type ScholarshipStatus = 'open' | 'opening-soon' | 'closed' | 'deadline-p
 export const OPENING_SOON_DAYS = 90;
 
 export function scholarshipStatus(s: Pick<Scholarship, 'opensAt' | 'deadline'>, now = new Date()): ScholarshipStatus {
-  const opens = s.opensAt ? daysUntil(s.opensAt.value, now) : undefined;
-  const closes = s.deadline ? daysUntil(s.deadline.value, now) : undefined;
+  // Only exact dates count: a deadline written as prose ("closed as of...", a period) is never read as "open".
+  const exact = (v?: string) => (v && /^\d{4}-\d{2}-\d{2}/.test(v) ? v : undefined);
+  const opensOn = exact(s.opensAt?.value);
+  const closesOn = exact(s.deadline?.value);
+  const opens = opensOn ? daysUntil(opensOn, now) : undefined;
+  const closes = closesOn ? daysUntil(closesOn, now) : undefined;
   if (closes !== undefined && closes < 0) return 'deadline-passed';
   if (opens !== undefined && opens > 0) return opens <= OPENING_SOON_DAYS ? 'opening-soon' : 'closed';
   if (closes !== undefined) return 'open';

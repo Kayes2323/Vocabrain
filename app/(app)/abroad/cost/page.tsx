@@ -9,6 +9,7 @@ import { useProfile } from '@/components/providers/ProfileProvider';
 import { CountrySelect, useCountryParam } from '@/components/abroad/CountrySelect';
 import { useFormatDate } from '@/components/abroad/FactRow';
 import { HubBar } from '@/components/abroad/HubBar';
+import { ThreeMoneyPlanner } from '@/components/abroad/cost/ThreeMoneyPlanner';
 import { PathwayPicker } from '@/components/abroad/PathwayPicker';
 import { ProfileQuestion } from '@/components/abroad/ProfileQuestion';
 import { useBilingual } from '@/components/abroad/useBilingual';
@@ -204,6 +205,7 @@ function CostPlanner() {
           <p>{t('sa.cost.based')}</p>
         </div>
       </Panel>
+      <ThreeMoneyPlanner country={country} abroad={profile.abroad} />
     </div>
   );
 }

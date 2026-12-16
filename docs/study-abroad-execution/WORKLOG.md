@@ -77,3 +77,6 @@ Append-only. Newest entry on top. See `NEXT_STEP.md` for what to pick up next.
 
 ## Phase 5 + 6: programme finder and eligibility
 Engine, parser, filters, finder/detail/compare UI, `sa.finder.*` copy (EN+BN), tests (`test:eligibility`, `test:finder`, `test:e2e:finder` 34/34), report `PHASE_5_6_REPORT.md`. No programme reaches "fit" until structured entry rules are in the catalog.
+
+## Phase 7: scholarship intelligence and three-money cost planner
+`lib/abroad/funding/`, `lib/abroad/cost-planner/`, scholarships page + `ThreeMoneyPlanner` on the cost page, `sa.fund.*` copy (EN+BN), `test:funding` (14), `test:e2e:funding` (35/35). Fixed prose-deadline "open" bug in `scholarshipStatus`. Report: `PHASE_7_REPORT.md`.

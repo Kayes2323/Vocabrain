@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Bookmark, BookmarkCheck, CalendarPlus, ExternalLink, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -11,11 +11,13 @@ import { CountrySelect, useCountryParam } from '@/components/abroad/CountrySelec
 import { FactRow, useFormatDate } from '@/components/abroad/FactRow';
 import { HubBar } from '@/components/abroad/HubBar';
 import { TrustNote } from '@/components/abroad/TrustNote';
+import { FundingDetails } from '@/components/abroad/funding/FundingDetails';
 import { countrySections } from '@/lib/abroad/sections';
 import { scholarshipStatus, type ScholarshipStatus } from '@/lib/abroad/status';
 import { getCountry } from '@/lib/content/countries';
 import { scholarshipsFor } from '@/lib/content/scholarships';
 import { toggleSavedScholarship } from '@/lib/engine';
+import { fundingRecords, timingOf, type CoverageClass } from '@/lib/abroad/funding';
 import type { ScholarshipFunding } from '@/lib/models';
 import { cn } from '@/lib/utils';
 
@@ -33,14 +35,27 @@ function Scholarships() {
   const { profile, updateProfile } = useProfile();
   const [code, setCode] = useCountryParam(profile?.abroad);
   const [funding, setFunding] = useState<'all' | ScholarshipFunding>('all');
+  const [coverage, setCoverage] = useState<CoverageClass | 'any'>('any');
+  const [bdOnly, setBdOnly] = useState(false);
+  const [timing, setTiming] = useState<'any' | 'open' | 'opening-soon' | 'closed'>('any');
+  const records = useMemo(() => new Map(fundingRecords().map((r) => [r.id, r])), []);
 
   if (!profile) return <ScreenSkeleton />;
   const a = profile.abroad;
   const country = code === 'all' ? undefined : getCountry(code);
   const official = country ? countrySections(country).find((s) => s.id === 'scholarships') : undefined;
-  const list = scholarshipsFor(country?.code).filter(
-    (s) => (funding === 'all' || s.funding === funding) && (!a.degreeLevel || s.degreeLevels.includes(a.degreeLevel)),
-  );
+  const list = scholarshipsFor(country?.code).filter((s) => {
+    const r = records.get(s.id);
+    if (funding !== 'all' && s.funding !== funding) return false;
+    if (a.degreeLevel && !s.degreeLevels.includes(a.degreeLevel)) return false;
+    if (coverage !== 'any' && r?.coverageClass !== coverage) return false;
+    if (bdOnly && !(r?.nationality.verdict === 'verified-eligible' && r.eligibilityStatus === 'verified')) return false;
+    if (timing !== 'any' && r) {
+      const tm = timingOf(r.deadline, new Date());
+      if (timing === 'closed' ? !(tm === 'closed' || tm === 'deadline-passed') : tm !== timing) return false;
+    }
+    return true;
+  });
   const saved = a.savedScholarships ?? [];
 
   return (
@@ -79,6 +94,42 @@ function Scholarships() {
             </button>
           ))}
         </div>
+        <div className="space-y-3 rounded-2xl border bg-card p-3" data-testid="fund-filters">
+          <p className="text-sm font-medium">{t('sa.fund.filtersTitle')}</p>
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('sa.fund.filtersTitle')}>
+            {(['any', 'fully-funded-confirmed', 'tuition-stipend-plus', 'tuition-and-stipend', 'tuition-only', 'stipend-or-award-only', 'varies-by-university', 'not-stated'] as const).map((k) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={coverage === k}
+                data-coverage-filter={k}
+                onClick={() => setCoverage(k)}
+                className={cn('min-h-9 rounded-full px-3 py-1.5 text-left text-sm', coverage === k ? 'bg-foreground text-background' : 'border')}
+              >
+                {k === 'any' ? t('sa.fund.coverageAny') : t(`sa.fund.coverageClass.${k}`)}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <label className="flex min-h-9 items-center gap-2 text-sm">
+              <input type="checkbox" checked={bdOnly} onChange={(e) => setBdOnly(e.target.checked)} className="size-4" data-testid="fund-bd-only" />
+              {t('sa.fund.bangladeshOnly')}
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              {t('sa.fund.timing')}
+              <select value={timing} onChange={(e) => setTiming(e.target.value as typeof timing)} className="h-9 rounded-lg border bg-background px-2" data-testid="fund-timing">
+                {(['any', 'open', 'opening-soon', 'closed'] as const).map((k) => (
+                  <option key={k} value={k}>
+                    {t(`sa.fund.timingOpts.${k}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <p className="text-xs text-muted-foreground" data-testid="fund-explainer">
+            {t('sa.fund.explainer')}
+          </p>
+        </div>
         {list.length === 0 ? (
           <Panel className="text-sm text-muted-foreground" data-testid="schol-empty">
             {t('sa.schol.listEmpty')}
@@ -100,6 +151,7 @@ function Scholarships() {
                     {status === 'opening-soon' && s.opensAt ? ` · ${t('sa.schol.opens', { date: date(s.opensAt.value) })}` : ''}
                   </p>
                   <p className="text-sm">{s.eligibility.value}</p>
+                  {records.get(s.id) && <FundingDetails record={records.get(s.id)!} abroad={a} />}
                   <div className="flex flex-wrap gap-2">
                     <Button asChild size="sm" variant="outline">
                       <a href={s.officialUrl} target="_blank" rel="noopener noreferrer">
