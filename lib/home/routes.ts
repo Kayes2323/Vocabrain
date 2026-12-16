@@ -3,6 +3,6 @@
  */
 export const HOME_ROUTES = {
   updates: true,
-  videos: false,
+  videos: true,
   notifications: false,
 } as const;

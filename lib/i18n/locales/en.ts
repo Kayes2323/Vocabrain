@@ -1269,7 +1269,7 @@ export const en = {
       iosStep1: 'Tap the Share button in Safari.',
       iosStep2: 'Scroll down and tap "Add to Home Screen".',
       iosStep3: 'Tap "Add". MINO now opens from your home screen.',
-      manualBody: 'Open your browser menu and choose "Install app" or "Add to Home screen".',
+      manualBody: 'Open your browser menu and look for "Install app" or "Add to Home screen". If you do not see it, open MINO in Chrome or Edge.',
       close: 'Close',
     },
     quick: {

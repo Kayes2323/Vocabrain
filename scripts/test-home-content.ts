@@ -154,3 +154,38 @@ import { PAGE_SIZE, categoryCounts, currentUpdates, endedUpdates, findUpdate, is
   ok('page size is 10', () => assert.equal(PAGE_SIZE, 10));
   console.log(`${pass} passed`);
 }
+
+// ---- Video library
+import { embedUrl, filterVideos, findVideo, isYouTubeId, relatedVideos, thumbnailUrl, videoCounts, watchUrl } from '../lib/home/videos';
+import { safeHref } from '../lib/home/select';
+{
+  const v = (o: Partial<HomeVideo>): HomeVideo => ({ id: 'v', title: { en: 'Writing Task 2 guide', bn: 'রাইটিং গাইড' }, description: { en: 'Essay structure' }, category: 'ielts', youtubeId: 'abcdefghijk', publishedAt: '2026-12-10T00:00:00Z', status: 'published', ...o });
+  const list = [v({ id: 'a' }), v({ id: 'b', category: 'abroad', title: { en: 'Study in Germany' }, publishedAt: '2026-12-12T00:00:00Z' }), v({ id: 'c', status: 'draft' }), v({ id: 'd', category: 'ielts', title: { en: 'Speaking tips' }, publishedAt: '2026-12-11T00:00:00Z' })];
+  ok('video ids: only well-formed YouTube ids become URLs', () => {
+    assert.equal(isYouTubeId('abcdefghijk'), true);
+    for (const bad of ['', 'short', 'abcdefghijkl', 'abc defghij', 'abc"onerror=x', '<script>aaa', 'preview']) assert.equal(isYouTubeId(bad), false, bad);
+    assert.equal(embedUrl('bad id'), undefined);
+    assert.equal(watchUrl('x'), undefined);
+    assert.equal(thumbnailUrl('x'), undefined);
+    assert.equal(embedUrl('abcdefghijk')!.startsWith('https://www.youtube-nocookie.com/embed/abcdefghijk'), true);
+  });
+  ok('video library: drafts hidden, newest first, category filter, search in either language', () => {
+    assert.deepEqual(filterVideos(list, NOW, 'all', '').map((x) => x.id), ['b', 'd', 'a']);
+    assert.deepEqual(filterVideos(list, NOW, 'abroad', '').map((x) => x.id), ['b']);
+    assert.deepEqual(filterVideos(list, NOW, 'all', 'speaking').map((x) => x.id), ['d']);
+    assert.deepEqual(filterVideos(list, NOW, 'all', 'রাইটিং').map((x) => x.id), ['a', 'd'].filter((id) => id === 'a'));
+    assert.deepEqual(filterVideos(list, NOW, 'all', 'nothing like this'), []);
+    assert.equal(videoCounts(list, NOW).all, 3);
+    assert.equal(videoCounts(list, NOW).features, 0);
+  });
+  ok('video detail and related: a draft is not found; related shares the category and skips itself', () => {
+    assert.equal(findVideo(list, 'c', NOW), undefined);
+    assert.deepEqual(relatedVideos(list, list[0], NOW).map((x) => x.id), ['d']);
+  });
+  ok('safe links: in-app paths and https only', () => {
+    assert.equal(safeHref('/updates'), '/updates');
+    assert.equal(safeHref('https://example.com/a'), 'https://example.com/a');
+    for (const bad of ['javascript:alert(1)', 'data:text/html,x', 'http://example.com', '//evil.example', 'ftp://x', '', undefined]) assert.equal(safeHref(bad as string | undefined), undefined, String(bad));
+  });
+  console.log(`${pass} passed`);
+}

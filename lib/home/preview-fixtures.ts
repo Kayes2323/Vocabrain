@@ -5,6 +5,7 @@
 import type { HomeUpdate, HomeVideo } from './types';
 
 export const PREVIEW_VIDEOS: HomeVideo[] = [
+  { id: 'preview-4', title: { en: 'PREVIEW: Getting started with MINO', bn: 'প্রিভিউ: MINO দিয়ে শুরু' }, description: { en: 'Sample with a well-formed (but not real) video id, to test the tap-to-play embed.' }, category: 'getting-started', youtubeId: 'AAAAAAAAAAA', durationSeconds: 95, publishedAt: '2026-12-15T00:00:00Z', status: 'published' },
   { id: 'preview-1', title: { en: 'PREVIEW: How a mock test works', bn: 'প্রিভিউ: মক টেস্ট কীভাবে কাজ করে' }, description: { en: 'Sample item for layout review.' }, category: 'ielts', youtubeId: 'preview', durationSeconds: 272, publishedAt: '2026-12-14T00:00:00Z', status: 'published' },
   { id: 'preview-2', title: { en: 'PREVIEW: Writing Task 2 walkthrough', bn: 'প্রিভিউ: Writing Task 2 ধাপে ধাপে' }, category: 'ielts', youtubeId: 'preview', durationSeconds: 375, publishedAt: '2026-12-13T00:00:00Z', status: 'published' },
   { id: 'preview-3', title: { en: 'PREVIEW: Study Abroad guide', bn: 'প্রিভিউ: Study Abroad গাইড' }, category: 'abroad', youtubeId: 'preview', publishedAt: '2026-12-12T00:00:00Z', status: 'published' },

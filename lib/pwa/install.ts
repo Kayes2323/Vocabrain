@@ -92,3 +92,21 @@ export function installDelay(raw: string | null | undefined): number {
   const n = Number(raw);
   return raw != null && raw !== '' && Number.isFinite(n) && n >= 0 && n <= 10 * 60_000 ? n : INSTALL_DEFAULTS.delayMs;
 }
+
+/**
+ * How this device can install MINO, decided from facts only (never assumed):
+ *  - installed: running as the app, or the browser reported the install and offers nothing new
+ *  - native: the browser gave us its install prompt (Chromium); only a real event counts
+ *  - ios: Safari on iPhone or iPad has no install prompt, so the person is shown Share, then Add to Home Screen
+ *  - manual: any other browser: say where to look, and that Chrome or Edge can install it
+ */
+export type InstallMode = 'installed' | 'native' | 'ios' | 'manual';
+
+export function installMode(input: { standalone: boolean; nativeAvailable: boolean; state: InstallState; ios: boolean }): InstallMode {
+  if (input.standalone) return 'installed';
+  // The browser only fires its install event when the app is not installed, so an event beats a stored "installed" note
+  // (the person may have uninstalled since).
+  if (input.nativeAvailable) return input.ios ? 'ios' : 'native';
+  if (input.state.installedAt) return 'installed';
+  return input.ios ? 'ios' : 'manual';
+}

@@ -30,3 +30,17 @@ Still to do before calling Phase 1 done: existing Home-related e2e regression (r
 - Home: a quiet bell next to the greeting with an unread count (no popup, no permission request), What's New now uses the same rows and unread dots, "See all updates" link on.
 - Checks: `test-home-content` 23/23 (adds filter, ended, read state, detail lookup), `home-updates` e2e 26/26, `home-dashboard` e2e 38/38 (updated for the new link). Screenshot: `docs/home-dashboard/screens/home-updates-bn.png`.
 - Content is still the in-code default (real shipped features only). Admin-published content is Phase 6.
+
+## 2026-12-16 Phase 3 (Video Library): done
+- `/videos` (All, IELTS, Foundation, Study Abroad, Getting started, MINO features; search in either language; honest "No videos yet" state because none are published; no-match state) and `/videos/[id]` (thumbnail with a play button; the YouTube embed (youtube-nocookie) loads only after a tap, never autoplays; "Watch on YouTube" fallback; related videos in the category; not-found state).
+- Safety: a video id is used in a URL only if it is exactly 11 URL-safe characters; slide and update links accept in-app paths and https only.
+- Home: "Latest videos" is fed by the same data, hidden when empty, with "See all videos".
+- Third-party requests to know about: thumbnails load from `i.ytimg.com` on the library, Home shelf and watch pages (a failed thumbnail falls back to the brand tile); the embed host is contacted only after the viewer taps play.
+- Dev preview is now sticky for the tab (`?homePreview=1`, off with `=0`), development builds only.
+- Checks: `test-home-content` 27/27, `home-videos` e2e 18/18.
+
+## 2026-12-16 Phase 4 (Install UX): done
+- Permanent Home Install card (built in Phase 1) now uses a pure, tested rule (`installMode`, `scripts/test-install-mode.ts` 7/7): standalone is installed; a real browser event is native; iPhone/iPad gets the Share, Add to Home Screen steps; any other browser gets honest instructions that name Chrome or Edge; nothing is ever shown as installed without evidence.
+- The install popup no longer shows on Home (never two prompts); it keeps its frequency cap on `/ielts`, `/profile`, `/abroad`.
+- No offline wording anywhere: the service worker has no fetch handler.
+- Checks: `home-dashboard` e2e 38/38 (native event and tap, iOS guide, manual guide, standalone, installed), `qa-fixes` 15/15. `scripts/test-pwa-install.ts` still fails on the placeholder contact address (known, unchanged).

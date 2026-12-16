@@ -13,7 +13,16 @@ export function useHomeContent(): { now: number; preview: boolean; slides: typeo
   const [now] = useState(() => Date.now());
   const [preview, setPreview] = useState(false);
   useEffect(() => {
-    if (process.env.NODE_ENV !== 'production') setPreview(new URLSearchParams(window.location.search).get('homePreview') === '1');
+    if (process.env.NODE_ENV === 'production') return;
+    // Sticky for the tab, so links inside the app keep the samples; `?homePreview=0` switches it off.
+    try {
+      const q = new URLSearchParams(window.location.search).get('homePreview');
+      if (q === '1') sessionStorage.setItem('mino.homePreview', '1');
+      if (q === '0') sessionStorage.removeItem('mino.homePreview');
+      setPreview(sessionStorage.getItem('mino.homePreview') === '1');
+    } catch {
+      setPreview(new URLSearchParams(window.location.search).get('homePreview') === '1');
+    }
   }, []);
   return useMemo(
     () => ({

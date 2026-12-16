@@ -1271,7 +1271,7 @@ export const bn: LocaleDictionary = {
       iosStep1: 'Safari-তে Share বোতামে চাপ দিন।',
       iosStep2: 'নিচে স্ক্রল করে "Add to Home Screen"-এ চাপ দিন।',
       iosStep3: '"Add" চাপুন। এরপর হোম স্ক্রিন থেকেই MINO খুলবে।',
-      manualBody: 'ব্রাউজারের মেনু খুলে "Install app" বা "Add to Home screen" বেছে নিন।',
+      manualBody: 'ব্রাউজারের মেনু খুলে "Install app" বা "Add to Home screen" খুঁজুন। না পেলে MINO-কে Chrome বা Edge-এ খুলুন।',
       close: 'বন্ধ করুন',
     },
     quick: {
