@@ -32,6 +32,25 @@ service cloud.firestore {
         && (!('responses' in d) || d.responses is map);
     }
 
+    function validBand(v) {
+      return v is number && v >= 0 && v <= 9 && v * 2 == int(v * 2);
+    }
+
+    function validBandReport(reportId) {
+      let d = request.resource.data;
+      return d.id == reportId
+        && d.source in ['calculator', 'raw-estimate']
+        && d.createdAt is string && d.createdAt.size() <= 40
+        && d.bands is map
+        && d.bands.keys().hasOnly(['listening', 'reading', 'writing', 'speaking'])
+        && d.bands.size() == 4
+        && validBand(d.bands.listening) && validBand(d.bands.reading)
+        && validBand(d.bands.writing) && validBand(d.bands.speaking)
+        && validBand(d.overall)
+        && (!('target' in d) || validBand(d.target))
+        && d.keys().hasOnly(['id', 'createdAt', 'source', 'bands', 'overall', 'target']);
+    }
+
     // users/{uid}: profile summary + app state (goals, plan, progress).
     match /users/{uid} {
       allow read, delete: if isOwner(uid);
@@ -52,6 +71,14 @@ service cloud.firestore {
           && request.resource.data.word is string
           && request.resource.data.word.size() > 0
           && request.resource.data.word.size() <= 64;
+      }
+
+      // users/{uid}/bandReports/{reportId}: results saved from the Band Planner.
+      // Owner-only; each report is an immutable snapshot (no update).
+      match /bandReports/{reportId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && validBandReport(reportId);
+        allow update: if false;
       }
 
       // users/{uid}/testSessions/{sessionId}: IELTS practice attempts.
@@ -89,7 +116,7 @@ service cloud.firestore {
       // Any future private sub-collection (results, plans, mistakes) stays owner-only.
       // (Collections with their own rules above are excluded so they can't be bypassed.)
       match /{collection}/{docId} {
-        allow read, write: if isOwner(uid) && !(collection in ['vocabulary', 'testSessions', 'mino']);
+        allow read, write: if isOwner(uid) && !(collection in ['vocabulary', 'testSessions', 'bandReports', 'mino']);
       }
     }
 
