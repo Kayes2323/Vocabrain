@@ -20,17 +20,17 @@ const CATEGORY_LABEL: Record<SlideCategory, { en: string; bn: string }> = {
 };
 
 const UI = {
-  en: { region: 'Spotlight', prev: 'Previous slide', next: 'Next slide', dot: (i: number, n: number) => `Go to slide ${i} of ${n}`, count: (i: number, n: number) => `Slide ${i} of ${n}` },
-  bn: { region: 'স্পটলাইট', prev: 'আগের স্লাইড', next: 'পরের স্লাইড', dot: (i: number, n: number) => `${n}টির মধ্যে ${i} নম্বর স্লাইডে যান`, count: (i: number, n: number) => `${n}টির মধ্যে ${i} নম্বর স্লাইড` },
+  en: { region: 'Spotlight', prev: 'Previous slide', next: 'Next slide', dot: (i: number, n: number) => `Go to slide ${i} of ${n}`, },
+  bn: { region: 'স্পটলাইট', prev: 'আগের স্লাইড', next: 'পরের স্লাইড', dot: (i: number, n: number) => `${n}টির মধ্যে ${i} নম্বর স্লাইডে যান` },
 } as const;
 
-/** Up to this many slides get one dot each; more than that (the poster set is large) get a counter, which stays readable on a phone. */
+/** Up to this many slides get one dot each; more than that (the poster set is large) get a small window of dots (never a "3 / 56" count). */
 const MAX_DOTS = 8;
 
 /**
- * Home's one hero: a calm poster carousel. One slide at a time, moves on every 5.5 seconds unless the reader hovers, focuses or
+ * Home's one hero: a calm poster carousel. One slide at a time, moves on every 3 seconds unless the reader hovers, focuses or
  * swipes, the tab is hidden or reduced motion is on; arrows, dots or a counter, swipe and the arrow keys all move it by hand.
- * Finished poster art (`artOnly`) is shown whole, never cropped: a fixed 16:5 frame on desktop and a taller one on a phone, the
+ * Finished poster art (`artOnly`) is shown whole, never cropped: a fixed 16:5 frame on desktop and, on a phone, a frame as tall as the current poster needs (1.7:1 to 2.9:1), the
  * picture fitted inside and a blurred copy of it filling any spare space. Only the current slide and its two neighbours load
  * their picture. A slide without art is drawn from the brand with real text, and art that fails to load falls back to that.
  */
@@ -83,6 +83,8 @@ export function SpotlightCarousel({ slides }: { slides: HomeSlide[] }) {
   }, [auto]);
 
   if (slides.length === 0) return null;
+  // Every slide is finished art: the frame is sized to the art. (A mix, or a drawn slide, keeps the fixed drawn height.)
+  const artFrame = slides.every((s) => s.artOnly && s.imageUrl);
   const now = () => Date.now();
 
   return (
@@ -105,8 +107,10 @@ export function SpotlightCarousel({ slides }: { slides: HomeSlide[] }) {
       }}
     >
       <div
-        className="relative overflow-hidden rounded-3xl border border-brand/15 shadow-[0_1px_2px_rgb(15_23_42/0.06)]"
-        style={{ touchAction: 'pan-y' }}
+        // Phone: as tall as the current poster needs (so every banner is as big as it can be, whole), kept between 1.7:1 and 2.9:1.
+        // From tablet up: a fixed 16:5 frame. Art-only slides use this; a drawn slide keeps its own height.
+        className={cn('relative overflow-hidden rounded-3xl border border-brand/15 shadow-[0_1px_2px_rgb(15_23_42/0.06)]', artFrame && 'aspect-(--ar) md:aspect-[16/5]')}
+        style={{ touchAction: 'pan-y', ...(artFrame ? ({ '--ar': phoneAspect(slides[state.index]) } as React.CSSProperties) : {}) }}
         onTouchStart={(e) => {
           touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
         }}
@@ -119,9 +123,9 @@ export function SpotlightCarousel({ slides }: { slides: HomeSlide[] }) {
           if (d === 1) setState((s) => prev(s, now()));
         }}
       >
-        <ul className="flex transition-transform duration-500 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${state.index * 100}%)` }} aria-live={focused || hovered ? 'polite' : 'off'}>
+        <ul className={cn("flex transition-transform duration-500 ease-out motion-reduce:transition-none", artFrame && "h-full")} style={{ transform: `translateX(-${state.index * 100}%)` }} aria-live={focused || hovered ? 'polite' : 'off'}>
           {slides.map((slide, i) => (
-            <li key={slide.id} className="w-full shrink-0" role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`} aria-hidden={i !== state.index} data-testid="spotlight-slide" data-slide={slide.id} inert={i !== state.index}>
+            <li key={slide.id} className={cn("w-full shrink-0", artFrame && "h-full")} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`} aria-hidden={i !== state.index} data-testid="spotlight-slide" data-slide={slide.id} inert={i !== state.index}>
               <Poster slide={slide} lang={lang} near={near(i, state.index, slides.length)} current={i === state.index} onInstall={runInstall} />
             </li>
           ))}
@@ -163,14 +167,12 @@ export function SpotlightCarousel({ slides }: { slides: HomeSlide[] }) {
           <button type="button" aria-label={ui.prev} data-testid="spotlight-prev-compact" onClick={() => setState((s) => prev(s, now()))} className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring md:hidden">
             <ChevronLeft className="size-5" aria-hidden />
           </button>
-          <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5 md:max-w-xs">
-            <span className="text-xs font-medium text-muted-foreground tabular-nums" data-testid="spotlight-counter" aria-label={ui.count(state.index + 1, slides.length)}>
-              {state.index + 1} / {slides.length}
-            </span>
-            <span className="block h-1 w-full overflow-hidden rounded-full bg-foreground/10" aria-hidden>
-              <span className="block h-full rounded-full bg-brand transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${((state.index + 1) / slides.length) * 100}%` }} />
-            </span>
-          </div>
+          {/* A small moving window of five dots: it shows that the loop is alive without telling the reader there are dozens of posters. */}
+          <span className="flex h-6 items-center gap-1.5" aria-hidden data-testid="spotlight-window">
+            {[-2, -1, 0, 1, 2].map((o) => (
+              <span key={o} className={cn('block rounded-full transition-all motion-reduce:transition-none', o === 0 ? 'h-1.5 w-5 bg-brand' : Math.abs(o) === 1 ? 'size-1.5 bg-foreground/25' : 'size-1 bg-foreground/15')} />
+            ))}
+          </span>
           <button type="button" aria-label={ui.next} data-testid="spotlight-next-compact" onClick={() => setState((s) => next(s, now()))} className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring md:hidden">
             <ChevronRight className="size-5" aria-hidden />
           </button>
@@ -185,6 +187,11 @@ function near(i: number, current: number, count: number): boolean {
   if (count <= 3) return true;
   const d = Math.abs(i - current);
   return d <= 1 || d === count - 1;
+}
+
+/** The phone frame's shape for a poster: its own shape, kept between 1.7:1 and 2.9:1 so it is never tiny and never a tall block. */
+function phoneAspect(slide: HomeSlide | undefined): number {
+  return Math.min(2.9, Math.max(1.7, slide?.imageAspect ?? 2.9));
 }
 
 function Poster({ slide, lang, near, current, onInstall }: { slide: HomeSlide; lang: 'en' | 'bn'; near: boolean; current: boolean; onInstall: () => void }) {
@@ -210,7 +217,7 @@ function Poster({ slide, lang, near, current, onInstall }: { slide: HomeSlide; l
         )}
       </>
     );
-    const frame = 'relative block aspect-[27/10] w-full overflow-hidden bg-tint-lavender focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:aspect-[16/5]';
+    const frame = 'relative block size-full overflow-hidden bg-tint-lavender focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset';
     return slide.action === 'install' ? (
       <button type="button" onClick={onInstall} aria-label={label} data-testid="spotlight-cta" className={cn(frame, 'cursor-pointer')}>
         {art}
