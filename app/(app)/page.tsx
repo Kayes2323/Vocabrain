@@ -16,6 +16,7 @@ import { WhatsNew } from '@/components/home/WhatsNew';
 import { NotificationBell } from '@/components/home/NotificationBell';
 import { activeSlides, latestUpdates, latestVideos } from '@/lib/home/select';
 import { useHomeContent } from '@/lib/home/useHomeContent';
+import { useInstall } from '@/lib/pwa/useInstall';
 
 function greetingKey(date = new Date()): string {
   const h = date.getHours();
@@ -44,9 +45,14 @@ export default function HomePage() {
   const { profile } = useProfile();
   const content = useHomeContent();
   const { now } = content;
-  const slides = useMemo(() => activeSlides(content.slides, now), [content.slides, now]);
+  const { mode: installMode } = useInstall();
   const updates = useMemo(() => latestUpdates(content.updates, now, 3), [content.updates, now]);
   const videos = useMemo(() => latestVideos(content.videos, now, 3), [content.videos, now]);
+  // A poster that opens the video library shows only while there are videos; the install poster only where MINO can be installed.
+  const slides = useMemo(
+    () => activeSlides(content.slides, now, { hasVideos: videos.length > 0, canInstall: installMode === 'native' || installMode === 'ios' || installMode === 'manual' }),
+    [content.slides, now, videos.length, installMode],
+  );
 
   if (!profile) return <ScreenSkeleton />;
 

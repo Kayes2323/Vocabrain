@@ -1,6 +1,14 @@
 import type { Bilingual, HomeSlide, HomeUpdate, HomeVideo } from './types';
 
-export const MAX_SLIDES = 5;
+/** A generous safety cap, not a design limit: the carousel shows one slide at a time, however many there are. */
+export const MAX_SLIDES = 60;
+
+export interface SlideContext {
+  /** Published videos exist, so a slide that opens the video library is honest. */
+  hasVideos: boolean;
+  /** This device can install MINO right now. */
+  canInstall: boolean;
+}
 
 /** The text for a language, and whether it had to fall back to English (so the screen can be honest about it). */
 export function localized(text: Bilingual | undefined, locale: 'en' | 'bn'): { text: string; fellBack: boolean } {
@@ -21,10 +29,11 @@ export function isLive(item: { status: string; startsAt?: string; endsAt?: strin
   return true;
 }
 
-/** The slides to show: live ones only, an in-app link only, in sort order, at most five. */
-export function activeSlides(slides: readonly HomeSlide[], now: number): HomeSlide[] {
+/** The slides to show: live ones only, an in-app link only, whose condition holds, in sort order. */
+export function activeSlides(slides: readonly HomeSlide[], now: number, ctx: SlideContext = { hasVideos: true, canInstall: true }): HomeSlide[] {
   return slides
     .filter((s) => isLive(s, now) && s.ctaHref.startsWith('/') && !s.ctaHref.startsWith('//'))
+    .filter((s) => (s.requires === 'videos' ? ctx.hasVideos : s.requires === 'install' ? ctx.canInstall : true))
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .slice(0, MAX_SLIDES);
 }

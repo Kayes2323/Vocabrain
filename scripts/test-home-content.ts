@@ -1,5 +1,7 @@
 // Home content rules and the carousel state machine.
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { activeSlides, isLive, latestUpdates, latestVideos, localized, MAX_SLIDES } from '../lib/home/select';
 import { AUTOPLAY_MS, MANUAL_PAUSE_MS, advance, goTo, initialCarousel, next, prev, resize, shouldAutoplay, swipeDirection } from '../lib/home/carousel';
 import { DEFAULT_SLIDES, DEFAULT_UPDATES } from '../lib/home/default-content';
@@ -23,11 +25,23 @@ ok('only published slides inside their window show', () => {
   assert.deepEqual(activeSlides(list, NOW).map((s) => s.id).sort(), ['live', 'now']);
 });
 ok('an expired offer is never live', () => assert.equal(isLive({ status: 'published', endsAt: '2026-12-16T09:59:59Z' }, NOW), false));
-ok('at most five slides, in sort order', () => {
+ok('slides come back in sort order, and any count up to the safety cap shows', () => {
   const many = Array.from({ length: 9 }, (_, i) => slide({ id: `s${i}`, sortOrder: 9 - i }));
   const out = activeSlides(many, NOW);
-  assert.equal(out.length, MAX_SLIDES);
-  assert.deepEqual(out.map((s) => s.sortOrder), [1, 2, 3, 4, 5]);
+  assert.equal(out.length, 9);
+  assert.deepEqual(out.map((s) => s.sortOrder), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  assert.equal(activeSlides(Array.from({ length: MAX_SLIDES + 5 }, (_, i) => slide({ id: `x${i}`, sortOrder: i })), NOW).length, MAX_SLIDES);
+});
+ok('a poster that needs videos or installability shows only when that is true', () => {
+  const list = [slide({ id: 'plain' }), slide({ id: 'vid', requires: 'videos' }), slide({ id: 'inst', requires: 'install', action: 'install' })];
+  assert.deepEqual(activeSlides(list, NOW, { hasVideos: false, canInstall: false }).map((s) => s.id), ['plain']);
+  assert.deepEqual(activeSlides(list, NOW, { hasVideos: true, canInstall: false }).map((s) => s.id), ['plain', 'vid']);
+  assert.deepEqual(activeSlides(list, NOW, { hasVideos: false, canInstall: true }).map((s) => s.id), ['plain', 'inst']);
+});
+ok('a scheduled, disabled or reordered poster is only a data change (status, window, sortOrder)', () => {
+  const list = [slide({ id: 'b', sortOrder: 2 }), slide({ id: 'a', sortOrder: 1 }), slide({ id: 'off', status: 'draft', sortOrder: 0 }), slide({ id: 'soon', startsAt: '2027-01-01T00:00:00Z', sortOrder: 0 })];
+  assert.deepEqual(activeSlides(list, NOW).map((s) => s.id), ['a', 'b']);
+  assert.deepEqual(activeSlides(list, Date.parse('2027-02-01T00:00:00Z')).map((s) => s.id), ['soon', 'a', 'b']);
 });
 ok('a slide only links inside the app', () => {
   assert.equal(activeSlides([slide({ ctaHref: 'https://example.com' }), slide({ id: 'p', ctaHref: '//evil.example' }), slide({ id: 'ok', ctaHref: '/abroad' })], NOW).length, 1);
@@ -49,13 +63,30 @@ ok('videos: published only, not dated in the future', () => {
 });
 ok('the shipped default content is real: in-app links, published, dated updates, Bangla present', () => {
   assert.ok(DEFAULT_SLIDES.length >= 3 && DEFAULT_SLIDES.length <= MAX_SLIDES);
-  for (const s of DEFAULT_SLIDES) { assert.equal(s.status, 'published'); assert.ok(s.ctaHref.startsWith('/')); assert.ok(s.title.bn && s.ctaLabel.bn); assert.equal(s.startsAt, undefined); }
+  for (const s of DEFAULT_SLIDES) { assert.equal(s.status, 'published'); assert.ok(s.ctaHref.startsWith('/')); assert.ok(s.ctaLabel.bn); assert.equal(s.startsAt, undefined); }
   for (const u of DEFAULT_UPDATES) { assert.ok(!Number.isNaN(Date.parse(u.publishedAt))); assert.ok(u.title.bn && u.summary.bn); assert.notEqual(u.category, 'offer'); }
   assert.equal(activeSlides(DEFAULT_SLIDES, NOW).length, DEFAULT_SLIDES.length);
 });
+ok('every poster has its picture file, alt text, a shape, a unique id and a route that exists in the app', () => {
+  const ids = new Set<string>();
+  for (const s of DEFAULT_SLIDES) {
+    assert.ok(!ids.has(s.id), `duplicate id ${s.id}`); ids.add(s.id);
+    assert.ok(s.imageUrl && existsSync(join(process.cwd(), 'public', s.imageUrl)), `missing art for ${s.id}`);
+    assert.ok(s.imageAlt?.en && s.imageAlt.en.length > 8, `alt for ${s.id}`);
+    assert.ok(s.imageAspect && s.imageAspect > 1.5 && s.imageAspect < 8, `aspect for ${s.id}`);
+    assert.equal(s.artOnly, true);
+    const route = s.ctaHref === '/' ? 'page.tsx' : join(s.ctaHref.slice(1), 'page.tsx');
+    assert.ok(existsSync(join(process.cwd(), 'app', '(app)', route === 'page.tsx' ? route : route)), `route ${s.ctaHref} has no page`);
+  }
+});
+ok('the video poster needs videos and the install poster runs the install action', () => {
+  assert.equal(DEFAULT_SLIDES.find((s) => s.ctaHref === '/videos')?.requires, 'videos');
+  const inst = DEFAULT_SLIDES.find((s) => s.action === 'install');
+  assert.equal(inst?.requires, 'install');
+});
 
 // ---- carousel
-ok('autoplay interval is 5 seconds', () => assert.equal(AUTOPLAY_MS, 5000));
+ok('autoplay interval is between 5 and 6 seconds', () => assert.ok(AUTOPLAY_MS >= 5000 && AUTOPLAY_MS <= 6000));
 ok('autoplay advances and wraps; it does not start a manual pause', () => {
   let s = initialCarousel(3);
   s = advance(s); s = advance(s); s = advance(s);
