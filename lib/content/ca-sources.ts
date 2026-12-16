@@ -11,16 +11,25 @@ const uni = (name: string, url: string): SourceRef => ({ name, url, sourceType: 
 const sch = (name: string, url: string): SourceRef => ({ name, url, sourceType: 'official-scholarship' });
 
 /** Read on this date; re-check within six months. */
-export const CA_READ = '2026-09-29';
+export const CA_READ = '2026-12-14';
 
 // IRCC — study permit
 export const CA_APPLY = gov('IRCC – Study permit: How to apply (modified 2 September 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html');
 export const CA_GUIDE_5269 = gov('IRCC – Guide 5269: Applying for a study permit outside Canada (modified 3 February 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5269-applying-study-permit-outside-canada.html');
 export const CA_FUNDS = gov('IRCC – Study permit: Proof of financial support (modified 28 August 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html');
 export const CA_PAL = gov('IRCC – Provincial or territorial attestation letter (PAL/TAL) (modified 2 September 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html');
-export const CA_FEES = gov('IRCC – Citizenship and immigration application fees: Fee list (modified 21 September 2026)', 'https://ircc.canada.ca/english/information/fees/fees.asp');
+export const CA_FEES = gov('IRCC – Citizenship and immigration application fees: Fee list (some fees increased 1 December 2026; read 14 December 2026)', 'https://ircc.canada.ca/english/information/fees/fees.asp');
 export const CA_MEDICAL = gov('IRCC – Medical exams for visitors, students and workers', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/medical-exams/requirements-temporary-residents.html');
 export const CA_MEDICAL_LIST = gov('IRCC – Find out if you need a medical exam: countries and territories (modified 16 July 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/medical-exams/requirements-temporary-residents/country-requirements.html');
+export const CA_SDS = gov('IRCC – End of the Student Direct Stream and Nigeria Student Express (8 November 2024)', 'https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/end-student-direct-stream-nigeria-student-express.html');
+export const CA_CAP_2026 = gov('IRCC – 2026 provincial and territorial allocations under the international student cap (25 November 2025)', 'https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/2026-provincial-territorial-allocations-under-international-student-cap.html');
+export const CA_CAP_2027 = gov('IRCC – 2027 provincial and territorial allocations under the international student cap (1 December 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/2027-provincial-territorial-allocations-international-student-cap.html');
+export const CA_PHD_FAST = gov('IRCC – Doctoral degree students: Get faster processing', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/graduate-student/faster-processing.html');
+export const CA_DLI_LIST = gov('IRCC – Designated learning institutions list (read 14 December 2026)', 'https://www.cic.gc.ca/english/study/study-institutions-list.asp/');
+export const CA_PAL_MANUAL = gov('IRCC – Study permits: Provincial or territorial attestation letters (operational manual, read 14 December 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/study-permits/attestation-letters.html');
+export const CA_PANEL_PHYSICIAN = gov('IRCC Help Centre – How can I find a doctor to do my immigration medical exam? (modified 30 November 2026)', 'https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=033&');
+export const CA_SPOUSE_VISITOR = gov('IRCC Help Centre – Can my spouse or common-law partner and dependent children come with me to Canada? (read 14 December 2026)', 'https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=196');
+export const CA_SPOUSE_WORK_PERMIT = gov('IRCC – The spouse, common-law partner or a family member of someone studying in Canada needs a work permit (read 14 December 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/need-permit/studying-family.html');
 export const CA_VAC = gov('IRCC – Find a visa application centre (modified 24 August 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc/offices/find-visa-application-centre.html');
 
 // IRCC — work
@@ -28,6 +37,8 @@ export const CA_WORK = gov('IRCC – Work off campus as an international student
 export const CA_SPOUSE = gov('IRCC – Help your spouse or common-law partner work in Canada (modified 3 February 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/help-your-spouse-common-law-partner-work-canada.html');
 export const CA_PGWP_ELIG = gov('IRCC – Post-graduation work permit: Who can apply (modified 24 June 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html');
 export const CA_PGWP_ABOUT = gov('IRCC – About the post-graduation work permit (PGWP) (modified 9 March 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html');
+export const CA_PGWP_DOCS = gov('IRCC – Post-graduation work permit: Get the right documents (read 14 December 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html');
+export const CA_PGWP_LANGUAGE = gov('IRCC – Post-graduation work permit: How to find your language level based on your test results (modified 27 May 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/language-results.html');
 export const CA_PGWP_APPLY = gov('IRCC – Post-graduation work permit: How to apply (modified 28 August 2026)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html');
 
 // Quebec

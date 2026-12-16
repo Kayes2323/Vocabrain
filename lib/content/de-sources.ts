@@ -9,7 +9,7 @@ const gov = (name: string, url: string): SourceRef => ({ name, url, sourceType: 
 const uni = (name: string, url: string): SourceRef => ({ name, url, sourceType: 'official-university' });
 
 /** Read on this date; re-check within six months. */
-export const DE_READ = '2026-09-28';
+export const DE_READ = '2026-12-14';
 
 // German Embassy Dhaka (Federal Foreign Office)
 export const DE_EMBASSY_STUDY = gov('German Embassy Dhaka – Information regarding Study Visa', 'https://dhaka.diplo.de/bd-en/service/2685884-2685884');
@@ -52,3 +52,6 @@ export const DE_RWTH_COSTS = uni(
   'RWTH Aachen University – Costs',
   'https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/internationale-studieninteressierte/organisation-des-studienaufenthaltes/internationale-studierende/~bqmo/kosten/?lidx=1',
 );
+
+export const DE_TUM_FEES = uni('Technical University of Munich – Tuition fees for non-EU students', 'https://www.tum.de/en/studies/fees/tuition');
+export const DE_UNIASSIST_PAY = gov('uni-assist – Pay and submit (fees EUR 75 + EUR 30)', 'https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/');

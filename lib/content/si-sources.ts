@@ -18,7 +18,7 @@ const intergov = (name: string, url: string): SourceRef => ({ name, url, sourceT
 const uni = (name: string, url: string): SourceRef => ({ name, url, sourceType: 'official-university' });
 
 /** Read on this date; re-check within six months. */
-export const SI_READ = '2026-10-17';
+export const SI_READ = '2026-12-14';
 
 // Ministry of the Interior — Infotujci (infotujci.si), third-country nationals
 export const SI_INFOTUJCI_STUDY = gov('Ministry of the Interior – Temporary Residence Permit for the Purpose of Studies (infotujci.si)', 'https://infotujci.si/en/third-country-nationals/purposes-of-residence/purpose-of-residence-studies/');
@@ -28,7 +28,7 @@ export const SI_INFOTUJCI_JOBSEEKER = gov('Ministry of the Interior – Temporar
 export const SI_EC_STUDENT = intergov('European Commission, Migration and Home Affairs – Student in Slovenia', 'https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-slovenia_en');
 
 // Study in Slovenia (studyinslovenia.si) — government-backed national study-promotion portal, run by CMEPIUS
-export const SI_STUDYIN_VISA = gov('Study in Slovenia – Temporary Residence: International Students', 'https://studyinslovenia.si/live/visa-and-residence-permit/');
+export const SI_STUDYIN_VISA = gov('Study in Slovenia – Temporary Residence Permit for Studies', 'https://studyinslovenia.si/live/visa-and-residence-permit/temporary-residence-permit-for-studies/');
 export const SI_STUDYIN_WORK = gov('Study in Slovenia – Working', 'https://studyinslovenia.si/live/working/');
 export const SI_STUDYIN_HEALTH = gov('Study in Slovenia – Health Insurance', 'https://studyinslovenia.si/live/health-insurance/');
 export const SI_STUDYIN_TUITION = gov('Study in Slovenia – Tuition and Funding', 'https://studyinslovenia.si/study/tuition-and-funding/');
@@ -47,3 +47,13 @@ export const SI_UP_TUITION = uni('University of Primorska – Tuition Fees', 'ht
 export const SI_UP_APPLY = uni('University of Primorska – Application & Enrolment (Welcome to University of Primorska)', 'https://welcome.upr.si/student/prepare/application-enrolment/');
 export const SI_UNG = uni('University of Nova Gorica', 'https://ung.si/en/');
 export const SI_UNG_FEES = uni('University of Nova Gorica – Fees', 'https://ung.si/en/education/fees/');
+export const SI_UNG_ADMISSION = uni('University of Nova Gorica – Bachelor\'s study programme admission 2027/2028', 'https://ung.si/en/admissions/first-level-admissions/how-to-apply/');
+export const SI_UL_LIVING = uni('University of Ljubljana – Accommodation, Transport and Cost of Living', 'https://www.uni-lj.si/en/study/international-students/accommodation-transport-and-cost-of-living');
+
+// Added 2026-12-14 re-verification
+export const SI_EMBASSY_ND = gov('Embassy of the Republic of Slovenia in New Delhi – Visa Information (gov.si)', 'https://www.gov.si/en/representations/embassy-new-delhi/visa-information/');
+export const SI_GOV_BD = gov('Republic of Slovenia (gov.si) – Representations for Bangladesh', 'https://www.gov.si/en/countries/bangladesh/representations/');
+export const SI_SWEDEN_DHAKA = gov('Embassy of Sweden in Dhaka – Schengen Visas (representation for Slovenia, short-stay only)', 'https://www.swedenabroad.se:443/en/about-sweden-non-swedish-citizens/bangladesh/going-to-sweden/visiting-sweden/');
+export const SI_HCCH_APOSTILLE = intergov('HCCH – 1961 Apostille Convention enters into force for Bangladesh (30 March 2025)', 'https://www.hcch.net/en/news-archive/details/?varevent=1060');
+export const SI_ESTUDENT = gov('e-Študentski Servis – Student Work in Slovenia (information for foreign students)', 'https://studentski-servis.com/studenti/information-for-foreign-students/search');
+export const SI_INFOTUJCI_FAMILY = gov('Ministry of the Interior – Family Reunification (infotujci.si)', 'https://infotujci.si/en/third-country-nationals/purposes-of-residence/family-reunification/');

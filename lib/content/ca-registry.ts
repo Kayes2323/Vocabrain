@@ -14,7 +14,7 @@ const fact = (value: string, source: SourceRef): SourcedValue<string> => ({
   source,
   lastVerified: CA_READ,
   reviewedAt: CA_READ,
-  reviewAt: '2027-03-29',
+  reviewAt: '2027-06-14',
   status: 'verified',
   confidence: 'high',
 });

@@ -8,6 +8,7 @@ import {
   KR_EMBASSY_BD_STUDENT_DOCS,
   KR_EMBASSY_BD_TB,
   KR_EMBASSY_BD_UNIVERSITIES,
+  KR_EMBASSY_BD_VIC,
   KR_EMBASSY_BD_VAC,
   KR_EMBASSY_BD_VISA,
   KR_KIS_NAVIGATOR,
@@ -216,8 +217,8 @@ export const KR_SHARED_PARTS: Partial<Record<VisaPartId, CountrySection>> = {
         fact: krFact('BDT 2,150 per application (paid in cash at the Center for about the first two weeks after it opened; after that, paid online in advance).', KR_EMBASSY_BD_VAC, 'high', VAC),
       },
       {
-        label: { en: 'Student visa fee (Embassy in Bangladesh, student page)', bn: 'Student visa fee (Bangladesh-এর Embassy, student page)' },
-        fact: krFact('More than 90 days (single entry): USD 60.', KR_EMBASSY_BD_STUDENT_DOCS, 'high', OLD_BD),
+        label: { en: 'Student visa fee (Embassy in Bangladesh)', bn: 'Student visa fee (Bangladesh-এর Embassy)' },
+        fact: krFact('Student visa (D-2 or D-4), more than 90 days, single entry: USD 60, non-refundable.', KR_EMBASSY_BD_VIC, 'high', { notes: 'Embassy VIC document page, re-read 2026-12-14; Study in Korea gives the same USD 60 for single entry over 90 days.' }),
       },
       {
         label: { en: 'Fee by visa kind (general)', bn: 'Visa-র ধরন অনুযায়ী fee (সাধারণ)' },
@@ -225,8 +226,8 @@ export const KR_SHARED_PARTS: Partial<Record<VisaPartId, CountrySection>> = {
       },
     ],
     explanation: {
-      en: 'The visa fee and the Center’s service fee are separate. The Embassy’s student page names USD 60, but that page is older than the Visa Application Center, so the fee that applies to you still needs to be confirmed when you apply.',
-      bn: 'Visa fee আর Center-এর service fee আলাদা। Embassy-র student page-এ USD 60 লেখা, কিন্তু page-টা Visa Application Center চালুর আগের; তাই আপনার fee apply-এর সময় নিশ্চিত করতে হবে।',
+      en: 'The visa fee and the Center’s service fee are separate: for a student visa you pay USD 60 (Embassy) plus BDT 2,150 (Center). What you do now: book your own appointment on the Center website and pay the service fee online in advance.',
+      bn: 'Visa fee আর Center-এর service fee আলাদা: student visa-য় আপনি দেবেন USD 60 (Embassy) আর BDT 2,150 (Center)। আপনি এখন কী করবেন: Center-এর website-এ নিজের appointment নিন আর service fee online-এ আগে দিয়ে দিন।',
     },
   },
   // 08 · Biometrics: in Korea (entry and registration); biometrics at the visa application is not verified.

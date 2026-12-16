@@ -30,7 +30,7 @@ const sch = (name: string, url: string): SourceRef => ({ name, url, sourceType: 
 const uni = (name: string, url: string): SourceRef => ({ name, url, sourceType: 'official-university' });
 
 /** Read on this date; re-check within six months. */
-export const MY_READ = '2026-10-18';
+export const MY_READ = '2026-12-14';
 
 // Immigration Department of Malaysia (imi.gov.my) — Ministry of Home Affairs
 export const MY_IMI_STUDENT_PASS = gov('Immigration Department of Malaysia – Student Pass', 'https://www.imi.gov.my/index.php/en/main-services/pass/student-pass/');
@@ -58,7 +58,7 @@ export const MY_UM_HOW_TO_APPLY = uni('Universiti Malaya – How To Apply', 'htt
 
 // Universiti Putra Malaysia (UPM) — akademik.upm.edu.my
 export const MY_UPM_INTL_ADMISSION = uni('UPM – International Student Admission', 'https://akademik.upm.edu.my/international_student_admission-3955');
-export const MY_UPM_FEES = uni('UPM – International Undergraduate Studies Fees', 'https://eng.upm.edu.my/upload/dokumen/FKJUR1_FEES_FOR_INTER_STD.pdf');
+export const MY_UPM_FEES = uni('UPM – International Undergraduate Studies Fees (First Semester 2016/2017 document — NOT current fees)', 'https://eng.upm.edu.my/upload/dokumen/FKJUR1_FEES_FOR_INTER_STD.pdf');
 
 // Universiti Kebangsaan Malaysia (UKM)
 export const MY_UKM_QS = uni('QS World University Rankings 2027 – Universiti Kebangsaan Malaysia (topuniversities.com)', 'https://www.topuniversities.com/universities/universiti-kebangsaan-malaysia-ukm');
@@ -75,3 +75,28 @@ export const MY_MONASH_ENGLISH = uni('Monash University Malaysia – English lan
 export const MY_UM_QS = uni('QS World University Rankings 2027 – Universiti Malaya (topuniversities.com)', 'https://www.topuniversities.com/universities/universiti-malaya-um');
 export const MY_UPM_QS = uni('QS World University Rankings 2027 – Universiti Putra Malaysia (topuniversities.com)', 'https://www.topuniversities.com/universities/universiti-putra-malaysia-upm');
 export const MY_MONASH_QS = uni('QS World University Rankings 2027 – Monash University (parent institution; Malaysia campus not ranked separately) (topuniversities.com)', 'https://www.topuniversities.com/universities/monash-university');
+
+// Added / re-verified 2026-12-14 (Batch 7)
+export const MY_EMGS_FEES = sch('EMGS – Schedule of Fees for Student, Dependant and Graduate Pass Application (v1.8, Peninsular Malaysia)', 'https://visa.educationmalaysia.gov.my/media/cms_upload/Schedule_fees_-_v1.8_2_.pdf');
+export const MY_EMGS_PERSONAL_BOND = sch('EMGS – Personal Bond Requirements (Bangladesh RM 750)', 'https://visa.educationmalaysia.gov.my/media/docs/Personal-Bond-Requirementsv1.2.pdf');
+export const MY_KLN_DHAKA_VISA = gov('High Commission of Malaysia, Dhaka – Visa Requirement / eVISA fees', 'https://www.kln.gov.my/web/bgd_dhaka/requirement_foreigner');
+export const MY_KLN_DHAKA_FAQ = gov('High Commission of Malaysia, Dhaka – Visa FAQs', 'https://www.kln.gov.my/web/bgd_dhaka/faqs');
+export const MY_CUSTOMS_SST = gov('Royal Malaysian Customs (MySST) – FAQ Expansion of Service Tax Scope 2025 (education services 6%)', 'https://mysst.customs.gov.my/faq-expansion-of-service-tax-scope-2025/');
+export const MY_CPA_ASIA = sch('Commonwealth Parliamentary Association – Where We Work (CPA Asia Region: Bangladesh, Pakistan, Sri Lanka, Maldives)', 'https://www.cpahq.org/where-we-work');
+export const MY_UM_BIOCHEM = uni('Universiti Malaya – BSc Biochemistry (international tuition, entry, IELTS)', 'https://study.um.edu.my/bachelor-of-science-in-biochemistry');
+export const MY_MONASH_CS = uni('Monash University Malaysia – Bachelor of Computer Science (2027 fees)', 'https://www.monash.edu.my/study/undergraduate/information-technology/bachelor-computer-science');
+export const MY_MONASH_ENGLISH_TESTS = uni('Monash University Malaysia – English Proficiency Tests', 'https://www.monash.edu.my/study/entry-requirements/english/tests');
+export const MY_MONASH_ADMISSION_BRIEFING = uni('Monash University Malaysia – Admission Briefing (Bangladesh HSC not acceptable for undergraduate entry)', 'https://www.monash.edu.my/__data/assets/pdf_file/0005/3739316/Admission-Briefing_Agent-Familiarisation.pdf');
+export const MY_UKM_HOME = uni('Universiti Kebangsaan Malaysia (UKM) – official site', 'https://www.ukm.my/');
+export const MY_UTM_HOME = uni('Universiti Teknologi Malaysia (UTM) – official site', 'https://www.utm.my/');
+
+// Added 2026-12-14 reader-test Round 1 fixes
+export const MY_EMGS_MYCAS_LIVING = sch('EMGS MyCAS – Why Study in Malaysia? (living about RM 1,100/month, undated page)', 'https://mycas.educationmalaysia.gov.my/why-malaysia.html');
+export const MY_MONASH_LIVING = uni('Monash University Malaysia – Tuition fees & scholarships (living budget RM 2,000–3,800/month)', 'https://www.monash.edu.my/news-and-events/trending/best-university-in-malaysia-tuition-fees-scholarships');
+export const MY_UM_MASTER_AI = uni('Universiti Malaya – Master of Artificial Intelligence (international tuition RM 48,100, excl. 6% SST)', 'https://study.um.edu.my/master-of-artificial-intelligence-coursework');
+export const MY_UM_MA_ENGLISH_LIT = uni('Universiti Malaya – MA English Literature (international tuition RM 28,000, excl. 6% SST)', 'https://study.um.edu.my/master-of-arts-english-literature-mixed-mode');
+export const MY_MONASH_FEB_INTAKE = uni('Monash University Malaysia – February intake deadlines', 'https://www.monash.edu.my/study/apply/intake-periods/february-intake');
+export const MY_MONASH_JULY_INTAKE = uni('Monash University Malaysia – July intake deadlines', 'https://www.monash.edu.my/study/apply/intake-periods/july-intake');
+export const MY_UTM_APPLY = uni('Universiti Teknologi Malaysia – Apply Now / February 2027 intake dates', 'https://admission.utm.my/apply-now/');
+export const MY_UKM_HOW_TO_APPLY = uni('Universiti Kebangsaan Malaysia – How To Apply (international undergraduate online application opens in January)', 'https://www.ukm.my/akademik/how-to-apply/');
+export const MY_UPM_PG_HANDBOOK = uni('UPM School of Graduate Studies – Postgraduate Student Handbook 2024 (intake deadline pattern; confirm current cycle)', 'https://sgs.upm.edu.my/upload/dokumen/20240327154248Postgraduate_Student_Handbook_2024.pdf');

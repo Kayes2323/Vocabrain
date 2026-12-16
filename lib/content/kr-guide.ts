@@ -3,7 +3,19 @@ import type { CountryGuide, DegreeGuide, GuideAnswer, GuideCost, GuideStatus } f
 import { KR_PROGRAMS } from './kr-programs';
 import {
   KR_ACADEMYINFO,
-  KR_C1_READ,
+  KR_EMBASSY_BD_VIC,
+  KR_GKS_U_2027_2ND,
+  KR_CAPITAL_AREA_LAW,
+  KR_MOE_IEQAS_2026,
+  KR_MOJ_D10,
+  KR_MOJ_FINANCE_2023,
+  KR_MOJ_IEQAS_2026,
+  KR_READ,
+  KR_SIK_LANGUAGE,
+  KR_SIK_LIVING_EXPENSE,
+  KR_SIK_RESIDENCE_WORK,
+  KR_SIK_SCHOOL_TYPES,
+  KR_SKKU_LANGUAGE,
   KR_EASYLAW_INSURANCE,
   KR_EASYLAW_REGISTRATION,
   KR_EASYLAW_VISA,
@@ -62,8 +74,8 @@ const englishTaught = (id: string) =>
     b('Can you study in English?', 'English-এ পড়া যায় কি?'),
     [
       b(
-        'Yes, in some departments. About 30% of all courses in Korea are taught in English, with a higher share in graduate schools, and some universities have international faculties where every course is in English.',
-        'হ্যাঁ, কিছু department-এ। Korea-র মোট course-এর প্রায় ৩০% English-এ পড়ানো হয়, graduate school-এ এই হার আরও বেশি। কিছু university-র international faculty-তে সব course-ই English-এ।',
+        'Yes, in some departments. Some universities have international faculties where courses are taught in English, and graduate schools also run English-taught programs. There is no single list for every department, so check yours.',
+        'হ্যাঁ, কিছু department-এ। কিছু university-র international faculty-তে English-এ পড়ানো হয়, graduate school-এও English program আছে। সব department-এর একটা তালিকা নেই, তাই আপনার department-টা নিজে দেখে নিন।',
       ),
       b(
         'If your department teaches in English, TOPIK is not mandatory: you can be admitted with a recognised English test such as TOEFL, and you do not need TOPIK 4 to graduate.',
@@ -73,8 +85,12 @@ const englishTaught = (id: string) =>
         "A university that runs English-taught programs may still teach other programs in Korean. Whether your own department teaches in English is written in its admission guide.",
         'কোনো university-তে English program থাকলেও তার অন্য program Korean-এ পড়ানো হতে পারে। আপনার department কোন ভাষায় পড়ায়, তা তার admission guide-এ লেখা থাকে।',
       ),
+      b(
+        'What you do now: open the admission guide of the exact department you want and check two lines — the teaching language and the English score it asks for. Do not rely on the university name alone.',
+        'আপনি এখন কী করবেন: যে department-এ পড়তে চান, তার admission guide খুলে দুটো লাইন দেখুন — কোন ভাষায় পড়ানো হয়, আর কত English score চায়। শুধু university-র নাম দেখে সিদ্ধান্ত নেবেন না।',
+      ),
     ],
-    [G],
+    [G, KR_SIK_LANGUAGE, KR_SIK_SCHOOL_TYPES],
   );
 
 const koreanTaught = (id: string) =>
@@ -107,9 +123,9 @@ const topik = (id: string) =>
         'Korean-taught degree: generally level 3 for admission and level 4 for graduation. English-taught department: TOPIK is not mandatory. Exchange students, GKS scholars, foreign-government scholars and some departments have different rules; ask the university.',
         'Korean-এ পড়ানো degree: সাধারণত ভর্তিতে level ৩, graduation-এ level ৪। English-এ পড়ানো department: TOPIK বাধ্যতামূলক নয়। Exchange student, GKS scholar, বিদেশি সরকারের scholar আর কিছু department-এর নিয়ম আলাদা; university-কে জিজ্ঞেস করুন।',
       ),
-      b('Exam dates for the year are announced on the official TOPIK website.', 'বছরের পরীক্ষার তারিখ official TOPIK website-এ ঘোষণা করা হয়।'),
+      b('A TOPIK score is valid for 2 years from the date the result is announced, so do not take it too early. Exam dates for the year are announced on the official TOPIK website.', 'TOPIK score ফল ঘোষণার দিন থেকে ২ বছর পর্যন্ত valid, তাই খুব আগে পরীক্ষা দেবেন না। বছরের পরীক্ষার তারিখ official TOPIK website-এ ঘোষণা করা হয়।'),
     ],
-    [G, KR_TOPIK],
+    [G, KR_TOPIK, KR_SIK_LANGUAGE, KR_SIK_SCHOOL_TYPES],
   );
 
 const ielts = (id: string, extra: Bilingual[] = [], sources: SourceRef[] = []) =>
@@ -149,15 +165,23 @@ const visaDocuments = (id: string, degreeCert: Bilingual) =>
       ),
       degreeCert,
       b(
+        'How much money must you show? For a degree (D-2), the Ministry of Justice standard since 3 July 2023 is KRW 20,000,000 for a university in the capital area and KRW 16,000,000 for a university outside it (in the provinces). For Korean language training (D-4) it is KRW 10,000,000 / KRW 8,000,000. "Capital area" (수도권) means Seoul, Incheon and Gyeonggi-do — that is the legal definition; a campus anywhere else (for example Busan or Daejeon) falls under the lower provincial figure. Judge by the address of the campus where you will study. This is proof for about one year of tuition and living costs, not a fee you pay. Your university may ask for its own exact figure in its admission guide, and that figure is the one to follow for your file.',
+        'কত টাকা দেখাতে হবে? Degree (D-2)-র জন্য ৩ July ২০২৩ থেকে Ministry of Justice-এর মান: রাজধানী এলাকার university হলে KRW 20,000,000, রাজধানীর বাইরের (প্রাদেশিক) university হলে KRW 16,000,000। Korean language training (D-4)-এ KRW 10,000,000 / KRW 8,000,000। "রাজধানী এলাকা" (수도권) মানে Seoul, Incheon আর Gyeonggi-do — আইনে 수도권 বলতে এই তিনটিই বোঝায়; এর বাইরের যেকোনো জায়গার (যেমন Busan বা Daejeon) campus হলে কম প্রাদেশিক অঙ্কটা প্রযোজ্য। আপনি যে campus-এ পড়বেন, তার ঠিকানা ধরে হিসাব করুন। এটা প্রায় এক বছরের tuition আর থাকা-খাওয়ার খরচের প্রমাণ, কোনো fee নয়। আপনার university তার admission guide-এ নিজের সঠিক অঙ্ক চাইতে পারে — আপনার file-এর জন্য সেই অঙ্কটাই মানবেন।',
+      ),
+      b(
+        'What is a "certified university"? Under IEQAS (교육국제화역량 인증제, the Education Internationalization Competency Accreditation), the Ministry of Justice and the Ministry of Education jointly evaluate universities every year on how they recruit, support and manage international students, and accredit those that pass; accredited universities get relaxed visa screening and extra weekday part-time hours. To check yours: look for the university in the IEQAS list on Study in Korea (degree and language programs are assessed separately, so check the right one and the right campus), then get your university international office to confirm its current status in writing — accreditation can be withdrawn after annual monitoring, so an old list is not enough. Do not assume certified means no bank proof for you: Bangladesh is on the Ministry of Justice list of designated countries, and the Dhaka Embassy list asks Bangladeshi student applicants for bank and tax papers. Prepare the full proof unless your university and the Visa Application Center tell you in writing that you do not need it.',
+        '"Certified university" কী? IEQAS (교육국제화역량 인증제) ব্যবস্থায় Ministry of Justice আর Ministry of Education প্রতি বছর যৌথভাবে universityগুলোকে মূল্যায়ন করে — তারা international student কীভাবে নেয়, support দেয় আর পরিচালনা করে — এবং যারা পাস করে তাদের certified (인증대학) ঘোষণা করে; certified university-র student-দের visa screening সহজ হয় আর weekday-তে part-time ঘণ্টা বেশি পাওয়া যায়। আপনার university certified কিনা জানতে: Study in Korea-র IEQAS তালিকায় নাম খুঁজুন (degree আর language program আলাদাভাবে মূল্যায়ন হয়, তাই সঠিক program আর সঠিক campus মিলিয়ে দেখুন), তারপর university-র international office থেকে বর্তমান অবস্থা লিখিতভাবে নিশ্চিত করুন — বার্ষিক monitoring-এ certification বাতিল হতে পারে, তাই পুরনো তালিকাই যথেষ্ট নয়। Certified মানেই আপনার bank proof লাগবে না, এমন ধরে নেবেন না: Bangladesh Ministry of Justice-এর designated দেশের তালিকায় আছে, আর Dhaka Embassy-র list-এ বাংলাদেশি student-দের কাছে bank ও tax-এর কাগজ চাওয়া হয়। University আর Visa Application Center লিখিতভাবে না বললে পুরো প্রমাণই প্রস্তুত রাখুন।',
+      ),
+      b(
         "The Korean Embassy in Bangladesh's student page also lists: a police clearance certificate (within 3 months), education certificates and transcripts attested by the Ministry of Education and the Ministry of Foreign Affairs, family documents (birth certificate, family relationship certificate, parents' no-objection letter) and bank and tax papers. That page is older than the new Visa Application Center, so check the current list when you apply.",
         'Bangladesh-এর Korean Embassy-র student page-এ আরও আছে: police clearance certificate (৩ মাসের মধ্যে), শিক্ষা মন্ত্রণালয় ও পররাষ্ট্র মন্ত্রণালয়ের attest করা সনদ ও transcript, পরিবারের কাগজ (জন্ম সনদ, পারিবারিক সম্পর্কের সনদ, বাবা-মায়ের no-objection letter) আর bank ও tax-এর কাগজ। Page-টি নতুন Visa Application Center-এর আগের, তাই apply করার সময় বর্তমান list দেখে নিন।',
       ),
       b(
-        'Bangladesh is on the Embassy’s list of countries with a high risk of tuberculosis, so long-term visa applicants (staying more than 90 days) submit a tuberculosis test result.',
-        'Bangladesh Embassy-র tuberculosis-এর উচ্চ ঝুঁকির দেশের তালিকায় আছে, তাই দীর্ঘমেয়াদি visa-র (৯০ দিনের বেশি) আবেদনকারীদের tuberculosis test-এর ফল জমা দিতে হয়।',
+        'Bangladesh is on the Embassy’s list of countries with a high risk of tuberculosis, so long-term visa applicants (staying more than 90 days) submit a tuberculosis test result. Limit of what we verified: the designated centre and fee we list come from a 2023 Embassy notice; we could not verify a newer centre or fee, so confirm both with the Embassy or Visa Application Center before you book the test.',
+        'Bangladesh Embassy-র tuberculosis-এর উচ্চ ঝুঁকির দেশের তালিকায় আছে, তাই দীর্ঘমেয়াদি visa-র (৯০ দিনের বেশি) আবেদনকারীদের tuberculosis test-এর ফল জমা দিতে হয়। আমাদের যাচাইয়ের সীমা: নিচে দেওয়া নির্দিষ্ট centre আর fee ২০২৩ সালের Embassy notice থেকে; নতুন কোনো centre বা fee আমরা যাচাই করতে পারিনি, তাই test বুক করার আগে Embassy বা Visa Application Center থেকে দুটোই নিশ্চিত করুন।',
       ),
     ],
-    [KR_SIK_VISA, KR_NIIED_GUIDEBOOK, KR_EMBASSY_BD_STUDENT_DOCS, KR_EMBASSY_BD_TB],
+    [KR_SIK_VISA, KR_NIIED_GUIDEBOOK, KR_MOJ_FINANCE_2023, KR_CAPITAL_AREA_LAW, KR_MOJ_IEQAS_2026, KR_MOE_IEQAS_2026, KR_SKKU_LANGUAGE, KR_EMBASSY_BD_STUDENT_DOCS, KR_EMBASSY_BD_TB],
     {
       status: 'partly-verified',
       list: [
@@ -185,6 +209,10 @@ const applyWhen = (id: string, extra: Bilingual[] = [], sources: SourceRef[] = [
       b(
         'These are typical periods. Each university publishes its own dates, and results come on the university’s own schedule.',
         'এগুলো সাধারণ সময়। প্রতিটি university নিজের তারিখ প্রকাশ করে, ফলও দেয় নিজের সময়সূচি অনুযায়ী।',
+      ),
+      b(
+        'Where are we now (14 December 2026)? For spring 2027 (March start), the typical September–November 2026 application window has mostly passed; a few universities run a later round, so check your university today, not next month. For fall 2027 (September start), the typical window is April–June 2027, so use the months before it to prepare your language score and documents.',
+        'এখন অবস্থা কী (১৪ December ২০২৬)? Spring 2027 (March-এ শুরু)-এর সাধারণ September–November ২০২৬ আবেদনের সময় বেশিরভাগই পেরিয়ে গেছে; কয়েকটি university পরে আরেক round নেয়, তাই আপনার university-র তারিখ আজই দেখুন, পরের মাসে নয়। Fall 2027 (September-এ শুরু)-এর সাধারণ সময় April–June ২০২৭, তাই তার আগের মাসগুলোতে ভাষার score আর documents প্রস্তুত করুন।',
       ),
       ...extra,
       b(
@@ -225,8 +253,8 @@ const universityScholarships = (id: string) =>
     b('Do universities give scholarships?', 'University কি scholarship দেয়?'),
     [
       b(
-        "According to Study in Korea, most universities give international students scholarships of 30–100% of tuition based on academic performance. The conditions are on each university's website.",
-        'Study in Korea অনুযায়ী, বেশিরভাগ university পড়াশোনার ফলাফলের ভিত্তিতে international student-দের tuition-এর ৩০–১০০% পর্যন্ত scholarship দেয়। শর্তগুলো প্রতিটি university-র website-এ থাকে।',
+        "According to Study in Korea, most universities give international students scholarships of 30–100% of tuition based on academic performance. Limit of what we verified: that page gives only the range — it does not say which result earns which percentage, or whether you get it at admission or only after your first results, and there is no national table. So do not budget assuming any particular percentage (certainly not 100%): the conditions are on each university's website, and only a written offer from your university counts.",
+        'Study in Korea অনুযায়ী, বেশিরভাগ university পড়াশোনার ফলাফলের ভিত্তিতে international student-দের tuition-এর ৩০–১০০% পর্যন্ত scholarship দেয়। আমাদের যাচাইয়ের সীমা: ওই page-এ শুধু এই range-টাই আছে — কোন ফলাফলে কত শতাংশ, বা ভর্তির সময়ই পাওয়া যায় নাকি প্রথম ফলাফলের পর, তা বলা নেই, আর জাতীয় কোনো ছকও নেই। তাই নির্দিষ্ট কোনো শতাংশ ধরে (বিশেষ করে ১০০% ধরে তো নয়ই) budget বানাবেন না: শর্ত প্রতিটি university-র website-এ থাকে, আর university-র লিখিত offer-ই একমাত্র প্রমাণ।',
       ),
     ],
     [KR_SIK_SCHOLARSHIPS],
@@ -243,20 +271,23 @@ const workAnswer = (id: string, level: 'bachelors' | 'graduate') =>
       ),
       level === 'bachelors'
         ? b(
-            "Bachelor's, years 1–2: with TOPIK 3 (or an equivalent level), up to 25 hours a week on weekdays and no limit on weekends and vacations; without it, up to 10 hours a week. Years 3–4: the same, but TOPIK 4 is needed for the 25 hours. Up to 30 weekday hours at a certified university or with excellent grades or Korean.",
-            "Bachelor's, ১ম–২য় বর্ষ: TOPIK 3 (বা সমমান) থাকলে weekday-তে সপ্তাহে সর্বোচ্চ ২৫ ঘণ্টা, weekend ও ছুটিতে কোনো সীমা নেই; না থাকলে সপ্তাহে সর্বোচ্চ ১০ ঘণ্টা। ৩য়–৪র্থ বর্ষ: একই নিয়ম, তবে ২৫ ঘণ্টার জন্য TOPIK 4 লাগবে। Certified university-তে বা খুব ভালো ফল বা Korean থাকলে weekday-তে সর্বোচ্চ ৩০ ঘণ্টা।",
+            "Bachelor's, years 1–2: with TOPIK 3 (or an equivalent level), up to 25 hours a week on weekdays and no limit on weekends and vacations — so there is no single weekly total; the cap is on weekdays only. Without TOPIK 3, up to 10 hours a week in total (weekdays and weekends together, no unlimited weekends). Years 3–4: the same, but TOPIK 4 is needed for the 25 weekday hours; below TOPIK 4, 10 hours a week in total. The 30 hours at a certified university (or with excellent grades or Korean) replaces the 25 as the weekday cap only; weekends and vacations stay unlimited.",
+            "Bachelor's, ১ম–২য় বর্ষ: TOPIK 3 (বা সমমান) থাকলে weekday-তে সপ্তাহে সর্বোচ্চ ২৫ ঘণ্টা, weekend ও ছুটিতে কোনো সীমা নেই — অর্থাৎ পুরো সপ্তাহের একটা মোট সীমা নেই, সীমাটা শুধু weekday-র। TOPIK 3 না থাকলে সপ্তাহে মোট সর্বোচ্চ ১০ ঘণ্টা (weekday আর weekend মিলিয়ে; weekend-এ unlimited নয়)। ৩য়–৪র্থ বর্ষ: একই নিয়ম, তবে ২৫ weekday ঘণ্টার জন্য TOPIK 4 লাগবে; TOPIK 4-এর নিচে সপ্তাহে মোট ১০ ঘণ্টা। Certified university-তে (বা খুব ভালো ফল বা Korean থাকলে) ৩০ ঘণ্টা হলো শুধু weekday-র সীমা, যা ২৫-এর জায়গা নেয়; weekend ও ছুটিতে unlimited আগের মতোই থাকে।",
           )
         : b(
-            "Master's and PhD: with TOPIK 4 (or an equivalent level), up to 30 hours a week on weekdays and no limit on weekends and vacations (up to 35 weekday hours at a certified university or with excellent grades or Korean). Without TOPIK 4, up to 15 hours a week. For graduate students below TOPIK 4 at a certified university, the two official sources differ (15 or 10 hours), so ask the immigration office (1345).",
-            "Master's ও PhD: TOPIK 4 (বা সমমান) থাকলে weekday-তে সপ্তাহে সর্বোচ্চ ৩০ ঘণ্টা, weekend ও ছুটিতে কোনো সীমা নেই (certified university-তে বা খুব ভালো ফল বা Korean থাকলে weekday-তে সর্বোচ্চ ৩৫ ঘণ্টা)। TOPIK 4 না থাকলে সপ্তাহে সর্বোচ্চ ১৫ ঘণ্টা। Certified university-তে TOPIK 4-এর নিচের graduate student-দের ক্ষেত্রে দুই official source-এ দুই রকম লেখা (১৫ বা ১০ ঘণ্টা), তাই immigration office-কে (1345) জিজ্ঞেস করুন।",
+            "Master's and PhD: with TOPIK 4 (or an equivalent level), up to 30 hours a week on weekdays and no limit on weekends and vacations — again, no single weekly total. At a certified university (or with excellent grades or Korean) the weekday cap rises to 35 hours; weekends and vacations stay unlimited. Without TOPIK 4, up to 15 hours a week in total (weekdays and weekends together, no unlimited weekends).",
+            "Master's ও PhD: TOPIK 4 (বা সমমান) থাকলে weekday-তে সপ্তাহে সর্বোচ্চ ৩০ ঘণ্টা, weekend ও ছুটিতে কোনো সীমা নেই — এখানেও পুরো সপ্তাহের একটা মোট সীমা নেই। Certified university-তে (বা খুব ভালো ফল বা Korean থাকলে) weekday-র সীমা বেড়ে ৩৫ ঘণ্টা হয়; weekend ও ছুটিতে unlimited আগের মতোই। TOPIK 4 না থাকলে সপ্তাহে মোট সর্বোচ্চ ১৫ ঘণ্টা (weekday আর weekend মিলিয়ে; weekend-এ unlimited নয়)।",
           ),
+      b(
+        'What you do now: do not start any job before the permission. First get the employment contract and the part-time confirmation form signed by your university international student advisor, then apply to the immigration office (online or in person).',
+        'আপনি এখন কী করবেন: permission পাওয়ার আগে কোনো কাজ শুরু করবেন না। আগে employment contract আর university-র international student advisor-এর সই করা part-time confirmation form নিন, তারপর immigration office-এ আবেদন করুন (online বা সরাসরি)।',
+      ),
       b(
         'Not allowed: professional (E-1 to E-7) work without separate permission; manufacturing (unless Korean level 4 or higher), construction and seafarer jobs; delivery riders, couriers, designated drivers and similar platform or commission work; dispatch or subcontracted work; remote work.',
         'যা করা যাবে না: আলাদা permission ছাড়া professional (E-1 থেকে E-7) কাজ; manufacturing (Korean level 4 বা বেশি না থাকলে), construction ও জাহাজের কাজ; delivery rider, courier, designated driver এবং এ ধরনের platform বা commission-ভিত্তিক কাজ; dispatch বা subcontract কাজ; remote কাজ।',
       ),
     ],
-    [KR_EASYLAW_WORK, KR_SIK_WORK],
-    level === 'graduate' ? { status: 'partly-verified' } : {},
+    [KR_EASYLAW_WORK, KR_SIK_WORK, KR_SIK_RESIDENCE_WORK],
   );
 
 const visaAnswer = (id: string, type: string, stay: Bilingual, stayStatus?: GuideStatus) =>
@@ -270,15 +301,15 @@ const visaAnswer = (id: string, type: string, stay: Bilingual, stayStatus?: Guid
       ),
       stay,
       b(
-        'In Bangladesh, since 2 September 2026, visa applications are submitted and passports collected only through the Korea Visa Application Center in Dhaka; the Embassy decides on the visa. The visa fee is USD 40 / 60 / 70 / 90 depending on the visa type and stay, and is non-refundable; the Center’s service fee is BDT 2,150 per application.',
-        'Bangladesh-এ ২ September ২০২৬ থেকে visa-র আবেদন জমা ও passport ফেরত নেওয়া হয় শুধু Dhaka-র Korea Visa Application Center-এর মাধ্যমে; visa-র সিদ্ধান্ত নেয় Embassy। Visa fee visa-র ধরন ও মেয়াদ অনুযায়ী USD 40 / 60 / 70 / 90, এটি ফেরতযোগ্য নয়; Center-এর service fee প্রতি আবেদনে BDT 2,150।',
+        'In Bangladesh, since 2 September 2026, visa applications are submitted and passports collected only through the Korea Visa Application Center in Dhaka; the Embassy decides on the visa. For a student visa (single entry, stay of more than 90 days) the Embassy fee is USD 60, non-refundable. The Center’s service fee is separate: BDT 2,150 per application.',
+        'Bangladesh-এ ২ September ২০২৬ থেকে visa-র আবেদন জমা ও passport ফেরত নেওয়া হয় শুধু Dhaka-র Korea Visa Application Center-এর মাধ্যমে; visa-র সিদ্ধান্ত নেয় Embassy। Student visa-র (single entry, ৯০ দিনের বেশি মেয়াদ) Embassy fee USD 60, ফেরতযোগ্য নয়। Center-এর service fee আলাদা: প্রতি আবেদনে BDT 2,150।',
       ),
       b(
-        'After arrival: if you stay more than 90 days, register at the immigration office within 90 days of entry. You join the National Health Insurance from the date of registration; D-2 students pay 50% of the monthly premium.',
-        'পৌঁছানোর পরে: ৯০ দিনের বেশি থাকলে entry-র ৯০ দিনের মধ্যে immigration office-এ registration করতে হবে। Registration-এর দিন থেকে আপনি National Health Insurance-এর সদস্য; D-2 student-রা মাসিক premium-এর ৫০% দেন।',
+        'After arrival: if you stay more than 90 days, register at the immigration office within 90 days of entry. You join the National Health Insurance from the date of registration; D-2 students get a 50% reduction on the monthly premium (from March 2023 onward, if the income and property conditions are met).',
+        'পৌঁছানোর পরে: ৯০ দিনের বেশি থাকলে entry-র ৯০ দিনের মধ্যে immigration office-এ registration করতে হবে। Registration-এর দিন থেকে আপনি National Health Insurance-এর সদস্য; D-2 student-রা মাসিক premium-এ ৫০% ছাড় পান (March ২০২৩ থেকে, আয় ও সম্পত্তির শর্ত মিললে)।',
       ),
     ],
-    [KR_SIK_VISA, KR_KIS_NAVIGATOR, KR_EMBASSY_BD_VAC, KR_EASYLAW_REGISTRATION, KR_EASYLAW_INSURANCE],
+    [KR_SIK_VISA, KR_KIS_NAVIGATOR, KR_EMBASSY_BD_VAC, KR_EMBASSY_BD_VIC, KR_EASYLAW_REGISTRATION, KR_EASYLAW_INSURANCE],
     stayStatus ? { status: stayStatus } : {},
   );
 
@@ -288,13 +319,18 @@ const afterGraduation = (id: string, e7: Bilingual) =>
     b('What options are there after graduation?', 'Graduation-এর পরে কী options থাকে?'),
     [
       b(
-        'You can change to the Job Seeker visa (D-10-1) to look for professional work. It is extended 6 months at a time, up to 2 years; internships are allowed (up to 6 months per company), simple or physical labour is not.',
-        'চাকরি খুঁজতে Job Seeker visa-য় (D-10-1) বদলানো যায়। প্রতিবার ৬ মাস করে, সর্বোচ্চ ২ বছর পর্যন্ত বাড়ানো যায়; internship করা যায় (প্রতি company-তে সর্বোচ্চ ৬ মাস), সাধারণ বা শারীরিক শ্রমের কাজ নয়।',
+        'You can change to the Job Seeker visa (D-10-1) to look for professional work. For graduates of Korean universities, the Ministry of Justice has extended it to 1 year at a time, up to 3 years in total (before: 6 months at a time, up to 2 years). Internships are allowed, now up to 1 year at one company with no total internship cap; simple or physical labour is not allowed.',
+        'চাকরি খুঁজতে Job Seeker visa-য় (D-10-1) বদলানো যায়। Korea-র university থেকে graduate-দের জন্য Ministry of Justice এটি বাড়িয়ে প্রতিবার ১ বছর করে, মোট সর্বোচ্চ ৩ বছর করেছে (আগে ছিল প্রতিবার ৬ মাস করে, মোট ২ বছর)। Internship করা যায়, এখন এক company-তে সর্বোচ্চ ১ বছর, মোট internship-এর কোনো সীমা নেই; সাধারণ বা শারীরিক শ্রমের কাজ করা যায় না।',
+      ),
+      b(
+        'Which rule do you plan with? Plan with the newer Ministry of Justice rule above (1 year at a time, up to 3 years for graduates of Korean universities) — it is the later, specific announcement (2 December 2025). The Study in Korea residence page still prints the old rule (6 months at a time, up to 2 years); treat that page as out of date on this point, not as a second option. Because the two official pages disagree, confirm your own case on HiKorea, at 1345 or at the immigration office when you apply, before you rely on the third year.',
+        'কোন নিয়ম ধরে পরিকল্পনা করবেন? উপরের নতুন Ministry of Justice নিয়মটাই ধরুন (Korea-র university-র graduate-দের জন্য প্রতিবার ১ বছর করে, মোট সর্বোচ্চ ৩ বছর) — এটাই পরের, নির্দিষ্ট ঘোষণা (২ December ২০২৫)। Study in Korea-র residence page-এ এখনো পুরনো নিয়ম (প্রতিবার ৬ মাস করে, মোট ২ বছর) ছাপা আছে; এই বিষয়ে ওই page-টাকে পুরনো ধরে নিন, দ্বিতীয় কোনো বিকল্প হিসেবে নয়। দুটি official page-এ দ্বিমত আছে বলে, আবেদনের সময় HiKorea, 1345 বা immigration office-এ নিজের ক্ষেত্রটা নিশ্চিত করুন — বিশেষ করে তৃতীয় বছরের উপর নির্ভর করার আগে।',
       ),
       e7,
       b('Visa rules after graduation change often; check the current rules on HiKorea before you decide.', 'Graduation-এর পরের visa নিয়ম প্রায়ই বদলায়; সিদ্ধান্ত নেওয়ার আগে HiKorea-তে বর্তমান নিয়ম দেখে নিন।'),
     ],
-    [G, KR_HIKOREA],
+    [G, KR_HIKOREA, KR_MOJ_D10, KR_SIK_RESIDENCE_WORK],
+    { status: 'partly-verified' },
   );
 
 const checkUniversity = (id: string) =>
@@ -316,26 +352,26 @@ const checkUniversity = (id: string) =>
 
 // ------------------------------------------------------------------ costs
 
-const EST_NOTE = b('Ministry of Education / NIIED guidebook range; the exact fee is on the university’s own page.', 'Ministry of Education / NIIED guidebook-এর range; সঠিক fee university-র নিজের page-এ।');
+const EST_NOTE = b('Older Ministry of Education / NIIED guidebook range, kept only as a rough estimate; the exact fee for international students is on the university’s own page.', 'পুরনো Ministry of Education / NIIED guidebook-এর range, শুধু মোটামুটি ধারণার জন্য রাখা; international student-দের সঠিক fee university-র নিজের page-এ।');
 const livingEstimates: GuideCost[] = [
-  { id: 'living', label: b('Living cost (average)', 'থাকা-খাওয়ার খরচ (গড়)'), value: b('₩750,000–1,000,000 per month', 'মাসে ₩750,000–1,000,000'), source: G },
+  { id: 'living', label: b('Living cost (average)', 'থাকা-খাওয়ার খরচ (গড়)'), value: b('₩750,000–1,000,000 per month', 'মাসে ₩750,000–1,000,000'), source: KR_SIK_LIVING_EXPENSE },
   {
     id: 'housing',
     label: b('Accommodation', 'থাকার জায়গা'),
     value: b('₩500,000–700,000 per month', 'মাসে ₩500,000–700,000'),
     note: b('Dormitory costs vary by university; ask its dormitory office.', 'Dormitory-র খরচ university অনুযায়ী আলাদা; dormitory office-এ জিজ্ঞেস করুন।'),
-    source: G,
+    source: KR_SIK_LIVING_EXPENSE,
   },
-  { id: 'meals', label: b('Meals', 'খাবার'), value: b('₩200,000–300,000 per month (one cafeteria meal ₩5,000–15,000)', 'মাসে ₩200,000–300,000 (cafeteria-য় এক বেলা ₩5,000–15,000)'), source: G },
-  { id: 'transport', label: b('Transport', 'যাতায়াত'), value: b('₩50,000–100,000 per month', 'মাসে ₩50,000–100,000'), source: G },
-  { id: 'other', label: b('Other (phone, internet, insurance…)', 'অন্যান্য (phone, internet, insurance…)'), value: b('₩100,000–200,000 per month', 'মাসে ₩100,000–200,000'), source: G },
+  { id: 'meals', label: b('Meals', 'খাবার'), value: b('₩200,000–300,000 per month (one cafeteria meal ₩5,000–15,000)', 'মাসে ₩200,000–300,000 (cafeteria-য় এক বেলা ₩5,000–15,000)'), source: KR_SIK_LIVING_EXPENSE },
+  { id: 'transport', label: b('Transport', 'যাতায়াত'), value: b('₩50,000–100,000 per month', 'মাসে ₩50,000–100,000'), source: KR_SIK_LIVING_EXPENSE },
+  { id: 'other', label: b('Other (phone, internet, insurance…)', 'অন্যান্য (phone, internet, insurance…)'), value: b('₩100,000–200,000 per month', 'মাসে ₩100,000–200,000'), source: KR_SIK_LIVING_EXPENSE },
 ];
 const visaCosts: GuideCost[] = [
   {
     id: 'visa-fee',
     label: b('Visa fee (Embassy in Bangladesh)', 'Visa fee (Bangladesh-এর Embassy)'),
-    value: b('USD 40 / 60 / 70 / 90 by visa type and stay, non-refundable', 'Visa-র ধরন ও মেয়াদ অনুযায়ী USD 40 / 60 / 70 / 90, ফেরতযোগ্য নয়'),
-    source: KR_EMBASSY_BD_VAC,
+    value: b('Student visa (single entry, more than 90 days): USD 60, non-refundable', 'Student visa (single entry, ৯০ দিনের বেশি): USD 60, ফেরতযোগ্য নয়'),
+    source: KR_EMBASSY_BD_VIC,
   },
   { id: 'vac-fee', label: b('Visa Application Center service fee (Dhaka)', 'Visa Application Center service fee (Dhaka)'), value: b('BDT 2,150 per application', 'প্রতি আবেদনে BDT 2,150'), source: KR_EMBASSY_BD_VAC },
   {
@@ -469,9 +505,13 @@ const BACHELORS: DegreeGuide = {
               "Tuition differs by university and program. The Ministry of Education guidebook gives ₩5,000,000–7,000,000 per semester as a typical range for bachelor's degrees, and national universities, which receive government funding, generally charge less than private ones.",
               "Tuition university ও program অনুযায়ী আলাদা। Ministry of Education-এর guidebook bachelor's-এর জন্য প্রতি semester-এ সাধারণত ₩5,000,000–7,000,000 বলে; সরকারি অনুদান পাওয়া national university-র tuition সাধারণত private university-র চেয়ে কম।",
             ),
-            b("The exact fee is on the university's own fee page or on Academyinfo.", 'সঠিক fee university-র নিজের fee page-এ বা Academyinfo-তে পাবেন।'),
+            b(
+              'A newer official benchmark: Study in Korea (from Academyinfo) puts average annual tuition for 4-year universities at about KRW 6,820,000 a year overall — about KRW 4,270,000 at national/public universities and about KRW 7,630,000 at private universities. The page does not state the reference year, and an average is not your bill: international students can be charged differently. Why can one program cost far more than the average? The average mixes every 4-year university in the country — cheaper national/public ones and provincial ones included — for a whole year, while Yonsei UIC (below) is one private university English-based international program charging KRW 8,202,000 for a single semester. So plan with your own department international fee per semester, not with the national average; use the average only as a rough comparison.',
+              'নতুন একটি official ধারণা: Study in Korea (Academyinfo থেকে) অনুযায়ী ৪ বছরের university-তে বার্ষিক tuition-এর গড় প্রায় KRW 6,820,000 — national/public university-তে প্রায় KRW 4,270,000, private university-তে প্রায় KRW 7,630,000। Page-এ কোন বছরের হিসাব তা লেখা নেই, আর গড় মানেই আপনার bill নয়: international student-দের fee আলাদা হতে পারে। একটা program-এর খরচ গড়ের চেয়ে এত বেশি কেন হতে পারে? গড়টা সারা দেশের সব ৪ বছরের university মিলিয়ে — সস্তা national/public আর প্রাদেশিক university-সহ — পুরো এক বছরের হিসাব; অন্যদিকে Yonsei UIC (নিচে) একটি private university-র English-ভিত্তিক international program, যেখানে এক semester-এই KRW 8,202,000। তাই পরিকল্পনা করুন আপনার department-এর প্রতি semester-এর international fee ধরে, জাতীয় গড় ধরে নয়; গড়টা শুধু মোটামুটি তুলনার জন্য।',
+            ),
+            b("The exact fee is on the university's own fee page or on Academyinfo. What you do now: compare the exact international fee of your department, not the national average.", 'সঠিক fee university-র নিজের fee page-এ বা Academyinfo-তে পাবেন। আপনি এখন কী করবেন: জাতীয় গড় নয়, আপনার department-এর international fee-টাই তুলনা করুন।'),
           ],
-          [G, KR_ACADEMYINFO],
+          [G, KR_ACADEMYINFO, KR_SIK_SCHOOL_TYPES],
         ),
         { embed: 'costs' },
       ],
@@ -498,8 +538,8 @@ const BACHELORS: DegreeGuide = {
           'when',
           [
             b(
-              'GKS undergraduate 2027 (Bangladesh, Embassy track): online applications 15–30 September 2026; shortlisted applicants are interviewed in English at the Embassy.',
-              'GKS undergraduate 2027 (Bangladesh, Embassy track): online আবেদন ১৫–৩০ September ২০২৬; shortlist হলে Embassy-তে English-এ interview।',
+              'GKS undergraduate 2027 (Bangladesh, Embassy track) is now closed: online applications were 15–30 September 2026 (quota 3: General 2 + R-GKS 1), and NIIED has announced the 2nd round selection results. If you did not apply in September, plan for the next cycle, which is usually announced in September.',
+              'GKS undergraduate 2027 (Bangladesh, Embassy track) এখন বন্ধ: online আবেদন ছিল ১৫–৩০ September ২০২৬ (quota ৩: General ২ + R-GKS ১), আর NIIED ২য় round-এর ফল ঘোষণা করেছে। September-এ আবেদন না করে থাকলে পরের cycle-এর জন্য প্রস্তুতি নিন, যা সাধারণত September-এ ঘোষণা হয়।',
             ),
           ],
           [KR_EMBASSY_BD_GKS_U_2027],
@@ -536,8 +576,8 @@ const BACHELORS: DegreeGuide = {
         afterGraduation(
           'after',
           b(
-            "For a work visa (E-7), graduates usually need a related bachelor's plus at least 1 year of experience (or a related master's, or 5+ years of experience). Each of the 87 occupations has its own conditions.",
-            "কাজের visa (E-7)-এর জন্য সাধারণত সংশ্লিষ্ট bachelor's আর অন্তত ১ বছরের অভিজ্ঞতা লাগে (বা সংশ্লিষ্ট master's, বা ৫ বছরের বেশি অভিজ্ঞতা)। ৮৭টি পেশার প্রতিটির নিজের শর্ত আছে।",
+            "For a work visa (E-7), graduates usually need a related bachelor's plus at least 1 year of experience (or a related master's, or 5+ years of experience). Each designated occupation has its own conditions; the current occupation list is in the HiKorea manuals, so check your exact job there.",
+            "কাজের visa (E-7)-এর জন্য সাধারণত সংশ্লিষ্ট bachelor's আর অন্তত ১ বছরের অভিজ্ঞতা লাগে (বা সংশ্লিষ্ট master's, বা ৫ বছরের বেশি অভিজ্ঞতা)। নির্দিষ্ট পেশাগুলোর প্রতিটির নিজের শর্ত আছে; বর্তমান পেশার তালিকা HiKorea manual-এ থাকে, তাই আপনার নির্দিষ্ট চাকরিটা সেখানে দেখুন।",
           ),
         ),
       ],
@@ -650,8 +690,8 @@ const MASTERS: DegreeGuide = {
         applyProcess('process'),
         applyWhen('when', [
           b(
-            'GKS graduate: applications are usually taken in February–March, through the Korean Embassy or directly by a GKS university; check the GKS notices for the next round.',
-            'GKS graduate: সাধারণত February–March-এ আবেদন নেওয়া হয়, Korean Embassy-র মাধ্যমে বা সরাসরি GKS university-তে; পরের round-এর জন্য GKS notice দেখুন।',
+            'GKS graduate: applications are usually taken in February–March, through the Korean Embassy or directly by a GKS university. As of 14 December 2026 the next round has not opened yet; the announcement usually comes in February, so check the GKS notices then.',
+            'GKS graduate: সাধারণত February–March-এ আবেদন নেওয়া হয়, Korean Embassy-র মাধ্যমে বা সরাসরি GKS university-তে। ১৪ December ২০২৬ পর্যন্ত পরের round খোলেনি; ঘোষণা সাধারণত February-তে আসে, তখন GKS notice দেখুন।',
           ),
         ], [KR_SIK_SCHOLARSHIPS]),
         checkUniversity('check'),
@@ -682,8 +722,8 @@ const MASTERS: DegreeGuide = {
         afterGraduation(
           'after',
           b(
-            "For a work visa (E-7), a master's degree in a related field is one of the usual routes. Each of the 87 occupations has its own conditions.",
-            "কাজের visa (E-7)-এর একটি সাধারণ পথ হলো সংশ্লিষ্ট বিষয়ে master's degree। ৮৭টি পেশার প্রতিটির নিজের শর্ত আছে।",
+            "For a work visa (E-7), a master's degree in a related field is one of the usual routes. Each designated occupation has its own conditions; the current occupation list is in the HiKorea manuals, so check your exact job there.",
+            "কাজের visa (E-7)-এর একটি সাধারণ পথ হলো সংশ্লিষ্ট বিষয়ে master's degree। নির্দিষ্ট পেশাগুলোর প্রতিটির নিজের শর্ত আছে; বর্তমান পেশার তালিকা HiKorea manual-এ থাকে, তাই আপনার নির্দিষ্ট চাকরিটা সেখানে দেখুন।",
           ),
         ),
       ],
@@ -806,8 +846,8 @@ const PHD: DegreeGuide = {
         applyProcess('process'),
         applyWhen('when', [
           b(
-            'GKS graduate (also for PhD): applications are usually taken in February–March, through the Korean Embassy or directly by a GKS university.',
-            'GKS graduate (PhD-র জন্যও): সাধারণত February–March-এ আবেদন নেওয়া হয়, Korean Embassy-র মাধ্যমে বা সরাসরি GKS university-তে।',
+            'GKS graduate (also for PhD): applications are usually taken in February–March, through the Korean Embassy or directly by a GKS university. As of 14 December 2026 the next round has not opened yet.',
+            'GKS graduate (PhD-র জন্যও): সাধারণত February–March-এ আবেদন নেওয়া হয়, Korean Embassy-র মাধ্যমে বা সরাসরি GKS university-তে। ১৪ December ২০২৬ পর্যন্ত পরের round খোলেনি।',
           ),
         ], [KR_SIK_SCHOLARSHIPS]),
         checkUniversity('check'),
@@ -837,8 +877,8 @@ const PHD: DegreeGuide = {
         afterGraduation(
           'after',
           b(
-            'For a work visa (E-7), each of the 87 occupations has its own conditions; a related master’s or higher degree is one of the usual routes.',
-            'কাজের visa (E-7)-এর ক্ষেত্রে ৮৭টি পেশার প্রতিটির নিজের শর্ত আছে; সংশ্লিষ্ট master’s বা তার বেশি degree একটি সাধারণ পথ।',
+            'For a work visa (E-7), each designated occupation has its own conditions; a related master’s or higher degree is one of the usual routes.',
+            'কাজের visa (E-7)-এর ক্ষেত্রে নির্দিষ্ট পেশাগুলোর প্রতিটির নিজের শর্ত আছে; সংশ্লিষ্ট master’s বা তার বেশি degree একটি সাধারণ পথ।',
           ),
         ),
       ],
@@ -850,7 +890,7 @@ const PHD: DegreeGuide = {
 
 export const KR_GUIDE: CountryGuide = {
   code: 'KR',
-  checkedAt: KR_C1_READ,
+  checkedAt: KR_READ,
   intro: b(
     'South Korea teaches most degrees in Korean, with English-taught programs in some departments, and offers a government scholarship (GKS) to international students. This guide gathers what you need to know, from official Korean sources, in one place.',
     'South Korea-তে বেশিরভাগ degree Korean-এ পড়ানো হয়, কিছু department-এ English-এ। International student-দের জন্য সরকারি scholarship (GKS) আছে। Official Korean source থেকে দরকারি তথ্য এই page-এ এক জায়গায় দেওয়া হলো।',
@@ -861,8 +901,8 @@ export const KR_GUIDE: CountryGuide = {
       b('What does South Korea offer international students?', 'International student-দের জন্য South Korea-তে কী আছে?'),
       [
         b(
-          'Degree programs from associate to doctoral level, with part of the teaching in English (about 30% of all courses); a government scholarship (GKS) that covers airfare, Korean language training, tuition and monthly allowances; permission to work part-time while studying; and a job-seeker visa after graduation.',
-          'Associate থেকে PhD পর্যন্ত degree program, যার একটা অংশ English-এ পড়ানো হয় (মোট course-এর প্রায় ৩০%); সরকারি scholarship (GKS), যা বিমান ভাড়া, Korean ভাষা training, tuition আর মাসিক ভাতা দেয়; পড়ার সময় অনুমতি নিয়ে part-time কাজের সুযোগ; আর graduation-এর পরে চাকরি খোঁজার visa।',
+          'Degree programs from associate to doctoral level, with English-taught programs in some departments; a government scholarship (GKS) that covers airfare, Korean language training, tuition and monthly allowances; permission to work part-time while studying; and a job-seeker visa after graduation.',
+          'Associate থেকে PhD পর্যন্ত degree program, কিছু department-এ English-এ পড়ানো হয়; সরকারি scholarship (GKS), যা বিমান ভাড়া, Korean ভাষা training, tuition আর মাসিক ভাতা দেয়; পড়ার সময় অনুমতি নিয়ে part-time কাজের সুযোগ; আর graduation-এর পরে চাকরি খোঁজার visa।',
         ),
       ],
       [G, KR_SIK_SCHOLARSHIPS, KR_EASYLAW_WORK],
@@ -895,8 +935,8 @@ export const KR_GUIDE: CountryGuide = {
       b('Which languages are degrees taught in?', 'কোন ভাষায় পড়ানো হয়?'),
       [
         b(
-          'Mostly Korean. About 30% of all courses are taught in English, more in graduate schools, and some universities have international faculties that teach everything in English. Korean-taught degrees generally ask for TOPIK 3 to enter and TOPIK 4 to graduate; English-taught departments accept an English test instead.',
-          'বেশিরভাগ Korean-এ। মোট course-এর প্রায় ৩০% English-এ, graduate school-এ আরও বেশি; কিছু university-র international faculty সব course English-এ পড়ায়। Korean-এ পড়ানো degree-তে সাধারণত ভর্তিতে TOPIK 3 আর graduation-এ TOPIK 4 লাগে; English-এ পড়ানো department TOPIK-এর বদলে English test নেয়।',
+          'Mostly Korean. Some departments and international faculties teach in English, more often at graduate level. Korean-taught degrees generally ask for TOPIK 3 to enter and TOPIK 4 to graduate; English-taught departments accept an English test instead.',
+          'বেশিরভাগ Korean-এ। কিছু department আর international faculty English-এ পড়ায়, graduate level-এ তুলনামূলক বেশি। Korean-এ পড়ানো degree-তে সাধারণত ভর্তিতে TOPIK 3 আর graduation-এ TOPIK 4 লাগে; English-এ পড়ানো department TOPIK-এর বদলে English test নেয়।',
         ),
       ],
       [G],
@@ -968,11 +1008,11 @@ export const KR_GUIDE: CountryGuide = {
           "প্রতি semester-এ সাধারণ range (Ministry of Education-এর guidebook, আনুমানিক): Bachelor's ₩5,000,000–7,000,000; Master's ₩6,000,000–8,000,000; PhD ₩7,000,000–9,000,000। National university-র tuition সাধারণত private-এর চেয়ে কম।",
         ),
         b(
-          "An official example: Yonsei University's Underwood International College charges KRW 8,202,000 per semester (International Students Track). The exact fee for your program is on the university’s own page or on Academyinfo.",
-          'একটি official উদাহরণ: Yonsei University-র Underwood International College প্রতি semester-এ KRW 8,202,000 নেয় (International Students Track)। আপনার program-এর সঠিক fee university-র নিজের page-এ বা Academyinfo-তে।',
+          "An official example: Yonsei University's Underwood International College charges KRW 8,202,000 per semester in the 2026 academic year (International Students Track). That is not a contradiction: the Study in Korea averages (about KRW 6,820,000 a year overall; 4,270,000 national/public, 7,630,000 private, no reference year stated) mix all 4-year universities nationwide over a whole year, while UIC is one private English-based international program priced per semester. Plan with your program exact fee from the university’s own page or Academyinfo, not with the average.",
+          'একটি official উদাহরণ: Yonsei University-র Underwood International College ২০২৬ শিক্ষাবর্ষে প্রতি semester-এ KRW 8,202,000 নেয় (International Students Track)। এতে কোনো অসঙ্গতি নেই: Study in Korea-র গড় (বছরে মোট প্রায় KRW 6,820,000; national/public 4,270,000, private 7,630,000, কোন বছরের হিসাব তা লেখা নেই) সারা দেশের সব ৪ বছরের university মিলিয়ে পুরো বছরের হিসাব, আর UIC একটি private English-ভিত্তিক international program, যার fee প্রতি semester-এর। পরিকল্পনা করুন university-র নিজের page বা Academyinfo থেকে আপনার program-এর সঠিক fee ধরে, গড় ধরে নয়।',
         ),
       ],
-      [G, UIC_SOURCE, KR_ACADEMYINFO],
+      [G, UIC_SOURCE, KR_ACADEMYINFO, KR_SIK_SCHOOL_TYPES],
     ),
     qa(
       'bachelors',
@@ -997,8 +1037,8 @@ export const KR_GUIDE: CountryGuide = {
       b('Are English-taught programs available?', 'English-এ পড়ানো program পাওয়া যায় কি?'),
       [
         b(
-          'Yes, in some departments and in international faculties; about 30% of all courses are in English, more at graduate level. Two we checked: Yonsei University’s Underwood International College and the SolBridge BBA at Woosong University.',
-          'হ্যাঁ, কিছু department-এ আর international faculty-তে; মোট course-এর প্রায় ৩০% English-এ, graduate level-এ আরও বেশি। আমরা যাচাই করেছি এমন দুটো: Yonsei University-র Underwood International College আর Woosong University-র SolBridge BBA।',
+          'Yes, in some departments and in international faculties, more often at graduate level. Two we checked: Yonsei University’s Underwood International College and the SolBridge BBA at Woosong University.',
+          'হ্যাঁ, কিছু department-এ আর international faculty-তে, graduate level-এ তুলনামূলক বেশি। আমরা যাচাই করেছি এমন দুটো: Yonsei University-র Underwood International College আর Woosong University-র SolBridge BBA।',
         ),
       ],
       [G, UIC_SOURCE, SOL_SOURCE],
@@ -1042,19 +1082,19 @@ export const KR_GUIDE: CountryGuide = {
       b('What documents do you need?', 'কী কী documents লাগে?'),
       [
         b(
-          'Admission documents are set by each university. For the D-2 visa: passport, photo, the standard admission letter, the university’s business registration certificate, proof of your highest education, proof of financial ability and, for Bangladesh, a tuberculosis test result. Each degree guide lists them in full.',
-          'Admission-এর documents প্রতিটি university ঠিক করে। D-2 visa-র জন্য: passport, ছবি, standard admission letter, university-র business registration certificate, সর্বোচ্চ শিক্ষার প্রমাণ, আর্থিক সামর্থ্যের প্রমাণ, আর Bangladesh-এর জন্য tuberculosis test-এর ফল। প্রতিটি degree guide-এ পুরো list আছে।',
+          'Admission documents are set by each university. For the D-2 visa: passport, photo, the standard admission letter, the university’s business registration certificate, proof of your highest education, proof of financial ability (KRW 20,000,000 in the capital area — Seoul, Incheon and Gyeonggi-do — and KRW 16,000,000 anywhere else) and, for Bangladesh, a tuberculosis test result. Each degree guide lists them in full.',
+          'Admission-এর documents প্রতিটি university ঠিক করে। D-2 visa-র জন্য: passport, ছবি, standard admission letter, university-র business registration certificate, সর্বোচ্চ শিক্ষার প্রমাণ, আর্থিক সামর্থ্যের প্রমাণ (রাজধানী এলাকায় — Seoul, Incheon ও Gyeonggi-do-তে — KRW 20,000,000, অন্য সব জায়গায় KRW 16,000,000), আর Bangladesh-এর জন্য tuberculosis test-এর ফল। প্রতিটি degree guide-এ পুরো list আছে।',
         ),
       ],
-      [KR_SIK_VISA, KR_EMBASSY_BD_TB],
+      [KR_SIK_VISA, KR_MOJ_FINANCE_2023, KR_CAPITAL_AREA_LAW, KR_EMBASSY_BD_TB],
     ),
     qa(
       'scholarships',
       b('Are scholarships available?', 'Scholarship পাওয়া যায় কি?'),
       [
         b(
-          "Yes. The government's Global Korea Scholarship (GKS) has an undergraduate track and a graduate track (master's and PhD) and covers airfare, Korean language training fees, tuition and monthly allowances. Most universities also give international students scholarships of 30–100% of tuition based on academic performance.",
-          "হ্যাঁ। সরকারের Global Korea Scholarship (GKS)-এর undergraduate আর graduate (master's ও PhD) দুটো ভাগ আছে; এটি বিমান ভাড়া, Korean ভাষা training-এর fee, tuition আর মাসিক ভাতা দেয়। বেশিরভাগ university-ও ফলাফলের ভিত্তিতে tuition-এর ৩০–১০০% পর্যন্ত scholarship দেয়।",
+          "Yes. The government's Global Korea Scholarship (GKS) has an undergraduate track and a graduate track (master's and PhD) and covers airfare, Korean language training fees, tuition and monthly allowances. Most universities also give international students scholarships of 30–100% of tuition based on academic performance — but which percentage for which result, and from when, is set by each university and is not verified here, so do not budget on an assumed percentage.",
+          "হ্যাঁ। সরকারের Global Korea Scholarship (GKS)-এর undergraduate আর graduate (master's ও PhD) দুটো ভাগ আছে; এটি বিমান ভাড়া, Korean ভাষা training-এর fee, tuition আর মাসিক ভাতা দেয়। বেশিরভাগ university-ও ফলাফলের ভিত্তিতে tuition-এর ৩০–১০০% পর্যন্ত scholarship দেয় — তবে কোন ফলাফলে কত শতাংশ আর কখন থেকে, তা প্রতিটি university ঠিক করে এবং এখানে যাচাই করা হয়নি, তাই অনুমান করা শতাংশ ধরে budget বানাবেন না।",
         ),
       ],
       [KR_SIK_SCHOLARSHIPS],
@@ -1064,19 +1104,19 @@ export const KR_GUIDE: CountryGuide = {
       b('Can you work part-time?', 'Part-time কাজ করা যায় কি?'),
       [
         b(
-          'Yes, with permission from the immigration office obtained in advance. Weekly hours depend on your degree, your year and your Korean level (for example, up to 25 weekday hours for a bachelor’s student in years 1–2 with TOPIK 3). Each degree guide has the full rule.',
-          'হ্যাঁ, আগে থেকে immigration office-এর permission নিয়ে। সপ্তাহে কত ঘণ্টা, তা degree, বর্ষ আর Korean level-এর উপর নির্ভর করে (যেমন TOPIK 3 থাকলে ১ম–২য় বর্ষের bachelor’s student weekday-তে সর্বোচ্চ ২৫ ঘণ্টা)। প্রতিটি degree guide-এ পুরো নিয়ম আছে।',
+          'Yes, with permission from the immigration office obtained in advance. Weekly hours depend on your degree, your year and your Korean level: a bachelor’s student needs TOPIK 3 in years 1–2 and TOPIK 4 in years 3–4 for 25 weekday hours (weekends and vacations unlimited; 30 weekday hours at a certified university), otherwise 10 hours a week in total. A language student (D-4) may work only after 6 months: 20 hours a week with TOPIK 2, otherwise 10 hours a week, with no unlimited-weekend rule in that row of the table. Each degree guide has the full rule.',
+          'হ্যাঁ, আগে থেকে immigration office-এর permission নিয়ে। সপ্তাহে কত ঘণ্টা, তা degree, বর্ষ আর Korean level-এর উপর নির্ভর করে: bachelor’s student-এর ২৫ weekday ঘণ্টার জন্য ১ম–২য় বর্ষে TOPIK 3 আর ৩য়–৪র্থ বর্ষে TOPIK 4 লাগে (weekend ও ছুটিতে unlimited; certified university-তে weekday ৩০ ঘণ্টা), না থাকলে সপ্তাহে মোট ১০ ঘণ্টা। Language student (D-4) ৬ মাস পর থেকে কাজ করতে পারে: TOPIK 2 থাকলে সপ্তাহে ২০ ঘণ্টা, না থাকলে সপ্তাহে ১০ ঘণ্টা — ছকের এই row-তে weekend unlimited-এর নিয়ম নেই। প্রতিটি degree guide-এ পুরো নিয়ম আছে।',
         ),
       ],
-      [KR_EASYLAW_WORK, KR_SIK_WORK],
+      [KR_EASYLAW_WORK, KR_SIK_WORK, KR_SIK_RESIDENCE_WORK],
     ),
     qa(
       'when',
       b('When do you apply?', 'Application কখন করতে হয়?'),
       [
         b(
-          'For the March (spring) semester, typically September–November of the previous year; for the September (fall) semester, typically April–June. Each university sets its own dates. GKS undergraduate 2027 in Bangladesh: 15–30 September 2026. GKS graduate: usually February–March.',
-          'March (spring) semester-এর জন্য সাধারণত আগের বছরের September–November; September (fall) semester-এর জন্য সাধারণত April–June। প্রতিটি university নিজের তারিখ ঠিক করে। Bangladesh-এ GKS undergraduate 2027: ১৫–৩০ September ২০২৬। GKS graduate: সাধারণত February–March।',
+          'For the March (spring) semester, typically September–November of the previous year; for the September (fall) semester, typically April–June. Each university sets its own dates. GKS undergraduate 2027 in Bangladesh closed on 30 September 2026. GKS graduate: usually February–March (next round not open yet on 14 December 2026).',
+          'March (spring) semester-এর জন্য সাধারণত আগের বছরের September–November; September (fall) semester-এর জন্য সাধারণত April–June। প্রতিটি university নিজের তারিখ ঠিক করে। Bangladesh-এ GKS undergraduate 2027 বন্ধ হয়েছে ৩০ September ২০২৬-এ। GKS graduate: সাধারণত February–March (১৪ December ২০২৬ পর্যন্ত পরের round খোলেনি)।',
         ),
       ],
       [G, KR_EMBASSY_BD_GKS_U_2027, KR_SIK_SCHOLARSHIPS],
@@ -1108,11 +1148,11 @@ export const KR_GUIDE: CountryGuide = {
       b('Can you stay after graduating?', 'Graduation-এর পরে থাকা যায় কি?'),
       [
         b(
-          'You can change to the Job Seeker visa (D-10-1) to look for professional work, for up to 2 years in 6-month steps, and later apply for a work visa such as E-7. Rules change often; check HiKorea.',
-          'পেশাদার চাকরি খুঁজতে Job Seeker visa-য় (D-10-1) বদলানো যায়, ৬ মাস করে সর্বোচ্চ ২ বছর; পরে E-7-এর মতো কাজের visa-র আবেদন করা যায়। নিয়ম প্রায়ই বদলায়; HiKorea দেখুন।',
+          'Graduates of Korean universities can change to the Job Seeker visa (D-10-1) to look for professional work. Plan with the Ministry of Justice rule of 2 December 2025: 1 year at a time, up to 3 years in total (one Study in Korea page still prints the old 6-month / 2-year rule — treat it as out of date, and confirm your case on HiKorea or at the immigration office when you apply). Later you can apply for a work visa such as E-7.',
+          'Korea-র university-র graduate-রা পেশাদার চাকরি খুঁজতে Job Seeker visa-য় (D-10-1) বদলাতে পারেন। পরিকল্পনা করুন ২ December ২০২৫-এর Ministry of Justice নিয়ম ধরে: প্রতিবার ১ বছর করে, মোট সর্বোচ্চ ৩ বছর (Study in Korea-র একটি page-এ এখনো পুরনো ৬ মাস / ২ বছরের নিয়ম ছাপা আছে — সেটাকে পুরনো ধরে নিন, আর আবেদনের সময় HiKorea বা immigration office-এ নিজের ক্ষেত্রটা নিশ্চিত করুন)। পরে E-7-এর মতো কাজের visa-র আবেদন করা যায়।',
         ),
       ],
-      [G, KR_HIKOREA],
+      [G, KR_HIKOREA, KR_MOJ_D10, KR_SIK_RESIDENCE_WORK],
     ),
   ],
   degrees: { bachelors: BACHELORS, masters: MASTERS, phd: PHD },

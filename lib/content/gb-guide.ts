@@ -9,6 +9,9 @@ import {
   GB_EDINBURGH_BD,
   GB_GRADUATE,
   GB_GREAT_BD,
+  GB_HC584,
+  GB_TB_CLINICS,
+  GB_CHEVENING_BD,
   GB_IHS,
   GB_MANCHESTER_BD,
   GB_READ,
@@ -31,7 +34,7 @@ import {
  * United Kingdom reading guide, researched on its own from UK official
  * sources (GOV.UK / UKVI, UCAS, Chevening, the Commonwealth Scholarship
  * Commission, the British Council, UKRI and university pages). Nothing is
- * taken from another country's guide. Tuition is set per university and
+ * taken from another country’s guide. Tuition is set per university and
  * course, so no single tuition figure is shown.
  */
 
@@ -98,15 +101,15 @@ const funds = (id: string) =>
     b('How much money do you need to show for the Student visa?', 'UK Student visa-র জন্য কত টাকা দেখাতে হয়?'),
     [
       b(
-        'Course fee: enough to pay for your course for one academic year (up to 9 months) — the amount is on your CAS. Living costs: £1,529 a month for courses in London, or £1,171 a month outside London, for up to 9 months. Extra money is needed for each family member.',
-        'Course fee: এক শিক্ষাবর্ষের (সর্বোচ্চ ৯ মাস) course fee দেওয়ার মতো টাকা — অঙ্ক CAS-এ লেখা থাকে। থাকার খরচ: London-এ course হলে মাসে £1,529, London-এর বাইরে মাসে £1,171, সর্বোচ্চ ৯ মাসের জন্য। পরিবারের প্রতিজনের জন্য বাড়তি টাকা লাগে।',
+        'Course fee: enough to pay for your course for one academic year (up to 9 months) — the amount is on your CAS. Living costs: £1,570 a month for courses in London, or £1,203 a month outside London, for up to 9 months. Extra money is needed for each family member.',
+        'Course fee: এক শিক্ষাবর্ষের (সর্বোচ্চ ৯ মাস) course fee দেওয়ার মতো টাকা — অঙ্ক CAS-এ লেখা থাকে। থাকার খরচ: London-এ course হলে মাসে £1,570, London-এর বাইরে মাসে £1,203, সর্বোচ্চ ৯ মাসের জন্য। পরিবারের প্রতিজনের জন্য বাড়তি টাকা লাগে।',
       ),
       b(
-        'You must have held the money for at least 28 days in a row, and the end of that 28-day period must be within 31 days of the date you apply. Bangladesh is not on the "differential evidence" list, so Bangladeshi applicants must show this evidence. A student loan or official sponsorship is shown with a letter from the lender or sponsor.',
-        'টাকাটা অন্তত একটানা ২৮ দিন থাকতে হবে, আর সেই ২৮ দিনের শেষ দিন আবেদনের তারিখের ৩১ দিনের মধ্যে হতে হবে। Bangladesh "differential evidence" তালিকায় নেই, তাই Bangladesh-এর আবেদনকারীদের এই প্রমাণ দেখাতেই হবে। Student loan বা official sponsorship থাকলে loan বা sponsor প্রতিষ্ঠানের চিঠি দিয়ে দেখাতে হয়।',
+        'You must have held the money for at least 28 days in a row, and the end of that 28-day period must be within 31 days of the date you apply. These amounts apply to applications from 30 November 2026 (9 months = £14,130 in London, £10,827 outside). Bangladesh is not on the "differential evidence" list, so Bangladeshi applicants must show this evidence. A student loan or official sponsorship is shown with a letter from the lender or sponsor.',
+        'টাকাটা অন্তত একটানা ২৮ দিন থাকতে হবে, আর সেই ২৮ দিনের শেষ দিন আবেদনের তারিখের ৩১ দিনের মধ্যে হতে হবে। এই অঙ্ক ৩০ November ২০২৬ থেকে আবেদনের ক্ষেত্রে (৯ মাসে London-এ £14,130, বাইরে £10,827)। Bangladesh "differential evidence" তালিকায় নেই, তাই প্রমাণ দেখাতেই হবে। আপনি এখন কী করবেন: আবেদনের অন্তত ২৮ দিন আগে পুরো টাকা account-এ রেখে দাও — একদিনও কম থাকলে চলবে না। Student loan বা official sponsorship থাকলে loan বা sponsor প্রতিষ্ঠানের চিঠি দিয়ে দেখাতে হয়।',
       ),
     ],
-    [GB_VISA_MONEY],
+    [GB_VISA_MONEY, GB_HC584],
     { allDegrees: true },
   );
 
@@ -153,12 +156,12 @@ const after = (id: string) =>
     b('Can you stay in the UK after your studies?', 'পড়া শেষে UK-তে থাকা যায় কি?'),
     [
       b(
-        "Yes, through the Graduate visa, applied for from inside the UK before your Student visa expires, once your university has told the Home Office you completed the course. It lasts 2 years if you apply on or before 31 December 2026 and 18 months if you apply on or after 1 January 2027; 3 years after a PhD.",
+        "Yes, through the Graduate visa, applied for from inside the UK before your Student visa expires, once your university has told the Home Office you completed the course. Read this carefully: it lasts 2 years only if you apply on or before 31 December 2026, and 18 months if you apply on or after 1 January 2027 — so if you start your course in 2027, plan for 18 months, not 2 years. After a PhD it is 3 years.",
         'হ্যাঁ, Graduate visa দিয়ে — Student visa শেষ হওয়ার আগে UK-র ভেতর থেকেই আবেদন করতে হয়, university Home Office-কে course শেষ হওয়ার কথা জানানোর পরে। ৩১ December ২০২৬ বা তার আগে আবেদন করলে ২ বছর, ১ January ২০২৭ বা পরে আবেদন করলে ১৮ মাস; PhD-র পরে ৩ বছর।',
       ),
       b(
-        'The fee is £937 plus the healthcare surcharge (usually £1,035 a year). You can work in most jobs, look for work or be self-employed. It cannot be extended, but you may switch to another visa such as the Skilled Worker visa.',
-        'Fee £937, সঙ্গে healthcare surcharge (সাধারণত বছরে £1,035)। বেশিরভাগ চাকরি করা, চাকরি খোঁজা বা self-employed হওয়া যায়। মেয়াদ বাড়ানো যায় না, তবে Skilled Worker visa-র মতো অন্য visa-তে যাওয়া যেতে পারে।',
+        'The fee is £937 plus the healthcare surcharge (usually £1,035 a year, so 18 months costs 1.5 years of surcharge: about £1,552.50, making roughly £2,489.50 in total — the exact surcharge is calculated when you apply). You can work in most jobs, look for work or be self-employed. It cannot be extended, but you may switch to another visa such as the Skilled Worker visa.',
+        'Fee £937, সঙ্গে healthcare surcharge (সাধারণত বছরে £1,035, তাই ১৮ মাসে দেড় বছরের surcharge: প্রায় £1,552.50, মোট প্রায় £2,489.50 — ঠিক অঙ্ক আবেদনের সময় হিসাব হয়)। বেশিরভাগ চাকরি করা, চাকরি খোঁজা বা self-employed হওয়া যায়। মেয়াদ বাড়ানো যায় না, তবে Skilled Worker visa-র মতো অন্য visa-তে যাওয়া যেতে পারে।',
       ),
     ],
     [GB_GRADUATE, GB_VISA],
@@ -171,7 +174,7 @@ const ihs = (id: string) =>
     b('What is the Immigration Health Surcharge (IHS)?', 'Immigration Health Surcharge (IHS) কী?'),
     [
       b(
-        'A healthcare fee paid with the visa application. For students it is £776 per year of the visa (for example £1,552 for a 2-year visa); part of a year over 6 months counts as a full year, and up to 18 months costs one and a half years. The visa can last longer than the course, so check the length you are given.',
+        'A healthcare fee paid with the visa application. For students it is £776 per year of the visa (for example £1,552 for a 2-year visa); part of a year over 6 months counts as a full year, and up to 18 months costs one and a half years (£776 × 1.5 = £1,164) — so even a one-year Master\'s can cost 1.5 years of IHS if the visa given is longer than the course. The visa can last longer than the course, so check the length you are given.',
         'Visa আবেদনের সঙ্গে দেওয়া স্বাস্থ্যসেবার fee। Student-দের জন্য visa-র প্রতি বছরে £776 (যেমন ২ বছরের visa-তে £1,552); ৬ মাসের বেশি আংশিক বছর পুরো বছর ধরা হয়, আর ১৮ মাস পর্যন্ত হলে দেড় বছরের সমান। Visa course-এর চেয়ে লম্বা হতে পারে, তাই দেওয়া মেয়াদ দেখে হিসাব করুন।',
       ),
     ],
@@ -188,9 +191,9 @@ const tb = (id: string) =>
         'Yes. Bangladesh is on the list of countries where you need a tuberculosis (TB) test for a UK visa if you have lived there for 6 months or more and are coming to the UK for more than 6 months. The test must be done at a Home Office-approved clinic in Bangladesh (listed on GOV.UK).',
         'হ্যাঁ। যে দেশগুলো থেকে UK visa-র জন্য tuberculosis (TB) test লাগে, Bangladesh তার তালিকায় আছে — যদি সেখানে ৬ মাস বা তার বেশি থাকেন আর UK-তে ৬ মাসের বেশি সময়ের জন্য যান। Test করাতে হবে Bangladesh-এ Home Office-অনুমোদিত clinic-এ (GOV.UK-এ তালিকা আছে)।',
       ),
-      b('The clinic fee is not verified here.', 'Clinic-এর fee এখানে যাচাই করা হয়নি।'),
+      b('There are five approved clinics: Green Crescent Health Services (Baridhara) and IOM MHAC (Gulshan 2) in Dhaka, Green Crescent Medical Diagnostic (Agrabad) in Chattogram, and Green Crescent MediLab and IOM MHAC in Sylhet. For applicants aged 11 and over, Green Crescent charges Taka 5,500 and IOM charges 70 USD (paid in taka). You now: book only at a clinic on the GOV.UK list — a certificate from anywhere else is not accepted.', 'অনুমোদিত clinic পাঁচটি: ঢাকায় Green Crescent Health Services (Baridhara) ও IOM MHAC (Gulshan 2), Chattogram-এ Green Crescent Medical Diagnostic (Agrabad), Sylhet-এ Green Crescent MediLab ও IOM MHAC। ১১ বছর বা বেশি বয়সে Green Crescent নেয় Taka 5,500, IOM নেয় 70 USD (টাকায় দিতে হয়)। আপনি এখন যা করবেন: শুধু GOV.UK তালিকার clinic-এই book করুন — অন্য জায়গার certificate গ্রহণ করা হয় না।'),
     ],
-    [GB_TB, GB_TB_BD],
+    [GB_TB, GB_TB_BD, GB_TB_CLINICS],
     { allDegrees: true },
   );
 
@@ -200,8 +203,8 @@ const living = (id: string) =>
     b('How much are living costs?', 'থাকা-খাওয়ার খরচ কত?'),
     [
       b(
-        'The only official figure is the visa minimum: £1,529 a month in London and £1,171 a month outside London (for up to 9 months). Real costs for rent, food and transport vary a lot by city and are not verified here — London is set higher by the rules themselves.',
-        'একমাত্র official অঙ্ক হলো visa-র minimum: London-এ মাসে £1,529, London-এর বাইরে মাসে £1,171 (সর্বোচ্চ ৯ মাস)। বাসাভাড়া, খাবার আর যাতায়াতের আসল খরচ শহর অনুযায়ী অনেক আলাদা, এখানে যাচাই হয়নি — নিয়মেই London-এর অঙ্ক বেশি ধরা আছে।',
+        'The only official figure is the visa minimum: £1,570 a month in London and £1,203 a month outside London (for up to 9 months). Real costs for rent, food and transport vary a lot by city and are not verified here — London is set higher by the rules themselves.',
+        'একমাত্র official অঙ্ক হলো visa-র minimum: London-এ মাসে £1,570, London-এর বাইরে মাসে £1,203 (সর্বোচ্চ ৯ মাস)। বাসাভাড়া, খাবার আর যাতায়াতের আসল খরচ শহর অনুযায়ী অনেক আলাদা, এখানে যাচাই হয়নি — নিয়মেই London-এর অঙ্ক বেশি ধরা আছে।',
       ),
     ],
     [GB_VISA_MONEY],
@@ -228,12 +231,12 @@ const dependants = (id: string) =>
     b('Can you bring your spouse or children?', 'স্বামী/স্ত্রী বা সন্তান সঙ্গে নেওয়া যায় কি?'),
     [
       b(
-        'Only in limited cases: GOV.UK says partners and children can apply if the student is government-sponsored or a full-time postgraduate student on a qualifying course. Extra money must be shown for each family member. Check the qualifying-course rules on GOV.UK before planning.',
-        'শুধু সীমিত ক্ষেত্রে: GOV.UK অনুযায়ী student সরকারি sponsorship-এ থাকলে বা qualifying course-এ full-time postgraduate student হলে partner আর সন্তান আবেদন করতে পারেন। পরিবারের প্রতিজনের জন্য বাড়তি টাকা দেখাতে হয়। পরিকল্পনার আগে GOV.UK-এ qualifying course-এর নিয়ম দেখে নিন।',
+        'Only in limited cases — and this surprises many students: a taught Master’s does NOT normally let you bring family. Partners and children can apply only if you are government-sponsored on a course over 6 months, or on a full-time PhD/doctorate or other research-based higher degree (for courses starting on or after 1 January 2024). For each family member you must show £845 a month in London or £680 a month outside London, for up to 9 months, held for 28 days; each dependant also pays the £558 visa fee plus the health surcharge.',
+        'শুধু সীমিত ক্ষেত্রে — আর এটা অনেক শিক্ষার্থীকে অবাক করে: taught Master’s-এ সাধারণত পরিবার আনা যায় না। Partner আর সন্তান আবেদন করতে পারেন শুধু যদি আপনি সরকারি sponsorship-এ ৬ মাসের বেশি course-এ থাকেন, অথবা full-time PhD/doctorate বা অন্য research-based higher degree-তে থাকেন (১ January ২০২৪ বা পরে শুরু হওয়া course-এর ক্ষেত্রে)। পরিবারের প্রতিজনের জন্য London-এ মাসে £845 বা বাইরে মাসে £680 দেখাতে হবে, সর্বোচ্চ ৯ মাস, ২৮ দিন ধরে রাখা; প্রতিজন dependant-এর visa fee £558 সঙ্গে health surcharge।',
       ),
     ],
     [GB_VISA_FAMILY],
-    { status: 'partly-verified', allDegrees: true },
+    { allDegrees: true },
   );
 
 // ------------------------------------------------------------------ documents
@@ -253,7 +256,7 @@ export const GB_DOCUMENTS: GuideDocument[] = [
   {
     id: 'academic',
     name: b('Certificates and transcripts', 'সনদ আর transcript'),
-    why: b("University documents: show you meet the course's academic entry requirements.", 'University-র document: দেখায় যে course-এর academic শর্ত পূরণ করছেন।'),
+    why: b("University documents: show you meet the course’s academic entry requirements.", 'University-র document: দেখায় যে course-এর academic শর্ত পূরণ করছেন।'),
     who: b('The university (through UCAS for most bachelor’s courses).', 'University (বেশিরভাগ bachelor’s course-এ UCAS-এর মাধ্যমে)।'),
     when: b('With the application.', 'আবেদনের সময়।'),
     where: b('UCAS or the university’s postgraduate application portal.', 'UCAS বা university-র postgraduate application portal।'),
@@ -297,7 +300,7 @@ export const GB_DOCUMENTS: GuideDocument[] = [
   {
     id: 'cv',
     name: b('CV and portfolio or work experience evidence (if the course asks)', 'CV আর portfolio বা কাজের অভিজ্ঞতার প্রমাণ (course চাইলে)'),
-    why: b("University document for some postgraduate courses (for example Manchester's MBA needs three years' work experience).", "কিছু postgraduate course-এর university document (যেমন Manchester-এর MBA-তে তিন বছরের কাজের অভিজ্ঞতা লাগে)।"),
+    why: b("University document for some postgraduate courses (for example Manchester’s MBA needs three years' work experience).", "কিছু postgraduate course-এর university document (যেমন Manchester-এর MBA-তে তিন বছরের কাজের অভিজ্ঞতা লাগে)।"),
     who: b('The university.', 'যে university-তে আবেদন করছেন।'),
     when: b('With the application.', 'আবেদনের সময়।'),
     where: b('The university portal.', 'University portal-এ।'),
@@ -345,7 +348,7 @@ export const GB_DOCUMENTS: GuideDocument[] = [
   {
     id: 'finance',
     name: b('Financial evidence (28 days)', 'আর্থিক প্রমাণ (২৮ দিন)'),
-    why: b('Visa document: shows course fees for the first year plus living costs (£1,529 or £1,171 a month for up to 9 months).', 'Visa-র document: প্রথম বছরের course fee আর থাকার খরচ দেখায় (মাসে £1,529 বা £1,171, সর্বোচ্চ ৯ মাস)।'),
+    why: b('Visa document: shows course fees for the first year plus living costs (£1,570 or £1,203 a month for up to 9 months).', 'Visa-র document: প্রথম বছরের course fee আর থাকার খরচ দেখায় (মাসে £1,570 বা £1,203, সর্বোচ্চ ৯ মাস)।'),
     who: b('UK Visas and Immigration.', 'UK-র অভিবাসন দপ্তর UK Visas and Immigration (UKVI)।'),
     when: b('Held for 28 days in a row, ending within 31 days of your application.', 'একটানা ২৮ দিন রাখা, যার শেষ দিন আবেদনের ৩১ দিনের মধ্যে।'),
     where: b('Uploaded with the visa application.', 'Visa আবেদনের সঙ্গে upload।'),
@@ -367,7 +370,7 @@ export const GB_DOCUMENTS: GuideDocument[] = [
   {
     id: 'atas',
     name: b('ATAS certificate (if your course needs one)', 'ATAS সনদ (course-এ লাগলে)'),
-    why: b("Visa document for some master's and PhD courses in sensitive subjects (RQF level 7 or above).", "কিছু সংবেদনশীল বিষয়ের master's আর PhD course-এর (RQF level 7 বা তার বেশি) visa document।"),
+    why: b("Visa document for some master’s and PhD courses in sensitive subjects (RQF level 7 or above).", "কিছু সংবেদনশীল বিষয়ের master’s আর PhD course-এর (RQF level 7 বা তার বেশি) visa document।"),
     who: b('UK Government (Academic Technology Approval Scheme).', 'UK সরকার (Academic Technology Approval Scheme)।'),
     when: b('Before the visa application.', 'Visa আবেদনের আগে।'),
     where: b('Online ATAS application.', 'Online ATAS আবেদন।'),
@@ -416,14 +419,20 @@ export const GB_DOCUMENTS: GuideDocument[] = [
 
 const VISA_FEE: GuideCost = { id: 'visa-fee', label: b('Student visa fee (from outside the UK)', 'Student visa fee (UK-র বাইরে থেকে)'), value: b('£558', '£558'), amount: { value: 558, currency: 'GBP', period: 'one-time' }, source: GB_VISA };
 const IHS_COST: GuideCost = { id: 'ihs', label: b('Immigration Health Surcharge (students)', 'Immigration Health Surcharge (student)'), value: b('£776 per year of the visa', 'visa-র প্রতি বছরে £776'), amount: { value: 776, currency: 'GBP', period: 'year' }, note: b('Charged for the full visa length, which can be longer than the course.', 'পুরো visa-র মেয়াদের জন্য নেওয়া হয়, যা course-এর চেয়ে লম্বা হতে পারে।'), source: GB_IHS };
-const LIVE_LONDON: GuideCost = { id: 'funds-london', label: b('Living costs to show — London', 'দেখাতে হবে থাকার খরচ — London'), value: b('£1,529 per month, for up to 9 months', 'মাসে £1,529, সর্বোচ্চ ৯ মাস'), amount: { value: 1529, currency: 'GBP', period: 'month' }, source: GB_VISA_MONEY };
-const LIVE_OUTSIDE: GuideCost = { id: 'funds-outside', label: b('Living costs to show — outside London', 'দেখাতে হবে থাকার খরচ — London-এর বাইরে'), value: b('£1,171 per month, for up to 9 months', 'মাসে £1,171, সর্বোচ্চ ৯ মাস'), amount: { value: 1171, currency: 'GBP', period: 'month' }, source: GB_VISA_MONEY };
+const LIVE_LONDON: GuideCost = { id: 'funds-london', label: b('Living costs to show — London', 'দেখাতে হবে থাকার খরচ — London'), value: b('£1,570 per month, for up to 9 months', 'মাসে £1,570, সর্বোচ্চ ৯ মাস'), amount: { value: 1570, currency: 'GBP', period: 'month' }, source: GB_VISA_MONEY };
+const LIVE_OUTSIDE: GuideCost = { id: 'funds-outside', label: b('Living costs to show — outside London', 'দেখাতে হবে থাকার খরচ — London-এর বাইরে'), value: b('£1,203 per month, for up to 9 months', 'মাসে £1,203, সর্বোচ্চ ৯ মাস'), amount: { value: 1203, currency: 'GBP', period: 'month' }, source: GB_VISA_MONEY };
 const UCAS_FEE: GuideCost = { id: 'ucas-fee', label: b('UCAS application fee (2027 entry)', 'UCAS আবেদন fee (২০২৭ entry)'), value: b('£34.50 for up to five choices', 'সর্বোচ্চ পাঁচটি choice-এর জন্য £34.50'), amount: { value: 34.5, currency: 'GBP', period: 'one-time' }, source: GB_UCAS_FORM };
 const UNVERIFIED: GuideCost[] = [
   { id: 'tuition', label: b('Tuition', 'Tuition'), value: b('Not verified — set by each university and course; shown on your CAS', 'যাচাই হয়নি — প্রতিটি university আর course ঠিক করে; CAS-এ লেখা থাকে'), status: 'not-verified', source: GB_VISA_MONEY },
   { id: 'rent-food', label: b('Accommodation, food and transport', 'বাসা, খাবার আর যাতায়াত'), value: b('Not verified — varies by city; London is higher', 'যাচাই হয়নি — শহর অনুযায়ী আলাদা; London-এ বেশি'), status: 'not-verified', source: GB_VISA_MONEY },
-  { id: 'tb-fee', label: b('TB test and set-up costs', 'TB test আর শুরুর খরচ'), value: b('Not verified', 'যাচাই হয়নি'), status: 'not-verified', source: GB_TB_BD },
 ];
+const TB_FEE: GuideCost = {
+  id: 'tb-fee',
+  label: b('TB test in Bangladesh (age 11+)', 'Bangladesh-এ TB test (বয়স ১১+)'),
+  value: b('Taka 5,500 at Green Crescent, or 70 USD paid in taka at IOM', 'Green Crescent-এ Taka 5,500, বা IOM-এ টাকায় 70 USD'),
+  status: 'partly-verified',
+  source: GB_TB_BD,
+};
 
 // ------------------------------------------------------------------ common sections
 
@@ -443,16 +452,16 @@ const commonTail = (level: 'bachelors' | 'masters' | 'phd') => [
   { id: 'after', title: b('After your studies', 'পড়া শেষে'), items: [after('after')] },
 ];
 
-// ------------------------------------------------------------------ Bachelor's
+// ------------------------------------------------------------------ Bachelor’s
 
 const BACHELORS: DegreeGuide = {
   level: 'bachelors',
   card: b('Usually 3 years (4 in Scotland) · often after a foundation year', 'সাধারণত ৩ বছর (Scotland-এ ৪) · প্রায়ই foundation year-এর পরে'),
   intro: b(
-    "Most UK bachelor's courses are applied for through UCAS. With the Bangladesh HSC, universities usually ask you to complete a foundation programme first (the University of Edinburgh and the University of Manchester both say so); A-levels or the IB can allow direct entry. Then you need a CAS and a Student visa.",
-    "UK-র বেশিরভাগ bachelor's course-এ UCAS-এর মাধ্যমে আবেদন করতে হয়। Bangladesh-এর HSC দিয়ে university সাধারণত আগে একটি foundation programme শেষ করতে বলে (University of Edinburgh আর University of Manchester — দুটোই তাই বলে); A-level বা IB থাকলে সরাসরি ভর্তি হওয়া যেতে পারে। তারপর CAS আর Student visa।",
+    "Most UK bachelor’s courses are applied for through UCAS. With the Bangladesh HSC, universities usually ask you to complete a foundation programme first (the University of Edinburgh and the University of Manchester both say so); A-levels or the IB can allow direct entry. Then you need a CAS and a Student visa.",
+    "UK-র বেশিরভাগ bachelor’s course-এ UCAS-এর মাধ্যমে আবেদন করতে হয়। Bangladesh-এর HSC দিয়ে university সাধারণত আগে একটি foundation programme শেষ করতে বলে (University of Edinburgh আর University of Manchester — দুটোই তাই বলে); A-level বা IB থাকলে সরাসরি ভর্তি হওয়া যেতে পারে। তারপর CAS আর Student visa।",
   ),
-  costs: { official: [UCAS_FEE, VISA_FEE, IHS_COST, LIVE_LONDON, LIVE_OUTSIDE], estimates: UNVERIFIED },
+  costs: { official: [UCAS_FEE, VISA_FEE, IHS_COST, LIVE_LONDON, LIVE_OUTSIDE, TB_FEE], estimates: UNVERIFIED },
   sections: [
     {
       id: 'eligibility',
@@ -460,7 +469,7 @@ const BACHELORS: DegreeGuide = {
       items: [
         qa(
           'hsc',
-          b("Can you do a Bachelor's in the UK straight after HSC?", "HSC শেষ করে কি সরাসরি UK-তে Bachelor's করা যায়?"),
+          b("Can you do a Bachelor’s in the UK straight after HSC?", "HSC শেষ করে কি সরাসরি UK-তে Bachelor’s করা যায়?"),
           [
             b(
               'Usually not directly. The University of Edinburgh says HSC applicants are usually required to complete a foundation year and does not accept the HSC for direct entry. The University of Manchester says HSC applicants must complete a university-recognised foundation programme before joining an undergraduate course.',
@@ -476,7 +485,7 @@ const BACHELORS: DegreeGuide = {
         ),
         qa(
           'requirements',
-          b("What do you need for a UK Bachelor's?", "UK-তে Bachelor's পড়তে কী কী লাগে?"),
+          b("What do you need for a UK Bachelor’s?", "UK-তে Bachelor’s পড়তে কী কী লাগে?"),
           [b('Accepted qualifications (for HSC holders, usually a completed foundation programme), grades and subjects the course asks for, English at the level the course sets (at least B2 for the visa), a UCAS application with a personal statement and a reference, then a CAS, money to show and a Student visa.', 'গ্রহণযোগ্য qualification (HSC থাকলে সাধারণত শেষ করা foundation programme), course যে grade আর বিষয় চায়, course-এর ঠিক করা level-এর ইংরেজি (visa-র জন্য অন্তত B2), personal statement আর reference-সহ UCAS আবেদন, তারপর CAS, দেখানোর মতো টাকা আর Student visa।')],
           [GB_MANCHESTER_BD, GB_UCAS_FORM, GB_VISA],
         ),
@@ -517,8 +526,8 @@ const BACHELORS: DegreeGuide = {
       items: [
         qa(
           'scholarships',
-          b("Are there scholarships for a Bachelor's?", "Bachelor's-এর জন্য scholarship আছে কি?"),
-          [b("The major UK government scholarships covered here (Chevening, Commonwealth, GREAT) are for postgraduate study. Undergraduate scholarships are university-specific and are not verified here — check each university's scholarship page for Bangladeshi students.", "এখানে যে বড় UK সরকারি scholarship-গুলো আছে (Chevening, Commonwealth, GREAT), সেগুলো postgraduate পড়ার জন্য। Undergraduate scholarship প্রতিটি university-র নিজস্ব, এখানে যাচাই হয়নি — Bangladesh-এর student-দের জন্য প্রতিটি university-র scholarship page দেখুন।")],
+          b("Are there scholarships for a Bachelor’s?", "Bachelor’s-এর জন্য scholarship আছে কি?"),
+          [b("The major UK government scholarships covered here (Chevening, Commonwealth, GREAT) are for postgraduate study. Undergraduate scholarships are university-specific and are not verified here — check each university’s scholarship page for Bangladeshi students.", "এখানে যে বড় UK সরকারি scholarship-গুলো আছে (Chevening, Commonwealth, GREAT), সেগুলো postgraduate পড়ার জন্য। Undergraduate scholarship প্রতিটি university-র নিজস্ব, এখানে যাচাই হয়নি — Bangladesh-এর student-দের জন্য প্রতিটি university-র scholarship page দেখুন।")],
           [GB_CHEVENING_ELIG, GB_CSC_MASTERS, GB_GREAT_BD],
           { status: 'partly-verified' },
         ),
@@ -529,16 +538,16 @@ const BACHELORS: DegreeGuide = {
   ],
 };
 
-// ------------------------------------------------------------------ Master's
+// ------------------------------------------------------------------ Master’s
 
 const MASTERS: DegreeGuide = {
   level: 'masters',
   card: b('Often 1 year (taught) · after a bachelor’s', 'প্রায়ই ১ বছর (taught) · bachelor’s-এর পরে'),
   intro: b(
-    "UK taught master's degrees are applied for directly to each university. Chevening, Commonwealth Master's and GREAT Scholarships all fund one-year taught master's courses, and Bangladesh is eligible for each. After the course you can apply for the Graduate visa.",
-    "UK-র taught master's-এ প্রতিটি university-তে সরাসরি আবেদন করতে হয়। Chevening, Commonwealth Master's আর GREAT Scholarship — তিনটিই এক বছরের taught master's-এর জন্য, আর Bangladesh তিনটিতেই যোগ্য। Course শেষে Graduate visa-র আবেদন করা যায়।",
+    "UK taught master’s degrees are applied for directly to each university. Chevening, Commonwealth Master’s and GREAT Scholarships all fund one-year taught master’s courses, and Bangladesh is eligible for each. After the course you can apply for the Graduate visa.",
+    "UK-র taught master’s-এ প্রতিটি university-তে সরাসরি আবেদন করতে হয়। Chevening, Commonwealth Master’s আর GREAT Scholarship — তিনটিই এক বছরের taught master’s-এর জন্য, আর Bangladesh তিনটিতেই যোগ্য। Course শেষে Graduate visa-র আবেদন করা যায়।",
   ),
-  costs: { official: [VISA_FEE, IHS_COST, LIVE_LONDON, LIVE_OUTSIDE], estimates: UNVERIFIED },
+  costs: { official: [VISA_FEE, IHS_COST, LIVE_LONDON, LIVE_OUTSIDE, TB_FEE], estimates: UNVERIFIED },
   sections: [
     {
       id: 'eligibility',
@@ -546,11 +555,11 @@ const MASTERS: DegreeGuide = {
       items: [
         qa(
           'bachelor',
-          b("What do you need for a UK Master's?", "UK-তে Master's-এ কী লাগে?"),
+          b("What do you need for a UK Master’s?", "UK-তে Master’s-এ কী লাগে?"),
           [
             b(
-              "A bachelor's degree the university accepts, in a subject relevant to the course (prerequisites are on the course page), English at the course's level, and the documents the course asks for (usually transcripts, a personal statement and references; some courses ask for a CV, portfolio or work experience).",
-              "University যে bachelor's degree মানে, course-এর সঙ্গে সম্পর্কিত বিষয়ে (পূর্বশর্ত course page-এ থাকে), course-এর ঠিক করা level-এর ইংরেজি, আর course যে document চায় (সাধারণত transcript, personal statement আর reference; কিছু course CV, portfolio বা কাজের অভিজ্ঞতা চায়)।",
+              "A bachelor’s degree the university accepts, in a subject relevant to the course (prerequisites are on the course page), English at the course’s level, and the documents the course asks for (usually transcripts, a personal statement and references; some courses ask for a CV, portfolio or work experience).",
+              "University যে bachelor’s degree মানে, course-এর সঙ্গে সম্পর্কিত বিষয়ে (পূর্বশর্ত course page-এ থাকে), course-এর ঠিক করা level-এর ইংরেজি, আর course যে document চায় (সাধারণত transcript, personal statement আর reference; কিছু course CV, portfolio বা কাজের অভিজ্ঞতা চায়)।",
             ),
             CHECK_UNI,
           ],
@@ -561,8 +570,8 @@ const MASTERS: DegreeGuide = {
           b('What CGPA is needed?', 'কত CGPA লাগে?'),
           [
             b(
-              "It varies by university. Example: the University of Manchester considers students with at least a four-year bachelor's from a reputable Bangladeshi university, typically with a minimum GPA of 3.2/4 — this can vary by the university of prior study and the grading scale, and some departments ask for more.",
-              "University অনুযায়ী আলাদা। উদাহরণ: University of Manchester Bangladesh-এর স্বীকৃত university থেকে অন্তত চার বছরের bachelor's থাকা student-দের বিবেচনা করে, সাধারণত minimum GPA 3.2/4 — আগের university আর grading scale অনুযায়ী বদলাতে পারে, আর কিছু department বেশি চায়।",
+              "It varies by university. Example: the University of Manchester considers students with at least a four-year bachelor’s from a reputable Bangladeshi university, typically with a minimum GPA of 3.2/4 — this can vary by the university of prior study and the grading scale, and some departments ask for more.",
+              "University অনুযায়ী আলাদা। উদাহরণ: University of Manchester Bangladesh-এর স্বীকৃত university থেকে অন্তত চার বছরের bachelor’s থাকা student-দের বিবেচনা করে, সাধারণত minimum GPA 3.2/4 — আগের university আর grading scale অনুযায়ী বদলাতে পারে, আর কিছু department বেশি চায়।",
             ),
             CHECK_UNI,
           ],
@@ -592,11 +601,11 @@ const MASTERS: DegreeGuide = {
           b('What is Chevening?', 'Chevening কী?'),
           [
             b(
-              "The UK Government's scholarship for a one-year master's at any UK university. It covers tuition, economy travel, arrival and departure allowances, the visa application cost, a contribution to TB testing and a monthly living allowance.",
-              'যেকোনো UK university-তে এক বছরের master\'s-এর জন্য UK সরকারের scholarship। এতে tuition, economy বিমানভাড়া, আসা-যাওয়ার ভাতা, visa আবেদনের খরচ, TB test-এর খরচে অংশ আর মাসিক থাকার ভাতা থাকে।',
+              "The UK Government’s scholarship for a one-year master’s at any UK university. It covers tuition, economy travel, arrival and departure allowances, the visa application cost, a contribution of up to £75 to TB testing and a monthly living allowance. Applications for 2027-2028 are now closed; the next round’s dates had not been announced when this was checked (14 December 2026).",
+              'যেকোনো UK university-তে এক বছরের master\'s-এর জন্য UK সরকারের scholarship। এতে tuition, economy বিমানভাড়া, আসা-যাওয়ার ভাতা, visa আবেদনের খরচ, TB test-এর খরচে সর্বোচ্চ £75 পর্যন্ত অংশ আর মাসিক থাকার ভাতা থাকে। ২০২৭-২০২৮-এর আবেদন এখন বন্ধ; পরের round-এর তারিখ এই যাচাইয়ের সময় (১৪ December ২০২৬) ঘোষিত হয়নি।',
             ),
             b(
-              "You need at least two years' work experience (2,800 hours) after your undergraduate degree, must apply to three different eligible UK courses and hold an unconditional offer from one by Chevening's deadline, and must return home for at least two years afterwards.",
+              "You need at least two years' work experience (2,800 hours) after your undergraduate degree, must apply to three different eligible UK courses and hold an unconditional offer from one by Chevening’s deadline, and must return home for at least two years afterwards.",
               'Undergraduate degree-র পরে অন্তত দুই বছরের কাজের অভিজ্ঞতা (২,৮০০ ঘণ্টা) লাগবে, তিনটি আলাদা যোগ্য UK course-এ আবেদন করে Chevening-এর শেষ তারিখের মধ্যে একটি থেকে unconditional offer থাকতে হবে, আর পরে অন্তত দুই বছর দেশে ফিরে থাকতে হবে।',
             ),
           ],
@@ -604,11 +613,11 @@ const MASTERS: DegreeGuide = {
         ),
         qa(
           'commonwealth',
-          b("What is the Commonwealth Master's Scholarship?", "Commonwealth Master's Scholarship কী?"),
+          b("What is the Commonwealth Master’s Scholarship?", "Commonwealth Master’s Scholarship কী?"),
           [
             b(
-              "A UK government scholarship for citizens of eligible Commonwealth countries — Bangladesh is on the list. It covers approved tuition, return airfare and a stipend of £1,712 a month (£2,000 in London). You need a 2:1 first degree (or a 2:2 plus a relevant postgraduate qualification) and must be unable to afford UK study otherwise. You apply through a nominator (the national nominating agency) and on CSC Central — for 2027/28 by 20 October. Scholars must return home; switching to a Graduate visa is not allowed.",
-              "যোগ্য Commonwealth দেশের নাগরিকদের জন্য UK সরকারের scholarship — Bangladesh তালিকায় আছে। এতে অনুমোদিত tuition, আসা-যাওয়ার বিমানভাড়া আর মাসে £1,712 (London-এ £2,000) ভাতা থাকে। প্রথম degree-তে 2:1 (বা 2:2-এর সঙ্গে প্রাসঙ্গিক postgraduate qualification) লাগবে, আর এই scholarship ছাড়া UK-তে পড়ার সামর্থ্য না থাকতে হবে। আবেদন একটি nominator (জাতীয় nominating agency)-এর মাধ্যমে আর CSC Central-এ — ২০২৭/২৮-এর জন্য ২০ October-এর মধ্যে। Scholar-দের দেশে ফিরতে হয়; Graduate visa-তে যাওয়া যায় না।",
+              "A UK government scholarship for citizens of eligible Commonwealth countries — Bangladesh is on the list. It covers approved tuition, return airfare and a stipend of £1,712 a month (£2,000 in London). You need a 2:1 first degree (or a 2:2 plus a relevant postgraduate qualification) and must be unable to afford UK study otherwise. You apply through a nominator (the national nominating agency) and on CSC Central. The 2027/28 round closed on 20 October 2026. It funds a one-year taught Master’s only and does not fund an MBA. Scholars must return home; switching to a Graduate visa is not allowed.",
+              "যোগ্য Commonwealth দেশের নাগরিকদের জন্য UK সরকারের scholarship — Bangladesh তালিকায় আছে। এতে অনুমোদিত tuition, আসা-যাওয়ার বিমানভাড়া আর মাসে £1,712 (London-এ £2,000) ভাতা থাকে। প্রথম degree-তে 2:1 (বা 2:2-এর সঙ্গে প্রাসঙ্গিক postgraduate qualification) লাগবে, আর এই scholarship ছাড়া UK-তে পড়ার সামর্থ্য না থাকতে হবে। আবেদন একটি nominator (জাতীয় nominating agency)-এর মাধ্যমে আর CSC Central-এ। ২০২৭/২৮-এর আবেদন ২০ October ২০২৬-এ শেষ। এটা শুধু এক বছরের taught Master’s-এর জন্য, MBA-র জন্য নয়। Scholar-দের দেশে ফিরতে হয়; Graduate visa-তে যাওয়া যায় না।",
             ),
           ],
           [GB_CSC_MASTERS],
@@ -616,7 +625,7 @@ const MASTERS: DegreeGuide = {
         qa(
           'great',
           b('What are GREAT Scholarships?', 'GREAT Scholarship কী?'),
-          [b('£10,000 towards tuition for a one-year taught postgraduate course, for Bangladeshi passport holders at participating UK universities (the list changes each year; for 2026-27 it includes the University of Manchester and others). Each university runs its own application and deadline.', 'অংশগ্রহণকারী UK university-তে এক বছরের taught postgraduate course-এর tuition-এ £10,000, Bangladesh-এর passport-ধারীদের জন্য (তালিকা প্রতি বছর বদলায়; ২০২৬-২৭-এ University of Manchester-সহ কয়েকটি আছে)। প্রতিটি university নিজের আবেদন আর শেষ তারিখ ঠিক করে।')],
+          [b('At least £10,000 towards tuition for a one-year taught postgraduate course in 2027-28, for people who hold a Bangladeshi passport and are permanent residents of Bangladesh, at participating UK universities (the list changes each year — check the British Council page for the current list). Each university runs its own application and deadline, so you now: pick your course first, then check that university’s GREAT deadline.', '২০২৭-২৮-এ অংশগ্রহণকারী UK university-তে এক বছরের taught postgraduate course-এর tuition-এ অন্তত £10,000, যাদের Bangladesh-এর passport আছে এবং Bangladesh-এর স্থায়ী বাসিন্দা (তালিকা প্রতি বছর বদলায় — বর্তমান তালিকা British Council-এর page-এ দেখো)। প্রতিটি university নিজের আবেদন আর শেষ তারিখ ঠিক করে; আপনি এখন যা করবেন: আগে course বেছে নাও, তারপর সেই university-র GREAT শেষ তারিখ দেখুন।')],
           [GB_GREAT_BD],
         ),
         { embed: 'scholarships' },
@@ -635,7 +644,7 @@ const PHD: DegreeGuide = {
     'A UK PhD is individually supervised research. You usually contact a potential supervisor first and apply with a research proposal. Funding is either a funded studentship or scholarship, or self-funded; after a PhD the Graduate visa lasts 3 years.',
     'UK-র PhD হলো একজন supervisor-এর অধীনে গবেষণা। সাধারণত আগে সম্ভাব্য supervisor-এর সঙ্গে যোগাযোগ করে research proposal-সহ আবেদন করতে হয়। খরচ চলে funded studentship বা scholarship দিয়ে, নয়তো নিজের টাকায়; PhD-র পরে Graduate visa ৩ বছরের।',
   ),
-  costs: { official: [VISA_FEE, IHS_COST, LIVE_LONDON, LIVE_OUTSIDE], estimates: UNVERIFIED },
+  costs: { official: [VISA_FEE, IHS_COST, LIVE_LONDON, LIVE_OUTSIDE, TB_FEE], estimates: UNVERIFIED },
   sections: [
     {
       id: 'eligibility',
@@ -688,7 +697,7 @@ const PHD: DegreeGuide = {
         qa(
           'commonwealth',
           b('Is there a Commonwealth PhD Scholarship?', 'Commonwealth PhD Scholarship আছে কি?'),
-          [b('Yes, for citizens of least developed Commonwealth countries and fragile states, through nominating agencies; it covers tuition, airfare and a living stipend, and the 2027/28 round closes on 20 October 2026. Whether Bangladesh is on the current eligible list is not verified here — check the Commission’s page.', 'হ্যাঁ, স্বল্পোন্নত Commonwealth দেশ আর ভঙ্গুর রাষ্ট্রের নাগরিকদের জন্য, nominating agency-র মাধ্যমে; এতে tuition, বিমানভাড়া আর থাকার ভাতা থাকে, আর ২০২৭/২৮-এর আবেদন ২০ October ২০২৬-এ শেষ। Bangladesh বর্তমান যোগ্য তালিকায় আছে কিনা, এখানে যাচাই হয়নি — Commission-এর page দেখুন।')],
+          [b('Yes — and Bangladesh is on the eligible list. For citizens of least developed Commonwealth countries and fragile states, through nominating agencies; it covers tuition, airfare and a living stipend. The 2027/28 round closed on 20 October 2026, so you now: watch the Commission’s page for the next round and line up a supervisor early, because a supervisor supporting statement is required.', 'হ্যাঁ — আর Bangladesh যোগ্য তালিকায় আছে। স্বল্পোন্নত Commonwealth দেশ আর ভঙ্গুর রাষ্ট্রের নাগরিকদের জন্য, nominating agency-র মাধ্যমে; এতে tuition, বিমানভাড়া আর থাকার ভাতা থাকে। ২০২৭/২৮-এর আবেদন ২০ October ২০২৬-এ শেষ হয়ে গেছে; আপনি এখন যা করবেন: পরের round-এর জন্য Commission-এর page-এ নজর রাখো আর আগেভাগে supervisor ঠিক করো, কারণ supervisor-এর supporting statement লাগে।')],
           [GB_CSC_PHD],
           { status: 'partly-verified' },
         ),
@@ -719,8 +728,8 @@ export const GB_GUIDE: CountryGuide = {
   checkedAt: GB_READ,
   sourcesPerSection: true,
   intro: b(
-    "The UK offers bachelor's, often one-year taught master's, and research PhDs, taught in English. You apply through UCAS (bachelor's) or directly (postgraduate), get a CAS from the university and apply for a Student visa; after graduating, the Graduate visa lets you stay and work. This guide is built from GOV.UK, UCAS, the scholarship bodies and university pages.",
-    "UK-তে ইংরেজিতে bachelor's, প্রায়ই এক বছরের taught master's আর গবেষণাভিত্তিক PhD পড়া যায়। আবেদন UCAS-এ (bachelor's) বা সরাসরি (postgraduate), university থেকে CAS নিয়ে Student visa; পড়া শেষে Graduate visa দিয়ে থেকে কাজ করা যায়। এই guide GOV.UK, UCAS, scholarship প্রতিষ্ঠান আর university-র page থেকে তৈরি।",
+    "The UK offers bachelor’s, often one-year taught master’s, and research PhDs, taught in English. You apply through UCAS (bachelor\'s) or directly (postgraduate), get a CAS from the university and apply for a Student visa; after graduating, the Graduate visa lets you stay and work. This guide is built from GOV.UK, UCAS, the scholarship bodies and university pages.",
+    "UK-তে ইংরেজিতে bachelor’s, প্রায়ই এক বছরের taught master’s আর গবেষণাভিত্তিক PhD পড়া যায়। আবেদন UCAS-এ (bachelor’s) বা সরাসরি (postgraduate), university থেকে CAS নিয়ে Student visa; পড়া শেষে Graduate visa দিয়ে থেকে কাজ করা যায়। এই guide GOV.UK, UCAS, scholarship প্রতিষ্ঠান আর university-র page থেকে তৈরি।",
   ),
   overview: [
     qa(
@@ -728,8 +737,8 @@ export const GB_GUIDE: CountryGuide = {
       b('How does UK higher education work for international students?', 'International student-দের জন্য UK-র উচ্চশিক্ষা কেমন?'),
       [
         b(
-          "Degree-level courses are RQF level 6 (bachelor's), 7 (master's) and 8 (doctorate); Scotland uses different level numbers. To study on a Student visa you need an offer from a licensed student sponsor. Bachelor's applications mostly go through UCAS; master's and PhD applications go directly to the university.",
-          "Degree-level course হলো RQF level 6 (bachelor's), 7 (master's) আর 8 (doctorate); Scotland-এ level-এর নম্বর আলাদা। Student visa-তে পড়তে licensed student sponsor-এর offer লাগে। Bachelor's-এর আবেদন বেশিরভাগ UCAS-এ; master's আর PhD-র আবেদন সরাসরি university-তে।",
+          "Degree-level courses are RQF level 6 (bachelor’s), 7 (master’s) and 8 (doctorate); Scotland uses different level numbers. To study on a Student visa you need an offer from a licensed student sponsor. Bachelor’s applications mostly go through UCAS; master’s and PhD applications go directly to the university.",
+          "Degree-level course হলো RQF level 6 (bachelor’s), 7 (master’s) আর 8 (doctorate); Scotland-এ level-এর নম্বর আলাদা। Student visa-তে পড়তে licensed student sponsor-এর offer লাগে। Bachelor’s-এর আবেদন বেশিরভাগ UCAS-এ; master’s আর PhD-র আবেদন সরাসরি university-তে।",
         ),
       ],
       [GB_VISA_COURSE, GB_UCAS_DATES],
@@ -759,20 +768,20 @@ export const GB_GUIDE: CountryGuide = {
     ),
   ],
   faqs: [
-    qa('hsc', b("Can you do a Bachelor's in the UK after HSC?", "HSC শেষ করে কি UK-তে Bachelor's করা যায়?"), [b('Usually after a foundation programme: the University of Edinburgh and the University of Manchester both say HSC applicants need a foundation year or programme before an undergraduate course. A-levels or the IB can allow direct entry. Each university sets its own rules.', 'সাধারণত একটি foundation programme-এর পরে: University of Edinburgh আর University of Manchester — দুটোই বলে, undergraduate course-এর আগে HSC আবেদনকারীদের foundation year বা programme লাগে। A-level বা IB থাকলে সরাসরি ভর্তি হওয়া যেতে পারে। প্রতিটি university নিজের নিয়ম ঠিক করে।')], [GB_EDINBURGH_BD, GB_MANCHESTER_BD]),
-    qa('masters-cost', b("How much does a Master's in the UK cost?", "UK-তে Master's করতে কত টাকা লাগে?"), [b('Tuition is set by each university and course (not verified as one figure). Official costs: visa fee £558, IHS £776 per visa year, and for the visa you must show your first-year fee plus £1,529 a month (London) or £1,171 a month (outside London) for up to 9 months.', 'Tuition প্রতিটি university আর course ঠিক করে (একক অঙ্ক হিসেবে যাচাই হয়নি)। Official খরচ: visa fee £558, IHS visa-র প্রতি বছরে £776, আর visa-র জন্য প্রথম বছরের fee সঙ্গে মাসে £1,529 (London) বা £1,171 (London-এর বাইরে), সর্বোচ্চ ৯ মাস দেখাতে হবে।')], [GB_VISA, GB_IHS, GB_VISA_MONEY], { status: 'partly-verified' }),
+    qa('hsc', b("Can you do a Bachelor’s in the UK after HSC?", "HSC শেষ করে কি UK-তে Bachelor’s করা যায়?"), [b('Usually after a foundation programme: the University of Edinburgh and the University of Manchester both say HSC applicants need a foundation year or programme before an undergraduate course. A-levels or the IB can allow direct entry. Each university sets its own rules.', 'সাধারণত একটি foundation programme-এর পরে: University of Edinburgh আর University of Manchester — দুটোই বলে, undergraduate course-এর আগে HSC আবেদনকারীদের foundation year বা programme লাগে। A-level বা IB থাকলে সরাসরি ভর্তি হওয়া যেতে পারে। প্রতিটি university নিজের নিয়ম ঠিক করে।')], [GB_EDINBURGH_BD, GB_MANCHESTER_BD]),
+    qa('masters-cost', b("How much does a Master’s in the UK cost?", "UK-তে Master’s করতে কত টাকা লাগে?"), [b('Tuition is set by each university and course (not verified as one figure). Official costs: visa fee £558, IHS £776 per visa year, and for the visa you must show your first-year fee plus £1,570 a month (London) or £1,203 a month (outside London) for up to 9 months.', 'Tuition প্রতিটি university আর course ঠিক করে (একক অঙ্ক হিসেবে যাচাই হয়নি)। Official খরচ: visa fee £558, IHS visa-র প্রতি বছরে £776, আর visa-র জন্য প্রথম বছরের fee সঙ্গে মাসে £1,570 (London) বা £1,203 (London-এর বাইরে), সর্বোচ্চ ৯ মাস দেখাতে হবে।')], [GB_VISA, GB_IHS, GB_VISA_MONEY], { status: 'partly-verified' }),
     qa('ielts', b('How much IELTS do you need for the UK?', 'UK-তে IELTS কত লাগে?'), [b('The visa needs English equivalent to CEFR B2 for degree-level study; the exact IELTS or other test score is set by each course. Bangladesh is not exempt from proving English.', 'Degree-level পড়াশোনায় visa-র জন্য CEFR B2-এর সমমানের ইংরেজি লাগে; ঠিক কত IELTS বা অন্য test score, তা প্রতিটি course ঠিক করে। Bangladesh ইংরেজির প্রমাণ দেওয়া থেকে ছাড় পায় না।')], [GB_VISA_ENGLISH]),
-    qa('funds', b('How much money do you need to show for a UK Student visa?', 'UK Student visa-র জন্য কত টাকা দেখাতে হয়?'), [b('Your first year’s course fee (as on your CAS) plus £1,529 a month in London or £1,171 a month outside London, for up to 9 months — held for 28 days in a row, ending within 31 days of applying.', 'প্রথম বছরের course fee (CAS অনুযায়ী) সঙ্গে London-এ মাসে £1,529 বা বাইরে মাসে £1,171, সর্বোচ্চ ৯ মাস — একটানা ২৮ দিন রাখা, যার শেষ দিন আবেদনের ৩১ দিনের মধ্যে।')], [GB_VISA_MONEY]),
+    qa('funds', b('How much money do you need to show for a UK Student visa?', 'UK Student visa-র জন্য কত টাকা দেখাতে হয়?'), [b('Your first year’s course fee (as on your CAS) plus £1,570 a month in London or £1,203 a month outside London, for up to 9 months — held for 28 days in a row, ending within 31 days of applying.', 'প্রথম বছরের course fee (CAS অনুযায়ী) সঙ্গে London-এ মাসে £1,570 বা বাইরে মাসে £1,203, সর্বোচ্চ ৯ মাস — একটানা ২৮ দিন রাখা, যার শেষ দিন আবেদনের ৩১ দিনের মধ্যে।')], [GB_VISA_MONEY]),
     qa('work', b('Can you work while studying in the UK?', 'UK-তে পড়ার পাশাপাশি কাজ করা যায়?'), [b('Degree-level students at a higher education provider with a good compliance record can work up to 20 hours a week in term time and full-time outside term time. No self-employment.', 'ভালো নিয়ম-পালনের রেকর্ড থাকা higher education provider-এর degree-level student term-এ সপ্তাহে ২০ ঘণ্টা পর্যন্ত আর term-এর বাইরে full-time কাজ করতে পারেন। Self-employment নয়।')], [GB_APPENDIX_STUDENT]),
-    qa('scholarships', b('Can you get a scholarship for the UK?', 'UK-তে scholarship পাওয়া যায়?'), [b("Yes, mainly for postgraduate study: Chevening (one-year master's), Commonwealth Master's Scholarships (Bangladesh eligible), GREAT Scholarships (£10,000 towards tuition, for Bangladesh) and PhD studentships. Undergraduate scholarships are university-specific.", "হ্যাঁ, মূলত postgraduate-এর জন্য: Chevening (এক বছরের master's), Commonwealth Master's Scholarship (Bangladesh যোগ্য), GREAT Scholarship (Bangladesh-এর জন্য tuition-এ £10,000) আর PhD studentship। Undergraduate scholarship প্রতিটি university-র নিজস্ব।")], [GB_CHEVENING_ELIG, GB_CSC_MASTERS, GB_GREAT_BD, GB_UKRI]),
-    qa('chevening', b('What is Chevening?', 'Chevening কী?'), [b("The UK Government's scholarship for a one-year master's. It covers tuition, travel, visa costs and a living allowance; you need two years' work experience after your degree and must return home for two years afterwards.", 'এক বছরের master\'s-এর জন্য UK সরকারের scholarship। এতে tuition, ভ্রমণ, visa-র খরচ আর থাকার ভাতা থাকে; degree-র পরে দুই বছরের কাজের অভিজ্ঞতা লাগে, আর পরে দুই বছর দেশে ফিরে থাকতে হয়।')], [GB_CHEVENING_ELIG, GB_CHEVENING_COVER]),
+    qa('scholarships', b('Can you get a scholarship for the UK?', 'UK-তে scholarship পাওয়া যায়?'), [b("Yes, mainly for postgraduate study: Chevening (one-year master’s), Commonwealth Master’s Scholarships (Bangladesh eligible), GREAT Scholarships (at least £10,000 towards tuition, for Bangladesh, 2027-28) and PhD studentships. Undergraduate scholarships are university-specific.", "হ্যাঁ, মূলত postgraduate-এর জন্য: Chevening (এক বছরের master’s), Commonwealth Master’s Scholarship (Bangladesh যোগ্য), GREAT Scholarship (Bangladesh-এর জন্য tuition-এ অন্তত £10,000, ২০২৭-২৮) আর PhD studentship। Undergraduate scholarship প্রতিটি university-র নিজস্ব।")], [GB_CHEVENING_ELIG, GB_CSC_MASTERS, GB_GREAT_BD, GB_UKRI]),
+    qa('chevening', b('What is Chevening?', 'Chevening কী?'), [b("The UK Government’s scholarship for a one-year master’s. It covers tuition, travel, visa costs and a living allowance; you need two years' work experience after your degree and must return home for two years afterwards.", 'এক বছরের master\'s-এর জন্য UK সরকারের scholarship। এতে tuition, ভ্রমণ, visa-র খরচ আর থাকার ভাতা থাকে; degree-র পরে দুই বছরের কাজের অভিজ্ঞতা লাগে, আর পরে দুই বছর দেশে ফিরে থাকতে হয়।')], [GB_CHEVENING_ELIG, GB_CHEVENING_COVER]),
     qa('after', b('Can you stay in the UK after your studies?', 'UK-তে পড়া শেষ করার পর থাকা যায় কি?'), [b('Yes, on the Graduate visa: 2 years if you apply by 31 December 2026, 18 months from 1 January 2027, and 3 years after a PhD. The fee is £937 plus the healthcare surcharge. (Commonwealth scholars cannot switch to it.)', 'হ্যাঁ, Graduate visa-তে: ৩১ December ২০২৬-এর মধ্যে আবেদন করলে ২ বছর, ১ January ২০২৭ থেকে ১৮ মাস, আর PhD-র পরে ৩ বছর। Fee £937, সঙ্গে healthcare surcharge। (Commonwealth scholar-রা এতে যেতে পারেন না।)')], [GB_GRADUATE, GB_CSC_MASTERS]),
     qa('visa', b('How do you get the UK Student visa?', 'UK Student visa কীভাবে পাবেন?'), [b('Unconditional offer → CAS → funds held 28 days, TB test → online application (at most 6 months before the course, fee £558 + IHS) → biometrics at VFS Global Dhaka → decision usually in about 3 weeks → eVisa.', 'Unconditional offer → CAS → ২৮ দিন টাকা রাখা, TB test → online আবেদন (course-এর সর্বোচ্চ ৬ মাস আগে, fee £558 + IHS) → VFS Global ঢাকা-য় biometrics → সাধারণত প্রায় ৩ সপ্তাহে সিদ্ধান্ত → eVisa।')], [GB_VISA, GB_VISA_COURSE, GB_TB_BD, GB_VFS_BD]),
     qa('documents', b('Which documents are needed?', 'কী কী documents লাগে?'), [b('University: certificates and transcripts, English test, personal statement, reference(s), and for some courses a CV, portfolio or research proposal. Visa: passport, CAS, financial evidence, TB test, ATAS if required, parental consent if under 18. Scholarship documents are separate. Each degree guide explains every document once.', 'University: সনদ আর transcript, English test, personal statement, reference, আর কিছু course-এ CV, portfolio বা research proposal। Visa: passport, CAS, আর্থিক প্রমাণ, TB test, দরকার হলে ATAS, ১৮-র কম হলে বাবা-মায়ের সম্মতি। Scholarship-এর document আলাদা। প্রতিটি degree guide-এ প্রতিটি document একবার ব্যাখ্যা করা আছে।')], [GB_VISA_DOCS, GB_UCAS_FORM, GB_CSC_MASTERS]),
-    qa('bachelors', b("What do you need for a Bachelor's?", "Bachelor's-এ কী লাগে?"), [b('Accepted qualifications (HSC holders: usually a foundation programme), English, a UCAS application with personal statement and reference, then CAS and visa.', 'গ্রহণযোগ্য qualification (HSC থাকলে সাধারণত foundation programme), ইংরেজি, personal statement আর reference-সহ UCAS আবেদন, তারপর CAS আর visa।')], [GB_MANCHESTER_BD, GB_UCAS_FORM]),
-    qa('masters', b("What do you need for a Master's?", "Master's-এ কী লাগে?"), [b("A relevant bachelor's the university accepts (Manchester example: typically GPA 3.2/4 from a four-year degree), English, and the course's documents; apply directly to the university.", "University যে প্রাসঙ্গিক bachelor's মানে (Manchester-এর উদাহরণ: চার বছরের degree-তে সাধারণত GPA 3.2/4), ইংরেজি আর course-এর document; সরাসরি university-তে আবেদন।")], [GB_MANCHESTER_BD]),
+    qa('bachelors', b("What do you need for a Bachelor’s?", "Bachelor’s-এ কী লাগে?"), [b('Accepted qualifications (HSC holders: usually a foundation programme), English, a UCAS application with personal statement and reference, then CAS and visa.', 'গ্রহণযোগ্য qualification (HSC থাকলে সাধারণত foundation programme), ইংরেজি, personal statement আর reference-সহ UCAS আবেদন, তারপর CAS আর visa।')], [GB_MANCHESTER_BD, GB_UCAS_FORM]),
+    qa('masters', b("What do you need for a Master’s?", "Master’s-এ কী লাগে?"), [b("A relevant bachelor’s the university accepts (Manchester example: typically GPA 3.2/4 from a four-year degree), English, and the course’s documents; apply directly to the university.", "University যে প্রাসঙ্গিক bachelor’s মানে (Manchester-এর উদাহরণ: চার বছরের degree-তে সাধারণত GPA 3.2/4), ইংরেজি আর course-এর document; সরাসরি university-তে আবেদন।")], [GB_MANCHESTER_BD]),
     qa('phd', b('What do you need for a PhD?', 'PhD-তে কী লাগে?'), [b('A supervisor’s interest, a research proposal and funding (a studentship or scholarship, or self-funding); requirements are set by each university.', 'Supervisor-এর আগ্রহ, research proposal আর funding (studentship, scholarship, নয়তো নিজের খরচ); শর্ত প্রতিটি university ঠিক করে।')], [GB_MANCHESTER_BD, GB_UKRI]),
-    qa('universities', b('Which universities are there?', 'কোন কোন university আছে?'), [b("Examples on each degree page — Imperial College London, King's College London, University College London and the universities of Birmingham, Cambridge, Edinburgh, Manchester and Oxford — are listed alphabetically, not ordered by quality.", "প্রতিটি degree page-এ উদাহরণ — Imperial College London, King's College London, University College London, আর Birmingham, Cambridge, Edinburgh, Manchester ও Oxford-এর university — বর্ণানুক্রমে দেওয়া, মান অনুযায়ী সাজানো নয়।")], [GB_VISA_COURSE]),
+    qa('universities', b('Which universities are there?', 'কোন কোন university আছে?'), [b("Examples on each degree page — Imperial College London, King’s College London, University College London and the universities of Birmingham, Cambridge, Edinburgh, Manchester and Oxford — are listed alphabetically, not ordered by quality.", "প্রতিটি degree page-এ উদাহরণ — Imperial College London, King’s College London, University College London, আর Birmingham, Cambridge, Edinburgh, Manchester ও Oxford-এর university — বর্ণানুক্রমে দেওয়া, মান অনুযায়ী সাজানো নয়।")], [GB_VISA_COURSE]),
     qa('bangladesh', b('What should a Bangladeshi student know?', 'Bangladesh-এর student-দের কী জানা দরকার?'), [
       b('Verified for Bangladesh: you need a TB test from an approved clinic; you must show financial evidence and prove English (Bangladesh is on neither exemption list); biometrics are given at the UK Visa Application Centre in Dhaka (VFS Global); Bangladesh is eligible for Commonwealth Master’s and GREAT Scholarships; with HSC, universities such as Edinburgh and Manchester require a foundation programme. Other Bangladesh-specific requirements: not verified yet.', 'Bangladesh-এর জন্য যাচাই করা: approved clinic-এ TB test লাগবে; আর্থিক প্রমাণ আর ইংরেজির প্রমাণ দিতে হবে (Bangladesh কোনো ছাড়ের তালিকায় নেই); biometrics দিতে হয় ঢাকার UK Visa Application Centre-এ (VFS Global); Bangladesh Commonwealth Master\'s আর GREAT Scholarship-এ যোগ্য; HSC থাকলে Edinburgh আর Manchester-এর মতো university foundation programme চায়। অন্যান্য Bangladesh-নির্দিষ্ট শর্ত: এখনো যাচাই হয়নি।'),
     ], [GB_TB_BD, GB_VISA_MONEY, GB_VISA_ENGLISH, GB_VFS_BD, GB_CSC_MASTERS, GB_GREAT_BD, GB_EDINBURGH_BD, GB_MANCHESTER_BD]),
@@ -785,8 +794,8 @@ export const GB_GUIDE: CountryGuide = {
   degrees: { bachelors: BACHELORS, masters: MASTERS, phd: PHD },
   factors: [
     { id: 'public-tuition', kind: 'fact', status: 'not-verified' },
-    { id: 'funds-to-show', kind: 'fact', status: 'verified', value: { min: 1171, max: 1529, unit: 'GBP/month', text: b('First-year fee plus £1,529 a month (London) or £1,171 (outside London), up to 9 months.', 'প্রথম বছরের fee সঙ্গে মাসে £1,529 (London) বা £1,171 (বাইরে), সর্বোচ্চ ৯ মাস।') }, source: GB_VISA_MONEY },
-    { id: 'living-cost', kind: 'estimate', status: 'partly-verified', value: { min: 1171, max: 1529, unit: 'GBP/month', text: b('Only the visa minimum is official; real costs vary by city.', 'শুধু visa-র minimum official; আসল খরচ শহর অনুযায়ী আলাদা।') }, source: GB_VISA_MONEY },
+    { id: 'funds-to-show', kind: 'fact', status: 'verified', value: { min: 1203, max: 1570, unit: 'GBP/month', text: b('First-year fee plus £1,570 a month (London) or £1,203 (outside London), up to 9 months.', 'প্রথম বছরের fee সঙ্গে মাসে £1,570 (London) বা £1,203 (বাইরে), সর্বোচ্চ ৯ মাস।') }, source: GB_VISA_MONEY },
+    { id: 'living-cost', kind: 'estimate', status: 'partly-verified', value: { min: 1203, max: 1570, unit: 'GBP/month', text: b('Only the visa minimum is official; real costs vary by city.', 'শুধু visa-র minimum official; আসল খরচ শহর অনুযায়ী আলাদা।') }, source: GB_VISA_MONEY },
     { id: 'work-during-study', kind: 'fact', status: 'verified', value: { max: 20, unit: 'hours/week', text: b('Up to 20 hours a week in term time for degree-level students; full-time outside term.', 'Degree-level student-দের term-এ সপ্তাহে ২০ ঘণ্টা পর্যন্ত; term-এর বাইরে full-time।') }, source: GB_APPENDIX_STUDENT },
     { id: 'post-study-stay', kind: 'fact', status: 'verified', value: { min: 18, max: 36, unit: 'months', text: b('Graduate visa: 2 years if applying by 31 Dec 2026, 18 months from 1 Jan 2027; 3 years after a PhD.', 'Graduate visa: ৩১ Dec ২০২৬-এর মধ্যে আবেদনে ২ বছর, ১ Jan ২০২৭ থেকে ১৮ মাস; PhD-র পরে ৩ বছর।') }, source: GB_GRADUATE },
     { id: 'english-programs', kind: 'fact', status: 'verified', value: { unit: 'programs', text: b('Courses are taught in English; B2 English is needed for degree-level study.', 'Course ইংরেজিতে পড়ানো হয়; degree-level-এ B2 ইংরেজি লাগে।') }, source: GB_VISA_ENGLISH },

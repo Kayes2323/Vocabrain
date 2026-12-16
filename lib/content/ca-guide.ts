@@ -2,7 +2,10 @@ import type { Bilingual, SourceRef } from '@/lib/models';
 import type { CountryGuide, DegreeGuide, GuideAnswer, GuideCost, GuideDocument, GuideKind, GuideStatus } from '@/lib/abroad/guides';
 import {
   CA_APPLY,
+  CA_CAP_2026,
+  CA_CAP_2027,
   CA_CGRSD,
+  CA_DLI_LIST,
   CA_EDUCANADA_COST,
   CA_FEES,
   CA_FUNDS,
@@ -10,13 +13,21 @@ import {
   CA_MEDICAL,
   CA_MEDICAL_LIST,
   CA_PAL,
+  CA_PAL_MANUAL,
+  CA_PANEL_PHYSICIAN,
   CA_PGWP_ABOUT,
   CA_PGWP_APPLY,
+  CA_PGWP_DOCS,
   CA_PGWP_ELIG,
+  CA_PGWP_LANGUAGE,
+  CA_PHD_FAST,
   CA_QC_COSTS,
   CA_READ,
+  CA_SDS,
   CA_SICS,
   CA_SPOUSE,
+  CA_SPOUSE_VISITOR,
+  CA_SPOUSE_WORK_PERMIT,
   CA_STATCAN,
   CA_UALBERTA_BD,
   CA_UOFT_COUNTRY,
@@ -65,8 +76,19 @@ const CHECK_UNI = b(
 );
 
 const FUNDS_CHANGE = b(
-  'The amount changed on 1 September 2026: applications made between 1 January 2025 and 31 August 2026 needed CAD 22,895 for one person; from 1 September 2026 it is CAD 23,448. Websites and agents still quoting older amounts are out of date.',
-  'অঙ্কটি ১ September 2026-এ বদলেছে: ১ January 2025 থেকে ৩১ August 2026-এর মধ্যে করা আবেদনে একজনের জন্য CAD 22,895 লাগত; ১ September 2026 থেকে CAD 23,448। যেসব website বা agent এখনো পুরোনো অঙ্ক বলে, সেগুলো হালনাগাদ নয়।',
+  'The amount is updated every 1 September: it rose to CAD 22,895 for one person on 1 September 2025, and to CAD 23,448 on 1 September 2026. Websites and agents still quoting CAD 10,000, CAD 20,635 or CAD 22,895 for a new application are out of date.',
+  'অঙ্কটি প্রতি বছর ১ September-এ বদলায়: একজনের জন্য ১ September 2025-এ বেড়ে CAD 22,895 হয়েছিল, আর ১ September 2026-এ হয়েছে CAD 23,448। নতুন আবেদনের জন্য যেসব website বা agent এখনো CAD 10,000, CAD 20,635 বা CAD 22,895 বলে, সেগুলো হালনাগাদ নয়।',
+);
+
+
+const SPOUSE_VISITOR = b(
+  'Coming with you is not the same as being allowed to work. If your spouse is not eligible for that open work permit, they may still apply to come with you or visit you as a visitor, if they meet all the requirements for temporary residents, satisfy an officer that they will stay only temporarily, and meet the conditions for a temporary resident visa if their passport needs one. Visitor status does not allow work: a spouse needs a work permit to work in Canada, so a visitor spouse must not take a job unless they later get a work permit another way.',
+  'সঙ্গে যাওয়া আর কাজের অনুমতি এক জিনিস নয়। Spouse ওই open work permit-এর যোগ্য না হলেও visitor হিসেবে আপনার সঙ্গে আসা বা আপনাকে দেখতে আসার আবেদন করতে পারেন, যদি তিনি temporary resident-এর সব শর্ত পূরণ করেন, officer-কে বোঝাতে পারেন যে তিনি শুধু সাময়িকভাবে থাকবেন, আর তাঁর passport-এ temporary resident visa লাগলে তার শর্ত পূরণ করেন। Visitor হিসেবে কাজ করা যায় না: Canada-য় কাজ করতে spouse-এর work permit লাগে, তাই visitor spouse অন্য পথে work permit না পেলে চাকরি নিতে পারবেন না।',
+);
+
+const PAL_EXEMPT_PROOF = b(
+  'How to prove the exemption and check “public”: IRCC says that if you meet an exception, you must provide any evidence in the “Client information” field of the application — the pages read do not name one single exemption form, so upload evidence that shows a degree-granting master’s or doctoral program at a public DLI. To check the institution, use IRCC’s designated learning institutions list: select the tab for graduate degree-granting programs that do not require a PAL/TAL, choose the province or territory, then search the school and program. A graduate program at a private DLI, or one that gives a diploma or certificate instead of a degree, does not meet this exception and needs a PAL/TAL.',
+  'ছাড়ের প্রমাণ ও “সরকারি/public” যাচাই: IRCC বলে, ছাড়ের শর্তে পড়লে আবেদনের “Client information” field-এ প্রমাণ দিতেই হবে — পড়া page-গুলোতে ছাড়ের জন্য একটিমাত্র নির্দিষ্ট form-এর নাম নেই, তাই সরকারি DLI-তে degree-দেওয়া master’s বা doctoral program-এ আছেন তা দেখায় এমন প্রমাণ upload করুন। প্রতিষ্ঠান যাচাই করতে IRCC-র designated learning institutions list ব্যবহার করুন: PAL/TAL লাগে না এমন graduate degree program-এর tab বাছুন, প্রদেশ বা অঞ্চল বাছুন, তারপর school ও program খুঁজুন। বেসরকারি (private) DLI-র graduate program, বা degree-র বদলে diploma/certificate দেওয়া program এই ছাড় পায় না — সেগুলোতে PAL/TAL লাগবে।',
 );
 
 // ------------------------------------------------------------------ shared answers
@@ -81,11 +103,11 @@ const permit = (id: string) =>
         'Designated learning institution (DLI)-এর letter of acceptance, আর্থিক সামর্থ্যের প্রমাণ, পরিচয়ের প্রমাণ, আর বেশিরভাগ ক্ষেত্রে provincial বা territorial attestation letter (PAL/TAL) — আপনার program-এ এটা লাগবে কিনা, প্রতিটি degree page-এ বলা আছে। Quebec-এ পড়লে এর বদলে Quebec Acceptance Certificate (CAQ) লাগে; সেটাই PAL/TAL-এর কাজ করে। আবেদন online-এ করতে হয় (কাগজে শুধু সীমিত ক্ষেত্রে, যেমন এমন অক্ষমতা যার কারণে online আবেদন সম্ভব নয়)।',
       ),
       b(
-        'The study permit fee is CAD 150. Applicants aged 14 to 79 usually give biometrics (fingerprints and a photo, CAD 85) at a visa application centre by appointment. A medical exam may be requested, and police certificates may be requested.',
-        'Study permit-এর fee CAD 150। ১৪ থেকে ৭৯ বছর বয়সী আবেদনকারীরা সাধারণত appointment নিয়ে visa application centre-এ biometrics (আঙুলের ছাপ আর ছবি, CAD 85) দেন। Medical exam চাওয়া হতে পারে, police certificate-ও চাওয়া হতে পারে।',
+        'The study permit fee is CAD 150. Applicants aged 14 to 79 usually give biometrics (fingerprints and a photo, CAD 85) at a visa application centre by appointment, within 30 days of the instruction letter. There is no faster Student Direct Stream (SDS) route any more: it ended on 8 November 2024, and Bangladesh was never on its list of eligible countries — everyone now applies through the regular stream. What to do now: after your letter of acceptance, check whether you need a PAL/TAL, prepare your proof of funds, then apply online and book biometrics as soon as you are asked.',
+        'Study permit-এর fee CAD 150। ১৪ থেকে ৭৯ বছর বয়সী আবেদনকারীরা সাধারণত নির্দেশনার চিঠি পাওয়ার ৩০ দিনের মধ্যে appointment নিয়ে visa application centre-এ biometrics (আঙুলের ছাপ আর ছবি, CAD 85) দেন। দ্রুত Student Direct Stream (SDS) পথটি আর নেই: ৮ November 2024-এ তা বন্ধ হয়েছে, আর Bangladesh কখনোই এর যোগ্য দেশের তালিকায় ছিল না — এখন সবাই regular stream-এ আবেদন করেন। আপনি এখন কী করবেন: letter of acceptance পাওয়ার পর PAL/TAL লাগবে কিনা দেখুন, টাকার প্রমাণ তৈরি করুন, তারপর online-এ আবেদন করে বলা মাত্র biometrics-এর appointment নিন।',
       ),
     ],
-    [CA_APPLY, CA_GUIDE_5269, CA_FEES, CA_VAC],
+    [CA_APPLY, CA_GUIDE_5269, CA_FEES, CA_VAC, CA_SDS],
     { allDegrees: true },
   );
 
@@ -102,6 +124,14 @@ const funds = (id: string) =>
         'For Quebec, the Government of Quebec sets the amount for the CAQ: CAD 24,617 a year for one person if you apply from 1 January 2026.',
         'Quebec-এর জন্য CAQ-এর অঙ্ক Quebec সরকার ঠিক করে: ১ January 2026 থেকে আবেদন করলে একজনের জন্য বছরে CAD 24,617।',
       ),
+      b(
+        'A GIC is not compulsory: it is only one example of proof. IRCC also accepts, for example, bank statements for the past 6 months (including the month you apply or the month before) showing where the money came from, an education loan, or a scholarship. You must show the first year in full and explain how you will pay for later years. What to do now: add up first-year tuition + CAD 23,448 + travel, and keep the source of every large deposit documented.',
+        'GIC বাধ্যতামূলক নয়: এটা প্রমাণের একটি উদাহরণ মাত্র। IRCC আরও গ্রহণ করে, যেমন গত ৬ মাসের bank statement (আবেদনের মাস বা তার আগের মাসসহ, টাকার উৎস দেখিয়ে), education loan বা scholarship। প্রথম বছরের পুরো টাকা দেখাতে হবে, আর পরের বছরগুলোর খরচ কীভাবে দেবেন তা বোঝাতে হবে। আপনি এখন কী করবেন: প্রথম বছরের tuition + CAD 23,448 + যাতায়াত যোগ করুন, আর প্রতিটি বড় জমার উৎসের প্রমাণ গুছিয়ে রাখুন।',
+      ),
+      b(
+        'Two honest limits: this guide gives the one-person figure (CAD 23,448) and the family-of-four figure (CAD 43,572), but the two-person figure for a student plus spouse was not verified from IRCC’s official chart here, so do not guess or interpolate it — check IRCC’s chart for your family size on the day you apply. IRCC also requires proof for transportation to and from Canada for you and any accompanying family, but gives no fixed travel amount on the page read: the living-expense amounts exclude tuition and transportation, so budget your actual travel cost separately.',
+        'দুটি সৎ সীমা: এই guide-এ একজনের অঙ্ক (CAD 23,448) আর চারজনের পরিবারের অঙ্ক (CAD 43,572) আছে, কিন্তু student + spouse মিলিয়ে দুজনের অঙ্ক IRCC-র অফিসিয়াল chart থেকে এখানে যাচাই হয়নি, তাই অনুমান বা হিসাব করে বসাবেন না — আবেদনের দিন আপনার পরিবারের আকার অনুযায়ী IRCC-র chart দেখুন। IRCC আপনার ও সঙ্গে যাওয়া পরিবারের Canada আসা-যাওয়ার যাতায়াতের প্রমাণও চায়, কিন্তু পড়া page-এ যাতায়াতের কোনো নির্দিষ্ট অঙ্ক দেয় না: থাকার খরচের অঙ্কে tuition ও যাতায়াত ধরা নেই, তাই আসল যাতায়াত খরচ আলাদা করে বাজেটে রাখুন।',
+      ),
     ],
     [CA_FUNDS, CA_GUIDE_5269, CA_QC_COSTS],
     { allDegrees: true, discrepancy: FUNDS_CHANGE },
@@ -116,7 +146,7 @@ const work = (id: string) =>
         'If your study permit allows off-campus work: up to 24 hours a week during regular school terms, and unlimited hours during scheduled breaks set by your school, such as summer and winter holidays or a reading week.',
         'আপনার study permit campus-এর বাইরে কাজের অনুমতি দিলে: নিয়মিত সেমিস্টারে সপ্তাহে সর্বোচ্চ ২৪ ঘণ্টা, আর আপনার প্রতিষ্ঠানের নির্ধারিত ছুটিতে (যেমন গ্রীষ্ম ও শীতের ছুটি বা reading week) ঘণ্টার কোনো সীমা নেই।',
       ),
-      b('Check the conditions printed on your study permit before you start work.', 'কাজ শুরুর আগে study permit-এ লেখা শর্ত দেখে নিন।'),
+      b('You cannot work before your study program starts, and you must be a full-time student at a designated learning institution. What to do now: check the conditions printed on your study permit before you accept any job, and count your hours every week — more than 24 hours in a term breaks your permit conditions.', 'আপনার program শুরু হওয়ার আগে কাজ করা যায় না, আর designated learning institution-এ full-time student থাকতে হবে। আপনি এখন কী করবেন: কোনো কাজ নেওয়ার আগে study permit-এ লেখা শর্ত দেখুন, আর প্রতি সপ্তাহে ঘণ্টা গুনুন — সেমিস্টারে ২৪ ঘণ্টার বেশি কাজ permit-এর শর্ত ভাঙে।'),
     ],
     [CA_WORK],
     { allDegrees: true },
@@ -132,11 +162,19 @@ const after = (id: string) =>
         "Post-graduation work permit (PGWP)-এর মাধ্যমে। Bachelor's, master's বা doctoral degree-র graduate-দের বিষয়ের (field of study) কোনো শর্ত নেই, তবে চারটি ভাষা-দক্ষতাতেই ইংরেজিতে CLB 7 (বা French-এ NCLC 7) দেখাতে হয়। Graduate হওয়ার পর আবেদনের জন্য ১৮০ দিন পর্যন্ত সময় পাবেন; fee CAD 255 (work permit fee আর open work permit holder fee মিলিয়ে)।",
       ),
       b(
+        'What CLB 7 means in IELTS: on IRCC’s PGWP table, IELTS General Training 6.0 in each of reading, writing, listening and speaking equals CLB 7. IRCC says you should take the IELTS General Training option (not the Academic test used for university admission), the test should be taken in person, and results must be less than 2 years old when you submit the PGWP application — so an admission IELTS from years earlier will normally not do; plan a fresh General Training test near graduation if needed.',
+        'CLB 7 মানে IELTS-এ কত: IRCC-র PGWP table অনুযায়ী IELTS General Training-এ reading, writing, listening ও speaking — প্রতিটিতে 6.0 পেলে তা CLB 7-এর সমান। IRCC বলে IELTS General Training option-টি নিতে (university ভর্তির Academic test নয়), test সশরীরে দিতে হয়, আর PGWP আবেদন জমা দেওয়ার সময় result-এর বয়স ২ বছরের কম হতে হবে — তাই কয়েক বছর আগের ভর্তির IELTS সাধারণত চলবে না; দরকার হলে graduate হওয়ার কাছাকাছি নতুন General Training test-এর পরিকল্পনা রাখুন।',
+      ),
+      b(
         'How long the PGWP lasts depends on your program and is explained on each degree page; it can never run past your passport expiry. A PGWP is temporary and does not promise permanent residence.',
         'PGWP কতদিনের হবে তা program-এর উপর নির্ভর করে, প্রতিটি degree page-এ বলা আছে; passport-এর মেয়াদের বেশি কখনো হয় না। PGWP অস্থায়ী, স্থায়ী বসবাসের নিশ্চয়তা দেয় না।',
       ),
+      b(
+        'Careful: the no-field-of-study rule is only for degree graduates. If you instead take a diploma or certificate (not a degree) and applied for your study permit on or after 1 November 2024, your program must be in an eligible field of study, and the language level is CLB 7 for other university programs or CLB 5 for college programs. What to do now: before choosing a program, check on the DLI list that it is PGWP-eligible.',
+        'সাবধান: বিষয়ের শর্ত না থাকার নিয়মটি শুধু degree graduate-দের জন্য। Degree-র বদলে diploma বা certificate নিলে, আর study permit-এর আবেদন ১ November 2024 বা তার পরে হলে, আপনার program-কে যোগ্য বিষয়ের (eligible field of study) তালিকায় থাকতে হবে; ভাষার মাত্রা অন্য university program-এ CLB 7, college program-এ CLB 5। আপনি এখন কী করবেন: program বাছার আগে DLI তালিকায় দেখুন সেটি PGWP-যোগ্য কিনা।',
+      ),
     ],
-    [CA_PGWP_ELIG, CA_PGWP_APPLY, CA_PGWP_ABOUT],
+    [CA_PGWP_ELIG, CA_PGWP_APPLY, CA_PGWP_ABOUT, CA_PGWP_DOCS, CA_PGWP_LANGUAGE],
     { allDegrees: true },
   );
 
@@ -146,16 +184,20 @@ const health = (id: string) =>
     b('Do you need a medical exam?', 'Medical exam লাগবে কি?'),
     [
       b(
-        'IRCC requires an immigration medical exam if you will stay more than 6 months and, in the year before you come, lived in or travelled to certain countries or territories for 6 months or more in a row. IRCC updated this country list from November 2025.',
-        'IRCC-র নিয়মে immigration medical exam লাগে যদি আপনি ৬ মাসের বেশি থাকবেন এবং আসার আগের এক বছরে টানা ৬ মাস বা তার বেশি নির্দিষ্ট কিছু দেশ বা অঞ্চলে থেকেছেন বা ভ্রমণ করেছেন। IRCC এই দেশের তালিকা November 2025 থেকে হালনাগাদ করেছে।',
+        'Yes, for most Bangladeshi students: IRCC requires an immigration medical exam if you will stay more than 6 months and, in the year before you come, lived in or travelled to certain countries or territories for 6 months or more in a row — and Bangladesh is marked "yes" on IRCC\'s current list (updated 3 November 2025).',
+        'হ্যাঁ, বেশিরভাগ বাংলাদেশি শিক্ষার্থীর জন্য: আপনি ৬ মাসের বেশি থাকলে এবং আসার আগের এক বছরে টানা ৬ মাস বা তার বেশি নির্দিষ্ট কিছু দেশে থেকে থাকলে IRCC immigration medical exam চায় — আর IRCC-র বর্তমান তালিকায় (৩ November 2025-এ হালনাগাদ) Bangladesh-এর পাশে "yes" আছে।',
       ),
       b(
-        'Whether Bangladesh is marked "yes" on the current list could not be confirmed from the page as read, so this needs review: check the IRCC list yourself before applying, and follow any medical instructions IRCC sends you.',
-        'বর্তমান তালিকায় Bangladesh-এর পাশে "yes" আছে কিনা, পড়া page থেকে নিশ্চিত করা যায়নি, তাই এটা পুনর্যাচাই দরকার: আবেদনের আগে IRCC-র তালিকা নিজে দেখে নিন, আর IRCC যে medical নির্দেশনা পাঠায় তা মেনে চলুন।',
+        'When and where: IRCC says you should get the exam before you apply — an upfront medical exam — if you apply to study; contact a panel physician directly, and include a copy of the document confirming the exam with your application (upload it if you apply online). The alternative in IRCC’s study permit guide is to wait until your application is reviewed and the visa office gives you medical instructions. To find a physician in Bangladesh, use IRCC’s list of approved panel physicians and look for the one closest to you; you may choose a panel physician anywhere in the world, and your own doctor cannot do the exam unless they are on that list. Results are valid for 12 months.',
+        'কখন ও কোথায়: পড়তে আবেদন করলে IRCC বলে আবেদনের আগেই exam করা উচিত — এটাই upfront medical exam; সরাসরি panel physician-এর সঙ্গে যোগাযোগ করুন, আর exam হয়েছে তার প্রমাণের document-এর কপি আবেদনের সঙ্গে দিন (online আবেদনে upload করুন)। IRCC-র study permit guide-এ বিকল্পও আছে: আবেদন review হওয়ার পর visa office medical নির্দেশনা দেওয়া পর্যন্ত অপেক্ষা করা। Bangladesh-এ চিকিৎসক খুঁজতে IRCC-র অনুমোদিত panel physician-দের list ব্যবহার করে সবচেয়ে কাছের জনকে খুঁজুন; পৃথিবীর যেকোনো জায়গার panel physician বাছতে পারেন, আর আপনার নিজের চিকিৎসক ওই list-এ না থাকলে exam করতে পারবেন না। Result ১২ মাস বৈধ থাকে।',
+      ),
+      b(
+        'Cost: you must pay for the exam, and IRCC says the cost can differ from one doctor to another — no fixed official amount was verified here, so ask the panel physician the fee when you book. What to do now: do not assume you are exempt; book upfront or be ready to follow IRCC’s instructions.',
+        'খরচ: exam-এর খরচ আপনাকেই দিতে হবে, আর IRCC বলে খরচ এক চিকিৎসক থেকে আরেকজনের কাছে আলাদা হতে পারে — এখানে কোনো নির্দিষ্ট অফিসিয়াল অঙ্ক যাচাই হয়নি, তাই appointment নেওয়ার সময় panel physician-কে fee জিজ্ঞেস করুন। আপনি এখন কী করবেন: ছাড় পাবেন ধরে নেবেন না; upfront booking করুন বা IRCC-র নির্দেশনার জন্য প্রস্তুত থাকুন।',
       ),
     ],
-    [CA_MEDICAL, CA_MEDICAL_LIST],
-    { status: 'needs-review', allDegrees: true },
+    [CA_MEDICAL, CA_MEDICAL_LIST, CA_PANEL_PHYSICIAN, CA_GUIDE_5269],
+    { allDegrees: true },
   );
 
 const processing = (id: string) =>
@@ -164,12 +206,12 @@ const processing = (id: string) =>
     b('How long does the study permit take?', 'Study permit-এ কত সময় লাগে?'),
     [
       b(
-        'Not verified yet: IRCC publishes processing times in an online tool that changes often, so no fixed figure is given here. Check the current time on IRCC\'s website for applications from Bangladesh, apply as early as your letter of acceptance allows, and book biometrics as soon as you are asked.',
-        'এখনো যাচাই হয়নি: IRCC processing time একটি online tool-এ প্রকাশ করে, যা প্রায়ই বদলায়, তাই এখানে কোনো নির্দিষ্ট সময় দেওয়া হলো না। Bangladesh থেকে আবেদনের বর্তমান সময় IRCC-র website-এ দেখুন, letter of acceptance পাওয়ার পর যত দ্রুত সম্ভব আবেদন করুন, আর বলা মাত্র biometrics-এর appointment নিন।',
+        'For most students no fixed figure is verified here: IRCC publishes processing times in an online tool that changes often, so check the current time on IRCC\'s website for applications from Bangladesh. Doctoral (PhD) students and their accompanying family may get faster processing: submit a complete application and give biometrics within 2 weeks of the instruction letter; after your institution confirms your letter of acceptance (up to 10 calendar days), IRCC aims to process within 2 weeks. What to do now: apply as early as your letter of acceptance allows and book biometrics as soon as you are asked.',
+        'বেশিরভাগ শিক্ষার্থীর জন্য এখানে কোনো নির্দিষ্ট সময় যাচাই হয়নি: IRCC processing time একটি online tool-এ প্রকাশ করে, যা প্রায়ই বদলায়, তাই Bangladesh থেকে আবেদনের বর্তমান সময় IRCC-র website-এ দেখুন। Doctoral (PhD) শিক্ষার্থী আর তাঁদের সঙ্গে যাওয়া পরিবার দ্রুত processing পেতে পারেন: সম্পূর্ণ আবেদন জমা দিন আর নির্দেশনার চিঠির ২ সপ্তাহের মধ্যে biometrics দিন; প্রতিষ্ঠান letter of acceptance নিশ্চিত করার পর (সর্বোচ্চ ১০ calendar দিন) IRCC ২ সপ্তাহের মধ্যে সিদ্ধান্তের লক্ষ্য রাখে। আপনি এখন কী করবেন: letter of acceptance পাওয়ার পর যত দ্রুত সম্ভব আবেদন করুন, আর বলা মাত্র biometrics-এর appointment নিন।',
       ),
     ],
-    [CA_APPLY],
-    { status: 'not-verified', allDegrees: true },
+    [CA_APPLY, CA_PHD_FAST],
+    { status: 'partly-verified', allDegrees: true },
   );
 
 const living = (id: string) =>
@@ -288,9 +330,9 @@ export const CA_DOCUMENTS: GuideDocument[] = [
     who: b('The province or territory (Quebec: the ministère de l\'Immigration, de la Francisation et de l\'Intégration).', 'প্রদেশ বা অঞ্চল (Quebec: ministère de l\'Immigration, de la Francisation et de l\'Intégration)।'),
     when: b('Before the study permit application.', 'Study permit আবেদনের আগে।'),
     where: b('Usually requested through your university; the CAQ through the Government of Quebec.', 'সাধারণত university-র মাধ্যমে চাওয়া হয়; CAQ Quebec সরকারের মাধ্যমে।'),
-    prepare: b('If you are exempt, you must upload proof of the exemption instead.', 'ছাড় পেলে এর বদলে ছাড়ের প্রমাণ upload করতে হবে।'),
+    prepare: b('If you meet an exception, provide any evidence in the “Client information” field; check “public” on IRCC’s DLI list (graduate degree programs that do not require a PAL/TAL).', 'ছাড়ের শর্তে পড়লে “Client information” field-এ প্রমাণ দিন; “সরকারি/public” কিনা IRCC-র DLI list-এ দেখুন (PAL/TAL লাগে না এমন graduate degree program-এর tab)।'),
     groups: ['visa'],
-    sources: [CA_PAL, CA_GUIDE_5269],
+    sources: [CA_PAL, CA_GUIDE_5269, CA_APPLY, CA_DLI_LIST, CA_PAL_MANUAL],
   },
   {
     id: 'finance',
@@ -318,14 +360,13 @@ export const CA_DOCUMENTS: GuideDocument[] = [
   {
     id: 'medical',
     name: b('Immigration medical exam (if required)', 'Immigration medical exam (লাগলে)'),
-    why: b('May be required for stays over 6 months depending on where you lived in the past year; whether Bangladesh is on IRCC\'s current list needs review.', 'গত এক বছর কোথায় ছিলেন তার উপর নির্ভর করে ৬ মাসের বেশি থাকলে লাগতে পারে; IRCC-র বর্তমান তালিকায় Bangladesh আছে কিনা পুনর্যাচাই দরকার।'),
+    why: b('Required for most students staying over 6 months who lived in Bangladesh in the past year: Bangladesh is marked "yes" on IRCC\'s current list.', 'গত এক বছর Bangladesh-এ থেকে ৬ মাসের বেশি থাকলে বেশিরভাগ শিক্ষার্থীর জন্য লাগে: IRCC-র বর্তমান তালিকায় Bangladesh-এর পাশে "yes" আছে।'),
     who: IRCC,
-    when: b('Before or after applying, as IRCC instructs.', 'IRCC-র নির্দেশ অনুযায়ী আবেদনের আগে বা পরে।'),
-    where: b('A physician approved by IRCC.', 'IRCC-অনুমোদিত চিকিৎসক।'),
-    prepare: b('Check the IRCC country list yourself before applying.', 'আবেদনের আগে IRCC-র দেশের তালিকা নিজে দেখুন।'),
+    when: b('Upfront before applying (IRCC’s advice for study applicants), or after IRCC’s medical instructions.', 'আবেদনের আগে upfront (study আবেদনকারীদের জন্য IRCC-র পরামর্শ), অথবা IRCC-র medical নির্দেশনার পর।'),
+    where: b('An IRCC-approved panel physician — find the closest one on IRCC’s list of approved panel physicians.', 'IRCC-অনুমোদিত panel physician — IRCC-র অনুমোদিত panel physician-দের list থেকে সবচেয়ে কাছের জনকে খুঁজুন।'),
+    prepare: b('Contact a panel physician directly for an upfront exam and upload the proof document with your application; the fee differs by doctor (no fixed amount verified here).', 'Upfront exam-এর জন্য সরাসরি panel physician-এর সঙ্গে যোগাযোগ করুন আর প্রমাণের document আবেদনের সঙ্গে upload করুন; fee চিকিৎসকভেদে আলাদা (এখানে নির্দিষ্ট অঙ্ক যাচাই হয়নি)।'),
     groups: ['visa', 'bangladesh'],
-    status: 'needs-review',
-    sources: [CA_MEDICAL, CA_MEDICAL_LIST],
+    sources: [CA_MEDICAL, CA_MEDICAL_LIST, CA_PANEL_PHYSICIAN, CA_GUIDE_5269],
   },
   {
     id: 'police',
@@ -365,7 +406,7 @@ const UNVERIFIED: GuideCost[] = [
   { id: 'application-fee', label: b('University application fee', 'University-র আবেদন fee'), value: b('Not verified — set by each university', 'যাচাই হয়নি — প্রতিটি university ঠিক করে'), status: 'not-verified', source: CA_EDUCANADA_COST },
   { id: 'rent', label: b('Accommodation', 'বাসাভাড়া'), value: b('Not verified — varies by city', 'যাচাই হয়নি — শহর অনুযায়ী আলাদা'), status: 'not-verified', source: CA_FUNDS },
   { id: 'insurance', label: b('Health insurance', 'Health insurance'), value: b('Not verified — depends on the province and university', 'যাচাই হয়নি — প্রদেশ আর university-র উপর নির্ভর করে'), status: 'not-verified', source: CA_APPLY },
-  { id: 'medical-exam', label: b('Medical exam (if required)', 'Medical exam (লাগলে)'), value: b('Not verified — paid to the physician', 'যাচাই হয়নি — চিকিৎসককে দিতে হয়'), status: 'not-verified', source: CA_MEDICAL },
+  { id: 'medical-exam', label: b('Medical exam (if required)', 'Medical exam (লাগলে)'), value: b('No fixed amount — paid to the panel physician; cost differs by doctor', 'নির্দিষ্ট অঙ্ক নেই — panel physician-কে দিতে হয়; খরচ চিকিৎসকভেদে আলাদা'), status: 'not-verified', source: CA_MEDICAL },
 ];
 
 // ------------------------------------------------------------------ common sections
@@ -479,8 +520,8 @@ const BACHELORS: DegreeGuide = {
         qa(
           'family',
           b('Can your spouse work in Canada while you study?', 'আপনি পড়ার সময় spouse কি Canada-য় কাজ করতে পারবেন?'),
-          [b("Only for certain professional degree programs: since 21 January 2025 a bachelor's student's spouse or common-law partner can get an open work permit only if the program is on IRCC's list — for example Bachelor of Engineering, Bachelor of Science in Nursing, Bachelor of Education, Bachelor of Law, and Pharmacy. For other bachelor's programs, the spouse may need another type of work permit.", "শুধু কিছু professional degree program-এ: ২১ January 2025 থেকে bachelor's student-এর spouse বা common-law partner open work permit পাবেন কেবল program IRCC-র তালিকায় থাকলে — যেমন Bachelor of Engineering, Bachelor of Science in Nursing, Bachelor of Education, Bachelor of Law আর Pharmacy। অন্য bachelor's program-এ spouse-এর অন্য ধরনের work permit লাগতে পারে।")],
-          [CA_SPOUSE],
+          [b("Only for certain professional degree programs: since 21 January 2025 a bachelor's student's spouse or common-law partner can get an open work permit only if the program is on IRCC's list — for example Bachelor of Engineering, Bachelor of Science in Nursing, Bachelor of Education, Bachelor of Law, and Pharmacy. For other bachelor's programs, the spouse may need another type of work permit.", "শুধু কিছু professional degree program-এ: ২১ January 2025 থেকে bachelor's student-এর spouse বা common-law partner open work permit পাবেন কেবল program IRCC-র তালিকায় থাকলে — যেমন Bachelor of Engineering, Bachelor of Science in Nursing, Bachelor of Education, Bachelor of Law আর Pharmacy। অন্য bachelor's program-এ spouse-এর অন্য ধরনের work permit লাগতে পারে।"), SPOUSE_VISITOR],
+          [CA_SPOUSE, CA_SPOUSE_VISITOR, CA_SPOUSE_WORK_PERMIT],
         ),
       ],
     },
@@ -513,8 +554,8 @@ const MASTERS: DegreeGuide = {
         qa(
           'pal',
           b("Do master's students need a PAL/TAL?", "Master's student-দের কি PAL/TAL লাগে?"),
-          [b("Not if you are in a graduate program at the master's level at a public designated learning institution, starting 1 January 2026: IRCC exempts you, and you upload proof of the exemption instead. Master's students at other institutions may still need one. In Quebec you still need a CAQ.", "১ January 2026 থেকে সরকারি designated learning institution-এর master's পর্যায়ের graduate program-এ থাকলে লাগে না: IRCC ছাড় দেয়, আর এর বদলে ছাড়ের প্রমাণ upload করতে হয়। অন্য প্রতিষ্ঠানের master's student-দের এখনো লাগতে পারে। Quebec-এ CAQ তবুও লাগে।")],
-          [CA_PAL, CA_GUIDE_5269],
+          [b("Not if you are in a degree-granting graduate program at the master's level at a public designated learning institution, starting 1 January 2026: IRCC exempts you, and you provide evidence of the exception instead. Master's students at a private institution need a PAL/TAL. In Quebec you still need a CAQ.", "১ January 2026 থেকে সরকারি designated learning institution-এর master's পর্যায়ের degree-দেওয়া graduate program-এ থাকলে লাগে না: IRCC ছাড় দেয়, আর এর বদলে ছাড়ের প্রমাণ দিতে হয়। বেসরকারি (private) প্রতিষ্ঠানের master's student-দের PAL/TAL লাগবে। Quebec-এ CAQ তবুও লাগে।"), PAL_EXEMPT_PROOF],
+          [CA_PAL, CA_GUIDE_5269, CA_APPLY, CA_DLI_LIST, CA_PAL_MANUAL],
         ),
       ],
     },
@@ -557,8 +598,8 @@ const MASTERS: DegreeGuide = {
         qa(
           'family',
           b('Can your spouse work in Canada while you study?', 'আপনি পড়ার সময় spouse কি Canada-য় কাজ করতে পারবেন?'),
-          [b("Yes if your master's program is 16 months or longer: since 21 January 2025, the spouse or common-law partner of a student with a valid study permit in such a program may be eligible for an open work permit. It cannot be extended beyond your study permit.", "আপনার master's program ১৬ মাস বা বেশি হলে হ্যাঁ: ২১ January 2025 থেকে এমন program-এ বৈধ study permit-ধারী student-এর spouse বা common-law partner open work permit-এর যোগ্য হতে পারেন। এটা আপনার study permit-এর মেয়াদের বেশি বাড়ানো যায় না।")],
-          [CA_SPOUSE],
+          [b("Yes if your master's program is 16 months or longer: since 21 January 2025, the spouse or common-law partner of a student with a valid study permit in such a program may be eligible for an open work permit. It cannot be extended beyond your study permit.", "আপনার master's program ১৬ মাস বা বেশি হলে হ্যাঁ: ২১ January 2025 থেকে এমন program-এ বৈধ study permit-ধারী student-এর spouse বা common-law partner open work permit-এর যোগ্য হতে পারেন। এটা আপনার study permit-এর মেয়াদের বেশি বাড়ানো যায় না।"), SPOUSE_VISITOR],
+          [CA_SPOUSE, CA_SPOUSE_VISITOR, CA_SPOUSE_WORK_PERMIT],
         ),
       ],
     },
@@ -594,8 +635,8 @@ const PHD: DegreeGuide = {
         qa(
           'pal',
           b('Do doctoral students need a PAL/TAL?', 'Doctoral student-দের কি PAL/TAL লাগে?'),
-          [b('Not if you are in a graduate program at the doctoral level at a public designated learning institution, starting 1 January 2026: IRCC exempts you, and you upload proof of the exemption instead. In Quebec you still need a CAQ.', '১ January 2026 থেকে সরকারি designated learning institution-এর doctoral পর্যায়ের graduate program-এ থাকলে লাগে না: IRCC ছাড় দেয়, আর এর বদলে ছাড়ের প্রমাণ upload করতে হয়। Quebec-এ CAQ তবুও লাগে।')],
-          [CA_PAL],
+          [b('Not if you are in a degree-granting graduate program at the doctoral level at a public designated learning institution, starting 1 January 2026: IRCC exempts you, and you provide evidence of the exception instead. A doctoral program at a private DLI needs a PAL/TAL. In Quebec you still need a CAQ.', '১ January 2026 থেকে সরকারি designated learning institution-এর doctoral পর্যায়ের degree-দেওয়া graduate program-এ থাকলে লাগে না: IRCC ছাড় দেয়, আর এর বদলে ছাড়ের প্রমাণ দিতে হয়। বেসরকারি (private) DLI-র doctoral program-এ PAL/TAL লাগবে। Quebec-এ CAQ তবুও লাগে।'), PAL_EXEMPT_PROOF],
+          [CA_PAL, CA_APPLY, CA_DLI_LIST, CA_PAL_MANUAL],
         ),
       ],
     },
@@ -618,8 +659,8 @@ const PHD: DegreeGuide = {
         qa(
           'family',
           b('Can your spouse work in Canada while you study?', 'আপনি পড়ার সময় spouse কি Canada-য় কাজ করতে পারবেন?'),
-          [b('Yes: since 21 January 2025, the spouse or common-law partner of a student with a valid study permit in a doctoral degree program may be eligible for an open work permit. It cannot be extended beyond your study permit.', 'হ্যাঁ: ২১ January 2025 থেকে doctoral degree program-এ বৈধ study permit-ধারী student-এর spouse বা common-law partner open work permit-এর যোগ্য হতে পারেন। এটা আপনার study permit-এর মেয়াদের বেশি বাড়ানো যায় না।')],
-          [CA_SPOUSE],
+          [b('Yes: since 21 January 2025, the spouse or common-law partner of a student with a valid study permit in a doctoral degree program may be eligible for an open work permit. It cannot be extended beyond your study permit.', 'হ্যাঁ: ২১ January 2025 থেকে doctoral degree program-এ বৈধ study permit-ধারী student-এর spouse বা common-law partner open work permit-এর যোগ্য হতে পারেন। এটা আপনার study permit-এর মেয়াদের বেশি বাড়ানো যায় না।'), SPOUSE_VISITOR],
+          [CA_SPOUSE, CA_SPOUSE_VISITOR, CA_SPOUSE_WORK_PERMIT],
         ),
         qa(
           'pgwp-length',
@@ -661,7 +702,7 @@ export const CA_GUIDE: CountryGuide = {
       'mistakes',
       b('Which mistakes should you avoid?', 'কোন ভুলগুলো এড়াবেন?'),
       [b('Points from the official sources:', 'Official source থেকে:')],
-      [CA_FUNDS, CA_PAL, CA_WORK, CA_VANIER, CA_PGWP_ELIG, CA_MEDICAL_LIST],
+      [CA_FUNDS, CA_PAL, CA_WORK, CA_VANIER, CA_PGWP_ELIG, CA_MEDICAL_LIST, CA_SDS],
       {
         kind: 'guidance',
         list: [
@@ -670,7 +711,8 @@ export const CA_GUIDE: CountryGuide = {
           b('Working more than 24 hours a week off campus during a term.', 'সেমিস্টারে campus-এর বাইরে সপ্তাহে ২৪ ঘণ্টার বেশি কাজ করা।'),
           b('Planning on Vanier scholarships — the program no longer accepts applications.', 'Vanier scholarship-এর উপর ভরসা করা — এটা আর আবেদন নেয় না।'),
           b('Ignoring the CLB 7 English requirement for the PGWP until after graduation.', 'Graduate হওয়ার পর পর্যন্ত PGWP-র CLB 7 ইংরেজি শর্ত উপেক্ষা করা।'),
-          b('Assuming you need no medical exam without checking IRCC\'s current country list.', 'IRCC-র বর্তমান দেশের তালিকা না দেখে ধরে নেওয়া যে medical exam লাগবে না।'),
+          b('Assuming you need no medical exam — Bangladesh is marked "yes" on IRCC\'s current list.', 'ধরে নেওয়া যে medical exam লাগবে না — IRCC-র বর্তমান তালিকায় Bangladesh-এর পাশে "yes" আছে।'),
+          b('Paying an agent for the Student Direct Stream (SDS) — it ended on 8 November 2024 and Bangladesh was never eligible.', 'Student Direct Stream (SDS)-এর জন্য agent-কে টাকা দেওয়া — এটি ৮ November 2024-এ বন্ধ হয়েছে, আর Bangladesh কখনোই যোগ্য ছিল না।'),
         ],
       },
     ),
@@ -683,15 +725,15 @@ export const CA_GUIDE: CountryGuide = {
     qa('visa', b('What do you need for the study permit?', 'Study permit-এর জন্য কী কী লাগে?'), [b('A letter of acceptance from a DLI, a PAL/TAL unless you are exempt (CAQ in Quebec), proof of funds, proof of identity, and biometrics. Apply online; the fee is CAD 150 plus CAD 85 for biometrics. A medical exam and police certificates may be requested.', 'DLI-এর letter of acceptance, ছাড় না পেলে PAL/TAL (Quebec-এ CAQ), টাকার প্রমাণ, পরিচয়ের প্রমাণ আর biometrics। Online-এ আবেদন; fee CAD 150, biometrics-এর জন্য আরও CAD 85। Medical exam আর police certificate চাওয়া হতে পারে।')], [CA_APPLY, CA_GUIDE_5269, CA_PAL, CA_FEES]),
     qa('work', b('Can you work while studying in Canada?', 'Canada-য় পড়ার পাশাপাশি কাজ করা যায়?'), [b('If your permit allows it: up to 24 hours a week off campus during regular terms, and unlimited hours during scheduled breaks such as summer and winter holidays.', 'Permit অনুমতি দিলে: নিয়মিত সেমিস্টারে campus-এর বাইরে সপ্তাহে ২৪ ঘণ্টা পর্যন্ত, আর গ্রীষ্ম ও শীতের ছুটির মতো নির্ধারিত ছুটিতে ঘণ্টার সীমা নেই।')], [CA_WORK]),
     qa('scholarships', b('Can you get a scholarship?', 'Scholarship পাওয়া যায় কি?'), [b('No Government of Canada scholarship for a full degree for Bangladeshi students before admission was found in the official sources read. The Study in Canada Scholarships (Bangladesh eligible) are short exchanges nominated by Canadian institutions. Doctoral students already registered in Canada can compete for the CGRS D (CAD 40,000 a year); Vanier no longer accepts applications.', 'পড়া official source-গুলোতে ভর্তির আগে Bangladesh-এর student-দের জন্য পুরো degree-র কোনো Canada সরকারি scholarship পাওয়া যায়নি। Study in Canada Scholarships (Bangladesh যোগ্য) হলো Canada-র প্রতিষ্ঠানের মনোনীত স্বল্পমেয়াদি exchange। Canada-য় ইতিমধ্যে registered doctoral student-রা CGRS D (বছরে CAD 40,000)-এর প্রতিযোগিতায় অংশ নিতে পারেন; Vanier আর আবেদন নেয় না।')], [CA_SICS, CA_CGRSD, CA_VANIER], { status: 'partly-verified' }),
-    qa('after', b('Can you work in Canada after graduating?', 'পড়া শেষে Canada-য় কাজ করা যায়?'), [b("Through the post-graduation work permit: no field-of-study requirement for bachelor's, master's or doctoral graduates, English at CLB 7, apply within 180 days of graduating, fee CAD 255. Master's graduates can get 3 years after a program of at least 8 months; other programs of 2 years or more also give up to 3 years. It does not promise permanent residence.", "Post-graduation work permit-এর মাধ্যমে: bachelor's, master's বা doctoral graduate-দের বিষয়ের শর্ত নেই, ইংরেজিতে CLB 7, graduate হওয়ার ১৮০ দিনের মধ্যে আবেদন, fee CAD 255। অন্তত ৮ মাসের program শেষে master's graduate-রা ৩ বছর পেতে পারেন; ২ বছর বা বেশি মেয়াদের অন্য program-এও ৩ বছর পর্যন্ত। এটা স্থায়ী বসবাসের নিশ্চয়তা দেয় না।")], [CA_PGWP_ELIG, CA_PGWP_ABOUT, CA_PGWP_APPLY]),
-    qa('funds', b('How much money do you need to show?', 'কত টাকা দেখাতে হয়?'), [b('Outside Quebec, for applications from 1 September 2026: CAD 23,448 a year for one person, in addition to tuition and travel (CAD 22,895 for applications between 1 January 2025 and 31 August 2026). Quebec (CAQ): CAD 24,617 a year for one person from 1 January 2026.', 'Quebec-এর বাইরে, ১ September 2026 থেকে আবেদনে: একজনের জন্য বছরে CAD 23,448, tuition আর যাতায়াতের উপরে (১ January 2025 থেকে ৩১ August 2026-এর আবেদনে CAD 22,895)। Quebec (CAQ): ১ January 2026 থেকে একজনের জন্য বছরে CAD 24,617।')], [CA_FUNDS, CA_QC_COSTS], { discrepancy: FUNDS_CHANGE }),
-    qa('pal', b('What is a PAL/TAL, and do you need one?', 'PAL/TAL কী, আর আপনার কি লাগবে?'), [b("A provincial or territorial attestation letter confirms your place in a province's study permit allocation. Most undergraduate students need one. Since 1 January 2026, master's and doctoral students at a public designated learning institution are exempt. In Quebec the CAQ serves as the PAL/TAL.", "Provincial বা territorial attestation letter প্রদেশের study permit বরাদ্দে আপনার জায়গা নিশ্চিত করে। বেশিরভাগ undergraduate student-দের লাগে। ১ January 2026 থেকে সরকারি designated learning institution-এর master's আর doctoral student-রা ছাড় পান। Quebec-এ CAQ-ই PAL/TAL-এর কাজ করে।")], [CA_PAL, CA_GUIDE_5269]),
+    qa('after', b('Can you work in Canada after graduating?', 'পড়া শেষে Canada-য় কাজ করা যায়?'), [b("Through the post-graduation work permit: no field-of-study requirement for bachelor's, master's or doctoral graduates, English at CLB 7 (IELTS General Training 6.0 in each ability; results under 2 years old), apply within 180 days of graduating, fee CAD 255. Master's graduates can get 3 years after a program of at least 8 months; other programs of 2 years or more also give up to 3 years. It does not promise permanent residence.", "Post-graduation work permit-এর মাধ্যমে: bachelor's, master's বা doctoral graduate-দের বিষয়ের শর্ত নেই, ইংরেজিতে CLB 7 (IELTS General Training-এ প্রতিটিতে 6.0), graduate হওয়ার ১৮০ দিনের মধ্যে আবেদন, fee CAD 255। অন্তত ৮ মাসের program শেষে master's graduate-রা ৩ বছর পেতে পারেন; ২ বছর বা বেশি মেয়াদের অন্য program-এও ৩ বছর পর্যন্ত। এটা স্থায়ী বসবাসের নিশ্চয়তা দেয় না।")], [CA_PGWP_ELIG, CA_PGWP_ABOUT, CA_PGWP_APPLY]),
+    qa('funds', b('How much money do you need to show?', 'কত টাকা দেখাতে হয়?'), [b('Outside Quebec, for applications from 1 September 2026: CAD 23,448 a year for one person, in addition to tuition and travel (CAD 22,895 for applications between 1 September 2025 and 31 August 2026). Quebec (CAQ): CAD 24,617 a year for one person from 1 January 2026. The two-person (student plus spouse) figure is not verified here — check IRCC’s chart when you apply; IRCC gives no fixed travel amount, so budget actual travel separately.', 'Quebec-এর বাইরে, ১ September 2026 থেকে আবেদনে: একজনের জন্য বছরে CAD 23,448, tuition আর যাতায়াতের উপরে (১ September 2025 থেকে ৩১ August 2026-এর আবেদনে CAD 22,895)। Quebec (CAQ): ১ January 2026 থেকে একজনের জন্য বছরে CAD 24,617। দুজনের (student + spouse) অঙ্ক এখানে যাচাই হয়নি — আবেদনের দিন IRCC-র chart দেখুন; যাতায়াতের নির্দিষ্ট অঙ্ক IRCC দেয় না, আসল খরচ আলাদা রাখুন।')], [CA_FUNDS, CA_QC_COSTS], { discrepancy: FUNDS_CHANGE }),
+    qa('pal', b('What is a PAL/TAL, and do you need one?', 'PAL/TAL কী, আর আপনার কি লাগবে?'), [b("A provincial or territorial attestation letter confirms your place in a province's study permit allocation under Canada's study permit cap. Most undergraduate students need one. Since 1 January 2026, master's and doctoral degree students at a public designated learning institution are exempt, and IRCC confirmed on 1 December 2026 that this exemption continues in 2027. In Quebec the CAQ serves as the PAL/TAL.", "Provincial বা territorial attestation letter Canada-র study permit cap-এর অধীনে প্রদেশের বরাদ্দে আপনার জায়গা নিশ্চিত করে। বেশিরভাগ undergraduate student-দের লাগে। ১ January 2026 থেকে সরকারি designated learning institution-এর master's আর doctoral degree student-রা ছাড় পান, আর ১ December 2026-এ IRCC নিশ্চিত করেছে 2027-এও এই ছাড় থাকবে। Quebec-এ CAQ-ই PAL/TAL-এর কাজ করে।"), b('The cap in numbers: for 2026 IRCC expected to issue up to 408,000 study permits and accept at most 309,670 PAL/TAL-required applications; for 2027 it expects up to 403,000 permits, with the same 309,670 PAL/TAL application spaces as 2026. What to do now: ask your university early whether it can issue your PAL/TAL (or confirm your exemption) — do not apply without one if your program needs it.', 'Cap-এর সংখ্যা: 2026-এ IRCC সর্বোচ্চ 408,000 study permit দেওয়ার এবং PAL/TAL-লাগা আবেদন সর্বোচ্চ 309,670টি নেওয়ার কথা বলেছিল; 2027-এ সর্বোচ্চ 403,000 permit, আর PAL/TAL আবেদনের জায়গা 2026-এর মতোই 309,670। আপনি এখন কী করবেন: আগেভাগেই university-কে জিজ্ঞেস করুন তারা আপনার PAL/TAL দিতে পারবে কিনা (বা ছাড় নিশ্চিত করবে কিনা) — program-এ লাগলে PAL/TAL ছাড়া আবেদন করবেন না।'), PAL_EXEMPT_PROOF], [CA_PAL, CA_GUIDE_5269, CA_CAP_2026, CA_CAP_2027, CA_APPLY, CA_DLI_LIST, CA_PAL_MANUAL]),
     qa('documents', b('Which documents are needed?', 'কী কী documents লাগে?'), [b('Before admission (university): passport, certificates and transcripts, an English test, and for a PhD the department\'s research documents. After admission (study permit): letter of acceptance, PAL/TAL or CAQ if required, proof of funds, biometrics, and a medical exam or police certificate if requested.', 'ভর্তির আগে (university): passport, সনদ আর transcript, English test, আর PhD-তে department-এর গবেষণার document। ভর্তির পরে (study permit): letter of acceptance, লাগলে PAL/TAL বা CAQ, টাকার প্রমাণ, biometrics, আর চাইলে medical exam বা police certificate।')], [CA_GUIDE_5269, CA_APPLY, CA_PAL]),
     qa('masters', b("What do you need for a Master's?", "Master's-এ কী লাগে?"), [b("A recognised bachelor's with the grades the program asks for and a higher English score (University of Toronto graduate studies: IELTS 7.0 with 6.5 in each component). No PAL/TAL at a public institution since 1 January 2026; a 3-year PGWP after a program of at least 8 months.", "Program-এর চাওয়া নম্বরসহ স্বীকৃত bachelor's আর বেশি English score (University of Toronto graduate studies: IELTS 7.0, প্রতিটি অংশে 6.5)। ১ January 2026 থেকে সরকারি প্রতিষ্ঠানে PAL/TAL লাগে না; অন্তত ৮ মাসের program শেষে ৩ বছরের PGWP।")], [CA_UOFT_SGS_ENGLISH, CA_PAL, CA_PGWP_ABOUT]),
     qa('phd', b('What do you need for a PhD?', 'PhD-তে কী লাগে?'), [b('Admission rules are set by each department (not verified here as a general rule). No PAL/TAL at a public institution since 1 January 2026. Once registered, international doctoral students can compete for the CGRS D (CAD 40,000 a year), and a doctoral student\'s spouse may get an open work permit.', 'ভর্তির নিয়ম প্রতিটি department ঠিক করে (সাধারণ নিয়ম হিসেবে এখানে যাচাই হয়নি)। ১ January 2026 থেকে সরকারি প্রতিষ্ঠানে PAL/TAL লাগে না। Registered হওয়ার পর international doctoral student-রা CGRS D (বছরে CAD 40,000)-এর প্রতিযোগিতায় অংশ নিতে পারেন, আর doctoral student-এর spouse open work permit পেতে পারেন।')], [CA_PAL, CA_CGRSD, CA_SPOUSE], { status: 'partly-verified' }),
     qa('universities', b('Which universities are there?', 'কোন কোন university আছে?'), [b('Examples on each degree page — Dalhousie University, McGill University and the universities of Alberta, British Columbia, Toronto and Waterloo — are listed alphabetically, not ordered by quality.', 'প্রতিটি degree page-এ উদাহরণ — Dalhousie University, McGill University, আর Alberta, British Columbia, Toronto ও Waterloo-র university — বর্ণানুক্রমে, মান অনুযায়ী সাজানো নয়।')], [CA_STATCAN]),
     qa('bangladesh', b('What should a Bangladeshi student know?', 'Bangladesh-এর student-দের কী জানা দরকার?'), [
-      b('Verified for Bangladesh: the University of Toronto and the University of Alberta accept the HSC; Bangladesh is on the eligible list of the Study in Canada Scholarships (short exchanges nominated by Canadian institutions). Where Bangladeshi applicants give biometrics, whether Bangladesh needs a medical exam on IRCC\'s current list, and current processing times: not verified yet — check IRCC\'s VAC finder, medical exam list and processing-time tool.', 'Bangladesh-এর জন্য যাচাই করা: University of Toronto আর University of Alberta HSC গ্রহণ করে; Study in Canada Scholarships-এর (Canada-র প্রতিষ্ঠানের মনোনীত স্বল্পমেয়াদি exchange) যোগ্য তালিকায় Bangladesh আছে। Bangladesh-এর আবেদনকারীরা কোথায় biometrics দেন, IRCC-র বর্তমান তালিকায় Bangladesh-এর medical exam লাগে কিনা, আর বর্তমান processing time: এখনো যাচাই হয়নি — IRCC-র VAC finder, medical exam-এর তালিকা আর processing-time tool দেখুন।'),
+      b('Verified for Bangladesh: the University of Toronto and the University of Alberta accept the HSC; Bangladesh is on the eligible list of the Study in Canada Scholarships (short exchanges nominated by Canadian institutions). Bangladesh is marked "yes" for a medical exam on IRCC\'s current list. Where Bangladeshi applicants give biometrics and current processing times: not verified yet — check IRCC\'s VAC finder and processing-time tool.', 'Bangladesh-এর জন্য যাচাই করা: University of Toronto আর University of Alberta HSC গ্রহণ করে; Study in Canada Scholarships-এর (Canada-র প্রতিষ্ঠানের মনোনীত স্বল্পমেয়াদি exchange) যোগ্য তালিকায় Bangladesh আছে। আর IRCC-র বর্তমান তালিকায় medical exam-এর জন্য Bangladesh-এর পাশে "yes" আছে। Bangladesh-এর আবেদনকারীরা কোথায় biometrics দেন আর বর্তমান processing time: এখনো যাচাই হয়নি — IRCC-র VAC finder আর processing-time tool দেখুন।'),
     ], [CA_UOFT_COUNTRY, CA_UALBERTA_BD, CA_SICS, CA_VAC, CA_MEDICAL_LIST]),
   ],
   life: [

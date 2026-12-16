@@ -11,7 +11,7 @@ const uni = (name: string, url: string): SourceRef => ({ name, url, sourceType: 
 const sch = (name: string, url: string): SourceRef => ({ name, url, sourceType: 'official-scholarship' });
 
 /** Read on this date; re-check within six months. */
-export const AU_READ = '2026-09-28';
+export const AU_READ = '2026-12-14';
 
 // Department of Home Affairs
 export const AU_VISA = gov('Department of Home Affairs – Student visa (subclass 500)', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500');
@@ -20,6 +20,19 @@ export const AU_485_PHE = gov('Department of Home Affairs – Temporary Graduate
 export const AU_HEALTH = gov('Department of Home Affairs – Health requirement', 'https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health');
 export const AU_HC_DHAKA = gov('Australian High Commission, Bangladesh – Visas and migration (biometrics, AVAC Dhaka)', 'https://bangladesh.embassy.gov.au/daca/05.html');
 export const AU_VFS_BD = gov('Australian Visa Application Centre, Bangladesh (VFS Global, for the Department of Home Affairs)', 'https://visa.vfsglobal.com/bgd/en/aus');
+
+export const AU_500_CHANGES = gov('Department of Home Affairs – Changes to Student visa application rules (subclasses 500 & 590), from 2 October 2026', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-student-visa-application-rules-500-590');
+export const AU_500_APPLYING_IN = gov('Department of Home Affairs – Applying for a Student visa or Student Guardian visa while in Australia (exemptions)', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-student-visa-application-rules-500-590/applying-in-australia');
+export const AU_500_FAMILY = gov('Department of Home Affairs – Including or adding family members (Student visa)', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-student-visa-application-rules-500-590/family-members');
+export const AU_485_FAMILY = gov('Department of Home Affairs – Changes to Temporary Graduate visa (subclass 485) family member rules, from 13 November 2026', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-temporary-graduate-visa-subclass-485-family-member-rules');
+export const AU_GS = gov('Department of Home Affairs – Genuine Student requirement', 'https://immi.homeaffairs.gov.au/supporting/Pages/Student/genuine-temporary-entrant.aspx');
+export const AU_DOC_TOOL = gov('Department of Home Affairs – Document Checklist Tool (Student visa)', 'https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool');
+export const AU_ENGLISH_INST = gov('Federal Register of Legislation – Migration (English Language Tests and Evidence Exemptions for Subclass 500 (Student) Visas) Instrument 2025', 'https://www.legislation.gov.au/F2025L00906/asmade/2025-08-06/text/original/epub/OEBPS/document_1/document_1.html');
+export const AU_FINANCE_INST = gov('Federal Register of Legislation – Migration (LIN 19/198: Evidence of financial capacity – Subclass 500 and 590) Instrument 2019, compilation 10 May 2024', 'https://www.legislation.gov.au/F2019L01366/2024-05-10/2024-05-10/text/original/pdf');
+export const AU_FEES_2026 = gov('Federal Register of Legislation – Home Affairs Legislation Amendment (2026 Measures No. 1) Regulations 2026 (visa charges from 1 July 2026)', 'https://www.legislation.gov.au/F2026L00874/asmade/2026-06-30/es/original/pdf');
+export const AU_ONSHORE_CHARGE = gov('Federal Register of Legislation – Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026 (AUD 1,500 from 28 November 2026)', 'https://www.legislation.gov.au/F2026L01607/asmade/2026-11-27/es/original/pdf');
+export const AU_STUDY_500 = gov('Study Australia (Australian Government) – Student visa (subclass 500)', 'https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500');
+export const AU_HEALTH_INSURANCE = gov('Department of Home Affairs – Adequate health insurance for visa holders', 'https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/adequate-health-insurance');
 
 // Department of Education / Study Australia
 export const AU_COSTS = gov('Study Australia (Australian Government) – Living and education costs', 'https://www.studyaustralia.gov.au/en/life-in-australia/living-and-education-costs');

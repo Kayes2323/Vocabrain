@@ -5,7 +5,7 @@ import { krFact, krValue, uniSite } from './kr-sources';
  * South Korea programs, C2.6: only fields read on the program's own official
  * page. Anything not stated there is left out (shown as "Not verified yet").
  */
-const META = { createdAt: '2026-09-27', updatedAt: '2026-09-27' };
+const META = { createdAt: '2026-09-27', updatedAt: '2026-12-14' };
 
 const UIC_APPLY = uniSite('Yonsei University – Underwood International College: Apply (international first-year)', 'https://uic.yonsei.ac.kr/admission.php?mid=m04_02_02');
 const UIC_FEES = uniSite('Yonsei University – Underwood International College: Tuition fee & scholarship', 'https://uic.yonsei.ac.kr/admission.php?mid=m04_03');
@@ -21,7 +21,7 @@ export const KR_PROGRAMS: Program[] = [
     subject: 'Liberal arts and interdisciplinary majors',
     studyLanguages: krValue(['en'], UIC_FEES, 'high', { notes: 'The college describes itself as "English-based liberal arts education".' }),
     tuition: krValue({ amount: 8_202_000, currency: 'KRW' }, UIC_FEES, 'high', {
-      notes: 'International Students Track, per semester (first semester: KRW 8,416,000). Miscellaneous fees KRW 56,000 extra. Academic year not stated on the page.',
+      notes: 'International Students Track, per semester, 2026 academic year (first semester: KRW 8,416,000). Miscellaneous fees KRW 56,000 extra. Re-read on the college fee page 2026-12-14.',
     }),
     tuitionPeriod: 'semester',
     admission: krFact(

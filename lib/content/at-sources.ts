@@ -26,7 +26,7 @@ const sch = (name: string, url: string): SourceRef => ({ name, url, sourceType: 
 const uni = (name: string, url: string): SourceRef => ({ name, url, sourceType: 'official-university' });
 
 /** Read on this date; re-check within six months. */
-export const AT_READ = '2026-10-18';
+export const AT_READ = '2026-12-14';
 
 // Migration Platform of the Austrian Federal Government (migration.gv.at) — BMI/BMEIA/BMASGPK
 export const AT_MIGRATION_PERMANENT = gov('Migration.gv.at – Permanent immigration (general requirements for residence permits)', 'https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/');
@@ -71,3 +71,21 @@ export const AT_TUWIEN_QS = uni('QS World University Rankings 2027 – Technisch
 export const AT_UIBK_QS = uni('QS World University Rankings 2027 – Universität Innsbruck (topuniversities.com)', 'https://www.topuniversities.com/universities/universitat-innsbruck');
 export const AT_TUGRAZ_QS = uni('QS World University Rankings 2027 – Graz University of Technology (topuniversities.com)', 'https://www.topuniversities.com/universities/graz-university-technology');
 export const AT_JKU_QS = uni('QS World University Rankings 2027 – Johannes Kepler University Linz (topuniversities.com)', 'https://www.topuniversities.com/universities/johannes-kepler-university-linz');
+
+// Added 2026-12-14 re-verification (Batch 7)
+export const AT_BMEIA_NEW_DELHI_APPLY = gov('Austrian Embassy New Delhi (BMEIA) – How to apply (residence permits in person; D visas via VFS; Schengen in Bangladesh via French Embassy Dhaka)', 'https://www.bmeia.gv.at/en/austrian-embassy-new-delhi/travels-to-austria/entry-and-residence/how-to-apply');
+export const AT_BMEIA_REPRESENTATIONS = gov('BMEIA – Austrian representations worldwide (Bangladesh: embassy in India; Honorary Consulate Dhaka, private signatures only)', 'https://www.bmeia.gv.at/en/reports/austrian-representations');
+export const AT_BMEIA_NEW_DELHI_CONTACT = gov('Austrian Embassy New Delhi (BMEIA) – Contact and business hours (consular section e-mail)', 'https://www.bmeia.gv.at/en/austrian-embassy-new-delhi/about-us/embassy-contact-and-business-hours');
+export const AT_BMEIA_VISA_FEES = gov('BMEIA – Visa fees (Visa D EUR 195 from age 6; residence permit EUR 218)', 'https://www.bmeia.gv.at/en/oeb-accra/travel-to-austria/entry-and-residence/how-to-apply');
+export const AT_MIGRATION_TEMPORARY = gov('Migration.gv.at – Temporary residence (2026 funds rates; student work 20 hours; 12-month job-search renewal)', 'https://www.migration.gv.at/en/types-of-immigration/temporary-residence/');
+export const AT_OEAD_LIVING_COSTS = uni('Study in Austria (OeAD) – Living costs (approx. EUR 1,300/month guideline)', 'https://studyinaustria.at/en/live-and-work/living-costs');
+export const AT_OEAD_ERNST_MACH_FAQ = sch('OeAD – FAQ Ernst Mach Grant worldwide (1 Dec 2026 deadline for 2027/28; not a full degree; own funds required)', 'https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-worldwide');
+export const AT_OEAD_ERNST_MACH_FH_FAQ = sch('OeAD – FAQ Ernst Mach Grant Fachhochschule (1 Feb 2027 deadline; bachelor at least 4 semesters)', 'https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-fachhochschule');
+export const AT_UNIVIE_COMPETENCE = uni('University of Vienna – Competence check at VFS Education Services (Bangladesh HSC not adequate; CGPA routes; fee approx. EUR 150)', 'https://studieren.univie.ac.at/en/applying-for-a-programme/international-students/country-specific-requirements-for-admission/competence-check-at-vfs-education-services');
+export const AT_TUWIEN_TUITION = uni('TU Wien – Tuition fee (Bangladesh on exemption list; EUR 726.72 otherwise)', 'https://www.tuwien.at/en/studies/admission/students-union-fee-and-tuition-fee/tuition-fee');
+export const AT_UIBK_TUITION = uni('University of Innsbruck – Tuition fee and financial support (ÖH EUR 26.20 in 2026/27; Bangladesh exempt)', 'https://www.uibk.ac.at/en/admission-department/admission/tuition-fee-and-financial-support/');
+export const AT_TUGRAZ_INTL_BACHELOR = uni('TU Graz – Admission Bachelor with international entrance qualification (Bangladeshi HSC not sufficient; submission periods)', 'https://www.tugraz.at/en/studying-and-teaching/studying-at-tu-graz/prospective-students/admission/bachelors-programme-with-an-international-university-entrance-qualification');
+export const AT_TUGRAZ_INTL_MASTER = uni('TU Graz – Admission Master without admission procedure, international (third-country submission periods; Bangladesh competence check)', 'https://www.tugraz.at/en/studying-and-teaching/studying-at-tu-graz/prospective-students/admission/masters-programme-without-admission-procedure-with-an-international-degree');
+export const AT_JKU_BACHELOR_DEADLINES = uni('JKU Linz – Bachelor/Diploma admission deadlines (non-EU/EEA six months before start)', 'https://www.jku.at/en/degree-programs/prospective-students/register-to-enroll/bachelors-degree-diploma-degree/');
+export const AT_UN_BD_LDC = gov('United Nations – Bangladesh graduation status (LDC graduation extended to 24 November 2029, 29 Oct 2026)', 'https://www.un.org/ldcportal/en/content/bangladesh-graduation-status');
+export const AT_JKU_ENGLISH = uni('JKU Linz – Language proficiency in English (B2: IELTS Academic 6.5 in each skill; C1: 7.0 in each skill; certificate max 2 years old)', 'https://www.jku.at/en/degree-programs/students/start-your-studies/proof-of-language-proficiency/language-proficiency-in-english/');

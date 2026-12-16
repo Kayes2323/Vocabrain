@@ -64,12 +64,12 @@ const TCD: UniversityProfile = {
   ),
   tuition: {
     ...txt(
-      'Set per programme, not as one national figure. As one example, Trinity’s 2026/27 non-EU Year 1 fee for its Ancient History and Archaeology joint-honours combinations is EUR 22,580, and its one-year international/visiting Arts programme is EUR 22,210; postgraduate fees are published separately per course on Trinity’s own fees pages.',
-      'জাতীয় একক সংখ্যা না, প্রতি programme অনুযায়ী ঠিক হয়। একটা উদাহরণ হিসেবে, Trinity-র 2026/27-এর non-EU Year 1 fee Ancient History and Archaeology joint-honours combination-এ EUR 22,580, আর এর এক-বছরের international/visiting Arts programme-এ EUR 22,210; postgraduate fee Trinity-র নিজের fee page-এ প্রতি course আলাদাভাবে প্রকাশ করা হয়।',
+      'Set per programme, not as one national figure. As one example, Trinity’s fee table shows 2027/28 non-EU Year 1 total fees of EUR 23,250 for several programmes including Classics, Ancient History and Archaeology (fees change each year and relate to Year 1 only); postgraduate fees are published separately per course on Trinity’s own fees pages.',
+      'জাতীয় একক সংখ্যা না, প্রতি programme অনুযায়ী ঠিক হয়। একটা উদাহরণ হিসেবে, Trinity-র fee table 2027/28-এ Classics, Ancient History and Archaeology-সহ কয়েকটি programme-এ non-EU Year 1 মোট fee EUR 23,250 দেখায় (fee প্রতি বছর বদলায় ও শুধু Year 1-এর জন্য); postgraduate fee Trinity-র নিজের fee page-এ প্রতি course আলাদাভাবে প্রকাশ করা হয়।',
       'partly-verified',
       [IE_TCD_UG_FEES],
     ),
-    money: { amount: 22580, currency: 'EUR', period: 'year' },
+    money: { amount: 23250, currency: 'EUR', period: 'year' },
   },
   deadlines: txt('Applications for international applicants open 1 November for September admission the following year.', 'আন্তর্জাতিক আবেদনকারীদের জন্য পরের বছরের September admission-এর জন্য application 1 November-এ খোলে।', 'partly-verified', [IE_TCD_INTL]),
   nextIntake: intake('confirmed', [IE_TCD_INTL], b('September', 'September')),

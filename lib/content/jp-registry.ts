@@ -1,5 +1,5 @@
 import type { Scholarship, SourceRef, SourcedValue, University } from '@/lib/models';
-import { JP_EMBASSY_IE_MEXT, JP_EMBASSY_MEXT, JP_KYOTO, JP_OSAKA, JP_READ, JP_SCIENCE_TOKYO, JP_SIJ_GUIDE_2026, JP_TOHOKU, JP_UTOKYO } from './jp-sources';
+import { JP_EMBASSY_IE_MEXT, JP_EMBASSY_MEXT_2027, JP_EMBASSY_NEWS_2026, JP_JASSO_HONORS, JP_KYOTO, JP_OSAKA, JP_READ, JP_SCIENCE_TOKYO, JP_TOHOKU, JP_UTOKYO } from './jp-sources';
 
 /**
  * Japan: university examples and scholarships. Universities are examples
@@ -11,7 +11,7 @@ const fact = (value: string, source: SourceRef, opts: { status?: SourcedValue<st
   source,
   lastVerified: JP_READ,
   reviewedAt: JP_READ,
-  reviewAt: '2027-03-28',
+  reviewAt: '2027-06-14',
   status: opts.status ?? 'verified',
   confidence: source.url?.includes('emb-japan') ? 'high' : 'medium',
   ...(opts.notes ? { notes: opts.notes } : {}),
@@ -47,18 +47,17 @@ export const JP_SCHOLARSHIPS: Scholarship[] = [
     provider: 'government',
     countryCode: 'JP',
     degreeLevels: ['bachelors'],
-    coverage: fact(`${MEXT_COVERS} A monthly allowance of JPY 117,000 (subject to change).`, JP_EMBASSY_IE_MEXT, { notes: 'Allowance figure from an Embassy of Japan notice for the 2027 round; confirm the amount in the Bangladesh application guideline.' }),
+    coverage: fact(`${MEXT_COVERS} A monthly allowance of JPY 117,000 (subject to change).`, JP_EMBASSY_IE_MEXT, { notes: 'Stipend confirmed by JASSO Study in Japan support programs, read 2026-12-14 (undergraduate / college of technology / specialized training JPY 117,000; extra for designated areas; may change each fiscal year). Confirm the amount in the Bangladesh application guideline.' }),
     eligibility: fact(
-      'Bangladeshi nationals aged 17–25 on 1 April of the scholarship year. Humanities & social science: GPA 4.5 in both SSC and HSC with A+ in English and Mathematics. Science (engineering / medical science): GPA 5 in both SSC and HSC with A+ in English, Mathematics, Physics and Chemistry. Usually 5 years including Japanese-language training.',
-      JP_EMBASSY_MEXT,
-      { status: 'needs-review', notes: 'Embassy page posted 2020-10-05; check the current round’s requirements.' },
+      'Bangladeshi nationals applying through Embassy recommendation. The 2027 round opened on 29 April 2026 and is closed (closed notice 14 May 2026); the 2028 round had not been announced as of 14 December 2026. Written exams: Japanese, English and Mathematics (plus Science for natural-science applicants). Age and GPA requirements are set in each round’s guideline.',
+      JP_EMBASSY_MEXT_2027,
+      { status: 'partly-verified', notes: 'Age/GPA figures on the Embassy page posted 2020-10-05 were not re-verified on 2026-12-14 and are not stated here; check the current round’s guideline.' },
     ),
     applicationMethod: fact(
-      'Embassy recommendation: advertised by the Ministry of Education, Bangladesh (usually April), applications in May, written exam and interview June–July, final selection by MEXT December–January, departure in April or October of the next year.',
-      JP_EMBASSY_MEXT,
-      { status: 'needs-review', notes: 'Schedule from the 2020 Embassy page.' },
+      'Embassy recommendation: apply to the Ministry of Education, Bangladesh (not directly to MEXT in Tokyo). The 2027 round opened on 29 April 2026 and is now closed; the 2028 round had not been announced as of 14 December 2026 — based only on the 2027 pattern, watch the Embassy/Ministry pages from around April 2027 (an expectation, not an announced date). Then document review, written exams and screening.',
+      JP_EMBASSY_NEWS_2026,
     ),
-    officialUrl: JP_EMBASSY_MEXT.url!,
+    officialUrl: JP_EMBASSY_MEXT_2027.url!,
     ...META,
   },
   {
@@ -67,18 +66,17 @@ export const JP_SCHOLARSHIPS: Scholarship[] = [
     provider: 'government',
     countryCode: 'JP',
     degreeLevels: ['masters', 'phd'],
-    coverage: fact(`${MEXT_COVERS} A monthly allowance of JPY 143,000–145,000 (subject to change).`, JP_EMBASSY_IE_MEXT, { notes: 'Allowance figure from an Embassy of Japan notice for the 2027 round; confirm the amount in the Bangladesh application guideline.' }),
+    coverage: fact(`${MEXT_COVERS} A monthly allowance of JPY 143,000–145,000 (subject to change).`, JP_EMBASSY_IE_MEXT, { notes: 'Stipend confirmed by JASSO Study in Japan support programs, read 2026-12-14 (non-degree JPY 143,000; master’s/professional JPY 144,000; doctoral JPY 145,000; extra for designated areas; may change each fiscal year). Confirm the amount in the Bangladesh application guideline.' }),
     eligibility: fact(
-      "Bangladeshi nationals under 35 on 1 April of the scholarship year; for a master's, a completed bachelor's or 16 years of education; for a doctorate, a completed master's or 18 years of education; first class throughout (60% or CGPA 3.5 out of 4).",
-      JP_EMBASSY_MEXT,
-      { status: 'needs-review', notes: 'Embassy page posted 2020-10-05; check the current round’s requirements.' },
+      'Bangladeshi nationals applying through Embassy recommendation (Research Students). The 2027 round opened on 29 April 2026 and is closed; the 2028 round had not been announced as of 14 December 2026. Written exams: Japanese and English. Age, degree and grade requirements are set in each round’s guideline.',
+      JP_EMBASSY_MEXT_2027,
+      { status: 'partly-verified', notes: 'Age/degree/grade figures on the Embassy page posted 2020-10-05 were not re-verified on 2026-12-14 and are not stated here; check the current round’s guideline.' },
     ),
     applicationMethod: fact(
-      'Two routes: Embassy recommendation (advertised by the Ministry of Education, Bangladesh; written exam in English and Japanese, and interview), or University recommendation (apply directly to a Japanese university, usually November–February; MEXT selects at the end of June).',
-      JP_EMBASSY_MEXT,
-      { status: 'needs-review', notes: 'Schedule from the 2020 Embassy page.' },
+      'Two routes: Embassy recommendation — apply to the Ministry of Education, Bangladesh (the 2027 round opened on 29 April 2026 and is now closed; the 2028 round had not been announced as of 14 December 2026 — based only on the 2027 pattern, watch the Embassy/Ministry pages from around April 2027); or University recommendation — a separate route through a Japanese university.',
+      JP_EMBASSY_NEWS_2026,
     ),
-    officialUrl: JP_EMBASSY_MEXT.url!,
+    officialUrl: JP_EMBASSY_MEXT_2027.url!,
     ...META,
   },
   {
@@ -87,9 +85,9 @@ export const JP_SCHOLARSHIPS: Scholarship[] = [
     provider: 'government',
     countryCode: 'JP',
     degreeLevels: ['bachelors', 'masters', 'phd'],
-    coverage: fact('Paid for one year or six months; around 7,000 students. The monthly amount is not verified here.', JP_SIJ_GUIDE_2026, { status: 'partly-verified' }),
-    eligibility: fact('Privately financed international students (graduate, undergraduate and others) chosen on grades and household income; selection depends on the school. Excellent EJU scores can also lead to a reservation for it.', JP_SIJ_GUIDE_2026),
-    officialUrl: JP_SIJ_GUIDE_2026.url!,
+    coverage: fact('JPY 48,000 a month at graduate/undergraduate level and JPY 30,000 a month at Japanese language institutes, for 12 months (April–March) or 6 months (October–March).', JP_JASSO_HONORS),
+    eligibility: fact('Privately financed international students; you apply through your school, not directly. Excellent EJU scores can reserve it before arrival.', JP_JASSO_HONORS),
+    officialUrl: JP_JASSO_HONORS.url!,
     ...META,
   },
 ];

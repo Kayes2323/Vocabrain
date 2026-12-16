@@ -3,9 +3,10 @@ import { FI_AALTO, FI_LUT, FI_OULU, FI_READ, FI_TUNI, FI_UH, FI_UTU } from './fi
 
 /**
  * Finland: university examples. Universities are examples (alphabetical,
- * never ordered by quality). No scholarship is listed: Study in Finland says
- * scholarships are offered by the universities (usually tuition only); no
- * Finnish government scholarship for degree studies was found on FI_READ.
+ * never ordered by quality). No scholarship is listed: Study in Finland
+ * states (10 Nov 2026) there are no governmental scholarships for
+ * bachelor's/master's studies; university waivers usually cover tuition
+ * only. EDUFI Fellowships ended in 2025. Re-checked FI_READ.
  */
 const META = { createdAt: FI_READ, updatedAt: FI_READ };
 

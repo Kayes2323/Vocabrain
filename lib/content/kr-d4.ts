@@ -1,5 +1,5 @@
 import type { DocumentKind, DocumentRequirement, SourceRef, VisaCategory, WorkRule } from '@/lib/models';
-import { KR_EASYLAW_GUIDE_PDF, KR_EASYLAW_INSURANCE, KR_EASYLAW_VISA, KR_EASYLAW_WORK, KR_KIS_NAVIGATOR, KR_NIIED_GUIDEBOOK, KR_SIK_VISA, KR_SIK_WORK, krFact } from './kr-sources';
+import { KR_EASYLAW_GUIDE_PDF, KR_EASYLAW_INSURANCE, KR_EASYLAW_VISA, KR_EASYLAW_WORK, KR_CAPITAL_AREA_LAW, KR_KIS_NAVIGATOR, KR_MOJ_FINANCE_2023, KR_NIIED_GUIDEBOOK, KR_SIK_VISA, KR_SIK_WORK, KR_SKKU_LANGUAGE, krFact } from './kr-sources';
 
 // C2.2 · The undated NIIED guidebook (rules cited to Nov 2023) is older than the live Study in Korea page, which
 // names no amount → anything only it states must be re-checked with the Embassy / Visa Application Center.
@@ -116,7 +116,7 @@ export const KR_D4: VisaCategory = {
         },
       ],
     },
-    // 04 · Money to show: no official amount found (never estimated or converted).
+    // 04 · Money to show: Ministry of Justice standard since 2023-07-03 (re-verified 2026-12-14).
     finances: {
       facts: [
         { label: { en: 'What is required', bn: 'যা লাগে' }, fact: krFact('Proof of financial ability.', KR_SIK_VISA, 'medium') },
@@ -130,8 +130,8 @@ export const KR_D4: VisaCategory = {
         },
       ],
       explanation: {
-        en: 'This is the official proof the visa asks for, not your full budget. The amount below comes from an older official guidebook: confirm the current amount with the Korean Embassy or the Visa Application Center before you get your bank certificate.',
-        bn: 'এটা visa-র জন্য দরকারি official প্রমাণ, আপনার পুরো budget নয়। নিচের অঙ্কটি একটি পুরনো official guidebook থেকে নেওয়া: bank certificate নেওয়ার আগে Korean Embassy বা Visa Application Center থেকে বর্তমান অঙ্কটি নিশ্চিত করুন।',
+        en: 'This is the official proof the visa asks for, not your full budget. What you do now: check whether your language institute is in the capital area (Seoul, Incheon or Gyeonggi-do: KRW 10,000,000) or elsewhere (KRW 8,000,000), then follow the exact figure and document list of your institute and the Dhaka Visa Application Center.',
+        bn: 'এটা visa-র জন্য দরকারি official প্রমাণ, আপনার পুরো budget নয়। আপনি এখন কী করবেন: আপনার language institute রাজধানী এলাকায় (Seoul, Incheon বা Gyeonggi-do: KRW 10,000,000) নাকি অন্য কোথাও (KRW 8,000,000) তা দেখুন, তারপর institute আর Dhaka Visa Application Center-এর সঠিক অঙ্ক ও document list মানুন।',
       },
       blocks: [
         {
@@ -140,7 +140,21 @@ export const KR_D4: VisaCategory = {
           facts: [
             {
               label: { en: 'Amount', bn: 'অঙ্ক' },
-              fact: krFact('Financial proof equivalent to 10 million KRW: in principle, tuition plus living expenses for one year (for 6 months of language training).', KR_NIIED_GUIDEBOOK, 'medium', GUIDEBOOK_ONLY),
+              fact: krFact(
+                'KRW 10,000,000 for a language institute in the capital area (수도권: Seoul, Incheon and Gyeonggi-do, by law); KRW 8,000,000 anywhere else. Ministry of Justice standard since 3 July 2023. Example: Sungkyunkwan University (Seoul) asks for a bank statement of at least KRW 10,000,000 held in the past 30 days, in your name or a parent\'s name.',
+                KR_MOJ_FINANCE_2023,
+                'medium',
+                { notes: 'Ministry of Justice press release 2023-06-23 via Seoul Foreign Portal, re-read 2026-12-14; SKKU example on its own admission page (modified 2026-12-01).' },
+              ),
+            },
+            {
+              label: { en: 'Bangladesh: extra financial documents', bn: 'Bangladesh: বাড়তি আর্থিক document' },
+              fact: krFact(
+                'Bangladesh is on the Ministry of Justice designated-country list, which the visa rules place on stricter document checking. Institutes commonly ask designated-country applicants for a family relationship / birth certificate, parents\' ID copies, and parents\' employment and income certificates in addition to the bank statement — for example, Sungkyunkwan University\'s Korean Language Center lists exactly these for designated-country applicants. Your own institute\'s list may differ; follow its admission page.',
+                KR_SIK_VISA,
+                'medium',
+                { notes: 'Designated-country stricter screening: Study in Korea (NIIED) visa and stay page. Example document list: Sungkyunkwan University Korean Language Center admission page, re-read 2026-12-14 — institute-specific, confirm with yours.' },
+              ),
             },
             {
               label: { en: 'Which documents', bn: 'কোন document' },
@@ -155,7 +169,7 @@ export const KR_D4: VisaCategory = {
               fact: krFact("If the balance certificate is in a parent's name, also submit a family relationship certificate.", KR_NIIED_GUIDEBOOK, 'medium', GUIDEBOOK_ONLY),
             },
           ],
-          links: [KR_SIK_VISA],
+          links: [KR_MOJ_FINANCE_2023, KR_CAPITAL_AREA_LAW, KR_SKKU_LANGUAGE, KR_SIK_VISA],
         },
       ],
     },
@@ -241,11 +255,11 @@ export const KR_D4_WORK_RULES: WorkRule[] = [
   {
     id: 'kr-d4-met',
     conditions: { pathway: ['language'], stayMonths: ['6-plus'], korean: D4_MET },
-    outcome: d4('Up to 20 hours a week, on weekdays and on weekends and vacations alike; up to 25 hours at a certified institution or with excellent grades or Korean.'),
+    outcome: d4('Up to 20 hours a week in total. The table gives no unlimited weekends or vacations for language trainees. At a certified institution or with excellent grades or Korean, the weekday column rises to 25 hours.'),
   },
   {
     id: 'kr-d4-below',
     conditions: { pathway: ['language'], stayMonths: ['6-plus'], korean: D4_BELOW },
-    outcome: d4('Up to 10 hours a week (without TOPIK 2 or the equivalent Social Integration Program level 2 / King Sejong Institute Intermediate 1).'),
+    outcome: d4('Up to 10 hours a week in total, with no unlimited weekends (without TOPIK 2 or the equivalent Social Integration Program level 2 / King Sejong Institute Elementary completion).'),
   },
 ];

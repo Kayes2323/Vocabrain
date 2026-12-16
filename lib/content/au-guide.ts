@@ -2,7 +2,19 @@ import type { Bilingual, SourceRef } from '@/lib/models';
 import type { CountryGuide, DegreeGuide, GuideAnswer, GuideCost, GuideDocument, GuideKind, GuideStatus } from '@/lib/abroad/guides';
 import {
   AU_485,
+  AU_485_FAMILY,
   AU_485_PHE,
+  AU_500_APPLYING_IN,
+  AU_500_CHANGES,
+  AU_500_FAMILY,
+  AU_DOC_TOOL,
+  AU_ENGLISH_INST,
+  AU_FEES_2026,
+  AU_FINANCE_INST,
+  AU_GS,
+  AU_HEALTH_INSURANCE,
+  AU_ONSHORE_CHARGE,
+  AU_STUDY_500,
   AU_ACCOM,
   AU_AWARDS_BD,
   AU_AWARDS_HANDBOOK,
@@ -65,22 +77,26 @@ const CHECK_UNI = b(
 const visa = (id: string) =>
   qa(
     id,
-    b('What do you need for the Student visa (subclass 500)?', 'Student Visa-এর জন্য কী কী লাগে?'),
+    b('What do you need for the Student visa (subclass 500)?', 'Student visa (subclass 500)-এর জন্য কী কী লাগে?'),
     [
       b(
-        'A Confirmation of Enrolment (CoE) for a full-time course registered on CRICOS — an application without a CoE is invalid. You must also be a genuine student (you answer the Genuine Student questions in English, up to 150 words each), meet the English and financial capacity requirements, hold Overseas Student Health Cover (OSHC) from an approved provider from the day you arrive, and meet the health and character requirements. Applicants aged 18 or over sign the Australian Values Statement.',
-        'CRICOS-এ নিবন্ধিত একটি full-time course-এর Confirmation of Enrolment (CoE) — CoE ছাড়া আবেদন বৈধ হয় না। এছাড়া আপনাকে genuine student হতে হবে (Genuine Student প্রশ্নগুলোর উত্তর ইংরেজিতে, প্রতিটি সর্বোচ্চ ১৫০ শব্দে), ইংরেজি আর আর্থিক সামর্থ্যের শর্ত পূরণ করতে হবে, Australia-তে পৌঁছানোর দিন থেকে approved provider-এর Overseas Student Health Cover (OSHC) থাকতে হবে, আর স্বাস্থ্য ও চরিত্রের শর্ত পূরণ করতে হবে। ১৮ বা তার বেশি বয়স হলে Australian Values Statement-এ সই করতে হয়।',
+        'A Confirmation of Enrolment (CoE) for a full-time course registered on CRICOS — an application without a CoE is invalid. You must also be a genuine student (you answer the Genuine Student questions in English, up to 150 words each), meet the English and financial capacity requirements, hold Overseas Student Health Cover (OSHC) from an approved provider from at least one week before your course starts, for the whole stay, and meet the health and character requirements. Applicants aged 18 or over sign the Australian Values Statement.',
+        'CRICOS-এ নিবন্ধিত একটি full-time course-এর Confirmation of Enrolment (CoE) — CoE ছাড়া আবেদন বৈধ হয় না। এছাড়া আপনাকে genuine student হতে হবে (Genuine Student প্রশ্নগুলোর উত্তর ইংরেজিতে, প্রতিটি সর্বোচ্চ ১৫০ শব্দে), ইংরেজি আর আর্থিক সামর্থ্যের শর্ত পূরণ করতে হবে, course শুরুর অন্তত এক সপ্তাহ আগে থেকে approved provider-এর Overseas Student Health Cover (OSHC) থাকতে হবে — course শুরুর অন্তত এক সপ্তাহ আগে থেকে পুরো থাকার সময়ের জন্য, আর স্বাস্থ্য ও চরিত্রের শর্ত পূরণ করতে হবে। ১৮ বা তার বেশি বয়স হলে Australian Values Statement-এ সই করতে হয়।',
       ),
       b(
-        'The visa costs from AUD 2,500 (other costs such as health checks, police certificates and biometrics may apply). You may be asked to give biometrics — in Bangladesh this is at the Australian Visa Application Centre in Dhaka (VFS Global); you get 14 days to provide them. Health examinations are booked with the HAP ID from your ImmiAccount.',
-        'Visa-র খরচ AUD 2,500 থেকে শুরু (health check, police certificate আর biometrics-এর মতো অন্য খরচও লাগতে পারে)। Biometrics দিতে বলা হতে পারে — Bangladesh-এ এটা ঢাকার Australian Visa Application Centre-এ (VFS Global); দেওয়ার জন্য ১৪ দিন সময় পাবেন। ImmiAccount-এর HAP ID দিয়ে health examination-এর appointment নিতে হয়।',
+        'Genuine Student (GS) questions — the online form asks, in English, up to 150 words per answer: (1) your current circumstances, including ties to family, community, employment and your economic circumstances; (2) why you wish to study this course in Australia with this particular provider, including your understanding of the course requirements and of studying and living in Australia; (3) how completing the course will benefit you; and (4) any other relevant information you want to include. There is one more question if you have held a student visa before or are applying in Australia from a non-student visa. Attach supporting documents in ImmiAccount — Home Affairs gives more weight to statements supported by evidence.',
+        'Genuine Student (GS) প্রশ্নগুলো — online form-এ ইংরেজিতে, প্রতিটি উত্তর সর্বোচ্চ ১৫০ শব্দে লিখতে হয়: (১) আপনার বর্তমান অবস্থা — পরিবার, সমাজ ও কাজের সঙ্গে সম্পর্ক আর আর্থিক অবস্থাসহ; (২) কেন এই course, কেন Australia-তে, কেন এই provider-এই পড়তে চান, সঙ্গে course-এর শর্ত আর Australia-তে পড়া ও থাকা সম্পর্কে আপনার বোঝাপড়া; (৩) course শেষ করলে আপনার কী সুবিধা হবে; (৪) অন্য কোনো প্রাসঙ্গিক তথ্য থাকলে তা। আগে student visa থাকলে, বা Australia-র ভেতর থেকে non-student visa থেকে আবেদন করলে আরও একটি প্রশ্ন থাকে। ImmiAccount-এ প্রমাণের document যোগ করুন — প্রমাণসহ বক্তব্যকে Home Affairs বেশি গুরুত্ব দেয়।',
       ),
       b(
-        'Applications lodged outside Australia on or after 14 November 2025 are processed under Ministerial Direction 115. The visa is linked to your passport digitally — there is no visa label. Its length follows your enrolment.',
-        '১৪ November ২০২৫ বা তার পরে Australia-র বাইরে থেকে জমা দেওয়া আবেদন Ministerial Direction 115 অনুযায়ী process হয়। Visa digitally আপনার passport-এর সঙ্গে যুক্ত থাকে — কোনো visa label থাকে না। এর মেয়াদ আপনার enrolment অনুযায়ী।',
+        'Since 1 July 2026 the standard base charge for the main applicant is exactly AUD 2,500 — that figure itself is not uncertain. The total you pay can be higher: health checks, police certificates and biometrics may cost extra, and where family members may be included, each additional applicant aged 18 or over pays AUD 1,530 and each child under 18 pays AUD 500. Since 28 November 2026, most applications made inside Australia also pay an onshore application charge of AUD 1,500 per person. You may be asked to give biometrics — in Bangladesh this is at the Australian Visa Application Centre in Dhaka (VFS Global); you get 14 days to provide them. Health examinations are booked with the HAP ID from your ImmiAccount.',
+        '১ July ২০২৬ থেকে সাধারণ ক্ষেত্রে মূল আবেদনকারীর base charge ঠিক AUD 2,500 — এই অঙ্কটি অনিশ্চিত নয়, "থেকে" বলা হয় কারণ মোট খরচ এর বেশি হতে পারে: health check, police certificate আর biometrics-এ বাড়তি খরচ লাগতে পারে, আর পরিবার অন্তর্ভুক্ত করা গেলে ১৮ বা তার বেশি বয়সী প্রতিজনের জন্য AUD 1,530, আর ১৮-র কম বয়সী প্রতিটি সন্তানের জন্য AUD 500। ২৮ November ২০২৬ থেকে Australia-র ভেতর থেকে করা বেশিরভাগ আবেদনে প্রতি জনের জন্য আরও AUD 1,500 onshore application charge লাগে। Biometrics দিতে বলা হতে পারে — Bangladesh-এ এটা ঢাকার Australian Visa Application Centre-এ (VFS Global); দেওয়ার জন্য ১৪ দিন সময় পাবেন। ImmiAccount-এর HAP ID দিয়ে health examination-এর appointment নিতে হয়।',
+      ),
+      b(
+        'Important change — where you apply: since 2 October 2026 most applicants must apply from outside Australia, and be outside Australia when the visa is granted. Most temporary visa holders in Australia have no exemption from this. Applying inside Australia for another Student visa is possible only for current Student visa holders who meet a limited exemption, for example: needing up to 12 more months with the same provider to finish the main course, DFAT or Defence sponsorship, applying for a PhD or for primary/secondary school, progressing to a higher AQF level (or between school / non-AQF and AQF courses), or the provider having defaulted. The full list of affected temporary visas is on the Home Affairs subclass 500 page — check it before planning. So a Bangladeshi applying for the first time from Bangladesh applies from outside Australia. Remember the opposite rule: Student visa (500) is usually applied for from outside Australia, while the Temporary Graduate visa (485) after your studies is applied for inside Australia. Most applicants can also no longer include a partner or children — see the family question below. Applications lodged outside Australia on or after 14 November 2025 are processed under Ministerial Direction 115. The visa is linked to your passport digitally — there is no visa label. Its length follows your enrolment. What you do now: get your CoE first, then run the Home Affairs Document Checklist Tool with your passport country and provider to see exactly which evidence you must attach.',
+        'গুরুত্বপূর্ণ বদল — আবেদনের জায়গা: ২ October ২০২৬ থেকে বেশিরভাগ আবেদনকারীকে Australia-র বাইরে থেকে আবেদন করতে হয়, আর visa মঞ্জুরের সময়ও বাইরে থাকতে হয়। Australia-য় থাকা বেশিরভাগ temporary visa holder-এর এই নিয়মে কোনো ছাড় নেই। ভেতর থেকে আরেকটি Student visa-র আবেদন করা যায় শুধু বর্তমান Student visa holder-দের, সীমিত ছাড় থাকলে — যেমন: একই provider-এ মূল course শেষ করতে আরও সর্বোচ্চ ১২ মাস লাগলে, DFAT বা Defence-এর sponsorship থাকলে, PhD বা primary/secondary school-এর জন্য আবেদন করলে, উচ্চতর AQF level-এ উঠলে (বা school/non-AQF থেকে AQF course-এ গেলে), অথবা provider বন্ধ হয়ে গেলে (default)। কোন কোন temporary visa এই নিয়মে পড়ে, তার পুরো তালিকা Home Affairs-এর subclass 500 page-এ আছে — পরিকল্পনার আগে দেখে নিন। অর্থাৎ Bangladesh থেকে প্রথমবার আবেদন করা বাংলাদেশি আবেদনকারীকে বাইরে থেকেই আবেদন করতে হবে। উল্টো নিয়মটা মনে রাখুন: Student visa (500) সাধারণত Australia-র বাইরে থেকে, কিন্তু পড়া শেষে Temporary Graduate visa (485) Australia-র ভেতর থেকে আবেদন করতে হয়। বেশিরভাগ ক্ষেত্রে স্বামী/স্ত্রী বা সন্তানকেও আবেদনে রাখা যায় না — নিচের পরিবারের প্রশ্নটি দেখুন। ১৪ November ২০২৫ বা তার পরে Australia-র বাইরে থেকে জমা দেওয়া আবেদন Ministerial Direction 115 অনুযায়ী process হয়। Visa digitally আপনার passport-এর সঙ্গে যুক্ত থাকে — কোনো visa label থাকে না। এর মেয়াদ আপনার enrolment অনুযায়ী। আপনি এখন কী করবেন: আগে CoE নিন, তারপর Home Affairs-এর Document Checklist Tool-এ আপনার passport-এর দেশ আর provider দিয়ে দেখে নিন ঠিক কোন কোন প্রমাণ জমা দিতে হবে।',
       ),
     ],
-    [AU_VISA, AU_HEALTH, AU_HC_DHAKA, AU_VFS_BD],
+    [AU_VISA, AU_GS, AU_500_CHANGES, AU_500_APPLYING_IN, AU_500_FAMILY, AU_DOC_TOOL, AU_FEES_2026, AU_ONSHORE_CHARGE, AU_HEALTH, AU_HC_DHAKA, AU_VFS_BD],
     { allDegrees: true },
   );
 
@@ -90,19 +106,19 @@ const funds = (id: string) =>
     b('How much money do you need to show for the Student visa?', 'Student visa-র জন্য কত টাকা দেখাতে হয়?'),
     [
       b(
-        'Living costs of AUD 29,710 for 12 months (AUD 10,394 for a partner and AUD 4,449 for each child; shorter courses are calculated pro rata), plus the first 12 months of course fees (less anything already paid), plus travel of AUD 2,000 when you apply from outside Australia (outside Africa).',
-        '১২ মাসের থাকার খরচ AUD 29,710 (partner-এর জন্য AUD 10,394, প্রতিটি সন্তানের জন্য AUD 4,449; ছোট course-এ আনুপাতিক হিসাব), সঙ্গে প্রথম ১২ মাসের course fee (যা আগে দিয়েছেন তা বাদে), সঙ্গে Australia-র বাইরে (Africa ছাড়া) থেকে আবেদন করলে যাতায়াতের জন্য AUD 2,000।',
+        'Living costs of AUD 29,710 for 12 months, plus the first 12 months of course fees (less anything already paid), plus travel of AUD 2,000 when you apply from outside Australia (outside Africa). Shorter courses are calculated pro rata. Only if an exemption lets your family be included do you add AUD 10,394 for a partner and AUD 4,449 for each child.',
+        '১২ মাসের থাকার খরচ AUD 29,710, সঙ্গে প্রথম ১২ মাসের course fee (যা আগে দিয়েছেন তা বাদে), সঙ্গে Australia-র বাইরে (Africa ছাড়া) থেকে আবেদন করলে যাতায়াতের জন্য AUD 2,000। ছোট course-এ আনুপাতিক হিসাব। শুধু ছাড়ের কারণে পরিবার অন্তর্ভুক্ত করা গেলেই partner-এর জন্য AUD 10,394 আর প্রতিটি সন্তানের জন্য AUD 4,449 যোগ হয়।',
       ),
       b(
         "The evidence can be money deposits, loans or scholarships. Alternatively, your parents' or partner's income of at least AUD 87,856 in the 12 months before applying (AUD 102,500 if family members come with you), shown with government tax documents — bank statements are not accepted for this option.",
         'প্রমাণ হতে পারে জমা টাকা, loan বা scholarship। বিকল্প হিসেবে, আবেদনের আগের ১২ মাসে বাবা-মা বা partner-এর আয় অন্তত AUD 87,856 (পরিবার সঙ্গে গেলে AUD 102,500), সরকারি tax document দিয়ে দেখাতে হয় — এই বিকল্পে bank statement গ্রহণ করা হয় না।',
       ),
       b(
-        'Home Affairs says this is a minimum: your real living costs may be much higher, and you should not rely on working in Australia to pay for them.',
-        'Home Affairs বলে, এটা শুধু minimum: আসল থাকার খরচ অনেক বেশি হতে পারে, আর খরচ চালাতে Australia-তে কাজের উপর নির্ভর করা উচিত নয়।',
+        'Worked structure for one person applying from Bangladesh: AUD 29,710 (living, 12 months) + AUD 2,000 (travel) + your first 12 months of course fees (less anything already paid) = AUD 31,710 + your first-year fee. The fee itself depends on your university and course, so no single total can be given here — take it from your offer or course page. This is the money you must show; the visa charge and OSHC are separate costs. Home Affairs says this is a minimum: your real living costs may be much higher, and you should not rely on working in Australia to pay for them. What you do now: put your own first-year fee into AUD 31,710 + fee, and keep the evidence ready before you lodge — if the Document Checklist Tool asks for financial evidence and you do not attach it, the application may be refused.',
+        'একা Bangladesh থেকে আবেদন করলে হিসাবের কাঠামো: AUD 29,710 (১২ মাসের থাকার খরচ) + AUD 2,000 (যাতায়াত) + প্রথম ১২ মাসের course fee (আগে যা দিয়েছেন তা বাদে) = AUD 31,710 + আপনার প্রথম বছরের fee। Fee-র অঙ্ক university আর course অনুযায়ী আলাদা, তাই এখানে একক মোট অঙ্ক দেওয়া যায় না — offer বা course page থেকে নিন। এটা দেখাতে হবে এমন টাকার হিসাব; visa charge আর OSHC আলাদা খরচ। Home Affairs বলে, এটা শুধু minimum: আসল থাকার খরচ অনেক বেশি হতে পারে, আর খরচ চালাতে Australia-তে কাজের উপর নির্ভর করা উচিত নয়। আপনি এখন কী করবেন: AUD 31,710 + fee-তে নিজের প্রথম বছরের fee বসিয়ে হিসাব করুন, আর আবেদন জমার আগেই প্রমাণ তৈরি রাখুন — Document Checklist Tool আর্থিক প্রমাণ চাইলে তা না দিলে আবেদন প্রত্যাখ্যান হতে পারে।',
       ),
     ],
-    [AU_VISA],
+    [AU_VISA, AU_FINANCE_INST, AU_DOC_TOOL],
     { allDegrees: true },
   );
 
@@ -112,25 +128,25 @@ const english = (id: string) =>
     b('How much IELTS do you need for Australia?', 'Australia-তে IELTS কত লাগে?'),
     [
       b(
-        'The visa minimum listed by Home Affairs: IELTS 6.0, TOEFL iBT 64, Cambridge C1 Advanced 169, PTE Academic 50, or OET B in each component. Lower scores are accepted if you also take an English course (ELICOS) or a foundation/pathway programme first — for example IELTS 5.5 with at least 10 weeks, or 5.0 with at least 20 weeks, of ELICOS.',
-        'Home Affairs-এর তালিকায় visa-র minimum: IELTS 6.0, TOEFL iBT 64, Cambridge C1 Advanced 169, PTE Academic 50, বা প্রতিটি অংশে OET B। আগে English course (ELICOS) বা foundation/pathway programme করলে কম score চলে — যেমন অন্তত ১০ সপ্তাহ ELICOS-সহ IELTS 5.5, বা অন্তত ২০ সপ্তাহ ELICOS-সহ 5.0।',
+        'The visa minimum for tests taken on or after 7 August 2025: IELTS 6.0, TOEFL iBT 67, Cambridge C1 Advanced 161, PTE Academic 47, or OET 1210. A lower IELTS score is accepted in these separate cases: 5.5 if you are enrolled in (a) at least 10 weeks of ELICOS accompanying your principal course, or (b) a standard or extended foundation programme, or (c) an eligible pathway programme — the 10-week condition applies only to ELICOS, not to foundation or pathway programmes. IELTS 5.0 is accepted only with at least 20 weeks of ELICOS accompanying your principal course.',
+        '৭ August ২০২৫ বা তার পরে দেওয়া test-এর ক্ষেত্রে visa-র minimum: IELTS 6.0, TOEFL iBT 67, Cambridge C1 Advanced 161, PTE Academic 47, বা OET 1210। কম IELTS চলে আলাদা আলাদা ক্ষেত্রে: 5.5 চলে যদি ভর্তি থাকেন (ক) মূল course-এর সঙ্গে অন্তত ১০ সপ্তাহ ELICOS-এ, অথবা (খ) standard বা extended foundation programme-এ, অথবা (গ) যোগ্য pathway programme-এ — "অন্তত ১০ সপ্তাহ" শর্তটি শুধু ELICOS-এর ক্ষেত্রে, foundation বা pathway-র ক্ষেত্রে নয়। IELTS 5.0 চলে শুধু মূল course-এর সঙ্গে অন্তত ২০ সপ্তাহ ELICOS থাকলে।',
       ),
       b(
-        'The test must be taken within 2 years before you apply. At-home tests (for example IELTS Online or TOEFL iBT Home Edition) are not accepted. From 21 January 2026, TOEFL test takers must select "Taking TOEFL for Australia".',
-        'আবেদনের আগের ২ বছরের মধ্যে test দিতে হবে। বাসা থেকে দেওয়া test (যেমন IELTS Online বা TOEFL iBT Home Edition) গ্রহণ করা হয় না। ২১ January ২০২৬ থেকে TOEFL দিতে হলে "Taking TOEFL for Australia" বেছে নিতে হয়।',
+        'The test must be taken within 2 years before you apply. At-home tests (for example IELTS Online or TOEFL iBT Home Edition) are not accepted. TOEFL test takers must select "Taking TOEFL for Australia" when registering, or the result is not eligible for Australian visa purposes.',
+        'আবেদনের আগের ২ বছরের মধ্যে test দিতে হবে। বাসা থেকে দেওয়া test (যেমন IELTS Online বা TOEFL iBT Home Edition) গ্রহণ করা হয় না। TOEFL দিতে হলে registration-এর সময় "Taking TOEFL for Australia" বেছে নিতে হয়, নইলে ফল Australia-র visa-র জন্য চলবে না।',
       ),
       b(
-        'Your university sets its own score for the course, which is often higher than the visa minimum. Australia Awards, for example, asks for IELTS Academic 6.5 with no band below 6.0.',
-        'University course-এর জন্য নিজের score ঠিক করে, যা প্রায়ই visa-র minimum-এর চেয়ে বেশি। যেমন Australia Awards চায় IELTS Academic 6.5, কোনো band 6.0-এর নিচে নয়।',
+        'Your university sets its own score for the course, which is often higher than the visa minimum. Australia Awards, for example, asks for IELTS Academic 6.5 with no band below 6.0. What you do now: check the course page score first, then book a centre-based test that meets both the course and the visa minimum.',
+        'University course-এর জন্য নিজের score ঠিক করে, যা প্রায়ই visa-র minimum-এর চেয়ে বেশি। যেমন Australia Awards চায় IELTS Academic 6.5, কোনো band 6.0-এর নিচে নয়। আপনি এখন কী করবেন: আগে course page-এর score দেখুন, তারপর centre-এ গিয়ে এমন test দিন যাতে course আর visa — দুটোর minimum-ই পূরণ হয়।',
       ),
       CHECK_UNI,
     ],
-    [AU_VISA, AU_AWARDS_BD],
+    [AU_VISA, AU_ENGLISH_INST, AU_AWARDS_BD],
     {
       allDegrees: true,
       discrepancy: b(
-        'Home Affairs shows separate score tables depending on the test date (before, or on or after, 7 August 2025). Check the table for the date of your test.',
-        'Test-এর তারিখ অনুযায়ী (৭ August ২০২৫-এর আগে, নাকি সেদিন বা পরে) Home Affairs আলাদা score table দেখায়। আপনার test-এর তারিখের table দেখে নিন।',
+        'Tests taken on or before 6 August 2025 use the old table (IELTS 6.0/5.5/5.0, TOEFL iBT 64, C1 Advanced 169, PTE Academic 50, OET B in each component). Check the table for the date of your test — a new-table score does not rescue an old test.',
+        '৬ August ২০২৫ বা তার আগে দেওয়া test-এর ক্ষেত্রে পুরনো table চলে (IELTS 6.0/5.5/5.0, TOEFL iBT 64, C1 Advanced 169, PTE Academic 50, প্রতিটি অংশে OET B)। আপনার test-এর তারিখের table দেখে নিন — নতুন table-এর score দিয়ে পুরনো test চলবে না।',
       ),
     },
   );
@@ -141,15 +157,15 @@ const work = (id: string) =>
     b('Can you work while studying in Australia?', 'Australia-তে পড়ার পাশাপাশি কাজ করা যায়?'),
     [
       b(
-        "Yes. Student visa holders can work up to 48 hours a fortnight while their course is in session. Students doing a master's by research or a doctoral degree, and their families, have no work limit.",
-        "হ্যাঁ। Student visa থাকলে course চলাকালীন প্রতি দুই সপ্তাহে (fortnight) ৪৮ ঘণ্টা পর্যন্ত কাজ করা যায়। Master's by research বা doctoral degree-র student আর তাদের পরিবারের কাজের কোনো সীমা নেই।",
+        "Yes — but not before your course starts. While your course is in session (terms, semesters and exam periods) you can work up to 48 hours a fortnight; during scheduled course breaks you can work unlimited hours. Students doing a master's by research or a doctoral degree have no work limit after their course starts.",
+        "হ্যাঁ — তবে course শুরু হওয়ার আগে নয়। Course চলাকালীন (term, semester আর পরীক্ষার সময়) প্রতি দুই সপ্তাহে (fortnight) ৪৮ ঘণ্টা পর্যন্ত কাজ করা যায়; নির্ধারিত ছুটিতে (scheduled course break) সীমাহীন কাজ করা যায়। Master's by research বা doctoral degree-র student-দের course শুরুর পরে কাজের কোনো সীমা নেই।",
       ),
       b(
-        'Do not plan to pay your living costs from work: Home Affairs says you should not rely on it. An RTP scholarship holder may need the university’s approval before working outside the research degree.',
-        'কাজ করে থাকার খরচ চালানোর পরিকল্পনা করবেন না: Home Affairs বলে এর উপর নির্ভর করা উচিত নয়। RTP scholarship থাকলে research degree-র বাইরে কাজের আগে university-র অনুমতি লাগতে পারে।',
+        'Do not plan to pay your living costs from work: Home Affairs says you should not rely on it. An RTP scholarship holder may need the university’s approval before working outside the research degree. What you do now: before starting or changing a job, check your own work conditions in VEVO or your visa grant letter.',
+        'কাজ করে থাকার খরচ চালানোর পরিকল্পনা করবেন না: Home Affairs বলে এর উপর নির্ভর করা উচিত নয়। RTP scholarship থাকলে research degree-র বাইরে কাজের আগে university-র অনুমতি লাগতে পারে। আপনি এখন কী করবেন: কাজ শুরু বা বদলের আগে VEVO বা visa grant letter-এ নিজের কাজের শর্ত দেখে নিন।',
       ),
     ],
-    [AU_VISA, AU_RTP_FAQ],
+    [AU_VISA, AU_STUDY_500, AU_RTP_FAQ],
     { allDegrees: true },
   );
 
@@ -159,15 +175,15 @@ const after = (id: string) =>
     b('What are the options to stay or work in Australia after your studies?', 'পড়াশোনা শেষে Australia-তে থাকা বা কাজ করার সুযোগ কী?'),
     [
       b(
-        'The Temporary Graduate visa (subclass 485), Post-Higher Education Work stream: usually 2 to 3 years depending on your qualification, with full work rights. It costs from AUD 5,750. You must be 35 or under and apply within 6 months of completing your Australian qualification.',
-        'Temporary Graduate visa (subclass 485)-এর Post-Higher Education Work stream: qualification অনুযায়ী সাধারণত ২ থেকে ৩ বছর, পুরো কাজের অধিকারসহ। খরচ AUD 5,750 থেকে শুরু। বয়স ৩৫ বা তার কম হতে হবে, আর Australia-র qualification শেষ করার ৬ মাসের মধ্যে আবেদন করতে হবে।',
+        'The Temporary Graduate visa (subclass 485), Post-Higher Education Work stream, with full work rights: 2 years for a bachelor or a coursework/extended master, 3 years for a research master or a PhD. You apply in Australia within 6 months of completing your qualification. Age: 35 or under (under 50 if you use a research master or PhD). English: IELTS 6.5 overall with no band below 5.5, from a test taken within 1 year before applying. The charge is AUD 5,750 plus, since 28 November 2026, the AUD 1,500 onshore application charge — AUD 7,250 in total for the main applicant.',
+        'Temporary Graduate visa (subclass 485)-এর Post-Higher Education Work stream, পুরো কাজের অধিকারসহ: bachelor বা coursework/extended master-এ ২ বছর, research master বা PhD-তে ৩ বছর। Australia-র ভেতর থেকে, qualification শেষ করার ৬ মাসের মধ্যে আবেদন করতে হয়। বয়স: ৩৫ বা কম (research master বা PhD দিয়ে আবেদন করলে ৫০-এর কম)। ইংরেজি: IELTS মোট 6.5, কোনো band 5.5-এর নিচে নয়, আর test আবেদনের আগের ১ বছরের মধ্যে দেওয়া হতে হবে। Charge AUD 5,750, সঙ্গে ২৮ November ২০২৬ থেকে AUD 1,500 onshore application charge — মূল আবেদনকারীর মোট AUD 7,250।',
       ),
       b(
-        'A second post-higher education stream (1 to 2 years, from AUD 2,265) is available for some graduates who studied and lived in regional areas. This visa is temporary: it does not promise permanent residence.',
-        'Regional এলাকায় পড়াশোনা আর বসবাস করা কিছু graduate-এর জন্য দ্বিতীয় একটি post-higher education stream আছে (১ থেকে ২ বছর, AUD 2,265 থেকে)। এই visa অস্থায়ী: এটা স্থায়ী বসবাস (PR)-এর কোনো নিশ্চয়তা দেয় না।',
+        'A second post-higher education stream (1 to 2 years; AUD 2,265 plus the AUD 1,500 onshore charge, AUD 3,765 in total) is available for some graduates who studied and lived in regional areas. Family rules tightened on 13 November 2026: family can be included only if they were on your previous Student or Temporary Graduate visa, or you are a PhD graduate, a foreign-government-scholarship graduate, a Pacific/ASEAN national, or it is a newborn child — and everyone must apply at the same time; family cannot be added later. This visa is temporary: it does not promise permanent residence. What you do now: plan your English test so it is still within 1 year when you finish your course.',
+        'Regional এলাকায় পড়াশোনা আর বসবাস করা কিছু graduate-এর জন্য দ্বিতীয় একটি post-higher education stream আছে (১ থেকে ২ বছর; AUD 2,265 সঙ্গে AUD 1,500 onshore charge, মোট AUD 3,765)। ১৩ November ২০২৬ থেকে পরিবারের নিয়ম কঠিন হয়েছে: পরিবার রাখা যায় শুধু তারা আগের Student বা Temporary Graduate visa-য় থাকলে, অথবা আপনি PhD graduate, বিদেশি সরকারি scholarship-এর graduate, Pacific/ASEAN নাগরিক হলে, বা নবজাতক সন্তান হলে — আর সবাইকে একসঙ্গে আবেদন করতে হয়; পরে পরিবার যোগ করা যায় না। এই visa অস্থায়ী: এটা স্থায়ী বসবাস (PR)-এর কোনো নিশ্চয়তা দেয় না। আপনি এখন কী করবেন: English test এমন সময়ে দিন যাতে course শেষের সময় তা ১ বছরের মধ্যে থাকে।',
       ),
     ],
-    [AU_485, AU_485_PHE],
+    [AU_485, AU_485_PHE, AU_485_FAMILY, AU_ONSHORE_CHARGE],
     { allDegrees: true },
   );
 
@@ -177,12 +193,12 @@ const oshc = (id: string) =>
     b('What is OSHC?', 'OSHC কী?'),
     [
       b(
-        'Overseas Student Health Cover — health insurance you must buy from an approved Australian provider for the whole visa, starting from the day you arrive. Family members on your visa need it too. Many universities arrange it with your enrolment.',
-        'Overseas Student Health Cover — স্বাস্থ্য বীমা, যা approved Australian provider থেকে পুরো visa-র মেয়াদের জন্য কিনতে হয়, Australia-তে পৌঁছানোর দিন থেকে। আপনার visa-য় থাকা পরিবারের সদস্যদেরও লাগে। অনেক university enrolment-এর সঙ্গে এর ব্যবস্থা করে।',
+        'Overseas Student Health Cover — health insurance you must buy from an approved Australian provider, from at least one week before your course starts and for the whole stay. Family members on your visa need it too. Many universities arrange it with your enrolment.',
+        'Overseas Student Health Cover — স্বাস্থ্য বীমা, যা approved Australian provider থেকে কিনতে হয়, course শুরুর অন্তত এক সপ্তাহ আগে থেকে পুরো থাকার সময়ের জন্য। আপনার visa-য় থাকা পরিবারের সদস্যদেরও লাগে। অনেক university enrolment-এর সঙ্গে এর ব্যবস্থা করে।',
       ),
-      b('The price depends on the provider and the length of cover and is not verified here.', 'দাম provider আর মেয়াদের উপর নির্ভর করে, এখানে যাচাই করা হয়নি।'),
+      b('The price depends on the provider, the product and the length of cover and is not verified here — compare approved providers before you pay. What you do now: ask your university whether OSHC is included in your offer, and check the start date covers at least one week before your course starts.', 'দাম provider, product আর মেয়াদের উপর নির্ভর করে, এখানে যাচাই করা হয়নি — টাকা দেওয়ার আগে approved provider-গুলো তুলনা করুন। আপনি এখন কী করবেন: university-কে জিজ্ঞেস করুন offer-এ OSHC আছে কিনা, আর শুরুর তারিখ course শুরুর অন্তত এক সপ্তাহ আগে থেকে কিনা দেখে নিন।'),
     ],
-    [AU_VISA],
+    [AU_VISA, AU_DOC_TOOL, AU_HEALTH_INSURANCE],
     { status: 'partly-verified', allDegrees: true },
   );
 
@@ -257,12 +273,16 @@ const family = (id: string) =>
     b('Can you bring your spouse or children?', 'স্বামী/স্ত্রী বা সন্তান সঙ্গে নেওয়া যায় কি?'),
     [
       b(
-        'Family members can be included, but you must show extra living costs for them (AUD 10,394 a year for a partner and AUD 4,449 for each child), or the higher parental/partner income of AUD 102,500. They also need OSHC and must meet the health and character requirements. Family members of research master’s and doctoral students have no work limit.',
-        'পরিবারের সদস্যদের অন্তর্ভুক্ত করা যায়, তবে তাদের জন্য বাড়তি থাকার খরচ দেখাতে হয় (partner-এর জন্য বছরে AUD 10,394, প্রতিটি সন্তানের জন্য AUD 4,449), বা আয়ের বিকল্পে AUD 102,500। তাদেরও OSHC লাগে, আর স্বাস্থ্য ও চরিত্রের শর্ত পূরণ করতে হয়। Research master’s আর doctoral student-দের পরিবারের কাজের সীমা নেই।',
+        'Usually no — this changed on 2 October 2026. First, who can include family at the time of application: only applicants with an exemption — you are studying a PhD, you are sponsored by DFAT or Defence, you receive a foreign government scholarship, or you are an eligible Pacific or ASEAN student. (If family members are already on your current Student visa, they may be includable in a further application in limited cases, such as needing up to 12 more months to finish the main course or the provider having defaulted.) Everyone else — most Student visa applicants — cannot include a partner or dependent children. Bangladesh is not a Pacific or ASEAN country, so a Bangladeshi bachelor or master student without such sponsorship should plan to go alone. Finally, adding family later: nobody can add family after the visa is granted — there are no exemptions to that rule, not even for the exempt groups above; exempt applicants must include family in the original application.',
+        'সাধারণত না — এটা ২ October ২০২৬ থেকে বদলেছে। প্রথমে, আবেদনের সময় কে পরিবার রাখতে পারে: শুধু ছাড় থাকলে — আপনি PhD পড়ছেন, DFAT বা Defence-এর sponsorship আছে, বিদেশি সরকারি scholarship পাচ্ছেন, অথবা যোগ্য Pacific বা ASEAN student। (পরিবার ইতিমধ্যে আপনার বর্তমান Student visa-য় থাকলে সীমিত ক্ষেত্রে পরের আবেদনেও রাখা যেতে পারে, যেমন মূল course শেষ করতে আরও সর্বোচ্চ ১২ মাস লাগলে বা provider বন্ধ হয়ে গেলে।) বাকি সবাই — বেশিরভাগ Student visa আবেদনকারী — স্বামী/স্ত্রী বা নির্ভরশীল সন্তানকে আবেদনে রাখতে পারেন না। Bangladesh Pacific বা ASEAN দেশ নয়, তাই এমন sponsorship ছাড়া বাংলাদেশি bachelor বা master student-কে একা যাওয়ার পরিকল্পনা করতে হবে। শেষে, পরে যোগ করার নিয়ম: visa পাওয়ার পরে কেউই পরিবার যোগ করতে পারে না — এই নিয়মে কোনো ছাড় নেই, উপরের ছাড়প্রাপ্তদের জন্যও নয়; ছাড় থাকলে পরিবারকে মূল আবেদনেই রাখতে হয়।',
+      ),
+      b(
+        'If an exemption does apply, everyone must apply at the same time and from the same place. Each additional applicant aged 18 or over pays AUD 1,530 and each child under 18 pays AUD 500; you must show extra living costs (AUD 10,394 a year for a partner, AUD 4,449 for each child) or the higher parental/partner income of AUD 102,500, and family members need OSHC and must meet the health and character requirements. What you do now: before accepting an offer, check on the Home Affairs family page whether any exemption fits you — do not plan around bringing family until you have confirmed it.',
+        'ছাড় থাকলে সবাইকে একসঙ্গে, একই জায়গা থেকে আবেদন করতে হয়। ১৮ বা তার বেশি বয়সী প্রতিজনের জন্য AUD 1,530, ১৮-র কম বয়সী প্রতিটি সন্তানের জন্য AUD 500; বাড়তি থাকার খরচ দেখাতে হয় (partner-এর জন্য বছরে AUD 10,394, প্রতিটি সন্তানের জন্য AUD 4,449) বা আয়ের বিকল্পে AUD 102,500, আর পরিবারের সদস্যদের OSHC লাগে এবং স্বাস্থ্য ও চরিত্রের শর্ত পূরণ করতে হয়। আপনি এখন কী করবেন: offer গ্রহণের আগে Home Affairs-এর পরিবারের page-এ দেখে নিন কোনো ছাড় আপনার ক্ষেত্রে খাটে কিনা — নিশ্চিত না হয়ে পরিবার নেওয়ার পরিকল্পনা করবেন না।',
       ),
     ],
-    [AU_VISA],
-    { status: 'partly-verified', allDegrees: true },
+    [AU_500_FAMILY, AU_500_CHANGES, AU_VISA, AU_FEES_2026],
+    { allDegrees: true },
   );
 
 // ------------------------------------------------------------------ documents
@@ -355,7 +375,7 @@ export const AU_DOCUMENTS: GuideDocument[] = [
   {
     id: 'finance',
     name: b('Financial capacity evidence', 'আর্থিক সামর্থ্যের প্রমাণ'),
-    why: b('Visa document: living costs (AUD 29,710 for 12 months), the first 12 months of fees and travel (AUD 2,000).', 'Visa-র document: থাকার খরচ (১২ মাসে AUD 29,710), প্রথম ১২ মাসের fee আর যাতায়াত (AUD 2,000)।'),
+    why: b('Visa document: living costs (AUD 29,710 for 12 months), the first 12 months of fees and travel (AUD 2,000); partner/child amounts only if an exemption lets family be included.', 'Visa-র document: থাকার খরচ (১২ মাসে AUD 29,710), প্রথম ১২ মাসের fee আর যাতায়াত (AUD 2,000); partner/সন্তানের অঙ্ক শুধু ছাড়ের কারণে পরিবার রাখা গেলে।'),
     who: HA,
     when: b('With the visa application (after admission).', 'Visa আবেদনের সঙ্গে (ভর্তির পরে)।'),
     where: b('Uploaded in ImmiAccount.', 'ImmiAccount-এ upload।'),
@@ -366,22 +386,22 @@ export const AU_DOCUMENTS: GuideDocument[] = [
   {
     id: 'genuine-student',
     name: b('Genuine Student answers', 'Genuine Student প্রশ্নের উত্তর'),
-    why: b('Visa requirement: you explain your study plans and circumstances.', 'Visa-র শর্ত: আপনার পড়াশোনার পরিকল্পনা আর অবস্থা ব্যাখ্যা করেন।'),
+    why: b('Visa requirement: you answer questions on your current circumstances and ties, why this course in Australia with this provider, how the course will benefit you, and any other relevant information (plus one more question if you held a student visa before or apply in Australia from a non-student visa).', 'Visa-র শর্ত: বর্তমান অবস্থা ও সম্পর্ক, কেন এই course Australia-তে এই provider-এ, course শেষে কী সুবিধা, আর অন্য প্রাসঙ্গিক তথ্য — এই প্রশ্নগুলোর উত্তর দিতে হয় (আগে student visa থাকলে বা ভেতর থেকে non-student visa থেকে আবেদন করলে আরও একটি প্রশ্ন)।'),
     who: HA,
     when: b('In the visa application.', 'Visa আবেদনের মধ্যে।'),
     where: b('The online visa form, with supporting evidence.', 'Online visa form-এ, প্রমাণসহ।'),
-    prepare: b('Answer in English, up to 150 words per question, in your own words.', 'ইংরেজিতে, প্রতিটি প্রশ্নে সর্বোচ্চ ১৫০ শব্দে, নিজের ভাষায় উত্তর দিন।'),
+    prepare: b('Answer in English, up to 150 words per question, in your own words, and attach supporting evidence in ImmiAccount — statements supported by evidence carry more weight.', 'ইংরেজিতে, প্রতিটি প্রশ্নে সর্বোচ্চ ১৫০ শব্দে, নিজের ভাষায় উত্তর দিন, আর ImmiAccount-এ প্রমাণের document যোগ করুন — প্রমাণসহ বক্তব্য বেশি গুরুত্ব পায়।'),
     groups: ['visa'],
-    sources: [AU_VISA],
+    sources: [AU_VISA, AU_GS],
   },
   {
     id: 'oshc',
     name: b('Overseas Student Health Cover (OSHC)', 'Overseas Student Health Cover (OSHC, স্বাস্থ্য বীমা)'),
-    why: b('Visa requirement: health insurance from an approved provider from the day you arrive.', 'Visa-র শর্ত: পৌঁছানোর দিন থেকে approved provider-এর স্বাস্থ্য বীমা।'),
+    why: b('Visa requirement: health insurance from an approved provider from at least one week before your course starts, for the whole stay.', 'Visa-র শর্ত: course শুরুর অন্তত এক সপ্তাহ আগে থেকে পুরো থাকার সময়ের জন্য approved provider-এর স্বাস্থ্য বীমা।'),
     who: HA,
     when: b('Before the visa application.', 'Visa আবেদনের আগে।'),
     where: b('An approved OSHC provider (often arranged through the university).', 'Approved OSHC provider (প্রায়ই university-র মাধ্যমে)।'),
-    prepare: b('Cover the whole visa period, including family members on the visa.', 'পুরো visa-র মেয়াদ কভার করুন, visa-য় থাকা পরিবারের সদস্যসহ।'),
+    prepare: b('Cover from at least one week before your course starts to the end of your stay, including any family members on the visa.', 'Course শুরুর অন্তত এক সপ্তাহ আগে থেকে থাকার শেষ পর্যন্ত কভার করুন, visa-য় থাকা পরিবারের সদস্য থাকলে তাদেরসহ।'),
     groups: ['visa'],
     sources: [AU_VISA],
   },
@@ -448,7 +468,7 @@ export const AU_DOCUMENTS: GuideDocument[] = [
 
 // ------------------------------------------------------------------ costs (AUD, never converted)
 
-const VISA_FEE: GuideCost = { id: 'visa-fee', label: b('Student visa fee (subclass 500)', 'Student visa fee (subclass 500)'), value: b('From AUD 2,500', 'AUD 2,500 থেকে'), amount: { value: 2500, currency: 'AUD', period: 'one-time' }, note: b('Health checks, police certificates and biometrics may cost extra.', 'Health check, police certificate আর biometrics-এ বাড়তি খরচ লাগতে পারে।'), source: AU_VISA };
+const VISA_FEE: GuideCost = { id: 'visa-fee', label: b('Student visa fee (subclass 500)', 'Student visa fee (subclass 500)'), value: b('AUD 2,500 (main applicant)', 'AUD 2,500 (মূল আবেদনকারী)'), amount: { value: 2500, currency: 'AUD', period: 'one-time' }, note: b('Standard base charge since 1 July 2026; the total can be higher. Family (only where an exemption applies): AUD 1,530 per adult, AUD 500 per child under 18. Applying inside Australia usually adds AUD 1,500 per person since 28 November 2026. Health checks, police certificates and biometrics may cost extra.', '১ July ২০২৬ থেকে সাধারণ base charge; মোট এর বেশি হতে পারে। পরিবার (শুধু ছাড় থাকলে): প্রাপ্তবয়স্ক প্রতি AUD 1,530, ১৮-র কম বয়সী সন্তান প্রতি AUD 500। Australia-র ভেতর থেকে আবেদনে সাধারণত প্রতি জনে আরও AUD 1,500 (২৮ November ২০২৬ থেকে)। Health check, police certificate আর biometrics-এ বাড়তি খরচ লাগতে পারে।'), source: AU_VISA };
 const LIVING: GuideCost = { id: 'funds-living', label: b('Living costs to show (visa minimum)', 'দেখাতে হবে থাকার খরচ (visa-র minimum)'), value: b('AUD 29,710 for 12 months', '১২ মাসে AUD 29,710'), amount: { value: 29710, currency: 'AUD', period: 'year' }, note: b('A minimum, not a budget: real costs may be much higher.', 'Minimum, বাজেট নয়: আসল খরচ অনেক বেশি হতে পারে।'), source: AU_VISA };
 const TRAVEL: GuideCost = { id: 'funds-travel', label: b('Travel money to show (applying from outside Australia)', 'দেখাতে হবে যাতায়াতের টাকা (Australia-র বাইরে থেকে আবেদন)'), value: b('AUD 2,000', 'AUD 2,000'), amount: { value: 2000, currency: 'AUD', period: 'one-time' }, source: AU_VISA };
 const UNVERIFIED: GuideCost[] = [
@@ -757,8 +777,8 @@ export const AU_GUIDE: CountryGuide = {
       b('How does Australian higher education work for international students?', 'International student-দের জন্য Australia-র উচ্চশিক্ষা কেমন?'),
       [
         b(
-          "To study on a Student visa you must be enrolled full-time in a course registered on CRICOS. You apply directly to each university; tuition depends on the provider, level and location. Master's degrees are by coursework or research, and research master's and doctorates are higher degrees by research, which can be supported by RTP scholarships.",
-          "Student visa-তে পড়তে CRICOS-নিবন্ধিত course-এ full-time ভর্তি থাকতে হয়। প্রতিটি university-তে সরাসরি আবেদন করতে হয়; tuition নির্ভর করে provider, level আর জায়গার উপর। Master's হয় coursework বা research-ভিত্তিক, আর research master's ও doctorate হলো higher degree by research, যেখানে RTP scholarship পাওয়া যেতে পারে।",
+          "To study on a Student visa you must be enrolled full-time in a course registered on CRICOS. You apply directly to each university; tuition depends on the provider, level and location. Master's degrees are by coursework or research, and research master's and doctorates are higher degrees by research, which can be supported by RTP scholarships. Since 2 October 2026 most Student visa applicants apply from outside Australia and cannot include family unless an exemption applies.",
+          "Student visa-তে পড়তে CRICOS-নিবন্ধিত course-এ full-time ভর্তি থাকতে হয়। প্রতিটি university-তে সরাসরি আবেদন করতে হয়; tuition নির্ভর করে provider, level আর জায়গার উপর। Master's হয় coursework বা research-ভিত্তিক, আর research master's ও doctorate হলো higher degree by research, যেখানে RTP scholarship পাওয়া যেতে পারে। ২ October ২০২৬ থেকে বেশিরভাগ Student visa আবেদনকারী Australia-র বাইরে থেকে আবেদন করেন, আর ছাড় না থাকলে পরিবার রাখা যায় না।",
         ),
       ],
       [AU_VISA, AU_COSTS, AU_RTP_FAQ],
@@ -767,7 +787,7 @@ export const AU_GUIDE: CountryGuide = {
       'mistakes',
       b('Which mistakes should you avoid?', 'কোন ভুলগুলো এড়াবেন?'),
       [b('Points from the official sources:', 'Official source থেকে:')],
-      [AU_VISA, AU_UNSW_TABLE, AU_AWARDS_BD],
+      [AU_VISA, AU_500_FAMILY, AU_DOC_TOOL, AU_UNSW_TABLE, AU_AWARDS_BD],
       {
         kind: 'guidance',
         list: [
@@ -775,6 +795,8 @@ export const AU_GUIDE: CountryGuide = {
           b('Taking an at-home English test — Home Affairs does not accept them.', 'বাসা থেকে English test দেওয়া — Home Affairs তা গ্রহণ করে না।'),
           b('Treating the AUD 29,710 visa figure as your budget — real costs may be much higher.', 'Visa-র AUD 29,710-কে বাজেট ধরা — আসল খরচ অনেক বেশি হতে পারে।'),
           b('Planning to pay living costs from part-time work.', 'Part-time কাজ করে থাকার খরচ চালানোর পরিকল্পনা।'),
+          b('Assuming your partner or children can come with you — since 2 October 2026 most students cannot include family, and family cannot be added later.', 'স্বামী/স্ত্রী বা সন্তান সঙ্গে যেতে পারবে ধরে নেওয়া — ২ October ২০২৬ থেকে বেশিরভাগ student পরিবার রাখতে পারেন না, আর পরে যোগও করা যায় না।'),
+          b('Starting OSHC too late — it must start at least one week before your course starts.', 'OSHC দেরিতে শুরু করা — course শুরুর অন্তত এক সপ্তাহ আগে থেকে চালু থাকতে হবে।'),
           b('Assuming HSC gives direct entry everywhere — some universities ask for a foundation year or university study first.', 'সব জায়গায় HSC দিয়ে সরাসরি ভর্তি ধরে নেওয়া — কিছু university আগে foundation year বা university-পড়াশোনা চায়।'),
           b('Missing the Australia Awards round, which closes long before courses start.', 'Australia Awards-এর round মিস করা, যা course শুরুর অনেক আগে বন্ধ হয়।'),
         ],
@@ -784,23 +806,23 @@ export const AU_GUIDE: CountryGuide = {
   faqs: [
     qa('requirements', b("What do you need to study a Bachelor's in Australia from Bangladesh?", "Bangladesh থেকে Australia-তে Bachelor's পড়তে কী কী লাগে?"), [b('Qualifications the university accepts (with HSC often a foundation program or some university study), English at the course level, then an offer, a CoE, OSHC, financial evidence and a Student visa (subclass 500).', 'University যে qualification মানে (HSC থাকলে প্রায়ই foundation program বা কিছু university-পড়াশোনা), course-এর level-এর ইংরেজি, তারপর offer, CoE, OSHC, আর্থিক প্রমাণ আর Student visa (subclass 500)।')], [AU_UNSW_TABLE, AU_VISA]),
     qa('hsc', b("Can you go straight into a Bachelor's after HSC?", "HSC শেষ করে কি সরাসরি Bachelor's-এ যাওয়া যায়?"), [b("It depends on the university. UNSW's 2027 entry table asks Bangladeshi applicants for a year of university study (or a completed short bachelor's) or a foundation year; Monash and Melbourne publish foundation pathways. Check each university.", "University-র উপর নির্ভর করে। UNSW-এর ২০২৭ entry table Bangladesh-এর আবেদনকারীদের কাছে এক বছরের university-পড়াশোনা (বা শেষ করা ছোট bachelor's) বা foundation year চায়; Monash আর Melbourne foundation pathway দেয়। প্রতিটি university দেখে নিন।")], [AU_UNSW_TABLE, AU_MONASH_MIN, AU_MELB_UG], { status: 'partly-verified' }),
-    qa('cost', b('How much does it cost to study in Australia?', 'Australia-তে পড়াশোনার খরচ কত?'), [b('There is no single figure: tuition depends on the university, level, course and location (not verified here), and living costs depend on the city and lifestyle. Official amounts: visa from AUD 2,500; for the visa you must show AUD 29,710 living costs for 12 months, the first year of fees and AUD 2,000 travel. OSHC, rent, food and transport are not verified here.', 'একক কোনো অঙ্ক নেই: tuition নির্ভর করে university, level, course আর জায়গার উপর (এখানে যাচাই হয়নি), আর থাকার খরচ শহর ও জীবনযাপনের উপর। Official অঙ্ক: visa AUD 2,500 থেকে; visa-র জন্য দেখাতে হয় ১২ মাসের থাকার খরচ AUD 29,710, প্রথম বছরের fee আর যাতায়াতের AUD 2,000। OSHC, বাসাভাড়া, খাবার আর যাতায়াত এখানে যাচাই হয়নি।')], [AU_VISA, AU_COSTS], { status: 'partly-verified' }),
-    qa('ielts', b('How much IELTS do you need for Australia?', 'Australia-তে IELTS কত লাগে?'), [b('The visa minimum is IELTS 6.0 (TOEFL iBT 64, PTE 50, C1 Advanced 169), lower with an ELICOS or foundation course. Your university sets its own score, often higher. At-home tests are not accepted.', 'Visa-র minimum IELTS 6.0 (TOEFL iBT 64, PTE 50, C1 Advanced 169), ELICOS বা foundation course-সহ কম। University নিজের score ঠিক করে, প্রায়ই বেশি। বাসা থেকে দেওয়া test গ্রহণ করা হয় না।')], [AU_VISA]),
-    qa('visa', b('What do you need for the Student visa?', 'Student Visa-এর জন্য কী কী লাগে?'), [b('A CoE, Genuine Student answers, English, financial capacity, OSHC, health and character checks, and the Australian Values Statement (18+). The fee is from AUD 2,500; in Bangladesh biometrics are given at the AVAC in Dhaka.', 'CoE, Genuine Student প্রশ্নের উত্তর, ইংরেজি, আর্থিক সামর্থ্য, OSHC, স্বাস্থ্য আর চরিত্রের যাচাই, আর Australian Values Statement (১৮+)। Fee AUD 2,500 থেকে; Bangladesh-এ ঢাকার AVAC-এ biometrics দিতে হয়।')], [AU_VISA, AU_HC_DHAKA]),
-    qa('work', b('Can you work while studying in Australia?', 'Australia-তে পড়ার পাশাপাশি কাজ করা যায়?'), [b("Yes: up to 48 hours a fortnight while your course is in session. Research master's and doctoral students have no limit. Do not rely on work to pay living costs.", "হ্যাঁ: course চলাকালীন প্রতি দুই সপ্তাহে ৪৮ ঘণ্টা পর্যন্ত। Research master's আর doctoral student-দের সীমা নেই। থাকার খরচ চালাতে কাজের উপর নির্ভর করবেন না।")], [AU_VISA]),
+    qa('cost', b('How much does it cost to study in Australia?', 'Australia-তে পড়াশোনার খরচ কত?'), [b('There is no single figure: tuition depends on the university, level, course and location (not verified here), and living costs depend on the city and lifestyle. Official amounts: Student visa (subclass 500) AUD 2,500 for the main applicant (the total can be higher with family, onshore or other charges); for the visa you must show AUD 29,710 living costs for 12 months + the first year of fees + AUD 2,000 travel (= AUD 31,710 + your first-year fee). OSHC, rent, food and transport are not verified here.', 'একক কোনো অঙ্ক নেই: tuition নির্ভর করে university, level, course আর জায়গার উপর (এখানে যাচাই হয়নি), আর থাকার খরচ শহর ও জীবনযাপনের উপর। Official অঙ্ক: Student visa (subclass 500) মূল আবেদনকারীর জন্য AUD 2,500 (পরিবার, onshore বা অন্য খরচে মোট বাড়তে পারে); visa-র জন্য দেখাতে হয় ১২ মাসের থাকার খরচ AUD 29,710 + প্রথম বছরের fee + যাতায়াতের AUD 2,000 (= AUD 31,710 + আপনার প্রথম বছরের fee)। OSHC, বাসাভাড়া, খাবার আর যাতায়াত এখানে যাচাই হয়নি।')], [AU_VISA, AU_COSTS], { status: 'partly-verified' }),
+    qa('ielts', b('How much IELTS do you need for Australia?', 'Australia-তে IELTS কত লাগে?'), [b('For tests taken on or after 7 August 2025 the visa minimum is IELTS 6.0 (TOEFL iBT 67, PTE Academic 47, C1 Advanced 161, OET 1210); IELTS 5.5 with at least 10 weeks of ELICOS, or with a standard/extended foundation programme, or with an eligible pathway programme (the 10-week condition is ELICOS-only); 5.0 only with at least 20 weeks of ELICOS. Your university sets its own score, often higher. At-home tests are not accepted.', '৭ August ২০২৫ বা তার পরে দেওয়া test-এ visa-র minimum IELTS 6.0 (TOEFL iBT 67, PTE Academic 47, C1 Advanced 161, OET 1210); অন্তত ১০ সপ্তাহ ELICOS-সহ, অথবা standard/extended foundation programme-সহ, অথবা যোগ্য pathway programme-সহ IELTS 5.5 (১০ সপ্তাহের শর্ত শুধু ELICOS-এর); 5.0 শুধু অন্তত ২০ সপ্তাহ ELICOS-সহ। University নিজের score ঠিক করে, প্রায়ই বেশি। বাসা থেকে দেওয়া test গ্রহণ করা হয় না।')], [AU_VISA]),
+    qa('visa', b('What do you need for the Student visa (subclass 500)?', 'Student visa (subclass 500)-এর জন্য কী কী লাগে?'), [b('A CoE, Genuine Student answers (current circumstances; why this course in Australia with this provider; how the course benefits you; any other relevant information — in English, up to 150 words each), English, financial capacity, OSHC, health and character checks, and the Australian Values Statement (18+). The standard charge is exactly AUD 2,500 for the main applicant since 1 July 2026 (the total can be higher). Since 2 October 2026 most applicants apply from outside Australia — the opposite of the 485, which is applied for inside Australia — and cannot include family unless an exemption applies; family can never be added after the visa is granted. In Bangladesh biometrics are given at the AVAC in Dhaka.', 'CoE, Genuine Student প্রশ্নের উত্তর (বর্তমান অবস্থা; কেন এই course Australia-তে এই provider-এ; course শেষে কী সুবিধা; অন্য প্রাসঙ্গিক তথ্য — ইংরেজিতে, প্রতিটি সর্বোচ্চ ১৫০ শব্দে), ইংরেজি, আর্থিক সামর্থ্য, OSHC, স্বাস্থ্য আর চরিত্রের যাচাই, আর Australian Values Statement (১৮+)। ১ July ২০২৬ থেকে সাধারণ charge মূল আবেদনকারীর জন্য ঠিক AUD 2,500 (মোট এর বেশি হতে পারে)। ২ October ২০২৬ থেকে বেশিরভাগ আবেদনকারী Australia-র বাইরে থেকে আবেদন করেন — 485-এর উল্টো, সেটা ভেতর থেকে করতে হয় — আর ছাড় না থাকলে পরিবার রাখা যায় না; visa পাওয়ার পরে পরিবার কখনোই যোগ করা যায় না। Bangladesh-এ ঢাকার AVAC-এ biometrics দিতে হয়।')], [AU_VISA, AU_HC_DHAKA]),
+    qa('work', b('Can you work while studying in Australia?', 'Australia-তে পড়ার পাশাপাশি কাজ করা যায়?'), [b("Yes, after your course starts: up to 48 hours a fortnight while your course is in session, unlimited hours during scheduled course breaks. Research master's and doctoral students have no limit. Do not rely on work to pay living costs.", "হ্যাঁ, course শুরুর পরে: course চলাকালীন প্রতি দুই সপ্তাহে ৪৮ ঘণ্টা পর্যন্ত, নির্ধারিত ছুটিতে সীমাহীন। Research master's আর doctoral student-দের সীমা নেই। থাকার খরচ চালাতে কাজের উপর নির্ভর করবেন না।")], [AU_VISA]),
     qa('scholarships', b('Can you get a scholarship?', 'Scholarship পাওয়া যায় কি?'), [b("Yes, mainly for postgraduate study: Australia Awards (master's, Bangladesh eligible) and RTP scholarships for research degrees, awarded competitively by universities. Undergraduate scholarships are university-specific and not verified here.", "হ্যাঁ, মূলত postgraduate-এর জন্য: Australia Awards (master's, Bangladesh যোগ্য) আর research degree-র জন্য RTP scholarship, যা university প্রতিযোগিতার মাধ্যমে দেয়। Undergraduate scholarship প্রতিটি university-র নিজস্ব, এখানে যাচাই হয়নি।")], [AU_AWARDS_BD, AU_RTP_FAQ]),
-    qa('after', b('What are the options to stay or work in Australia after your studies?', 'পড়াশোনা শেষে Australia-তে থাকা বা কাজ করার সুযোগ কী?'), [b('The Temporary Graduate visa (subclass 485), Post-Higher Education Work stream: usually 2 to 3 years with full work rights, from AUD 5,750; age 35 or under; apply within 6 months of completing. It is temporary and does not promise permanent residence.', 'Temporary Graduate visa (subclass 485)-এর Post-Higher Education Work stream: সাধারণত ২ থেকে ৩ বছর, পুরো কাজের অধিকারসহ, AUD 5,750 থেকে; বয়স ৩৫ বা কম; পড়া শেষের ৬ মাসের মধ্যে আবেদন। এটা অস্থায়ী, স্থায়ী বসবাসের নিশ্চয়তা দেয় না।')], [AU_485, AU_485_PHE]),
-    qa('funds', b('How much money do you need to show?', 'কত টাকা দেখাতে হয়?'), [b('AUD 29,710 living costs for 12 months, the first 12 months of fees and AUD 2,000 travel — or parents’/partner’s income of at least AUD 87,856 shown with tax documents.', '১২ মাসের থাকার খরচ AUD 29,710, প্রথম ১২ মাসের fee আর যাতায়াতের AUD 2,000 — অথবা tax document দিয়ে দেখানো বাবা-মা/partner-এর অন্তত AUD 87,856 আয়।')], [AU_VISA]),
+    qa('after', b('What are the options to stay or work in Australia after your studies?', 'পড়াশোনা শেষে Australia-তে থাকা বা কাজ করার সুযোগ কী?'), [b('The Temporary Graduate visa (subclass 485), Post-Higher Education Work stream: 2 years (bachelor/coursework master) or 3 years (research master/PhD) with full work rights. Charge AUD 5,750 plus the AUD 1,500 onshore charge = AUD 7,250 for the main applicant. Age 35 or under (under 50 for research graduates); apply in Australia within 6 months of completing; English IELTS 6.5, no band below 5.5, test within 1 year. It is temporary and does not promise permanent residence.', 'Temporary Graduate visa (subclass 485)-এর Post-Higher Education Work stream: ২ বছর (bachelor/coursework master) বা ৩ বছর (research master/PhD), পুরো কাজের অধিকারসহ। Charge AUD 5,750 সঙ্গে AUD 1,500 onshore charge = মূল আবেদনকারীর মোট AUD 7,250। বয়স ৩৫ বা কম (research graduate-দের ৫০-এর কম); Australia-র ভেতর থেকে পড়া শেষের ৬ মাসের মধ্যে আবেদন; ইংরেজি IELTS 6.5, কোনো band 5.5-এর নিচে নয়, test ১ বছরের মধ্যে দেওয়া। এটা অস্থায়ী, স্থায়ী বসবাসের নিশ্চয়তা দেয় না।')], [AU_485, AU_485_PHE]),
+    qa('funds', b('How much money do you need to show?', 'কত টাকা দেখাতে হয়?'), [b('AUD 29,710 living costs for 12 months + the first 12 months of fees + AUD 2,000 travel = AUD 31,710 + your first-year fee (the fee depends on your university and course) — or parents’/partner’s income of at least AUD 87,856 shown with tax documents.', '১২ মাসের থাকার খরচ AUD 29,710 + প্রথম ১২ মাসের fee + যাতায়াতের AUD 2,000 = AUD 31,710 + আপনার প্রথম বছরের fee (fee university আর course অনুযায়ী আলাদা) — অথবা tax document দিয়ে দেখানো বাবা-মা/partner-এর অন্তত AUD 87,856 আয়।')], [AU_VISA]),
     qa('documents', b('Which documents are needed?', 'কী কী documents লাগে?'), [b('Before admission (university): passport, certificates and transcripts, English test, and for some courses a CV, statement of purpose, references or research proposal. After admission (visa): CoE, financial evidence, Genuine Student answers, OSHC, health examinations, police certificates, biometrics. Scholarship documents are separate. Each degree guide explains every document once.', 'ভর্তির আগে (university): passport, সনদ আর transcript, English test, আর কিছু course-এ CV, statement of purpose, reference বা research proposal। ভর্তির পরে (visa): CoE, আর্থিক প্রমাণ, Genuine Student উত্তর, OSHC, স্বাস্থ্য পরীক্ষা, police certificate, biometrics। Scholarship-এর document আলাদা। প্রতিটি degree guide-এ প্রতিটি document একবার ব্যাখ্যা করা আছে।')], [AU_VISA, AU_AWARDS_BD]),
     qa('masters', b("What do you need for a Master's?", "Master's-এ কী লাগে?"), [b("A bachelor's the university accepts, English at the course level and the course's documents; apply directly. No Australia-wide CGPA rule is verified — check each university.", "University যে bachelor's মানে, course-এর level-এর ইংরেজি আর course-এর document; সরাসরি আবেদন। Australia-জুড়ে কোনো CGPA নিয়ম যাচাই হয়নি — প্রতিটি university দেখুন।")], [AU_VISA], { status: 'partly-verified' }),
     qa('phd', b('What do you need for a PhD?', 'PhD-তে কী লাগে?'), [b('Admission set by each university, and funding from an RTP or university scholarship, or self-funding. Universities select RTP scholars competitively.', 'প্রতিটি university-র ঠিক করা ভর্তির শর্ত, আর RTP বা university scholarship থেকে অর্থ, নয়তো নিজের খরচ। University প্রতিযোগিতার মাধ্যমে RTP scholar বাছাই করে।')], [AU_RTP_FAQ]),
     qa('universities', b('Which universities are there?', 'কোন কোন university আছে?'), [b('Examples on each degree page — Adelaide University, Australian National University, Monash University, UNSW Sydney, the University of Melbourne, The University of Queensland, the University of Sydney and the University of Western Australia — are listed alphabetically, not ordered by quality.', 'প্রতিটি degree page-এ উদাহরণ — Adelaide University, Australian National University, Monash University, UNSW Sydney, University of Melbourne, The University of Queensland, University of Sydney আর University of Western Australia — বর্ণানুক্রমে দেওয়া, মান অনুযায়ী সাজানো নয়।')], [AU_LOCATIONS]),
     qa('bangladesh', b('What should a Bangladeshi student know?', 'Bangladesh-এর student-দের কী জানা দরকার?'), [
-      b('Verified for Bangladesh: all visa applicants in Bangladesh must give biometrics, at the Australian Visa Application Centre in Dhaka (VFS Global); Australia Awards Bangladesh funds master\'s study (the 2027-intake round has closed; the next is expected in early 2027); UNSW asks Bangladeshi applicants for university study or a foundation year before a bachelor\'s. Other Bangladesh-specific requirements: not verified yet.', 'Bangladesh-এর জন্য যাচাই করা: Bangladesh-এর সব visa আবেদনকারীকে ঢাকার Australian Visa Application Centre-এ (VFS Global) biometrics দিতে হয়; Australia Awards Bangladesh master\'s-এর খরচ দেয় (২০২৭ intake-এর round বন্ধ; পরেরটি ২০২৭-এর শুরুতে প্রত্যাশিত); UNSW bachelor\'s-এর আগে Bangladesh-এর আবেদনকারীদের কাছে university-পড়াশোনা বা foundation year চায়। অন্যান্য Bangladesh-নির্দিষ্ট শর্ত: এখনো যাচাই হয়নি।'),
+      b('Verified for Bangladesh: all visa applicants in Bangladesh must give biometrics, at the Australian Visa Application Centre in Dhaka (VFS Global); Australia Awards Bangladesh funds master\'s study (the 2027-intake round has closed; the next is expected in early 2027); UNSW asks Bangladeshi applicants for university study or a foundation year before a bachelor\'s. Since 2 October 2026 a Bangladeshi bachelor/master student without DFAT/Defence sponsorship or a foreign government scholarship generally cannot include family. Which evidence you must attach depends on your passport country and provider — check the Home Affairs Document Checklist Tool; a Bangladesh evidence level is not verified here from an official source.', 'Bangladesh-এর জন্য যাচাই করা: Bangladesh-এর সব visa আবেদনকারীকে ঢাকার Australian Visa Application Centre-এ (VFS Global) biometrics দিতে হয়; Australia Awards Bangladesh master\'s-এর খরচ দেয় (২০২৭ intake-এর round বন্ধ; পরেরটি ২০২৭-এর শুরুতে প্রত্যাশিত); UNSW bachelor\'s-এর আগে Bangladesh-এর আবেদনকারীদের কাছে university-পড়াশোনা বা foundation year চায়। ২ October ২০২৬ থেকে DFAT/Defence sponsorship বা বিদেশি সরকারি scholarship ছাড়া বাংলাদেশি bachelor/master student সাধারণত পরিবার রাখতে পারেন না। কোন প্রমাণ জমা দিতে হবে তা passport-এর দেশ আর provider অনুযায়ী ঠিক হয় — Home Affairs-এর Document Checklist Tool দেখুন; Bangladesh-এর evidence level এখানে official source থেকে যাচাই হয়নি।'),
     ], [AU_HC_DHAKA, AU_VFS_BD, AU_AWARDS_BD, AU_AWARDS_SITE, AU_UNSW_TABLE]),
   ],
   life: [
-    qa('arrival', b('What happens when you arrive?', 'পৌঁছানোর পরে কী?'), [b('Your OSHC must start from the day you arrive, and your visa is linked to your passport digitally (no label). Students under 18 need approved accommodation and welfare arrangements.', 'পৌঁছানোর দিন থেকেই OSHC চালু থাকতে হবে, আর visa digitally passport-এর সঙ্গে যুক্ত (কোনো label নেই)। ১৮ বছরের কম বয়সী student-দের অনুমোদিত থাকা আর দেখাশোনার ব্যবস্থা লাগে।')], [AU_VISA, AU_ACCOM]),
+    qa('arrival', b('What happens when you arrive?', 'পৌঁছানোর পরে কী?'), [b('Your OSHC must start at least one week before your course starts and cover your whole stay, and your visa is linked to your passport digitally (no label). Students under 18 need approved accommodation and welfare arrangements.', 'Course শুরুর অন্তত এক সপ্তাহ আগে থেকে OSHC চালু থাকতে হবে, পুরো থাকার সময়ের জন্য, আর visa digitally passport-এর সঙ্গে যুক্ত (কোনো label নেই)। ১৮ বছরের কম বয়সী student-দের অনুমোদিত থাকা আর দেখাশোনার ব্যবস্থা লাগে।')], [AU_VISA, AU_ACCOM]),
     qa('health', b('How does healthcare work?', 'চিকিৎসা ব্যবস্থা কেমন?'), [b('Through your Overseas Student Health Cover (OSHC). What each policy covers depends on the provider and is not verified here.', 'আপনার Overseas Student Health Cover (OSHC)-এর মাধ্যমে। প্রতিটি policy কী কভার করে, তা provider-এর উপর নির্ভর করে, এখানে যাচাই হয়নি।')], [AU_VISA], { status: 'partly-verified' }),
   ],
   documents: AU_DOCUMENTS,
@@ -809,9 +831,9 @@ export const AU_GUIDE: CountryGuide = {
     { id: 'public-tuition', kind: 'fact', status: 'not-verified' },
     { id: 'funds-to-show', kind: 'fact', status: 'verified', value: { min: 29710, unit: 'AUD/year', text: b('AUD 29,710 living costs for 12 months, plus the first 12 months of fees and AUD 2,000 travel.', '১২ মাসের থাকার খরচ AUD 29,710, সঙ্গে প্রথম ১২ মাসের fee আর যাতায়াতের AUD 2,000।') }, source: AU_VISA },
     { id: 'living-cost', kind: 'estimate', status: 'partly-verified', value: { min: 29710, unit: 'AUD/year', text: b('Only the visa minimum is official; real costs vary by city and may be much higher.', 'শুধু visa-র minimum official; আসল খরচ শহর অনুযায়ী আলাদা আর অনেক বেশি হতে পারে।') }, source: AU_VISA },
-    { id: 'work-during-study', kind: 'fact', status: 'verified', value: { max: 24, unit: 'hours/week', text: b("Up to 48 hours a fortnight while the course is in session; no limit for research master's and doctoral students.", "Course চলাকালীন প্রতি দুই সপ্তাহে ৪৮ ঘণ্টা পর্যন্ত; research master's আর doctoral student-দের সীমা নেই।") }, source: AU_VISA },
-    { id: 'post-study-stay', kind: 'fact', status: 'verified', value: { min: 24, max: 36, unit: 'months', text: b('Temporary Graduate visa (485), Post-Higher Education Work stream: usually 2 to 3 years depending on the qualification.', 'Temporary Graduate visa (485), Post-Higher Education Work stream: qualification অনুযায়ী সাধারণত ২ থেকে ৩ বছর।') }, source: AU_485 },
+    { id: 'work-during-study', kind: 'fact', status: 'verified', value: { max: 24, unit: 'hours/week', text: b("Up to 48 hours a fortnight while the course is in session, unlimited in scheduled breaks; no limit for research master's and doctoral students.", "Course চলাকালীন প্রতি দুই সপ্তাহে ৪৮ ঘণ্টা পর্যন্ত, নির্ধারিত ছুটিতে সীমাহীন; research master's আর doctoral student-দের সীমা নেই।") }, source: AU_VISA },
+    { id: 'post-study-stay', kind: 'fact', status: 'verified', value: { min: 24, max: 36, unit: 'months', text: b('Temporary Graduate visa (485), Post-Higher Education Work stream: 2 years (bachelor/coursework master), 3 years (research master/PhD).', 'Temporary Graduate visa (485), Post-Higher Education Work stream: ২ বছর (bachelor/coursework master), ৩ বছর (research master/PhD)।') }, source: AU_485 },
     { id: 'english-programs', kind: 'fact', status: 'verified', value: { unit: 'programs', text: b('Courses are taught in English; the visa minimum is IELTS 6.0 or equivalent.', 'Course ইংরেজিতে পড়ানো হয়; visa-র minimum IELTS 6.0 বা সমমান।') }, source: AU_VISA },
-    { id: 'visa-fee', kind: 'fact', status: 'verified', value: { min: 2500, unit: 'AUD', text: b('From AUD 2,500.', 'AUD 2,500 থেকে।') }, source: AU_VISA },
+    { id: 'visa-fee', kind: 'fact', status: 'verified', value: { min: 2500, unit: 'AUD', text: b('AUD 2,500 for the main applicant since 1 July 2026 (the total can be higher; applying inside Australia usually adds AUD 1,500 per person).', '১ July ২০২৬ থেকে মূল আবেদনকারীর জন্য AUD 2,500 (মোট এর বেশি হতে পারে; Australia-র ভেতর থেকে আবেদনে সাধারণত প্রতি জনে আরও AUD 1,500)।') }, source: AU_VISA },
   ],
 };

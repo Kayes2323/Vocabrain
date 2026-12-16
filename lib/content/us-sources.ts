@@ -11,8 +11,8 @@ const gov = (name: string, url: string): SourceRef => ({ name, url, sourceType: 
 const uni = (name: string, url: string): SourceRef => ({ name, url, sourceType: 'official-university' });
 const sch = (name: string, url: string): SourceRef => ({ name, url, sourceType: 'official-scholarship' });
 
-/** Read on this date; re-check within six months (U.S. student rules changed in September 2026). */
-export const US_READ = '2026-09-29';
+/** Read on this date; re-check within six months (D/S rule vacated Nov 2026, appeal possible; Dhaka wait times update monthly). */
+export const US_READ = '2026-12-14';
 
 // U.S. Department of State
 export const US_VISA = gov('U.S. Department of State – Student visa (F-1): how to apply', 'https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html');
@@ -28,7 +28,7 @@ export const US_FUNDS = gov('Study in the States (DHS) – Financial ability', '
 export const US_WORK = gov('Study in the States (DHS) – Working in the United States', 'https://studyinthestates.dhs.gov/students/work/working-in-the-united-states');
 export const US_CPT = gov('Study in the States (DHS) – F-1 Curricular Practical Training (CPT)', 'https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-curricular-practical-training-cpt');
 export const US_OPT = gov('USCIS – Optional Practical Training (OPT) for F-1 students', 'https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students');
-export const US_DS_RULE = gov('Study in the States (DHS) – Final rule: fixed time period of admission (quick facts)', 'https://studyinthestates.dhs.gov/final-rule-establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-quick');
+export const US_DS_RULE = gov('Study in the States (DHS) – Final rule: fixed time period of admission (quick facts; rule vacated 16 Nov 2026)', 'https://studyinthestates.dhs.gov/final-rule-establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-quick');
 export const US_DS_FR = gov('Federal Register – Establishing a Fixed Time Period of Admission … (final rule, 17 July 2026)', 'https://www.federalregister.gov/documents/2026/07/17/2026-14439/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant');
 
 // Scholarships
@@ -47,3 +47,24 @@ export const US_SYRACUSE = uni('Syracuse University', 'https://www.syracuse.edu/
 export const US_TXST = uni('Texas State University', 'https://www.txst.edu/');
 export const US_UCSD = uni('University of California San Diego', 'https://ucsd.edu/');
 export const US_UNR = uni('University of Nevada, Reno', 'https://www.unr.edu/');
+
+// Added 2026-12-14 re-verification
+export const US_INTERVIEW_WAIVER = gov('U.S. Department of State – Interview waiver update (18 September 2025, effective 1 October 2025)', 'https://travel.state.gov/en/newsroom/visas/2025/interview-waiver-update-sept-18-2025.html');
+export const US_WAIT_TIMES = gov('U.S. Department of State – Global visa wait times (Dhaka F/M/J; table updated monthly)', 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html');
+export const US_SOCIAL_VETTING = gov('U.S. Department of State – Expanded screening and vetting / online presence review (F-1, F-2 included)', 'https://travel.state.gov/en/newsroom/visas/2026/announcement-of-expanded-screening-and-vetting-for-visa-applicants.html');
+export const US_DEPENDENTS = gov('Study in the States (DHS) – Bringing dependents (F-2: no work, part-time study)', 'https://studyinthestates.dhs.gov/dependents');
+export const US_TRAINING = gov('Study in the States (DHS) – Training opportunities (CPT and OPT)', 'https://studyinthestates.dhs.gov/students/training-opportunities-in-the-united-states');
+export const US_STEM_OPT = gov('USCIS – Optional Practical Training Extension for STEM Students (STEM OPT)', 'https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt');
+export const US_I765_FEE = gov('USCIS – Fee schedule: Form I-765 ($470 online / $520 paper)', 'https://www.uscis.gov/g-1055?form=i-765');
+export const US_I539 = gov('USCIS – Form I-539 (alert: fixed-period final rule vacated 16 November 2026)', 'https://www.uscis.gov/i-539');
+export const US_INTEGRITY = gov('Federal Register – USCIS Immigration Fees Required by HR-1 (Visa Integrity Fee: future publication)', 'https://www.govinfo.gov/content/pkg/FR-2025-07-22/html/2025-13738.htm');
+
+// Added 2026-12-14 reader-test fixes (IELTS target, D/S, timeline)
+export const US_EDUSA_UG_TESTS = gov('EducationUSA (U.S. Department of State) – Prepare for standardized tests: undergraduate (no national entrance exam)', 'https://educationusa.state.gov/node/2741');
+export const US_EDUSA_CC_TESTS = gov('EducationUSA (U.S. Department of State) – Prepare for standardized tests: community college (own assessment / Intensive English Programs)', 'https://educationusa.state.gov/node/2737');
+export const US_EDUSA_IEP = gov('EducationUSA (U.S. Department of State) – Intensive English Programs and conditional admission', 'https://educationusa.state.gov/educationusa.state.gov/node/764.html');
+export const US_SITS_ELT = gov('Study in the States (DHS) – English language training and pathway programs', 'https://studyinthestates.dhs.gov/english-language-training');
+export const US_SITS_I20 = gov('Study in the States (DHS) – Students and the Form I-20 (SEVIS fee needs the I-20; visa 365 days, entry 30 days)', 'https://studyinthestates.dhs.gov/help/form-i-20');
+export const US_SITS_MAINTAIN = gov('Study in the States (DHS) – Maintaining status (DSO first, program extension before end date, 60 days after completion)', 'https://studyinthestates.dhs.gov/maintaining-status');
+export const US_SITS_365 = gov('Study in the States (DHS) – Student visa guidance: issued up to 365 days before start (was 120 days), entry 30 days', 'https://studyinthestates.dhs.gov/2023/05/what-to-know-about-new-student-visa-guidance');
+export const US_EMBASSY_VISAS = gov('U.S. Embassy in Bangladesh – Visas (schedule in country of residence; social media public for F applicants)', 'https://bd.usembassy.gov/visas/');

@@ -24,7 +24,7 @@ const intake = (status: IntakeInfo['status'], sources: SourceRef[], value?: Bili
 const NOT_VERIFIED_FEE = (sources: SourceRef[]) => txt('Not verified — check the university’s (or faculty’s) official application page.', 'যাচাই হয়নি — university-র (বা faculty-র) official আবেদনের page দেখুন।', 'not-verified', sources);
 const VISA_STEP = {
   title: b('Apply for a Slovenian temporary residence permit for studies', 'পড়ার জন্য Slovenian temporary residence permit-এর আবেদন'),
-  body: b('After admission, use your decision on acceptance to apply for a temporary residence permit for studies at a Slovenian diplomatic mission abroad, or — if already legally resident in Slovenia — at the competent administrative unit. See the Slovenia residence-permit section on the country page.', 'ভর্তির পর, আপনার decision on acceptance দিয়ে বিদেশে একটি Slovenian diplomatic mission-এ পড়ার জন্য temporary residence permit-এর আবেদন করুন, বা — Slovenia-তে আগে থেকেই আইনিভাবে থাকলে — সংশ্লিষ্ট administrative unit-এ। Country page-এর Slovenia residence-permit অংশ দেখুন।'),
+  body: b('After admission, use your decision on acceptance to apply for a temporary residence permit for studies in person at the Slovenian Embassy in New Delhi (EUR 102; Dhaka Sweden/VFS handles only short-stay Schengen C visas for Slovenia), or — if already legally resident in Slovenia — at the competent administrative unit. Confirm appointment, Indian visa and payment with the embassy in writing first.', 'ভর্তির পর, decision on acceptance দিয়ে New Delhi-তে Slovenian Embassy-তে সশরীরে পড়ার temporary residence permit-এর আবেদন করুন (EUR 102; ঢাকায় Sweden/VFS Slovenia-র হয়ে শুধু short-stay Schengen C visa দেখে), বা — Slovenia-তে আগে থেকেই আইনিভাবে থাকলে — সংশ্লিষ্ট administrative unit-এ। আগে appointment, Indian visa ও payment embassy থেকে লিখিতভাবে নিশ্চিত করুন।'),
 };
 
 // ------------------------------------------------------------------ sources
@@ -111,8 +111,8 @@ const UM: UniversityProfile = {
   ),
   tuition: {
     ...txt(
-      'Tuition fees for undergraduate and long-cycle/integrated master\'s studies are set individually by each faculty and paid on enrolment for the full academic year; citizens of countries with a bilateral higher-education agreement with Slovenia (Bosnia and Herzegovina, North Macedonia, Montenegro, Kosovo, Serbia) do not pay. Third-party estimates put non-EU bachelor\'s/master\'s fees at roughly EUR 1,800–4,930 a year by faculty, but no single official university-wide figure was read on an official page.',
-      'Undergraduate আর long-cycle/integrated master\'s পড়ার tuition fee প্রতিটি faculty নিজে ঠিক করে আর পূর্ণ শিক্ষাবর্ষের জন্য ভর্তির সময় দিতে হয়; Slovenia-র সাথে bilateral higher-education agreement থাকা দেশের নাগরিকরা (Bosnia and Herzegovina, North Macedonia, Montenegro, Kosovo, Serbia) দেন না। তৃতীয় পক্ষের estimate অনুযায়ী non-EU bachelor\'s/master\'s fee প্রায় বছরে EUR 1,800–4,930, faculty অনুযায়ী, কিন্তু কোনো official page-এ একক university-জুড়ে সংখ্যা পড়া হয়নি।',
+      'Tuition fees for undergraduate and long-cycle/integrated master\'s studies are set individually by each faculty and paid on enrolment for the full academic year; citizens of countries with a bilateral higher-education agreement with Slovenia (Bosnia and Herzegovina, North Macedonia, Montenegro, Kosovo, Serbia) do not pay. No single official university-wide figure was read on an official page (14 December 2026) — ask your faculty for its 2027/28 price list before applying.',
+      'Undergraduate আর long-cycle/integrated master\'s পড়ার tuition fee প্রতিটি faculty নিজে ঠিক করে আর পূর্ণ শিক্ষাবর্ষের জন্য ভর্তির সময় দিতে হয়; Slovenia-র সাথে bilateral higher-education agreement থাকা দেশের নাগরিকরা (Bosnia and Herzegovina, North Macedonia, Montenegro, Kosovo, Serbia) দেন না। কোনো official page-এ একক university-জুড়ে সংখ্যা পড়া হয়নি (14 December 2026) — আবেদনের আগে faculty-র 2027/28 price list চেয়ে নিন।',
       'partly-verified',
       [SI_UM_ADMISSION],
     ),
@@ -236,12 +236,12 @@ const UNG: UniversityProfile = {
   ),
   tuition: {
     ...txt(
-      'Set per programme: full-time bachelor\'s and most master\'s programmes charge Slovenian, EU and bilateral-agreement students nothing, but non-EU/non-exempt students (and all part-time students) pay EUR 2,800.00–3,500.00/year for bachelor\'s programmes, EUR 2,800.00–5,000.00/year for master\'s programmes (one master\'s, Leadership in Open Education, is EUR 5,000.00/year for everyone), and EUR 4,000.00/year for doctoral programmes, per the university\'s 2025/2026 published price list.',
-      'প্রতি programme অনুযায়ী ঠিক হয়: full-time bachelor\'s আর অধিকাংশ master\'s programme-এ Slovenian, EU আর bilateral-agreement student-দের কিছু দিতে হয় না, কিন্তু non-EU/non-exempt student (আর সব part-time student) bachelor\'s programme-এ বছরে EUR 2,800.00–3,500.00, master\'s programme-এ বছরে EUR 2,800.00–5,000.00 (একটি master\'s, Leadership in Open Education, সবার জন্য বছরে EUR 5,000.00), আর doctoral programme-এ বছরে EUR 4,000.00 দেন, university-র 2025/2026-এর প্রকাশিত price list অনুযায়ী।',
+      'Set per programme: full-time bachelor\'s and most master\'s programmes charge Slovenian, EU and bilateral-agreement students nothing, but non-EU/non-exempt students (and all part-time students) pay EUR 2,800.00–3,500.00/year for bachelor\'s programmes, EUR 2,800.00–6,000.00/year for master\'s programmes (Leadership in Open Education is EUR 5,000.00/year for everyone), and EUR 4,000.00/year for doctoral programmes, per the university price list valid from 1 March 2026.',
+      'প্রতি programme অনুযায়ী ঠিক হয়: full-time bachelor\'s আর অধিকাংশ master\'s programme-এ Slovenian, EU আর bilateral-agreement student-দের কিছু দিতে হয় না, কিন্তু non-EU/non-exempt student (আর সব part-time student) bachelor\'s programme-এ বছরে EUR 2,800.00–3,500.00, master\'s programme-এ বছরে EUR 2,800.00–6,000.00 (Leadership in Open Education সবার জন্য বছরে EUR 5,000.00), আর doctoral programme-এ বছরে EUR 4,000.00 দেন, 1 March 2026 থেকে কার্যকর university price list অনুযায়ী।',
       'verified',
       [SI_UNG_FEES],
     ),
-    money: { amount: 2800, max: 5000, currency: 'EUR', period: 'year' },
+    money: { amount: 2800, max: 6000, currency: 'EUR', period: 'year' },
   },
   deadlines: NOT_VERIFIED_FEE([SI_UNG_FEES]),
   nextIntake: intake('varies', [SI_UNG_FEES]),

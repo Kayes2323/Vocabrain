@@ -2,17 +2,32 @@ import type { Bilingual, SourceRef } from '@/lib/models';
 import type { CountryGuide, DegreeGuide, GuideAnswer, GuideCost, GuideDocument, GuideKind, GuideStatus } from '@/lib/abroad/guides';
 import {
   JP_EMBASSY_DOCS,
+  JP_EMBASSY_LANG,
   JP_EMBASSY_MEXT,
+  JP_EMBASSY_MEXT_2027,
+  JP_EMBASSY_NEWS_2026,
+  JP_EMBASSY_VISA,
+  JP_ISA_COE,
+  JP_ISA_JOB,
+  JP_JASSO_HONORS,
+  JP_KANAZAWA_JOB,
+  JP_MOFA_FEE,
   JP_MOFA_STUDENT,
   JP_READ,
   JP_SIJ_ENGLISH,
+  JP_SIJ_EXAM,
   JP_SIJ_FEES,
+  JP_SIJ_FLOW,
   JP_SIJ_GRADUATE,
   JP_SIJ_GUIDE_2026,
+  JP_SIJ_IMMIGRATION,
   JP_SIJ_INSURANCE,
+  JP_SIJ_LANG_SCHOOLS,
   JP_SIJ_LIVING,
+  JP_SIJ_SUPPORT,
   JP_SIJ_UNIVERSITIES,
   JP_SIJ_WORK,
+  JP_VFS_BD,
 } from './jp-sources';
 
 /**
@@ -68,15 +83,23 @@ const coe = (id: string) =>
         'ধাপ ২ — Certificate of Eligibility (COE): জাপানের Immigration Services Agency-র আঞ্চলিক অফিস COE দেয়; এটা প্রমাণ করে যে আপনি জাপানে ঢোকার শর্ত পূরণ করছেন। জাপানে থাকা একজন প্রতিনিধি (সাধারণত আপনার university) আপনার হয়ে এর আবেদন করে।',
       ),
       b(
-        'Step 3 — Visa: apply at the Embassy of Japan in Bangladesh with the COE and the documents below. A COE makes the visa application and the landing examination smoother, but it does not guarantee a visa. Applying without a COE is possible, but needs many more documents and can take several months.',
-        'ধাপ ৩ — Visa: COE আর নিচের document নিয়ে Bangladesh-এর Japan Embassy-তে আবেদন করবেন। COE থাকলে visa আবেদন আর বিমানবন্দরের পরীক্ষা সহজ হয়, তবে visa নিশ্চিত হয় না। COE ছাড়া আবেদন করা যায়, কিন্তু অনেক বেশি document লাগে আর কয়েক মাস লাগতে পারে।',
+        'Step 3 — Visa: apply through VFS Global in Dhaka with the COE and the documents below. A COE makes the visa application and the landing examination smoother, but it does not guarantee a visa. Applying without a COE is possible, but needs many more documents and can take several months.',
+        'ধাপ ৩ — Visa: COE আর নিচের document নিয়ে ঢাকার VFS Global দিয়ে আবেদন করবেন। COE থাকলে visa আবেদন আর বিমানবন্দরের পরীক্ষা সহজ হয়, তবে visa নিশ্চিত হয় না। COE ছাড়া আবেদন করা যায়, কিন্তু অনেক বেশি document লাগে আর কয়েক মাস লাগতে পারে।',
       ),
       b(
-        'The "Student" status of residence is granted for a period set by the Minister of Justice, up to 4 years and 3 months.',
-        '"Student" status of residence-এর মেয়াদ বিচার মন্ত্রী ঠিক করেন, সর্বোচ্চ ৪ বছর ৩ মাস।',
+        'The "Student" status of residence is granted for a period set by the Minister of Justice, up to 4 years and 3 months. The same "Student" status covers universities and designated Japanese language schools.',
+        '"Student" status of residence-এর মেয়াদ বিচার মন্ত্রী ঠিক করেন, সর্বোচ্চ ৪ বছর ৩ মাস। University আর নির্ধারিত Japanese language school — দুটোর জন্যই একই "Student" status।',
+      ),
+      b(
+        'In Bangladesh you no longer apply at the Embassy counter: since 3 November 2024 visa applications go through VFS Global in Dhaka (online appointment). No official standard processing time for the COE itself was found in the sources read on 14 December 2026, so there is no official number of days to plan around. What is official: a COE is normally valid for 3 months (ISA), so once it is issued, apply for the visa and travel inside that window — do not sit on it.',
+        'Bangladesh-এ এখন Embassy-র counter-এ আবেদন হয় না: ৩ November ২০২৪ থেকে visa আবেদন ঢাকার VFS Global দিয়ে হয় (online appointment)। ১৪ December ২০২৬-এ পড়া source-এ COE পেতে কতদিন লাগবে তার কোনো official standard সময় পাওয়া যায়নি, তাই নির্দিষ্ট দিন ধরে পরিকল্পনা করা যাবে না। Official যা জানা আছে: COE সাধারণত ৩ মাস বৈধ থাকে (ISA), তাই COE হাতে পেলেই ওই সময়ের মধ্যে visa আবেদন ও যাত্রা সেরে ফেলুন — ফেলে রাখবেন না।',
+      ),
+      b(
+        'Decision process instead of a guessed date — ask your institution these four things in writing before you pay tuition: (1) on what date will you file my COE, and what documents do you need from me by when; (2) if the COE is late or refused, can my admission be deferred to the next intake (April/October), and what happens to fees already paid; (3) what is the last arrival date for this intake; (4) who updates me, and how often. No official rule was found that lets you defer an intake yourself — deferral is the institution’s decision, so get its answer in writing. You now: send those four questions by email and do not book a flight until the COE and visa are in hand.',
+        'অনুমান করা তারিখের বদলে সিদ্ধান্তের প্রক্রিয়া — tuition দেওয়ার আগে প্রতিষ্ঠানকে এই চারটি জিনিস লিখিতভাবে জিজ্ঞেস করুন: (১) আমার COE কবে জমা দেবেন, আর আমার কাছ থেকে কোন document কবে লাগবে; (২) COE দেরি হলে বা না হলে ভর্তি পরের intake-এ (April/October) পেছানো যাবে কিনা, আর দেওয়া fee-র কী হবে; (৩) এই intake-এ সর্বশেষ কবে পৌঁছাতে হবে; (৪) কে, কতদিন পরপর আমাকে খবর দেবে। নিজে থেকে intake পেছানোর কোনো official নিয়ম পাওয়া যায়নি — পেছানো প্রতিষ্ঠানের সিদ্ধান্ত, তাই উত্তরটা লিখিতভাবে নিন। আপনি এখন কী করবেন: এই চার প্রশ্ন email-এ পাঠান, আর COE ও visa হাতে না পাওয়া পর্যন্ত বিমানের ticket কাটবেন না।',
       ),
     ],
-    [JP_MOFA_STUDENT, JP_EMBASSY_DOCS],
+    [JP_MOFA_STUDENT, JP_EMBASSY_DOCS, JP_SIJ_IMMIGRATION, JP_EMBASSY_VISA, JP_ISA_COE],
     { allDegrees: true },
   );
 
@@ -86,12 +109,20 @@ const visaTime = (id: string) =>
     b('How long does the visa take? How much is the fee?', 'Visa-তে কত সময় লাগে? Fee কত?'),
     [
       b(
-        'Not verified yet for applications from Bangladesh. MOFA only says that applying without a COE can take several months. Check the Embassy of Japan in Bangladesh for the current processing time and fee.',
-        'Bangladesh থেকে আবেদনের ক্ষেত্রে এখনো যাচাই হয়নি। MOFA শুধু বলে, COE ছাড়া আবেদন করলে কয়েক মাস লাগতে পারে। বর্তমান সময় আর fee-র জন্য Bangladesh-এর Japan Embassy-র সঙ্গে যোগাযোগ করুন।',
+        'Time: the Embassy says the standard processing time is a minimum of 7 working days from applying at VFS Global in Dhaka to getting your passport back; it can take longer if extra documents or verification are needed, and in busy months (mid-March–early June, mid-September–late October) a VFS appointment itself can take over a month. Applying without a COE can take several months (MOFA).',
+        'সময়: Embassy বলে, ঢাকার VFS Global-এ আবেদন থেকে passport ফেরত পর্যন্ত standard সময় কমপক্ষে ৭ কর্মদিবস; বাড়তি document বা যাচাই লাগলে বেশি লাগতে পারে, আর ব্যস্ত মাসে (March-এর মাঝামাঝি–June-এর শুরু, September-এর মাঝামাঝি–October-এর শেষ) VFS appointment পেতেই এক মাসের বেশি লাগতে পারে। COE ছাড়া আবেদনে কয়েক মাস লাগতে পারে (MOFA)।',
+      ),
+      b(
+        'Fee — how much to carry: VFS Global’s official Japan-in-Bangladesh page (undated, read 14 December 2026), Study category, says Bangladeshi nationals pay NO visa fee, and the VFS service charge is BDT 1,900 per application, including all taxes, paid in cash in BDT only and non-refundable — even if the visa is refused. Optional extras cost more only if you choose them (for example courier return of the passport BDT 840, SMS BDT 250, form filling BDT 800). So carry at least BDT 1,900 in cash, plus money for any optional service you actually want.',
+        'Fee — কত টাকা হাতে রাখবেন: VFS Global-এর Japan-in-Bangladesh official page (তারিখ দেওয়া নেই, পড়া ১৪ December ২০২৬), Study category অনুযায়ী Bangladeshi নাগরিকদের visa fee নেই, আর VFS service charge আবেদনপ্রতি ১,৯০০ টাকা — সব tax-সহ, শুধু নগদ টাকায় দিতে হয়, আর ফেরতযোগ্য নয়, visa না হলেও নয়। বাড়তি সেবা নিলেই কেবল বাড়তি টাকা (যেমন passport courier-এ ফেরত ৮৪০ টাকা, SMS ২৫০ টাকা, form পূরণ ৮০০ টাকা)। তাই অন্তত ১,৯০০ টাকা নগদ হাতে রাখুন, আর যে বাড়তি সেবা সত্যিই নেবেন তার টাকা আলাদা।',
+      ),
+      b(
+        'Why you may hear a different number: MOFA says that from 1 July 2026 the general single-entry visa fee is about JPY 15,000, and that depending on nationality fees may not be required or may differ — that general rule is why some people quote JPY 15,000. The Embassy page (24 October 2024) and the VFS page above both say Bangladeshi nationals pay no visa fee. Because the VFS page is undated, confirm the BDT 1,900 on the VFS booking page / at appointment booking before you go, and do not pay JPY 15,000 to anyone unless VFS/Embassy asks for it in writing. You now: book the VFS appointment early and screenshot the fee shown at booking.',
+        'অন্য অঙ্ক শুনতে পারেন কেন: MOFA বলে ১ July ২০২৬ থেকে সাধারণ single-entry visa fee প্রায় ¥15,000, আর জাতীয়তা অনুযায়ী fee নাও লাগতে পারে বা অঙ্ক আলাদা হতে পারে — এই সাধারণ নিয়ম থেকেই অনেকে ¥15,000 বলেন। Embassy-র page (২৪ October ২০২৪) আর উপরের VFS page — দুটোই বলে Bangladeshi নাগরিকদের visa fee নেই। VFS page-এ তারিখ নেই বলে যাওয়ার আগে appointment বুক করার সময় VFS page-এ ১,৯০০ টাকার অঙ্কটা মিলিয়ে নিন, আর VFS/Embassy লিখিতভাবে না চাইলে কাউকে ¥15,000 দেবেন না। আপনি এখন কী করবেন: VFS appointment আগে নিন আর বুকিংয়ে দেখানো fee-র screenshot রাখুন।',
       ),
     ],
-    [JP_MOFA_STUDENT, JP_EMBASSY_DOCS],
-    { status: 'not-verified', allDegrees: true },
+    [JP_EMBASSY_VISA, JP_VFS_BD, JP_MOFA_FEE, JP_MOFA_STUDENT],
+    { status: 'partly-verified', allDegrees: true },
   );
 
 const work = (id: string) =>
@@ -104,8 +135,8 @@ const work = (id: string) =>
         'হ্যাঁ, অনুমতি নিয়ে: Regional Immigration Services Bureau-তে "permission to engage in activities other than that permitted under the status of residence"-এর আবেদন করতে হয়। তিন মাসের বেশি মেয়াদের "Student" status থাকলে প্রথমবার জাপানে নামার সময় বিমানবন্দরেই এটা নেওয়া যায়।',
       ),
       b(
-        'Limit: within 28 hours a week, and up to 8 hours a day during the long school holidays. The work must not affect your studies, must not be in adult entertainment businesses (prohibited by law), and you must keep your student status. Breaking these rules can lead to punishment and even deportation.',
-        'সীমা: সপ্তাহে ২৮ ঘণ্টার মধ্যে, আর লম্বা ছুটিতে দিনে সর্বোচ্চ ৮ ঘণ্টা। কাজ যেন পড়াশোনার ক্ষতি না করে, adult entertainment ব্যবসায় হবে না (আইনে নিষিদ্ধ), আর student status থাকতে হবে। নিয়ম ভাঙলে শাস্তি, এমনকি দেশে ফেরত পাঠানো হতে পারে।',
+        'Limit: within 28 hours a week, and up to 8 hours a day during the long school holidays (that is how a 40-hour week can arise in holidays — 8 hours x 5 days; it is not 28 + 40). The work must not affect your studies, must not be in adult entertainment businesses (prohibited by law), and you must keep your student status. Breaking these rules can lead to punishment and even deportation.',
+        'সীমা: সপ্তাহে ২৮ ঘণ্টার মধ্যে, আর লম্বা ছুটিতে দিনে সর্বোচ্চ ৮ ঘণ্টা (ছুটিতে সপ্তাহে ৪০ ঘণ্টা হতে পারে এভাবেই — দিনে ৮ ঘণ্টা x ৫ দিন; এটা ২৮ + ৪০ নয়)। কাজ যেন পড়াশোনার ক্ষতি না করে, adult entertainment ব্যবসায় হবে না (আইনে নিষিদ্ধ), আর student status থাকতে হবে। নিয়ম ভাঙলে শাস্তি, এমনকি দেশে ফেরত পাঠানো হতে পারে।',
       ),
       b(
         'JASSO’s survey: about 65% of privately financed international students work, earning about JPY 81,000 a month on average, which is not enough to cover all study costs. JASSO warns that claims of "JPY 3,000 an hour" or "JPY 200,000–300,000 a month" are false; the average hourly wage is about JPY 1,300.',
@@ -130,8 +161,8 @@ const living = (id: string) =>
         'স্বাস্থ্য: National Health Insurance চিকিৎসা খরচের ৭০% দেয়, তাই bill-এর ৩০% আপনাকে দিতে হয়।',
       ),
       b(
-        'A breakdown for food and transport and the initial set-up costs on arrival are not verified here.',
-        'খাবার ও যাতায়াতের আলাদা হিসাব আর পৌঁছানোর পর শুরুর খরচ এখানে যাচাই করা হয়নি।',
+        'Calculation structure (estimate, not a bill): JPY 105,000 x 12 = about JPY 1,260,000 a year for living, in addition to tuition. A breakdown for food and transport and the initial set-up costs on arrival are not verified here. You now: put your city (Tokyo housing alone averages JPY 57,000) into the calculation before you decide.',
+        'হিসাবের কাঠামো (আনুমানিক, bill নয়): ¥105,000 x ১২ = বছরে থাকা-খাওয়ায় প্রায় ¥1,260,000, tuition বাদে আলাদা। খাবার ও যাতায়াতের আলাদা হিসাব আর পৌঁছানোর পর শুরুর খরচ এখানে যাচাই করা হয়নি। আপনি এখন কী করবেন: সিদ্ধান্তের আগে নিজের শহর বসিয়ে হিসাব করুন (শুধু Tokyo-তে বাসাভাড়াই গড়ে ¥57,000)।',
       ),
     ],
     [JP_SIJ_LIVING, JP_SIJ_INSURANCE],
@@ -144,11 +175,19 @@ const financialProof = (id: string) =>
     b('What financial proof is needed?', 'কী ধরনের আর্থিক প্রমাণ লাগে?'),
     [
       b(
-        'The Embassy of Japan in Bangladesh lists a document certifying your financial capabilities and, if paid, the receipts for tuition payment and remittance. No fixed amount is published in the sources we read; your university or its COE application will tell you what it needs.',
-        'Bangladesh-এর Japan Embassy আর্থিক সামর্থ্যের document আর tuition দিয়ে থাকলে তার রসিদ চায়। আমরা যে source পড়েছি, তাতে নির্দিষ্ট কোনো অঙ্ক নেই; আপনার university বা তার COE আবেদনে কী লাগবে তা জানাবে।',
+        'Honest answer: no official fixed bank-balance amount for Bangladeshi students was found in the Embassy, MOFA, ISA or JASSO sources read on 14 December 2026. Anyone quoting one exact compulsory balance is not quoting those sources. What is official: for the COE/visa you may be asked for the sponsor’s savings balance certificate, an income certificate for the past year and documents showing the source of funds (JASSO); the Embassy lists a document certifying financial capabilities and tuition/remittance receipts if paid. For a Japanese language school the Embassy list is stricter: the supporter’s 6-month bank statement, tax certificate and payment receipts for 3 years, and proof of relationship if the supporter is not a parent.',
+        'সৎ উত্তর: ১৪ December ২০২৬-এ পড়া Embassy, MOFA, ISA বা JASSO source-এ Bangladeshi student-দের জন্য নির্দিষ্ট কোনো বাধ্যতামূলক bank balance-এর অঙ্ক পাওয়া যায়নি। কেউ একটা নির্দিষ্ট অঙ্ক বাধ্যতামূলক বললে তা ওই source থেকে নয়। Official যা আছে: COE/visa-র জন্য sponsor-এর savings balance certificate, গত এক বছরের income certificate আর টাকার উৎসের document চাওয়া হতে পারে (JASSO); Embassy আর্থিক সামর্থ্যের document আর tuition দিয়ে থাকলে তার রসিদ চায়। Japanese language school-এর ক্ষেত্রে Embassy-র তালিকা কঠিন: supporter-এর ৬ মাসের bank statement, ৩ বছরের tax certificate ও পরিশোধের রসিদ, আর supporter বাবা-মা না হলে সম্পর্কের প্রমাণ।',
+      ),
+      b(
+        'Calculation structure instead of a made-up figure: first-year tuition/fees (national university about JPY 820,000) + living estimate JPY 105,000 x 12 (about JPY 1,260,000) = about JPY 2,080,000 for the first year at a national university, before airfare and set-up costs. That is your planning total, not an official balance rule. For a language school the same structure is: first-year fee about JPY 610,000–1,900,000 + living about JPY 1,260,000 = about JPY 1,870,000–3,160,000 for the first year (estimate, before airfare and set-up costs).',
+        'বানানো অঙ্কের বদলে হিসাবের কাঠামো: প্রথম বছরের tuition/fee (national university প্রায় ¥820,000) + থাকা-খাওয়ার আনুমানিক ¥105,000 x ১২ (প্রায় ¥1,260,000) = national university-তে প্রথম বছরে প্রায় ¥2,080,000, বিমানভাড়া আর শুরুর খরচ বাদে। এটা আপনার পরিকল্পনার মোট, official balance-এর নিয়ম নয়। Language school-এ একই হিসাব: প্রথম বছরের fee প্রায় ¥610,000–1,900,000 + থাকা-খাওয়া প্রায় ¥1,260,000 = প্রথম বছরে প্রায় ¥1,870,000–3,160,000 (আনুমানিক, বিমানভাড়া আর শুরুর খরচ বাদে)।',
+      ),
+      b(
+        'How to decide, since there is no official amount: (1) Ask your institution in writing — exactly which financial documents will you submit for my COE, in whose name, covering what period, and do you expect a particular balance or yearly income? (2) Start arranging money early: Study in Japan’s official flowchart says choose a school about 12 months before and apply 6–9 months before, and a language-school supporter needs a 6-month bank statement — so the money history must already exist months before the COE is filed, not be deposited the week before. (3) Keep the planning total above reachable and documented (source of funds), because that is what the documents have to show. You now: email the institution those questions before you pay any fee.',
+        'Official অঙ্ক না থাকলে সিদ্ধান্ত নেবেন যেভাবে: (১) প্রতিষ্ঠানকে লিখিতভাবে জিজ্ঞেস করুন — আমার COE-র জন্য ঠিক কোন আর্থিক document জমা দেবেন, কার নামে, কোন সময়ের, আর নির্দিষ্ট কোনো balance বা বার্ষিক আয় আশা করেন কিনা। (২) টাকা জোগাড় শুরু করুন আগে থেকে: Study in Japan-এর official flowchart বলে প্রায় ১২ মাস আগে প্রতিষ্ঠান বাছুন আর ৬–৯ মাস আগে আবেদন করুন, আর language school-এর supporter-এর ৬ মাসের bank statement লাগে — অর্থাৎ COE জমার কয়েক মাস আগেই টাকার ইতিহাস তৈরি থাকতে হবে, আগের সপ্তাহে জমা দিলে হবে না। (৩) উপরের পরিকল্পনার মোট টাকাটা হাতের কাছে ও document-সহ (টাকার উৎসসহ) রাখুন, কারণ document-এ সেটাই দেখাতে হবে। আপনি এখন কী করবেন: কোনো fee দেওয়ার আগে এই প্রশ্নগুলো প্রতিষ্ঠানকে email করুন।',
       ),
     ],
-    [JP_EMBASSY_DOCS],
+    [JP_EMBASSY_DOCS, JP_SIJ_IMMIGRATION, JP_SIJ_FLOW, JP_SIJ_FEES, JP_SIJ_LIVING],
     { status: 'partly-verified', allDegrees: true },
   );
 
@@ -206,9 +245,9 @@ export const JP_DOCUMENTS: GuideDocument[] = [
     who: b('The university.', 'University।'),
     when: b('With the university application.', 'University-র আবেদনের সঙ্গে।'),
     where: b('University.', 'University-তে।'),
-    prepare: b('For Japanese-taught undergraduate programs, usually the EJU scores the university asks for; for English-taught programs, an English test (graduate guideline: TOEFL iBT 75–80 or IELTS 6).', 'Japanese-এ পড়ানো undergraduate program-এ সাধারণত university যা চায় সেই EJU score; English program-এ English test (graduate-এর নির্দেশক: TOEFL iBT 75–80 বা IELTS 6)।'),
+    prepare: b('Japanese-taught undergraduate: JASSO guideline is JLPT N1 or N2 plus at least 250 in EJU Japanese (each university sets its own). English-taught: undergraduate guideline TOEFL iBT 71–80 / IELTS 5.5–6, graduate TOEFL iBT 75–80 / IELTS 6. Japanese language school: JLPT N5 or above, or JFT-Basic A1 or above (Embassy, August 2026).', 'Japanese-এ undergraduate: JASSO-র নির্দেশক JLPT N1 বা N2 আর EJU Japanese-এ অন্তত ২৫০ (প্রতিটি university নিজে ঠিক করে)। English program: undergraduate নির্দেশক TOEFL iBT 71–80 / IELTS 5.5–6, graduate TOEFL iBT 75–80 / IELTS 6। Japanese language school: JLPT N5 বা উপরে, অথবা JFT-Basic A1 বা উপরে (Embassy, August ২০২৬)।'),
     groups: ['program'],
-    sources: [JP_SIJ_GUIDE_2026, JP_SIJ_GRADUATE],
+    sources: [JP_SIJ_UNIVERSITIES, JP_SIJ_GRADUATE, JP_EMBASSY_LANG],
   },
   {
     id: 'recommendation',
@@ -253,7 +292,7 @@ export const JP_DOCUMENTS: GuideDocument[] = [
     who: b('Embassy of Japan in Bangladesh (and the COE application).', 'Bangladesh-এর Japan Embassy (আর COE আবেদন)।'),
     when: b('For the COE and the visa.', 'COE আর visa-র জন্য।'),
     where: b('Your school (COE); Embassy of Japan in Bangladesh.', 'আপনার university (COE); Bangladesh-এর Japan Embassy।'),
-    prepare: b('A document certifying financial capabilities, and tuition payment / remittance receipts if you have paid. No fixed amount is published in the sources we read.', 'আর্থিক সামর্থ্যের document, আর tuition দিয়ে থাকলে তার / টাকা পাঠানোর রসিদ। আমরা যে source পড়েছি, তাতে নির্দিষ্ট অঙ্ক নেই।'),
+    prepare: b('A document certifying financial capabilities, and tuition payment / remittance receipts if you have paid. No official fixed bank-balance amount was found (14 Dec 2026); language-school applicants need the supporter’s 6-month bank statement and 3 years of tax documents (Embassy list).', 'আর্থিক সামর্থ্যের document, আর tuition দিয়ে থাকলে তার / টাকা পাঠানোর রসিদ। Official নির্দিষ্ট bank balance-এর অঙ্ক পাওয়া যায়নি (১৪ Dec ২০২৬); language school-এর আবেদনকারীর supporter-এর ৬ মাসের bank statement আর ৩ বছরের tax document লাগে (Embassy-র তালিকা)।'),
     groups: ['visa'],
     status: 'partly-verified',
     sources: [JP_EMBASSY_DOCS],
@@ -366,15 +405,15 @@ const BACHELORS: DegreeGuide = {
           b('Is there an entrance exam? What is the EJU?', 'ভর্তি পরীক্ষা আছে কি? EJU কী?'),
           [
             b(
-              'Selection is set by each university. Many use the EJU (Examination for Japanese University Admission for International Students): it tests Japanese and basic academic skills (science, "Japan and the World", mathematics). About 500 universities — more than 60% of Japanese universities and almost all national universities — use EJU scores. It is held twice a year (June and November), and scores are valid for two years.',
-              'বাছাই প্রতিটি university নিজে ঠিক করে। অনেকে EJU (Examination for Japanese University Admission for International Students) ব্যবহার করে: এতে Japanese আর মূল academic দক্ষতা (বিজ্ঞান, "Japan and the World", গণিত) যাচাই হয়। প্রায় ৫০০টি university — জাপানের ৬০%-এর বেশি আর প্রায় সব national university — EJU score নেয়। বছরে দুবার হয় (June আর November), score দুই বছর বৈধ।',
+              'Selection is set by each university. Many use the EJU (Examination for Japanese University Admission for International Students): it tests Japanese and basic academic skills (science, "Japan and the World", mathematics). A total of 479 universities — more than 60% of Japanese universities, including most national universities — require EJU scores. It is held twice a year (June and November), and scores are valid for two years.',
+              'বাছাই প্রতিটি university নিজে ঠিক করে। অনেকে EJU (Examination for Japanese University Admission for International Students) ব্যবহার করে: এতে Japanese আর মূল academic দক্ষতা (বিজ্ঞান, "Japan and the World", গণিত) যাচাই হয়। মোট ৪৭৯টি university — জাপানের ৬০%-এর বেশি, বেশিরভাগ national university-সহ — EJU score চায়। বছরে দুবার হয় (June আর November), score দুই বছর বৈধ।',
             ),
             b(
-              'Bangladesh is not in the 2026 list of overseas EJU venues (the list includes India and Sri Lanka among others). Some universities accept only EJU results from a particular session.',
-              '২০২৬-এর বিদেশি EJU কেন্দ্রের তালিকায় Bangladesh নেই (তালিকায় India, Sri Lanka ইত্যাদি আছে)। কিছু university শুধু নির্দিষ্ট session-এর EJU ফল নেয়।',
+              'Bangladesh is not in the overseas EJU venue list read on 14 December 2026 (17 cities in 13 countries/regions, including New Delhi in India and Colombo in Sri Lanka), so a Bangladeshi applicant must plan to sit the EJU abroad or in Japan, or choose a program that does not require it. Some universities accept only EJU results from a particular session. You now: check your target university’s guideline first — does it require EJU, and from which session?',
+              '১৪ December ২০২৬-এ পড়া বিদেশি EJU কেন্দ্রের তালিকায় Bangladesh নেই (১৩টি দেশ/অঞ্চলে ১৭টি শহর, India-র New Delhi আর Sri Lanka-র Colombo-সহ), তাই Bangladeshi আবেদনকারীকে বিদেশে বা জাপানে গিয়ে EJU দেওয়ার পরিকল্পনা করতে হবে, অথবা এমন program বাছতে হবে যেখানে EJU লাগে না। কিছু university শুধু নির্দিষ্ট session-এর EJU ফল নেয়। আপনি এখন কী করবেন: আগে target university-র guideline দেখুন — EJU লাগে কিনা, আর কোন session-এর ফল নেয়?',
             ),
           ],
-          [JP_SIJ_GUIDE_2026],
+          [JP_SIJ_EXAM, JP_SIJ_GUIDE_2026],
         ),
       ],
     },
@@ -387,24 +426,24 @@ const BACHELORS: DegreeGuide = {
           b('Do you need Japanese?', 'Japanese ভাষা লাগবে কি?'),
           [
             b(
-              'For Japanese-taught programs, yes. Undergraduate programs are normally taught in Japanese, and the EJU’s "Japanese as a Foreign Language" section tests academic Japanese. The level each program requires is set by the university.',
-              'Japanese-এ পড়ানো program-এ হ্যাঁ। Undergraduate program সাধারণত Japanese-এ পড়ানো হয়, আর EJU-র "Japanese as a Foreign Language" অংশে academic Japanese যাচাই হয়। কোন program কোন level চায়, তা university ঠিক করে।',
+              'For Japanese-taught programs, yes — and the bar is high: JASSO says that to enter a Japanese-taught university/junior-college program you must have passed JLPT N1 or N2 and scored at least 250 in the EJU Japanese section; reaching N1/N2 takes roughly 600–900+ hours of study. Each university still sets its own requirement, so treat N1/N2 + 250 as the guideline, not a guarantee.',
+              'Japanese-এ পড়ানো program-এ হ্যাঁ — আর মানটা উঁচু: JASSO বলে Japanese-এ পড়ানো university/junior college program-এ ঢুকতে JLPT N1 বা N2 পাস আর EJU Japanese অংশে অন্তত ২৫০ লাগে; N1/N2 পর্যন্ত পৌঁছাতে প্রায় ৬০০–৯০০+ ঘণ্টা পড়াশোনা লাগে। প্রতিটি university নিজের শর্ত ঠিক করে, তাই N1/N2 + ২৫০-কে নির্দেশক ধরুন, নিশ্চয়তা নয়।',
             ),
             CHECK_UNI,
           ],
-          [JP_SIJ_GUIDE_2026, JP_SIJ_GRADUATE],
+          [JP_SIJ_UNIVERSITIES, JP_SIJ_LANG_SCHOOLS],
         ),
         qa(
           'english',
           b('Can you study in English? Do you need IELTS/TOEFL?', 'English-এ পড়া যায় কি? IELTS/TOEFL লাগবে?'),
           [
             b(
-              'Yes, at some universities: there are degree programs you can complete taking classes only in English. For those, an English test is usually required; the score is set by each university. JASSO’s published guideline (TOEFL iBT 75–80 / IELTS 6) is for graduate schools; an undergraduate guideline is not verified here.',
-              'হ্যাঁ, কিছু university-তে: শুধু English-এ class করে degree শেষ করা যায় এমন program আছে। সেগুলোর জন্য সাধারণত English test লাগে; score প্রতিটি university ঠিক করে। JASSO-র নির্দেশক score (TOEFL iBT 75–80 / IELTS 6) graduate school-এর জন্য; undergraduate-এর নির্দেশক এখানে যাচাই হয়নি।',
+              'Yes, at some universities: there are degree programs you can complete taking classes only in English. JASSO’s guideline for undergraduate English programs is TOEFL iBT 71–80 or IELTS 5.5–6 (graduate: TOEFL iBT 75–80 / IELTS 6); the actual score is set by each university. You now: check the program page for its exact score before booking a test.',
+              'হ্যাঁ, কিছু university-তে: শুধু English-এ class করে degree শেষ করা যায় এমন program আছে। Undergraduate English program-এর জন্য JASSO-র নির্দেশক TOEFL iBT 71–80 বা IELTS 5.5–6 (graduate: TOEFL iBT 75–80 / IELTS 6); আসল score প্রতিটি university ঠিক করে। আপনি এখন কী করবেন: test বুক করার আগে program page-এ ঠিক কোন score চায় দেখে নিন।',
             ),
           ],
-          [JP_SIJ_ENGLISH, JP_SIJ_GRADUATE],
-          { status: 'partly-verified' },
+          [JP_SIJ_UNIVERSITIES, JP_SIJ_ENGLISH, JP_SIJ_GRADUATE],
+          { kind: 'guidance' },
         ),
       ],
     },
@@ -449,8 +488,11 @@ const BACHELORS: DegreeGuide = {
         qa(
           'when',
           b('When does the academic year start?', 'শিক্ষাবর্ষ কখন শুরু হয়?'),
-          [b('Most Japanese schools start in April; many universities now also admit students in the fall (September or October). Application periods are set by each university.', 'জাপানের বেশিরভাগ প্রতিষ্ঠানে April-এ শুরু; এখন অনেক university fall-এও (September বা October) ভর্তি নেয়। আবেদনের সময় প্রতিটি university ঠিক করে।')],
-          [JP_SIJ_GRADUATE],
+          [
+            b('Intakes: most Japanese universities start in April (the main intake); many also admit in the fall (September or October). There is no single national application deadline — each university/program sets its own.', 'Intake: জাপানের বেশিরভাগ university April-এ শুরু হয় (মূল intake); অনেকে fall-এও (September বা October) ভর্তি নেয়। সবার জন্য একটা জাতীয় আবেদনের deadline নেই — প্রতিটি university/program নিজেরটা ঠিক করে।'),
+            b('How far ahead (Study in Japan official flowchart): choose your school about 12 months before you want to start, and apply 6–9 months before. In calendar terms that means, for an April start, choose around the previous April and apply roughly the previous July–October; for an October start, choose around the previous October and apply roughly January–April. That is planning guidance, not a deadline — your program’s guideline dates always win, and some programs close earlier. You now: pick your target intake, count back 12 months, and write each program’s real deadline in your calendar.', 'কত আগে (Study in Japan-এর official flowchart): শুরু করতে চাওয়ার প্রায় ১২ মাস আগে প্রতিষ্ঠান বাছুন, আর ৬–৯ মাস আগে আবেদন করুন। ক্যালেন্ডারে ধরলে April-এ শুরুর জন্য আগের April-এর দিকে বাছাই আর মোটামুটি আগের July–October-এ আবেদন; October-এ শুরুর জন্য আগের October-এর দিকে বাছাই আর মোটামুটি January–April-এ আবেদন। এটা পরিকল্পনার নির্দেশনা, deadline নয় — আপনার program-এর guideline-এর তারিখই আসল, আর কিছু program আরও আগে বন্ধ হয়। আপনি এখন কী করবেন: target intake ঠিক করে ১২ মাস পিছিয়ে হিসাব করুন, আর প্রতিটি program-এর আসল deadline ক্যালেন্ডারে লিখুন।'),
+          ],
+          [JP_SIJ_GRADUATE, JP_SIJ_FLOW],
         ),
       ],
     },
@@ -590,8 +632,11 @@ const MASTERS: DegreeGuide = {
         qa(
           'when',
           b('When do programs start?', 'Program কখন শুরু হয়?'),
-          [b('Most schools start in April; many universities also offer fall admission (September or October). Deadlines are set by each graduate school.', 'বেশিরভাগ প্রতিষ্ঠান April-এ শুরু; অনেক university fall-এও (September বা October) ভর্তি নেয়। Deadline প্রতিটি graduate school ঠিক করে।')],
-          [JP_SIJ_GRADUATE],
+          [
+            b('Most schools start in April (the main intake); many universities also offer fall admission (September or October). Deadlines are set by each graduate school — there is no single national deadline.', 'বেশিরভাগ প্রতিষ্ঠান April-এ শুরু (মূল intake); অনেক university fall-এও (September বা October) ভর্তি নেয়। Deadline প্রতিটি graduate school ঠিক করে — সবার জন্য একটা জাতীয় deadline নেই।'),
+            b('How far ahead (Study in Japan official flowchart): choose about 12 months before, apply 6–9 months before — for April, roughly apply the previous July–October; for October, roughly January–April. Graduate applicants also need time to find an advisor, so start contacting professors before the application window. Planning guidance only; the school’s guideline dates win.', 'কত আগে (Study in Japan-এর official flowchart): প্রায় ১২ মাস আগে বাছাই, ৬–৯ মাস আগে আবেদন — April-এর জন্য মোটামুটি আগের July–October-এ, October-এর জন্য মোটামুটি January–April-এ আবেদন। Graduate-এর advisor খুঁজতেও সময় লাগে, তাই আবেদনের সময়ের আগেই professor-দের সঙ্গে যোগাযোগ শুরু করুন। এটা শুধু পরিকল্পনার নির্দেশনা; school-এর guideline-এর তারিখই আসল।'),
+          ],
+          [JP_SIJ_GRADUATE, JP_SIJ_FLOW],
         ),
       ],
     },
@@ -718,8 +763,8 @@ export const JP_GUIDE: CountryGuide = {
     qa(
       'calendar',
       b('When does the academic year start?', 'শিক্ষাবর্ষ কখন শুরু হয়?'),
-      [b('Most schools start in April; many universities also have fall admission (September or October).', 'বেশিরভাগ প্রতিষ্ঠান April-এ শুরু; অনেক university fall-এও (September বা October) ভর্তি নেয়।')],
-      [JP_SIJ_GRADUATE],
+      [b('Most schools start in April (the main intake); many universities also have fall admission (September or October). Study in Japan’s official flowchart: choose a school about 12 months before you start and apply 6–9 months before — so for April, apply roughly the previous July–October; for October, roughly January–April. Each program sets its own deadline.', 'বেশিরভাগ প্রতিষ্ঠান April-এ শুরু (মূল intake); অনেক university fall-এও (September বা October) ভর্তি নেয়। Study in Japan-এর official flowchart: শুরুর প্রায় ১২ মাস আগে প্রতিষ্ঠান বাছুন আর ৬–৯ মাস আগে আবেদন করুন — অর্থাৎ April-এর জন্য মোটামুটি আগের July–October-এ, October-এর জন্য মোটামুটি January–April-এ আবেদন। প্রতিটি program নিজের deadline ঠিক করে।')],
+      [JP_SIJ_GRADUATE, JP_SIJ_FLOW],
     ),
     qa(
       'languages',
@@ -730,8 +775,8 @@ export const JP_GUIDE: CountryGuide = {
     qa(
       'visa-overview',
       b('How does the student visa work?', 'Student visa কীভাবে কাজ করে?'),
-      [b('After admission, your school in Japan applies for your Certificate of Eligibility (COE); with it you apply for the visa at the Embassy of Japan in Bangladesh. A COE does not guarantee a visa.', 'ভর্তির পরে জাপানের university আপনার Certificate of Eligibility (COE)-র আবেদন করে; COE নিয়ে Bangladesh-এর Japan Embassy-তে visa-র আবেদন করবেন। COE থাকলেই visa নিশ্চিত নয়।')],
-      [JP_MOFA_STUDENT, JP_EMBASSY_DOCS],
+      [b('After admission, your school in Japan applies for your Certificate of Eligibility (COE); with it you apply for the visa through VFS Global in Dhaka (Embassy standard: minimum 7 working days). A COE does not guarantee a visa. You now: decide your path first — university directly, English-taught program, or Japanese language school — because the language and money documents differ.', 'ভর্তির পরে জাপানের university আপনার Certificate of Eligibility (COE)-র আবেদন করে; COE নিয়ে ঢাকার VFS Global দিয়ে visa-র আবেদন করবেন (Embassy-র standard: কমপক্ষে ৭ কর্মদিবস)। COE থাকলেই visa নিশ্চিত নয়। আপনি এখন কী করবেন: আগে পথ ঠিক করুন — সরাসরি university, English program, নাকি Japanese language school — কারণ ভাষা আর টাকার document আলাদা।')],
+      [JP_MOFA_STUDENT, JP_EMBASSY_DOCS, JP_EMBASSY_VISA],
     ),
   ],
   faqs: [
@@ -739,18 +784,30 @@ export const JP_GUIDE: CountryGuide = {
     qa('masters', b("What do you need for a Master's?", "Master's-এ কী লাগে?"), [b("A 4-year bachelor's or 16 years of education (or 3+ years at a foreign university with a bachelor's), usually a research proposal and often an advisor who accepts you.", "৪ বছরের bachelor's বা ১৬ বছরের পড়াশোনা (বা বিদেশি university-তে ৩+ বছরে bachelor's), সাধারণত research proposal আর অনেক সময় একজন advisor-এর সম্মতি।")], [JP_SIJ_GRADUATE]),
     qa('phd', b('What do you need for a PhD?', 'PhD-তে কী লাগে?'), [b("A master's or equivalent, a research proposal and usually an advisor.", "Master's বা সমমান, research proposal আর সাধারণত একজন advisor।")], [JP_SIJ_GRADUATE]),
     qa('grades', b('What grades are required?', 'কত grade লাগে?'), [b('Not verified yet: no national minimum is given in the official sources we read. This can vary by university and program; check the official university page.', 'এখনো যাচাই হয়নি: আমরা যে official source পড়েছি, তাতে জাতীয় কোনো minimum নেই। এটা university/program অনুযায়ী পরিবর্তিত হতে পারে; official university page দেখুন।')], [JP_SIJ_UNIVERSITIES], { status: 'not-verified' }),
-    qa('exam', b('Is there an entrance exam?', 'ভর্তি পরীক্ষা আছে কি?'), [b('Each university decides. About 500 universities, including almost all national ones, use the EJU for undergraduate admission; graduate schools often combine document screening, tests, interviews and essays.', 'প্রতিটি university নিজে ঠিক করে। প্রায় ৫০০টি university, প্রায় সব national-সহ, undergraduate ভর্তিতে EJU ব্যবহার করে; graduate school প্রায়ই document যাচাই, পরীক্ষা, interview আর essay মিলিয়ে বাছাই করে।')], [JP_SIJ_GUIDE_2026, JP_SIJ_GRADUATE]),
+    qa('exam', b('Is there an entrance exam?', 'ভর্তি পরীক্ষা আছে কি?'), [b('Each university decides. 479 universities, including most national ones, require the EJU for undergraduate admission; graduate schools often combine document screening, tests, interviews and essays.', 'প্রতিটি university নিজে ঠিক করে। ৪৭৯টি university, বেশিরভাগ national-সহ, undergraduate ভর্তিতে EJU চায়; graduate school প্রায়ই document যাচাই, পরীক্ষা, interview আর essay মিলিয়ে বাছাই করে।')], [JP_SIJ_GUIDE_2026, JP_SIJ_GRADUATE]),
     qa('japanese', b('Do you need Japanese?', 'Japanese লাগবে কি?'), [b('For Japanese-taught programs, yes (the level is set by each university; the EJU tests academic Japanese). For English-taught programs, generally no.', 'Japanese-এ পড়ানো program-এ হ্যাঁ (level প্রতিটি university ঠিক করে; EJU-তে academic Japanese যাচাই হয়)। English program-এ সাধারণত না।')], [JP_SIJ_GUIDE_2026, JP_SIJ_ENGLISH]),
-    qa('ielts', b('Do you need IELTS or TOEFL?', 'IELTS বা TOEFL লাগবে কি?'), [b('For English-taught programs, usually. JASSO’s guideline for graduate schools is TOEFL iBT 75–80 or IELTS 6; the score is set by each program, so it can vary.', 'English program-এ সাধারণত হ্যাঁ। Graduate school-এর জন্য JASSO-র নির্দেশক TOEFL iBT 75–80 বা IELTS 6; score প্রতিটি program ঠিক করে, তাই আলাদা হতে পারে।')], [JP_SIJ_GRADUATE], { status: 'partly-verified' }),
-    qa('cost', b('How much does it cost to study in Japan?', 'জাপানে পড়াশোনার খরচ কত?'), [b('Tuition at a national university is JPY 535,800 a year (standard); the first year with the admission fee is about JPY 820,000. Private universities cost more. Living costs average about JPY 105,000 a month (estimate).', 'National university-তে বার্ষিক tuition ¥535,800 (standard); ভর্তি fee-সহ প্রথম বছরে প্রায় ¥820,000। Private university-তে খরচ বেশি। থাকা-খাওয়া মাসে গড়ে প্রায় ¥105,000 (আনুমানিক)।')], [JP_SIJ_GUIDE_2026, JP_SIJ_FEES, JP_SIJ_LIVING]),
+    qa('ielts', b('Do you need IELTS or TOEFL?', 'IELTS বা TOEFL লাগবে কি?'), [b('For English-taught programs, usually. JASSO’s guideline is IELTS 5.5–6 / TOEFL iBT 71–80 for undergraduate English programs and IELTS 6 / TOEFL iBT 75–80 for graduate schools; the score is set by each program.', 'English program-এ সাধারণত হ্যাঁ। JASSO-র নির্দেশক undergraduate English program-এ IELTS 5.5–6 / TOEFL iBT 71–80 আর graduate school-এ IELTS 6 / TOEFL iBT 75–80; score প্রতিটি program ঠিক করে।')], [JP_SIJ_GRADUATE], { status: 'partly-verified' }),
+    qa('cost', b('How much does it cost to study in Japan?', 'জাপানে পড়াশোনার খরচ কত?'), [b('Tuition at a national university is JPY 535,800 a year (standard); the first year with the admission fee is about JPY 820,000. Private universities cost more. Living costs average about JPY 105,000 a month (estimate), so a national-university first year is roughly JPY 820,000 + JPY 1,260,000 = JPY 2,080,000 before airfare (estimate, not an official balance rule).', 'National university-তে বার্ষিক tuition ¥535,800 (standard); ভর্তি fee-সহ প্রথম বছরে প্রায় ¥820,000। Private university-তে খরচ বেশি। থাকা-খাওয়া মাসে গড়ে প্রায় ¥105,000 (আনুমানিক), তাই national university-তে প্রথম বছর মোটামুটি ¥820,000 + ¥1,260,000 = ¥2,080,000, বিমানভাড়া বাদে (আনুমানিক, official balance-এর নিয়ম নয়)।')], [JP_SIJ_GUIDE_2026, JP_SIJ_FEES, JP_SIJ_LIVING]),
     qa('documents', b('Which documents are needed?', 'কী কী documents লাগে?'), [b('For the visa (Embassy of Japan in Bangladesh): application form, passport (and old passports), two photos, the COE, resume, acceptance letter, original academic certificates, financial documents and tuition payment receipts. Graduate schools also ask for a research proposal and recommendation letter. Each degree guide explains every document once.', 'Visa-র জন্য (Bangladesh-এর Japan Embassy): application form, passport (আর পুরনো passport), দুটি ছবি, COE, resume, acceptance letter, মূল শিক্ষাগত সনদ, আর্থিক document আর tuition-এর রসিদ। Graduate school research proposal আর recommendation letter-ও চায়। প্রতিটি degree guide-এ প্রতিটি document একবার ব্যাখ্যা করা আছে।')], [JP_EMBASSY_DOCS, JP_SIJ_GRADUATE]),
-    qa('visa', b('How do you get a student visa for Japan?', 'জাপানে Student Visa কীভাবে পাওয়া যায়?'), [b('Admission → your school applies for the COE → you apply for the visa at the Embassy of Japan in Bangladesh. Processing time and fee for Bangladesh are not verified here.', 'ভর্তি → university COE-র আবেদন করে → আপনি Bangladesh-এর Japan Embassy-তে visa-র আবেদন করেন। Bangladesh-এর processing time আর fee এখানে যাচাই হয়নি।')], [JP_MOFA_STUDENT, JP_EMBASSY_DOCS], { status: 'partly-verified' }),
-    qa('work', b('Can you work part-time?', 'Part-time কাজ করা যায় কি?'), [b('Yes, with permission (you can get it at the airport on first arrival): within 28 hours a week, up to 8 hours a day in long holidays. Part-time income alone cannot cover study costs.', 'হ্যাঁ, অনুমতি নিয়ে (প্রথমবার পৌঁছে বিমানবন্দরেই নেওয়া যায়): সপ্তাহে ২৮ ঘণ্টার মধ্যে, লম্বা ছুটিতে দিনে সর্বোচ্চ ৮ ঘণ্টা। শুধু part-time আয়ে পড়ার খরচ চলে না।')], [JP_SIJ_WORK]),
-    qa('scholarships', b('Which scholarships are there?', 'কী কী scholarship আছে?'), [b('The Japanese Government (MEXT) Scholarship (Embassy or University recommendation) covers exam, admission and tuition fees, flights and a monthly allowance; JASSO’s Monbukagakusho Honors Scholarship supports privately financed students; universities may have their own.', 'জাপান সরকারের (MEXT) Scholarship (Embassy বা University recommendation) পরীক্ষা, ভর্তি আর tuition fee, বিমানভাড়া আর মাসিক ভাতা দেয়; নিজের খরচে পড়া student-দের জন্য JASSO-র Monbukagakusho Honors Scholarship আছে; university-র নিজস্ব scholarship-ও থাকতে পারে।')], [JP_EMBASSY_MEXT, JP_SIJ_GUIDE_2026]),
+    qa('visa', b('How do you get a student visa for Japan?', 'জাপানে Student Visa কীভাবে পাওয়া যায়?'), [b('Admission → your school applies for the COE in Japan → you apply through VFS Global in Dhaka (minimum 7 working days; appointment can take over a month in busy months). Fee: VFS Study category — no visa fee for Bangladeshi nationals, VFS service charge BDT 1,900 cash, non-refundable (undated VFS page, read 14 Dec 2026); MOFA general single-entry fee from 1 July 2026 is about JPY 15,000 with nationality exceptions, so confirm at booking and do not pay JPY 15,000 unless asked in writing.', 'ভর্তি → university জাপানে COE-র আবেদন করে → আপনি ঢাকার VFS Global দিয়ে আবেদন করেন (কমপক্ষে ৭ কর্মদিবস; ব্যস্ত মাসে appointment পেতে এক মাসের বেশি লাগতে পারে)। Fee: VFS Study category-তে Bangladeshi-দের visa fee নেই, VFS service charge নগদ ১,৯০০ টাকা, ফেরতযোগ্য নয় (তারিখহীন VFS page, পড়া ১৪ Dec ২০২৬); MOFA-র সাধারণ single-entry fee ১ July ২০২৬ থেকে প্রায় ¥15,000, জাতীয়তা অনুযায়ী ছাড় হতে পারে, তাই বুকিংয়ের সময় মিলিয়ে নিন আর লিখিতভাবে না চাইলে ¥15,000 দেবেন না।')], [JP_MOFA_STUDENT, JP_EMBASSY_VISA, JP_VFS_BD, JP_MOFA_FEE], { status: 'partly-verified' }),
+    qa('work', b('Can you work part-time?', 'Part-time কাজ করা যায় কি?'), [b('Yes, with permission (you can get it at the airport on first arrival): within 28 hours a week, up to 8 hours a day in long holidays (so up to about 40 hours a week in holidays, not 28 + 40). Part-time income alone cannot cover study costs.', 'হ্যাঁ, অনুমতি নিয়ে (প্রথমবার পৌঁছে বিমানবন্দরেই নেওয়া যায়): সপ্তাহে ২৮ ঘণ্টার মধ্যে, লম্বা ছুটিতে দিনে সর্বোচ্চ ৮ ঘণ্টা (তাই ছুটিতে সপ্তাহে প্রায় ৪০ ঘণ্টা পর্যন্ত, ২৮ + ৪০ নয়)। শুধু part-time আয়ে পড়ার খরচ চলে না।')], [JP_SIJ_WORK]),
+    qa('scholarships', b('Which scholarships are there? When does MEXT open?', 'কী কী scholarship আছে? MEXT কবে খোলে?'), [
+      b('MEXT (Japanese Government) Scholarship, Embassy recommendation: in Bangladesh the 2027 round opened on 29 April 2026 and the closed notice came on 14 May 2026 — it is now closed. Applications go to the Ministry of Education, Bangladesh (not directly to MEXT in Tokyo); then document review, written exams (Research: Japanese + English; Undergraduate: Japanese, English, Mathematics and Science for natural-science applicants) and screening. No official quota for Bangladesh was found in the sources read, so do not trust a quoted seat number. The 2028 round had not been announced when read on 14 December 2026; based only on the 2027 pattern, watch the Embassy/Ministry pages from around April 2027 — that is an expectation, not an announced date. University recommendation is a separate route through a Japanese university.', 'MEXT (জাপান সরকারের) Scholarship, Embassy recommendation: Bangladesh-এ ২০২৭ round খুলেছিল ২৯ April ২০২৬, বন্ধের খবর এসেছে ১৪ May ২০২৬ — এখন বন্ধ। আবেদন যায় Bangladesh-এর শিক্ষা মন্ত্রণালয়ে (সরাসরি Tokyo-র MEXT-এ নয়); তারপর document যাচাই, লিখিত পরীক্ষা (Research: Japanese + English; Undergraduate: Japanese, English, Mathematics আর natural science-এর জন্য Science) ও বাছাই। পড়া source-এ Bangladesh-এর official quota পাওয়া যায়নি, তাই বলা আসনসংখ্যা বিশ্বাস করবেন না। ১৪ December ২০২৬-এ পড়ার সময় ২০২৮ round ঘোষণা হয়নি; শুধু ২০২৭-এর ধরন দেখে April ২০২৭-এর দিক থেকে Embassy/মন্ত্রণালয়ের page দেখুন — এটা প্রত্যাশা, ঘোষিত তারিখ নয়। University recommendation আলাদা পথ, জাপানের university দিয়ে।'),
+      b('MEXT monthly stipend (JASSO, subject to change each fiscal year): undergraduate / college of technology / specialized training JPY 117,000; research students — non-degree JPY 143,000, master’s/professional JPY 144,000, doctoral JPY 145,000; extra for designated areas. JASSO Honors Scholarship for privately financed students: JPY 48,000 a month at graduate/undergraduate level and JPY 30,000 at Japanese language institutes, for 12 months (April–March) or 6 months (October–March); you apply through your school, not directly, and excellent EJU scores can reserve it before arrival. You now: if MEXT is your plan, prepare documents before April and check the Ministry/Embassy notice the week it appears — the 2027 window was only about two weeks.', 'MEXT মাসিক ভাতা (JASSO, প্রতি অর্থবছরে বদলাতে পারে): undergraduate / college of technology / specialized training ¥117,000; research student — non-degree ¥143,000, master’s/professional ¥144,000, doctoral ¥145,000; নির্ধারিত এলাকায় বাড়তি। নিজের খরচে পড়া student-দের JASSO Honors Scholarship: graduate/undergraduate level-এ মাসে ¥48,000, Japanese language institute-এ ¥30,000, মেয়াদ ১২ মাস (April–March) বা ৬ মাস (October–March); আবেদন নিজের প্রতিষ্ঠান দিয়ে, সরাসরি নয়, আর ভালো EJU score-এ পৌঁছানোর আগেই reservation হতে পারে। আপনি এখন কী করবেন: MEXT-ই পরিকল্পনা হলে April-এর আগেই document তৈরি রাখুন আর বিজ্ঞাপন বেরোনোর সপ্তাহেই মন্ত্রণালয়/Embassy-র খবর দেখুন — ২০২৭-এ সময় ছিল মাত্র প্রায় দুই সপ্তাহ।'),
+    ], [JP_EMBASSY_MEXT_2027, JP_EMBASSY_NEWS_2026, JP_SIJ_SUPPORT, JP_JASSO_HONORS]),
     qa('universities', b('Which universities are there?', 'কোন কোন university আছে?'), [b('National, local public and private universities. Examples on each degree page (for example the University of Tokyo, Kyoto University, Osaka University, Tohoku University and the Institute of Science Tokyo — formerly Tokyo Institute of Technology) are listed alphabetically, not ordered by quality.', 'National, local public আর private university। প্রতিটি degree page-এ উদাহরণ (যেমন University of Tokyo, Kyoto University, Osaka University, Tohoku University আর Institute of Science Tokyo — আগের Tokyo Institute of Technology) বর্ণানুক্রমে দেওয়া, মান অনুযায়ী সাজানো নয়।')], [JP_SIJ_FEES]),
     qa('bangladesh', b('What should a Bangladeshi student know?', 'Bangladesh-এর student-দের কী জানা দরকার?'), [
-      b('The Embassy of Japan in Bangladesh asks for 1 original + 1 photocopy of every document except the passport and photos, and may ask for more. The EJU is not held in Bangladesh (2026 venue list). MEXT Embassy-recommendation rounds are advertised by the Ministry of Education, Bangladesh.', 'Bangladesh-এর Japan Embassy passport আর ছবি ছাড়া প্রতিটি document-এর ১টি মূল + ১টি ফটোকপি চায়, আরও document চাইতে পারে। EJU Bangladesh-এ হয় না (২০২৬-এর কেন্দ্রের তালিকা)। MEXT-এর Embassy recommendation-এর বিজ্ঞাপন দেয় Bangladesh-এর শিক্ষা মন্ত্রণালয়।'),
-    ], [JP_EMBASSY_DOCS, JP_SIJ_GUIDE_2026, JP_EMBASSY_MEXT]),
+      b('Visa applications go through VFS Global in Dhaka, not the Embassy counter (since 3 November 2024); book the appointment early in busy months. The Embassy asks for 1 original + 1 photocopy of every document except the passport and photos, and may ask for more. The EJU is not held in Bangladesh (venue list read 14 December 2026). MEXT Embassy-recommendation applications go to the Ministry of Education, Bangladesh; the 2027 round is closed.', 'Visa আবেদন Embassy-র counter-এ নয়, ঢাকার VFS Global দিয়ে হয় (৩ November ২০২৪ থেকে); ব্যস্ত মাসে appointment আগে নিন। Embassy passport আর ছবি ছাড়া প্রতিটি document-এর ১টি মূল + ১টি ফটোকপি চায়, আরও document চাইতে পারে। EJU Bangladesh-এ হয় না (১৪ December ২০২৬-এ পড়া কেন্দ্রের তালিকা)। MEXT Embassy recommendation-এর আবেদন যায় Bangladesh-এর শিক্ষা মন্ত্রণালয়ে; ২০২৭ round বন্ধ।'),
+    ], [JP_EMBASSY_DOCS, JP_EMBASSY_VISA, JP_SIJ_EXAM, JP_EMBASSY_MEXT_2027]),
+    qa('language-school', b('Japanese language school or university — which path?', 'Japanese language school নাকি university — কোন পথ?'), [
+      b('Both use the same "Student" status of residence, but they are different goals. A language school teaches Japanese (often to prepare for university); it is not a degree. To get Student status you must attend an institution designated by the Minister of Justice. Admission is mainly April and October (some January/July). First-year fees at Japanese language institutions are about JPY 610,000–1,900,000 depending on course (JASSO) — in addition to living costs, and before any university tuition. For the language-school Student status, the Embassy (August 2026) says JLPT N5 or above, or JFT-Basic A1 or above, is recognised as A1-level Japanese; the Embassy gives no preference to either exam. But university classes in Japanese need about JLPT N1/N2 (600–900+ hours), so N5 only opens the language-school door, not the university door.', 'দুটোতেই একই "Student" status of residence, কিন্তু লক্ষ্য আলাদা। Language school Japanese শেখায় (প্রায়ই university-র প্রস্তুতির জন্য); এটা degree নয়। Student status পেতে বিচার মন্ত্রীর নির্ধারিত প্রতিষ্ঠানে পড়তে হবে। ভর্তি মূলত April আর October-এ (কিছু January/July)। Japanese language institution-এ প্রথম বছরের fee course অনুযায়ী প্রায় ¥610,000–1,900,000 (JASSO) — থাকা-খাওয়ার খরচ বাদে আলাদা, আর university tuition-এর আগে। Language school-এর Student status-এর জন্য Embassy (August ২০২৬) বলে JLPT N5 বা উপরে, অথবা JFT-Basic A1 বা উপরে, A1 level-এর Japanese হিসেবে স্বীকৃত; Embassy কোনো পরীক্ষাকেই বাড়তি সুবিধা দেয় না। কিন্তু Japanese-এ university class-এর জন্য প্রায় JLPT N1/N2 লাগে (৬০০–৯০০+ ঘণ্টা), তাই N5 শুধু language school-এর দরজা খোলে, university-র নয়।'),
+      b('First-year total, calculated for you (estimate, not a bill): fee about JPY 610,000–1,900,000 + living estimate JPY 105,000 x 12 (about JPY 1,260,000) = about JPY 1,870,000–3,160,000 for the first year, before airfare and set-up costs. The fee range is wide because fees vary by course (JASSO) — so budget with your chosen school’s actual written fee, not the bottom of the range, and remember university tuition comes after this.', 'প্রথম বছরের মোট, হিসাব করে দেওয়া (আনুমানিক, bill নয়): fee প্রায় ¥610,000–1,900,000 + থাকা-খাওয়ার আনুমানিক ¥105,000 x ১২ (প্রায় ¥1,260,000) = প্রথম বছরে প্রায় ¥1,870,000–3,160,000, বিমানভাড়া আর শুরুর খরচ বাদে। Fee-র range বড় কারণ course অনুযায়ী fee আলাদা (JASSO) — তাই range-এর নিচের অঙ্ক ধরে নয়, বেছে নেওয়া school-এর লিখিত আসল fee ধরে বাজেট করুন, আর মনে রাখুন এর পরে university tuition-ও আছে।'),
+      b('Calendar for choosing your path: language schools admit mainly in April and October, the same main intakes as universities. Study in Japan’s flowchart says choose about 12 months ahead and apply 6–9 months ahead. So if your Japanese is below N5/A1 today, or you cannot yet show the money documents, target the intake after next rather than rushing this one; if you already have IELTS 5.5–6, an English-taught university program may skip the language-school year and its ¥1,870,000–3,160,000 first-year cost entirely.', 'পথ বাছাইয়ের ক্যালেন্ডার: language school-এ ভর্তি মূলত April আর October-এ, university-র মূল intake-ও তাই। Study in Japan-এর flowchart বলে প্রায় ১২ মাস আগে বাছাই আর ৬–৯ মাস আগে আবেদন। তাই আজ আপনার Japanese N5/A1-এর নিচে থাকলে, বা টাকার document এখনো দেখাতে না পারলে, এই intake-এ তাড়াহুড়ো না করে পরের intake ধরুন; আর IELTS 5.5–6 ইতিমধ্যে থাকলে English-এ পড়ানো university program-এ language school-এর বছর আর তার ¥1,870,000–3,160,000 প্রথম বছরের খরচ পুরোটাই বাদ যেতে পারে।'),
+      b('Money documents are also stricter for language school at the Embassy: supporter’s 6-month bank statement, 3 years of tax certificate/receipts, relationship proof if the supporter is not a parent, plus the school admission certificate and fee receipt. You now: before paying a language school, verify it is a designated institution, get the full fee and refund policy in writing, and plan how you will reach N2/N1 and pay university fees afterwards.', 'Language school-এর ক্ষেত্রে Embassy-তে টাকার document-ও কঠিন: supporter-এর ৬ মাসের bank statement, ৩ বছরের tax certificate/রসিদ, supporter বাবা-মা না হলে সম্পর্কের প্রমাণ, সঙ্গে school-এর admission certificate আর fee-র রসিদ। আপনি এখন কী করবেন: language school-কে টাকা দেওয়ার আগে যাচাই করুন এটা নির্ধারিত প্রতিষ্ঠান কিনা, পুরো fee আর refund নীতি লিখিতভাবে নিন, আর পরিকল্পনা করুন কীভাবে N2/N1 পর্যন্ত যাবেন ও পরে university fee দেবেন।'),
+    ], [JP_SIJ_LANG_SCHOOLS, JP_EMBASSY_LANG, JP_EMBASSY_DOCS, JP_SIJ_FEES, JP_SIJ_LIVING, JP_SIJ_FLOW]),
+    qa('after-study', b('Can you stay in Japan after graduation to look for a job?', 'পড়া শেষে চাকরি খুঁজতে জাপানে থাকা যায় কি?'), [
+      b('Yes, if you qualify: degree graduates of a Japanese university (including junior college/graduate school; research/auditing/non-degree students are excluded) who started job hunting before graduation and want to continue can change to "Designated Activities" (continuing job hunting) with their university’s recommendation letter, graduation certificate, proof of job-hunting activity and proof they can pay their living costs (ISA). The period is 6 months, extendable once for another 6 months — maximum 1 year in total (Kanazawa University). It is not automatic and it is not a work visa: to actually work you must change to a work status. A separate category also exists for overseas graduates who finish a qualifying Japanese language institution, with extra conditions. You now: start job hunting and keep records before you graduate; ask your university early for the recommendation letter.', 'হ্যাঁ, যোগ্য হলে: জাপানের university-র (junior college/graduate school-সহ; research/auditing/non-degree student বাদ) degree graduate, যারা graduation-এর আগে চাকরি খোঁজা শুরু করেছেন আর চালিয়ে যেতে চান, তারা university-র recommendation letter, graduation certificate, চাকরি খোঁজার প্রমাণ আর থাকার খরচ চালানোর সামর্থ্যের প্রমাণ দিয়ে "Designated Activities" (continuing job hunting)-এ বদলাতে পারেন (ISA)। মেয়াদ ৬ মাস, আরও একবার ৬ মাস বাড়ানো যায় — মোট সর্বোচ্চ ১ বছর (Kanazawa University)। এটা স্বয়ংক্রিয় নয়, work visa-ও নয়: আসলে কাজ করতে work status-এ বদলাতে হবে। বিদেশি graduate যারা যোগ্য Japanese language institution শেষ করেন, তাদের জন্য বাড়তি শর্তসহ আলাদা category-ও আছে। আপনি এখন কী করবেন: graduation-এর আগেই চাকরি খোঁজা শুরু করে record রাখুন; recommendation letter-এর জন্য university-কে আগে জিজ্ঞেস করুন।'),
+    ], [JP_ISA_JOB, JP_KANAZAWA_JOB]),
   ],
   life: [
     qa('housing', b('Where do students live, and what does it cost?', 'Student-রা কোথায় থাকেন, খরচ কত?'), [b('Housing averages JPY 41,000 a month nationally and JPY 57,000 in Tokyo (JASSO 2023). In big cities it is harder to rent near school, which raises commuting costs.', 'বাসাভাড়া দেশে গড়ে মাসে ¥41,000, Tokyo-তে ¥57,000 (JASSO ২০২৩)। বড় শহরে প্রতিষ্ঠানের কাছে ভাড়া পাওয়া কঠিন, তাই যাতায়াত খরচ বাড়ে।')], [JP_SIJ_LIVING], { kind: 'estimate' }),
@@ -762,11 +819,11 @@ export const JP_GUIDE: CountryGuide = {
   degrees: { bachelors: BACHELORS, masters: MASTERS, phd: PHD },
   factors: [
     { id: 'public-tuition', kind: 'fact', status: 'verified', value: { min: 535800, unit: 'JPY/year', text: b('JPY 535,800 a year at national universities (standard).', 'National university-তে বছরে ¥535,800 (standard)।') }, source: JP_SIJ_GUIDE_2026 },
-    { id: 'funds-to-show', kind: 'fact', status: 'not-verified' },
+    { id: 'funds-to-show', kind: 'fact', status: 'partly-verified', value: { unit: 'JPY', text: b('No official fixed bank-balance amount found (14 Dec 2026); sponsor balance/income/source documents may be asked. Planning total: about JPY 2,080,000 first year at a national university (estimate).', 'Official নির্দিষ্ট bank balance-এর অঙ্ক পাওয়া যায়নি (১৪ Dec ২০২৬); sponsor-এর balance/income/উৎসের document চাওয়া হতে পারে। পরিকল্পনার মোট: national university-তে প্রথম বছর প্রায় ¥2,080,000 (আনুমানিক)।') }, source: JP_SIJ_IMMIGRATION },
     { id: 'living-cost', kind: 'estimate', status: 'verified', value: { min: 105000, unit: 'JPY/month', text: b('About JPY 105,000 a month (estimate).', 'মাসে প্রায় ¥105,000 (আনুমানিক)।') }, source: JP_SIJ_LIVING },
     { id: 'work-during-study', kind: 'fact', status: 'verified', value: { max: 28, unit: 'hours/week', text: b('Within 28 hours a week; 8 hours a day in long holidays.', 'সপ্তাহে ২৮ ঘণ্টার মধ্যে; লম্বা ছুটিতে দিনে ৮ ঘণ্টা।') }, source: JP_SIJ_WORK },
-    { id: 'post-study-stay', kind: 'fact', status: 'not-verified' },
+    { id: 'post-study-stay', kind: 'fact', status: 'partly-verified', value: { max: 12, unit: 'months', text: b('Designated Activities (continuing job hunting): 6 months + one 6-month extension for qualifying degree graduates with university recommendation.', 'Designated Activities (continuing job hunting): যোগ্য degree graduate-দের university recommendation-সহ ৬ মাস + একবার ৬ মাস বাড়ানো যায়।') }, source: JP_ISA_JOB },
     { id: 'english-programs', kind: 'fact', status: 'partly-verified', value: { unit: 'programs', text: b('Programs taught entirely in English exist, more at graduate level; count not verified.', 'পুরোপুরি English-এ পড়ানো program আছে, graduate level-এ বেশি; সংখ্যা যাচাই হয়নি।') }, source: JP_SIJ_GRADUATE },
-    { id: 'visa-fee', kind: 'fact', status: 'not-verified' },
+    { id: 'visa-fee', kind: 'fact', status: 'partly-verified', value: { min: 1900, unit: 'BDT', text: b('VFS Study category: no visa fee for Bangladeshi nationals; VFS service charge BDT 1,900 cash, non-refundable (undated VFS page, read 14 Dec 2026). MOFA general single-entry about JPY 15,000 from 1 July 2026, nationality exceptions possible — confirm at booking.', 'VFS Study category: Bangladeshi-দের visa fee নেই; VFS service charge নগদ ১,৯০০ টাকা, ফেরতযোগ্য নয় (তারিখহীন VFS page, পড়া ১৪ Dec ২০২৬)। MOFA-র সাধারণ single-entry ১ July ২০২৬ থেকে প্রায় ¥15,000, জাতীয়তা অনুযায়ী ছাড় হতে পারে — বুকিংয়ের সময় মিলিয়ে নিন।') }, source: JP_VFS_BD },
   ],
 };

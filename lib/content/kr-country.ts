@@ -1,5 +1,5 @@
 import type { CostEstimate, CountrySection, CountrySectionId, SectionFact, SourceRef } from '@/lib/models';
-import { KR_ACADEMYINFO, KR_EASYLAW_REGISTRATION, KR_EMBASSY_BD_GKS_U_2027, KR_HIKOREA, KR_NIIED_GUIDEBOOK, KR_SIK_SCHOLARSHIPS, KR_TOPIK, krFact } from './kr-sources';
+import { KR_ACADEMYINFO, KR_EASYLAW_REGISTRATION, KR_EMBASSY_BD_GKS_U_2027, KR_GKS_U_2027_2ND, KR_HIKOREA, KR_KIS_ARC_FEE, KR_MOJ_D10, KR_MOJ_FINANCE_2023, KR_NIIED_GUIDEBOOK, KR_SIK_LIVING_EXPENSE, KR_SIK_RESIDENCE_WORK, KR_SIK_SCHOLARSHIPS, KR_SIK_SCHOOL_TYPES, KR_TOPIK, krFact } from './kr-sources';
 
 /**
  * South Korea, C2.1: the country itself — education system, who may apply,
@@ -119,7 +119,7 @@ export const KR_SECTIONS: Partial<Record<CountrySectionId, CountrySection>> = {
           {
             label: { en: 'Documents institutes usually ask for', bn: 'Institute সাধারণত যা চায়' },
             fact: f(
-              'Visa issuance recognition application form, passport, standard admission letter, final school transcript and graduation certificate, financial proof (the guidebook gives 10 million KRW as the usual amount) and a study plan.',
+              'Visa issuance recognition application form, passport, standard admission letter, final school transcript and graduation certificate, financial proof (KRW 10,000,000 in the capital area — Seoul, Incheon and Gyeonggi-do — and KRW 8,000,000 anywhere else; Ministry of Justice standard since 3 July 2023) and a study plan.',
               'Requirements differ by school and country; check the institute’s own website. Documents are not returned.',
             ),
           },
@@ -238,6 +238,16 @@ export const KR_SECTIONS: Partial<Record<CountrySectionId, CountrySection>> = {
         fact: f('National universities, which receive government funding, generally charge lower tuition than private universities.'),
       },
       {
+        label: { en: 'Average annual tuition (4-year universities)', bn: 'বার্ষিক tuition-এর গড় (৪ বছরের university)' },
+        appliesTo: degree,
+        fact: krFact(
+          'About KRW 6,820,000 a year overall; about KRW 4,270,000 at national/public universities and about KRW 7,630,000 at private universities (Study in Korea, from Academyinfo; reference year not stated on the page). An average is not your bill: it mixes all 4-year universities nationwide over a whole year, while one private English-based international program (Yonsei UIC) charges KRW 8,202,000 per semester. Plan with your department exact international fee, not the average.',
+          KR_SIK_SCHOOL_TYPES,
+          'medium',
+          { notes: 'Re-read 2026-12-14. Exact published averages: 6,820,243.8 / 4,265,841.8 / 7,625,335.6 KRW.' },
+        ),
+      },
+      {
         label: { en: 'Korean language institute', bn: 'Korean language institute' },
         appliesTo: language,
         fact: f('About ₩1,200,000–1,800,000 for a regular program of about 10 weeks.', 'Typical range from the guidebook; each institute sets its own fee.'),
@@ -259,7 +269,7 @@ export const KR_SECTIONS: Partial<Record<CountrySectionId, CountrySection>> = {
   // 07 · Living costs (C2.4)
   living: {
     facts: [
-      { label: { en: 'Average per month', bn: 'মাসে গড়ে' }, fact: f('About ₩750,000–1,000,000 a month for international students.') },
+      { label: { en: 'Average per month', bn: 'মাসে গড়ে' }, fact: krFact('About ₩750,000–1,000,000 a month for international students (estimated monthly expenses).', KR_SIK_LIVING_EXPENSE, 'medium', { notes: 'Study in Korea living-cost page re-read 2026-12-14; estimate, varies by region and dormitory.' }) },
       {
         label: { en: 'By item, per month', bn: 'খাত অনুযায়ী, মাসে' },
         fact: f(
@@ -285,20 +295,20 @@ export const KR_SECTIONS: Partial<Record<CountrySectionId, CountrySection>> = {
         label: { en: 'GKS undergraduate (Bangladesh, 2027)', bn: 'GKS undergraduate (Bangladesh, 2027)' },
         appliesTo: { pathways: ['degree'], degreeLevels: ['bachelors'] },
         fact: krFact(
-          'Embassy Track quota for Bangladesh: 3 (General 2 + R-GKS 1). Online applications: 15–30 September 2026.',
-          KR_EMBASSY_BD_GKS_U_2027,
+          'Embassy Track quota for Bangladesh: 3 (General 2 + R-GKS 1). Online applications were 15–30 September 2026 and are now closed; NIIED has announced the 2nd round selection results (check My Page on Study in Korea).',
+          KR_GKS_U_2027_2ND,
           'high',
-          { reviewAt: '2026-12-31' },
+          { reviewAt: '2027-09-30', notes: 'Quota and dates: Embassy of Korea in Bangladesh notice; 2nd-round announcement: NIIED, re-read 2026-12-14.' },
         ),
       },
       {
         label: { en: "GKS graduate (Master's / PhD)", bn: "GKS graduate (Master's / PhD)" },
         appliesTo: { pathways: ['degree'], degreeLevels: ['masters', 'phd'] },
-        fact: krFact('Applications are usually taken in February–March, through the Korean Embassy or directly by a GKS university; you must be under 40 with an average of at least 80%.', KR_SIK_SCHOLARSHIPS, 'medium'),
+        fact: krFact('Applications are usually taken in February–March, through the Korean Embassy or directly by a GKS university; you must be under 40 with an average of at least 80%. As of 14 December 2026 the next round has not opened yet; the announcement usually comes in February.', KR_SIK_SCHOLARSHIPS, 'medium'),
       },
       {
         label: { en: 'University scholarships', bn: 'University scholarship' },
-        fact: krFact('Most universities give international students scholarships of 30–100% of tuition based on academic performance; the details are on each university’s website.', KR_SIK_SCHOLARSHIPS, 'medium'),
+        fact: krFact('Most universities give international students scholarships of 30–100% of tuition based on academic performance. Which percentage for which result, and whether it starts at admission or after first results, is set by each university and not verified here — do not budget on an assumed percentage; only a written offer counts.', KR_SIK_SCHOLARSHIPS, 'medium', { status: 'partly-verified', notes: 'Study in Korea scholarship page gives the 30–100% range only; conditions per university. Re-read 2026-12-14.' }),
       },
     ],
   },
@@ -332,7 +342,7 @@ export const KR_SECTIONS: Partial<Record<CountrySectionId, CountrySection>> = {
           },
           {
             label: { en: 'Registration fee', bn: 'Registration fee' },
-            fact: krFact('30,000 KRW, cash only.', KR_NIIED_GUIDEBOOK, 'medium', { status: 'needs-review', notes: 'Only the older guidebook states the fee; check it on HiKorea before you go.' }),
+            fact: krFact('35,000 KRW (since 1 January 2025, when IC-chip residence cards began; previously 30,000 KRW).', KR_KIS_ARC_FEE, 'high', { notes: 'Ministry of Justice notice 2024-12-13, re-read 2026-12-14.' }),
           },
           {
             label: { en: 'Report changes within 15 days', bn: '১৫ দিনের মধ্যে পরিবর্তন জানান' },
@@ -362,15 +372,20 @@ export const KR_SECTIONS: Partial<Record<CountrySectionId, CountrySection>> = {
     facts: [
       {
         label: { en: 'Job seeking (D-10-1)', bn: 'চাকরি খোঁজা (D-10-1)' },
-        fact: f('After graduating you can change to the Job Seeker (D-10-1) visa to look for professional work (the fields of E-1 to E-7). It is extended 6 months at a time, up to 2 years; internships are allowed (up to 6 months per company), simple or physical labour is not.'),
+        fact: krFact(
+          'After graduating from a Korean university you can change to the Job Seeker (D-10-1) visa to look for professional work (the fields of E-1 to E-7). Plan with the Ministry of Justice rule of 2 December 2025: extended 1 year at a time, up to 3 years in total (before: 6 months at a time, up to 2 years); internships are allowed up to 1 year at one company with no total cap, simple or physical labour is not. The Study in Korea residence page still prints the old rule — treat it as out of date on this point, and confirm your own case on HiKorea, at 1345 or at the immigration office when you apply.',
+          KR_MOJ_D10,
+          'high',
+          { status: 'partly-verified', notes: 'Ministry of Justice D-10 improvements (2025-12-02) vs Study in Korea residence page (old 6-month / 2-year text), both re-read 2026-12-14.' },
+        ),
       },
       {
         label: { en: 'Money for D-10', bn: 'D-10-এর জন্য টাকা' },
-        fact: krFact('Proof of at least 900,000 KRW a month for 6 months (about 5.4 million KRW); students changing from D-2 to D-10 for the first time are exempt.', KR_NIIED_GUIDEBOOK, 'medium', { status: 'needs-review', notes: 'Older guidebook figure; check the current amount on HiKorea.' }),
+        fact: krFact('Proof of at least 900,000 KRW a month for 6 months (about 5,400,000 KRW); students changing from D-2 to D-10 for the first time are exempt.', KR_SIK_RESIDENCE_WORK, 'medium', { notes: 'Study in Korea residence page (source: HiKorea), re-read 2026-12-14.' }),
       },
       {
         label: { en: 'Work visa (E-7)', bn: 'কাজের visa (E-7)' },
-        fact: f("Graduates usually apply for the E-7 (Designated Activities) visa: a master's degree in a related field, or a related bachelor's plus at least 1 year of experience, or 5+ years of experience. Each of the 87 occupations has its own conditions."),
+        fact: f("Graduates usually apply for the E-7 (Designated Activities) visa: a master's degree in a related field, or a related bachelor's plus at least 1 year of experience, or 5+ years of experience. Each designated occupation has its own conditions; check the current list in the HiKorea manuals."),
       },
       {
         label: { en: 'GKS graduates (D-2-7)', bn: 'GKS graduate (D-2-7)' },

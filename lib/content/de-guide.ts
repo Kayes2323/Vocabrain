@@ -21,13 +21,15 @@ import {
   DE_RWTH_FAQ,
   DE_SIG_FUNDING,
   DE_STUTTGART_FEES,
+  DE_TUM_FEES,
+  DE_UNIASSIST_PAY,
   DE_UNIASSIST_DEADLINES,
 } from './de-sources';
 
 /**
  * Germany reading guide, researched on its own from German official sources
  * (German Embassy Dhaka, DAAD / DAAD Bangladesh, Make it in Germany, uni-assist,
- * the universities). Nothing here is taken from another country's guide.
+ * the universities). Nothing here is taken from another country’s guide.
  * Where two official sources differ, both are cited and the answer says so.
  */
 
@@ -76,7 +78,7 @@ const blockedAccount = (id: string) =>
         'If you have a scholarship paying a monthly amount, the Embassy says it can be counted towards your living costs, so the blocked amount may be lower.',
         'মাসিক টাকার scholarship থাকলে Embassy বলে, সেটা থাকা-খাওয়ার খরচের মধ্যে ধরা যায়, তাই blocked account-এ কম টাকা লাগতে পারে।',
       ),
-      b('The amount is reviewed from time to time; check the Embassy page before you open the account.', 'অঙ্কটা মাঝে মাঝে বদলায়; account খোলার আগে Embassy-র page দেখে নিন।'),
+      b('The amount is reviewed from time to time; check the Embassy page before you open the account. You now: open the blocked account only after your admission letter, and keep EUR 36 aside — that is the Embassy\'s fee to release a blocked account if plans change.', 'অঙ্কটা মাঝে মাঝে বদলায়; account খোলার আগে Embassy-র page দেখে নিন। আপনি এখন যা করবেন: admission letter পাওয়ার পরেই blocked account খুলুন, আর EUR 36 আলাদা রাখুন — পরিকল্পনা বদলালে blocked account ছাড়াতে Embassy এই fee নেয়।'),
     ],
     [DE_EMBASSY_STUDY, DE_EMBASSY_FAQ],
     { allDegrees: true },
@@ -102,8 +104,8 @@ const englishProof = (id: string, extra: Bilingual[] = [], sources: SourceRef[] 
     b('Do you need IELTS?', 'IELTS লাগবে কি?'),
     [
       b(
-        'For an English-taught program, usually yes: the German Embassy Dhaka asks for proof of English (TOEFL or IELTS) for English-speaking programs, unless you completed a bachelor’s degree in Australia, the UK or the US. It accepts TELC, TOEFL and IELTS, and other ALTE-certified tests; certificates must be taken in person, and online certificates are generally not accepted.',
-        'English-এ পড়ানো program-এ সাধারণত হ্যাঁ: German Embassy Dhaka English program-এর জন্য English-এর প্রমাণ (TOEFL বা IELTS) চায়, যদি না আপনি Australia, UK বা US থেকে bachelor’s করে থাকেন। তারা TELC, TOEFL, IELTS আর অন্য ALTE-স্বীকৃত test নেয়; পরীক্ষা সশরীরে দিতে হবে, online certificate সাধারণত গ্রহণ করা হয় না।',
+        'For an English-taught program, usually yes: the German Embassy Dhaka asks for proof of English (TOEFL or IELTS) for English-speaking programs, unless you completed a bachelor’s degree in Australia, the UK or the US. It accepts TELC, TOEFL and IELTS, and other ALTE-certified tests; certificates must be taken in person, online certificates are generally not accepted, and the test date must be no more than one year old — so you now: time your IELTS so it is still under a year old at the visa appointment, not just at admission.',
+        'English-এ পড়ানো program-এ সাধারণত হ্যাঁ: German Embassy Dhaka English program-এর জন্য English-এর প্রমাণ (TOEFL বা IELTS) চায়, যদি না আপনি Australia, UK বা US থেকে bachelor’s করে থাকেন। তারা TELC, TOEFL, IELTS আর অন্য ALTE-স্বীকৃত test নেয়; পরীক্ষা সশরীরে দিতে হবে, online certificate সাধারণত গ্রহণ করা হয় না, আর পরীক্ষার তারিখ সর্বোচ্চ এক বছর পুরনো হতে হবে — তাই আপনি এখন যা করবেন: IELTS এমন সময়ে দিন যাতে শুধু ভর্তির সময় নয়, visa appointment-এর সময়ও তা এক বছরের কম পুরনো থাকে।',
       ),
       b(
         'There is no single national IELTS score. Each university sets the score for its program; the sources we read give no one number for everyone.',
@@ -147,15 +149,15 @@ const tuition = (id: string, level: 'bachelors' | 'masters') =>
           : 'সাধারণ নিয়মে রাষ্ট্রীয় (public) university অনেক master’s program-এ tuition নেয় না; কিছু master’s program fee নেয়। কয়েকটি রাজ্য দ্বিতীয় degree-র জন্য বা নির্ধারিত সময়ের অনেক বেশি পড়লে fee নেয়।',
       ),
       b(
-        'The exception: the state of Baden-Württemberg charges non-EU students EUR 1,500 per semester (for example the University of Stuttgart). Private universities mostly charge high fees.',
-        'ব্যতিক্রম: Baden-Württemberg রাজ্য non-EU student-দের কাছ থেকে প্রতি semester-এ EUR 1,500 নেয় (যেমন University of Stuttgart)। Private university বেশিরভাগই অনেক বেশি fee নেয়।',
+        'There are exceptions, so never assume every public university is free: the state of Baden-Württemberg charges non-EU students EUR 1,500 per semester (for example the University of Stuttgart), and the Technical University of Munich (TUM) charges non-EU students EUR 2,000 or 3,000 per semester for a bachelor\'s and EUR 4,000 or 6,000 for a master\'s (rising in winter semester 2027/28). Some master\'s and online programs can cost over EUR 10,000 a semester. Private universities mostly charge high fees. You now: check the fee on your exact program page before you apply.',
+        'ব্যতিক্রম আছে, তাই সব public university ফ্রি ধরে নেবেন না: Baden-Württemberg রাজ্য non-EU student-দের কাছ থেকে প্রতি semester-এ EUR 1,500 নেয় (যেমন University of Stuttgart), আর Technical University of Munich (TUM) non-EU student-দের bachelor-এ semester-এ EUR 2,000 বা 3,000, master-এ EUR 4,000 বা 6,000 নেয় (winter semester ২০২৭/২৮-এ বাড়ছে)। কিছু master ও online program-এ semester-এ EUR 10,000-এর বেশিও হতে পারে। Private university বেশিরভাগই অনেক বেশি fee নেয়। আপনি এখন যা করবেন: আবেদনের আগে আপনার ঠিক program page-এ fee দেখে নিন।',
       ),
       b(
         'Every student also pays a semester contribution (see "Semester fee" below).',
         'এর বাইরে প্রত্যেক student-কে semester contribution দিতে হয় (নিচে "Semester fee" দেখুন)।',
       ),
     ],
-    [DE_SIG_FUNDING, DE_STUTTGART_FEES],
+    [DE_SIG_FUNDING, DE_STUTTGART_FEES, DE_TUM_FEES],
   );
 
 const semesterFee = (id: string) =>
@@ -188,8 +190,8 @@ const livingCost = (id: string) =>
         'Study in Germany (DAAD) বলে, শহর অনুযায়ী student-দের মাসে গড়ে EUR 900–1,200 লাগে; ভাড়া সাধারণত EUR 290–560, আর Cologne, Munich, Hamburg, Düsseldorf ও Frankfurt-এর মতো শহরে গড়ের চেয়ে বেশি।',
       ),
       b(
-        'Public health insurance costs about EUR 110 a month if you are 30 or younger (or have not yet studied more than 14 semesters).',
-        '৩০ বছর বা তার কম বয়স হলে (বা ১৪ semester-এর বেশি না পড়ে থাকলে) public health insurance-এ মাসে প্রায় EUR 110 লাগে।',
+        'Health insurance is compulsory to enrol. Public health insurance costs about EUR 140 a month if you are 30 or younger (or have not yet studied more than 14 semesters); after that at least EUR 250 a month.',
+        'ভর্তির জন্য health insurance বাধ্যতামূলক। ৩০ বছর বা তার কম বয়স হলে (বা ১৪ semester-এর বেশি না পড়ে থাকলে) public health insurance-এ মাসে প্রায় EUR 140 লাগে; তার পরে অন্তত EUR 250।',
       ),
     ],
     [DE_SIG_FUNDING, DE_DAAD_BD_BACHELOR],
@@ -197,7 +199,7 @@ const livingCost = (id: string) =>
       kind: 'estimate',
       allDegrees: true,
       discrepancy: b(
-        'DAAD Bangladesh gives about EUR 1,150 a month (based on a 2023 Deutsches Studentenwerk survey); Study in Germany gives EUR 900–1,200. Both are estimates.',
+        'DAAD Bangladesh gives about EUR 1,150 a month (based on a 2023 Deutsches Studentenwerk survey); Study in Germany gives EUR 900–1,200. Both are estimates. Notice the gap: the blocked account lets you withdraw EUR 992 a month, which can be less than these estimated costs — the visa minimum is not a promise that EUR 992 covers a month in an expensive city, so budget above it if you can.',
         'DAAD Bangladesh বলে মাসে প্রায় EUR 1,150 (২০২৩-এর Deutsches Studentenwerk survey অনুযায়ী); Study in Germany বলে EUR 900–1,200। দুটোই আনুমানিক।',
       ),
     },
@@ -209,8 +211,8 @@ const howToApply = (id: string, extra: Bilingual[] = []) =>
     b('Do you apply directly or through uni-assist?', 'সরাসরি আবেদন নাকি uni-assist দিয়ে?'),
     [
       b(
-        'It depends on the university: the program page says whether you apply to the university directly or through uni-assist. uni-assist screens applications and forwards them to its member universities for a fee; member universities often do not accept direct applications. uni-assist has no office in Bangladesh.',
-        'এটা university-র উপর নির্ভর করে: program page-এ লেখা থাকে সরাসরি university-তে নাকি uni-assist দিয়ে আবেদন। uni-assist fee নিয়ে আবেদন যাচাই করে সদস্য university-তে পাঠায়; সদস্য university অনেক সময় সরাসরি আবেদন নেয় না। Bangladesh-এ uni-assist-এর কোনো office নেই।',
+        'It depends on the university: the program page says whether you apply to the university directly or through uni-assist. uni-assist screens applications and forwards them to its member universities for a fee of EUR 75 for the first course and EUR 30 for each additional course; evaluation usually takes 4–6 weeks (currently 4–5 weeks for certificates from Asia); member universities often do not accept direct applications. uni-assist has no office in Bangladesh.',
+        'এটা university-র উপর নির্ভর করে: program page-এ লেখা থাকে সরাসরি university-তে নাকি uni-assist দিয়ে আবেদন। uni-assist EUR 75 fee-তে (প্রথম course; অতিরিক্ত প্রতিটি course EUR 30) আবেদন যাচাই করে সদস্য university-তে পাঠায়; যাচাইয়ে সাধারণত ৪–৬ সপ্তাহ লাগে (এশিয়ার certificate-এর ক্ষেত্রে বর্তমানে ৪–৫ সপ্তাহ); সদস্য university অনেক সময় সরাসরি আবেদন নেয় না। Bangladesh-এ uni-assist-এর কোনো office নেই।',
       ),
       ...extra,
     ],
@@ -228,8 +230,8 @@ const whenToApply = (id: string, extra: Bilingual[] = []) =>
         'শিক্ষাবর্ষে দুটো semester: winter (October–March) আর summer (April–September), তাই intake দুটো। সব program দুটোতেই শুরু হয় না।',
       ),
       b(
-        'uni-assist says the deadline is often 15 July for the winter semester and 15 January for the summer semester, but many universities set earlier deadlines (for example for master’s programs or the Studienkolleg). It recommends applying at least 8 weeks before the deadline.',
-        'uni-assist বলে, winter semester-এর জন্য deadline প্রায়ই 15 July আর summer semester-এর জন্য 15 January, তবে অনেক university আগের deadline দেয় (যেমন master’s বা Studienkolleg-এর জন্য)। Deadline-এর অন্তত ৮ সপ্তাহ আগে আবেদন করতে বলে।',
+        'Each university sets its own deadline — uni-assist does not set one date for everyone. Many universities close earlier, especially for master\'s programs and the Studienkolleg, so check your program page. uni-assist recommends applying at least 8 weeks before the deadline.',
+        'প্রতিটি university নিজের deadline ঠিক করে — uni-assist সবার জন্য একটা তারিখ দেয় না। অনেক university আগে বন্ধ করে, বিশেষ করে master’s আর Studienkolleg-এর ক্ষেত্রে, তাই program page দেখুন। uni-assist বলে deadline-এর অন্তত ৮ সপ্তাহ আগে আবেদন করতে।',
       ),
       ...extra,
     ],
@@ -257,8 +259,8 @@ const work = (id: string) =>
     b('Can you work while studying? How many hours?', 'পড়ার সময় কাজ করা যায় কি? কত ঘণ্টা?'),
     [
       b(
-        'Yes. Students from outside the EU may work up to 140 full days or 280 half days a year (a day of up to four hours counts as half a day), or alternatively up to 20 hours a week as a working student. During the semester break they can work without these restrictions.',
-        'হ্যাঁ। EU-র বাইরের student-রা বছরে সর্বোচ্চ 140 পূর্ণ দিন বা 280 অর্ধদিন কাজ করতে পারেন (৪ ঘণ্টা পর্যন্ত কাজ অর্ধদিন ধরা হয়), অথবা working student হিসেবে সপ্তাহে সর্বোচ্চ 20 ঘণ্টা। Semester break-এ এই সীমা থাকে না।',
+        'Yes. Students from outside the EU may work up to 140 full days or 280 half days a year (a day of up to four hours counts as half a day), or, as an alternative way of counting, up to 20 hours a week during the lecture period as a working student. These are two ways to stay within the same limit, not two allowances added together. During the semester break they can work without these restrictions, and student auxiliary or academic work at the university is not counted in this limit.',
+        'হ্যাঁ। EU-র বাইরের student-রা বছরে সর্বোচ্চ 140 পূর্ণ দিন বা 280 অর্ধদিন কাজ করতে পারেন (৪ ঘণ্টা পর্যন্ত কাজ অর্ধদিন ধরা হয়), অথবা বিকল্প হিসেবে lecture চলাকালীন working student হিসেবে সপ্তাহে সর্বোচ্চ 20 ঘণ্টা। এ দুটো একই সীমার দুই হিসাব, দুটো আলাদা সুবিধা যোগ হয় না। Semester break-এ এই সীমা থাকে না, আর university-তে student auxiliary বা academic কাজ এই সীমায় ধরা হয় না।',
       ),
       b(
         'To renew your residence permit you must still show that you can support yourself.',
@@ -306,8 +308,8 @@ const visaTime = (id: string, dhakaNote: Bilingual, daadSource: SourceRef, daadT
   );
 
 const WAITING_TIME = b(
-  'Before that there is a waiting time for an appointment. The Embassy’s notice on its new Consular Services Portal (January 2025) said the waiting time for bachelor’s and master’s students without a German or European scholarship stood at more than 27 months; its FAQ now says it cannot give an estimate. Scholarship holders (German or EU public funding) and PhD candidates count as "qualified students" and are processed sooner.',
-  'তার আগে appointment-এর জন্য অপেক্ষা করতে হয়। নতুন Consular Services Portal নিয়ে Embassy-র notice-এ (January 2025) বলা ছিল, German বা European scholarship ছাড়া bachelor’s ও master’s student-দের অপেক্ষার সময় ২৭ মাসেরও বেশি; এখনকার FAQ বলে, তারা কোনো অনুমান দিতে পারছে না। জার্মান বা EU-র সরকারি অর্থে scholarship পাওয়া student আর PhD candidate-রা "qualified student" হিসেবে আগে সুযোগ পান।',
+  'Before that there is a waiting time for an appointment, and the system has just changed: the old waiting list is closed (its last appointments were in December 2026) and students now register on the Consular Services Portal, after which documents and biometrics are submitted at VFS; the Embassy still decides. The Embassy no longer publishes a waiting-time figure — demand is far above capacity and it says a prediction is not yet possible, so do not plan around the old ‘more than 27 months’ figure from January 2025. Note: the Embassy’s own pages disagree on the start date (its FAQ says the portal was activated for all student visas in mid-November 2026; a press release says the digital process starts 1 January 2027). ‘Qualified students’ — German/EU or German public-university scholarship holders (a partial stipend counts, a tuition waiver alone does not), German school graduates, and PhD candidates — are processed sooner.',
+  'তার আগে appointment-এর জন্য অপেক্ষা করতে হয়, আর ব্যবস্থাটা সদ্য বদলেছে: পুরনো waiting list বন্ধ (শেষ appointment December ২০২৬-এ), এখন শিক্ষার্থীরা Consular Services Portal-এ register করে, তারপর document আর biometrics জমা হয় VFS-এ; সিদ্ধান্ত Embassy-ই নেয়। Embassy এখন অপেক্ষার কোনো সংখ্যা দেয় না — চাহিদা capacity-র চেয়ে অনেক বেশি, আর তারা বলে এখনই অনুমান করা সম্ভব নয়; তাই January ২০২৫-এর পুরনো ‘২৭ মাসের বেশি’ সংখ্যা ধরে পরিকল্পনা করবেন না। খেয়াল করো: শুরুর তারিখ নিয়ে Embassy-র নিজের page-এই দ্বিমত আছে (FAQ বলে portal সব student visa-র জন্য mid-November ২০২৬-এ চালু, press release বলে digital process শুরু ১ January ২০২৭)। ‘Qualified student’ — জার্মান/EU বা জার্মান public university-র scholarship পাওয়া (আংশিক stipend গণ্য, শুধু tuition waiver গণ্য নয়), জার্মান school graduate, আর PhD candidate — আগে সুযোগ পান।',
 );
 
 const bangladeshKnow = (id: string) =>
@@ -317,8 +319,8 @@ const bangladeshKnow = (id: string) =>
     [
       WAITING_TIME,
       b(
-        'You register for the visa on the Consular Services Portal and upload all documents; only applicants with a valid admission letter can register. Master’s applications are taken in by VFS (since 2 January 2025); the Embassy’s staff decide every visa.',
-        'Visa-র জন্য Consular Services Portal-এ register করে সব document upload করতে হয়; শুধু বৈধ admission letter থাকলেই register করা যায়। Master’s-এর আবেদন নেয় VFS (২ January ২০২৫ থেকে); প্রতিটি visa-র সিদ্ধান্ত নেন Embassy-র কর্মকর্তারা।',
+        'You register for the visa on the Consular Services Portal and upload all documents; only applicants with a valid admission letter can register. After a preliminary review, all students — bachelor\'s and master\'s — submit documents and biometrics at VFS; the Embassy’s staff decide every visa. If you were on the old waiting list and never got an appointment, you must register again on the portal.',
+        'Visa-র জন্য Consular Services Portal-এ register করে সব document upload করতে হয়; শুধু বৈধ admission letter থাকলেই register করা যায়। Preliminary review-এর পর সব শিক্ষার্থী — bachelor’s ও master’s — document আর biometrics জমা দেয় VFS-এ; প্রতিটি visa-র সিদ্ধান্ত নেন Embassy-র কর্মকর্তারা। পুরনো waiting list-এ থেকে appointment না পেয়ে থাকলে portal-এ আবার register করতে হবে।',
       ),
       b(
         'Documents in Bengali need an English or German translation, and the Embassy may ask for extra documents or have certificates verified for an additional fee. APS is not used in Bangladesh.',
@@ -542,7 +544,7 @@ const ESTIMATES: GuideCost[] = [
   },
   { id: 'rent', label: b('Accommodation', 'থাকার জায়গা'), value: b('EUR 290–560 per month', 'মাসে EUR 290–560'), amount: { value: 290, max: 560, currency: 'EUR', period: 'month' }, note: b('Above average in Cologne, Munich, Hamburg, Düsseldorf and Frankfurt.', 'Cologne, Munich, Hamburg, Düsseldorf ও Frankfurt-এ গড়ের চেয়ে বেশি।'), source: DE_SIG_FUNDING },
   { id: 'semester-fee', label: b('Semester fee', 'Semester fee'), value: b('About EUR 70–430 per semester', 'প্রতি semester-এ প্রায় EUR 70–430'), amount: { value: 70, max: 430, currency: 'EUR', period: 'semester' }, note: b('Depends on the university; often includes a transport ticket.', 'University অনুযায়ী আলাদা; অনেক সময় যাতায়াতের ticket থাকে।'), source: DE_SIG_FUNDING },
-  { id: 'insurance', label: b('Public health insurance', 'Public health insurance'), value: b('About EUR 110 per month (age 30 or under)', 'মাসে প্রায় EUR 110 (বয়স ৩০ বা কম)'), amount: { value: 110, currency: 'EUR', period: 'month' }, source: DE_SIG_FUNDING },
+  { id: 'insurance', label: b('Public health insurance', 'Public health insurance'), value: b('About EUR 140 per month (age 30 or under); at least EUR 250 after that', 'মাসে প্রায় EUR 140 (বয়স ৩০ বা কম); তার পরে অন্তত EUR 250'), amount: { value: 140, currency: 'EUR', period: 'month' }, source: DE_SIG_FUNDING },
 ];
 
 // ------------------------------------------------------------------ degree guides
@@ -704,8 +706,8 @@ const BACHELORS: DegreeGuide = {
               'পড়াশোনার জন্য national (দীর্ঘমেয়াদি, "D") visa, German Embassy Dhaka থেকে। আগে Consular Services Portal-এ register করবেন; শুধু বৈধ admission letter থাকলেই register করা যায়, আর সব document সেখানে upload করতে হয়।',
             ),
             b(
-              'Bachelor’s applicants from the Embassy’s older waiting list get a document-submission e-mail from the Embassy and then an appointment at the Embassy, where they submit documents and biometrics (fingerprints). The Embassy decides the visa.',
-              'Embassy-র পুরনো waiting list-এর bachelor’s আবেদনকারীরা Embassy থেকে document জমার e-mail পান, তারপর Embassy-তে appointment, সেখানে document আর biometrics (আঙুলের ছাপ) জমা দেন। Visa-র সিদ্ধান্ত নেয় Embassy।',
+              'The old waiting list is closed (last appointments December 2026). Bachelor\'s applicants now register on the Consular Services Portal like everyone else and, after a preliminary review, submit documents and biometrics at VFS. The Embassy decides the visa.',
+              'পুরনো waiting list বন্ধ (শেষ appointment December ২০২৬)। Bachelor’s আবেদনকারীরা এখন সবার মতো Consular Services Portal-এ register করেন, আর preliminary review-এর পর VFS-এ document আর biometrics জমা দেন। Visa-র সিদ্ধান্ত নেয় Embassy।',
             ),
           ],
           [DE_EMBASSY_STUDY, DE_CSP],
@@ -725,7 +727,7 @@ const BACHELORS: DegreeGuide = {
 
 const MASTERS: DegreeGuide = {
   level: 'masters',
-  card: b("after a 4-year bachelor's · 2,000+ English programs", '৪ বছরের bachelor’s শেষে · ২,০০০+ English program'),
+  card: b("after a 4-year bachelor’s · 2,000+ English programs", '৪ বছরের bachelor’s শেষে · ২,০০০+ English program'),
   intro: b(
     'A 4-year bachelor’s from Bangladesh is treated at par with a German bachelor’s, so most German universities consider you eligible for a master’s if you meet their other criteria. Over 2,000 international programs teach in English.',
     'Bangladesh-এর ৪ বছরের bachelor’s জার্মান bachelor’s-এর সমান ধরা হয়, তাই অন্য শর্ত পূরণ করলে বেশিরভাগ জার্মান university master’s-এ আবেদনযোগ্য মনে করে। ২,০০০-এর বেশি international program English-এ পড়ায়।',
@@ -833,8 +835,8 @@ const MASTERS: DegreeGuide = {
           b('Which visa, and where do you apply?', 'কোন visa, আর কোথায় আবেদন?'),
           [
             b(
-              'A national (long-stay, "D") visa for study. Register on the Consular Services Portal; since 2 January 2025 master’s applications are taken in by VFS, where you submit your documents and biometrics. VFS does not decide: the Embassy’s staff decide every visa.',
-              'পড়াশোনার জন্য national (দীর্ঘমেয়াদি, "D") visa। Consular Services Portal-এ register করবেন; ২ January ২০২৫ থেকে master’s-এর আবেদন নেয় VFS, সেখানে document আর biometrics জমা দেবেন। সিদ্ধান্ত VFS নেয় না: প্রতিটি visa-র সিদ্ধান্ত নেন Embassy-র কর্মকর্তারা।',
+              'A national (long-stay, "D") visa for study. Register on the Consular Services Portal; after a preliminary review, applications are taken in by VFS, where you submit your documents and biometrics. VFS does not decide: the Embassy’s staff decide every visa.',
+              'পড়াশোনার জন্য national (দীর্ঘমেয়াদি, "D") visa। Consular Services Portal-এ register করবেন; preliminary review-এর পর আবেদন নেয় VFS, সেখানে document আর biometrics জমা দেবেন। সিদ্ধান্ত VFS নেয় না: প্রতিটি visa-র সিদ্ধান্ত নেন Embassy-র কর্মকর্তারা।',
             ),
           ],
           [DE_EMBASSY_STUDY, DE_EMBASSY_FAQ, DE_CSP],
@@ -882,7 +884,7 @@ const PHD: DegreeGuide = {
         ),
         qa(
           'master',
-          b("Do you need a master's degree?", "Master's degree লাগবে কি?"),
+          b("Do you need a master’s degree?", "Master’s degree লাগবে কি?"),
           [
             b('DAAD Bangladesh says a master’s from Bangladesh is treated at par with a German master’s. The exact eligibility is set by the university you apply to.', 'DAAD Bangladesh বলে, Bangladesh-এর master’s জার্মান master’s-এর সমান। সঠিক যোগ্যতা যে university-তে আবেদন করবেন, সে ঠিক করে।'),
           ],
@@ -946,12 +948,12 @@ const PHD: DegreeGuide = {
           b('Is there tuition for a PhD?', 'PhD-তে tuition আছে কি?'),
           [
             b(
-              'Not verified yet for doctoral candidates. The sources we read state the no-tuition rule for bachelor’s and many master’s programs at state universities; ask your university about fees and the semester contribution for doctoral candidates.',
-              'PhD-র জন্য এখনো যাচাই হয়নি। আমরা যে source পড়েছি, তাতে রাষ্ট্রীয় university-তে bachelor’s আর অনেক master’s-এ tuition না থাকার কথা আছে; PhD-র fee আর semester contribution নিয়ে আপনার university-কে জিজ্ঞেস করুন।',
+              'DAAD Bangladesh says PhD scholars in Germany are exempt from tuition fees, and pay a semester contribution of about EUR 200–300; the Baden-Württemberg EUR 1,500 fee does not apply to doctoral students. Still check your own university, as arrangements differ.',
+              'DAAD Bangladesh বলছে, Germany-তে PhD scholar-রা tuition fee থেকে exempt, আর EUR 200–300-এর মতো semester contribution দেয়; Baden-Württemberg-এর EUR 1,500 fee doctoral student-দের ক্ষেত্রে প্রযোজ্য নয়। তবু আপনার নিজের university-কে জিজ্ঞেস করুন, কারণ ব্যবস্থা বিশ্ববিদ্যালয়ভেদে আলাদা হতে পারে।',
             ),
           ],
-          [DE_SIG_FUNDING],
-          { status: 'not-verified' },
+          [DE_DAAD_BD_PHD, DE_SIG_FUNDING],
+          { status: 'partly-verified' },
         ),
         livingCost('living'),
         blockedAccount('funds'),
@@ -1085,22 +1087,22 @@ export const DE_GUIDE: CountryGuide = {
     qa('ielts', b('Is IELTS required?', 'IELTS লাগে কি?'), [b('For English-taught programs, usually yes: the German Embassy Dhaka asks for TOEFL / IELTS (or another in-person ALTE test) for English-speaking programs. The score is set by each university; there is no national score.', 'English program-এ সাধারণত হ্যাঁ: German Embassy Dhaka English program-এর জন্য TOEFL / IELTS (বা অন্য সশরীরের ALTE test) চায়। Score প্রতিটি university ঠিক করে; জাতীয় কোনো score নেই।')], [DE_EMBASSY_STUDY, DE_EMBASSY_FAQ], { status: 'partly-verified' }),
     qa('german', b('Is German required?', 'German লাগে কি?'), [b('For German-taught programs and most Studienkollegs, yes (TestDaF / DSH for universities; the Embassy recommends B1 with a good result for German-speaking programs). For English-taught programs, not in general.', 'German program আর বেশিরভাগ Studienkolleg-এ হ্যাঁ (university-র জন্য TestDaF / DSH; German program-এর জন্য Embassy ভালো ফলসহ B1 থাকা ভালো বলে)। English program-এ সাধারণত না।')], [DE_DAAD_BD_BACHELOR, DE_EMBASSY_STUDY]),
     qa('english', b('Can you study in English?', 'English-এ পড়া যায় কি?'), [b('Yes: over 2,000 international master’s programs and around 300 bachelor’s courses are taught in English (DAAD Bangladesh).', 'হ্যাঁ: ২,০০০-এর বেশি international master’s program আর প্রায় ৩০০ bachelor’s course English-এ (DAAD Bangladesh)।')], [DE_DAAD_BD_BACHELOR, DE_DAAD_BD_MASTER]),
-    qa('tuition', b('Are public universities tuition-free?', 'Public university কি বিনা tuition-এ?'), [b('As a rule, state universities charge no tuition for bachelor’s and many master’s programs. Exception: Baden-Württemberg charges non-EU students EUR 1,500 per semester. Private universities mostly charge high fees.', 'সাধারণ নিয়মে রাষ্ট্রীয় university bachelor’s আর অনেক master’s-এ tuition নেয় না। ব্যতিক্রম: Baden-Württemberg non-EU student-দের কাছ থেকে প্রতি semester-এ EUR 1,500 নেয়। Private university বেশিরভাগই অনেক বেশি fee নেয়।')], [DE_SIG_FUNDING]),
+    qa('tuition', b('Are public universities tuition-free?', 'Public university কি বিনা tuition-এ?'), [b('As a rule, state universities charge no tuition for bachelor’s and many master’s programs. Exceptions: Baden-Württemberg charges non-EU students EUR 1,500 per semester, and TUM charges EUR 2,000/3,000 (bachelor\'s) or EUR 4,000/6,000 (master\'s) per semester. Private universities mostly charge high fees.', 'সাধারণ নিয়মে রাষ্ট্রীয় university bachelor’s আর অনেক master’s-এ tuition নেয় না। ব্যতিক্রম: Baden-Württemberg non-EU student-দের কাছ থেকে প্রতি semester-এ EUR 1,500 নেয়। Private university বেশিরভাগই অনেক বেশি fee নেয়।')], [DE_SIG_FUNDING]),
     qa('semester-fee', b('What semester fees exist?', 'কী কী semester fee আছে?'), [b('A semester contribution for student services and the student body, often with a transport ticket: about EUR 70–430 per semester depending on the university (an estimate range).', 'Student services আর student body-র জন্য semester contribution, অনেক সময় যাতায়াতের ticket-সহ: university অনুযায়ী প্রতি semester-এ প্রায় EUR 70–430 (আনুমানিক range)।')], [DE_SIG_FUNDING], { kind: 'estimate' }),
     qa('living', b('What is the estimated living cost?', 'আনুমানিক থাকা-খাওয়ার খরচ কত?'), [b('An estimate: EUR 900–1,200 a month (Study in Germany) or about EUR 1,150 a month (DAAD Bangladesh). Rent is usually EUR 290–560.', 'আনুমানিক: মাসে EUR 900–1,200 (Study in Germany) বা প্রায় EUR 1,150 (DAAD Bangladesh)। ভাড়া সাধারণত EUR 290–560।')], [DE_SIG_FUNDING, DE_DAAD_BD_BACHELOR], { kind: 'estimate' }),
     qa('funds', b('How much money must you prove? What is the blocked account?', 'কত টাকা দেখাতে হবে? Blocked account কী?'), [b('The German Embassy Dhaka asks for a blocked account in Germany in your name with at least EUR 11,904, from which you can take EUR 992 a month; a scholarship confirmation or a formal sponsorship letter from a sponsor in Germany are the alternatives.', 'German Embassy Dhaka জার্মানিতে আপনার নামে অন্তত EUR 11,904-এর blocked account চায়, যা থেকে মাসে EUR 992 তোলা যায়; বিকল্প হলো scholarship-এর confirmation বা জার্মানিতে থাকা sponsor-এর formal sponsorship letter।')], [DE_EMBASSY_STUDY]),
     qa('documents', b('What documents are required?', 'কী কী documents লাগে?'), [b('For the visa: passport, admission letter, HSC certificate and mark sheets, previous degree certificates and transcripts, language certificate, letter of motivation, CV, travel health insurance, proof of finances, the application form and photo, and translations. Each degree guide explains every document once.', 'Visa-র জন্য: passport, admission letter, HSC সনদ ও mark sheet, আগের degree-র সনদ ও transcript, ভাষার certificate, letter of motivation, CV, travel health insurance, আর্থিক প্রমাণ, application form ও ছবি, আর অনুবাদ। প্রতিটি degree guide-এ প্রতিটি document একবার করে ব্যাখ্যা করা আছে।')], [DE_EMBASSY_STUDY]),
-    qa('bangladesh', b('Does Bangladesh have additional requirements?', 'Bangladesh-এর জন্য বাড়তি কিছু আছে কি?'), [b('Yes: you register on the Consular Services Portal (admission letter required), documents in Bengali need English or German translations, the Embassy may verify certificates for an extra fee, and there is a long waiting time for appointments.', 'হ্যাঁ: Consular Services Portal-এ register করতে হয় (admission letter লাগে), বাংলা document-এর English বা German অনুবাদ লাগে, Embassy বাড়তি fee নিয়ে certificate যাচাই করাতে পারে, আর appointment-এর জন্য দীর্ঘ অপেক্ষা আছে।')], [DE_EMBASSY_STUDY, DE_EMBASSY_FAQ, DE_CSP]),
+    qa('bangladesh', b('Does Bangladesh have additional requirements?', 'Bangladesh-এর জন্য বাড়তি কিছু আছে কি?'), [b('Yes: you register on the Consular Services Portal (admission letter required), documents in Bengali need English or German translations, the Embassy may verify documents for a fee of BDT 35,000 where verification is required, and appointment waiting time is currently not published — the old waiting list closed in December 2026 and intake is now through the Consular Services Portal and VFS.', 'হ্যাঁ: Consular Services Portal-এ register করতে হয় (admission letter লাগে), বাংলা document-এর English বা German অনুবাদ লাগে, যেখানে যাচাই দরকার, Embassy BDT 35,000 fee নিয়ে document যাচাই করাতে পারে, আর appointment-এর অপেক্ষার সময় এখন প্রকাশ করা হয় না — পুরনো waiting list December ২০২৬-এ বন্ধ, এখন intake Consular Services Portal আর VFS দিয়ে।')], [DE_EMBASSY_STUDY, DE_EMBASSY_FAQ, DE_CSP]),
     qa('aps', b('Is APS required?', 'APS লাগে কি?'), [b('No. The German Embassy Dhaka does not use an APS office, and you do not apply through another country’s APS office.', 'না। German Embassy Dhaka APS office ব্যবহার করে না, আর অন্য দেশের APS office দিয়েও আবেদন করতে হয় না।')], [DE_EMBASSY_FAQ]),
     qa('apply-how', b('Do you apply directly or through a platform?', 'সরাসরি আবেদন নাকি platform দিয়ে?'), [b('Either directly to the university or through uni-assist, depending on the university; uni-assist member universities often do not accept direct applications. uni-assist has no office in Bangladesh.', 'University অনুযায়ী সরাসরি অথবা uni-assist দিয়ে; uni-assist-এর সদস্য university অনেক সময় সরাসরি আবেদন নেয় না। Bangladesh-এ uni-assist-এর office নেই।')], [DE_DAAD_BD_BACHELOR, DE_UNIASSIST_DEADLINES]),
-    qa('when', b('When should you apply? What are the intakes?', 'কখন আবেদন করবেন? Intake কখন?'), [b('Two intakes: winter (from October) and summer (from April). Deadlines are often 15 July for winter and 15 January for summer, but many programs set earlier ones. uni-assist advises applying at least 8 weeks early.', 'দুটো intake: winter (October থেকে) আর summer (April থেকে)। Deadline প্রায়ই winter-এর জন্য 15 July আর summer-এর জন্য 15 January, তবে অনেক program আগের deadline দেয়। uni-assist অন্তত ৮ সপ্তাহ আগে আবেদন করতে বলে।')], [DE_DAAD_BD_BACHELOR, DE_UNIASSIST_DEADLINES]),
+    qa('when', b('When should you apply? What are the intakes?', 'কখন আবেদন করবেন? Intake কখন?'), [b('Two intakes: winter (from October) and summer (from April). Each university sets its own deadline and many programs close early, especially master’s programs. uni-assist advises applying at least 8 weeks before the deadline; evaluation takes 4–6 weeks.', 'দুটো intake: winter (October থেকে) আর summer (April থেকে)। প্রতিটি university নিজের deadline ঠিক করে, আর অনেক program আগেই বন্ধ করে, বিশেষ করে master’s। uni-assist বলে deadline-এর অন্তত ৮ সপ্তাহ আগে আবেদন করতে; যাচাইয়ে ৪–৬ সপ্তাহ লাগে।')], [DE_DAAD_BD_BACHELOR, DE_UNIASSIST_DEADLINES]),
     qa('admission-time', b('How long does admission take?', 'Admission-এ কত সময় লাগে?'), [b('Not verified yet: no single processing time is given in the official sources we read.', 'এখনো যাচাই হয়নি: আমরা যে official source পড়েছি, তাতে নির্দিষ্ট কোনো সময় দেওয়া নেই।')], [DE_UNIASSIST_DEADLINES], { status: 'not-verified' }),
-    qa('visa', b('What is the student visa process, and where do you apply?', 'Student visa-র প্রক্রিয়া কী, কোথায় আবেদন?'), [b('A national (D) visa from the German Embassy Dhaka: register on the Consular Services Portal and upload your documents, then submit documents and biometrics at your appointment (master’s: at VFS; bachelor’s from the older list: at the Embassy). The fee is EUR 75, paid in taka in cash.', 'German Embassy Dhaka থেকে national (D) visa: Consular Services Portal-এ register করে document upload করবেন, তারপর appointment-এ document আর biometrics জমা (master’s: VFS-এ; পুরনো list-এর bachelor’s: Embassy-তে)। Fee EUR 75, টাকায় নগদে।')], [DE_EMBASSY_STUDY, DE_EMBASSY_NATIONAL, DE_CSP]),
+    qa('visa', b('What is the student visa process, and where do you apply?', 'Student visa-র প্রক্রিয়া কী, কোথায় আবেদন?'), [b('A national (D) visa from the German Embassy Dhaka: register on the Consular Services Portal and upload your documents, then, after a preliminary review, submit documents and biometrics at VFS. The fee is EUR 75, paid in taka in cash; students on a public-funds scholarship are exempt from the visa fee.', 'German Embassy Dhaka থেকে national (D) visa: Consular Services Portal-এ register করে document upload করবেন, তারপর preliminary review-এর পর VFS-এ document আর biometrics জমা। Fee EUR 75, টাকায় নগদে; সরকারি অর্থের scholarship পাওয়া শিক্ষার্থীদের visa fee লাগে না।')], [DE_EMBASSY_STUDY, DE_EMBASSY_NATIONAL, DE_CSP]),
     qa('visa-time', b('How long does the visa take?', 'Visa-তে কত সময় লাগে?'), [b('Around 4 weeks of processing once the application is complete (German Embassy Dhaka), but there is a long waiting time for an appointment first, except for "qualified students" (German / EU-funded scholarship holders and PhD candidates).', 'আবেদন সম্পূর্ণ হলে processing-এ প্রায় ৪ সপ্তাহ (German Embassy Dhaka), তবে তার আগে appointment-এর জন্য দীর্ঘ অপেক্ষা, শুধু "qualified student"-দের (জার্মান / EU-র সরকারি scholarship পাওয়া আর PhD candidate) ছাড়া।')], [DE_EMBASSY_STUDY, DE_EMBASSY_FAQ], { status: 'needs-review' }),
     qa('work', b('Can international students work? How many hours?', 'International student কি কাজ করতে পারে? কত ঘণ্টা?'), [b('Yes: up to 140 full days or 280 half days a year, or up to 20 hours a week as a working student; no limit during semester breaks.', 'হ্যাঁ: বছরে সর্বোচ্চ 140 পূর্ণ দিন বা 280 অর্ধদিন, অথবা working student হিসেবে সপ্তাহে সর্বোচ্চ 20 ঘণ্টা; semester break-এ সীমা নেই।')], [DE_MIIG_WORK, DE_MIIG_SKILLED_ACT]),
     qa('after', b('Can you stay in Germany after graduation?', 'Graduation-এর পরে থাকা যায় কি?'), [b('Yes: a residence permit to look for a job for up to 18 months (any job allowed meanwhile), then a skilled-worker permit or EU Blue Card once you have a qualified job.', 'হ্যাঁ: চাকরি খুঁজতে সর্বোচ্চ ১৮ মাসের residence permit (এই সময়ে যেকোনো কাজ করা যায়), তারপর যোগ্যতা অনুযায়ী চাকরি পেলে skilled-worker permit বা EU Blue Card।')], [DE_MIIG_VISA_STUDY]),
     qa('universities', b('What are the main types of universities?', 'প্রধান কী ধরনের university আছে?'), [b('Research universities and universities of technology (can award doctorates), and universities of applied sciences (practice-oriented, no doctorates). This guide does not order them by quality.', 'গবেষণাভিত্তিক university ও university of technology (PhD দিতে পারে), আর university of applied sciences (ব্যবহারিকভিত্তিক, PhD দেয় না)। এই guide মান অনুযায়ী সাজায় না।')], [DE_DAAD_BD_BACHELOR]),
-    qa('scholarships', b('Are scholarships available?', 'Scholarship পাওয়া যায় কি?'), [b('Mostly for master’s and PhD: DAAD funding is in principle for research (master’s, PhD and above), for example EPOS for graduates with two years of work experience. The Deutschlandstipendium pays EUR 300 a month. The DAAD scholarship database lists more.', 'মূলত master’s আর PhD-র জন্য: DAAD-এর funding মূলত research-এর জন্য (master’s, PhD ও তার উপরে), যেমন দুই বছরের কাজের অভিজ্ঞতাসম্পন্ন graduate-দের জন্য EPOS। Deutschlandstipendium মাসে EUR 300 দেয়। আরও আছে DAAD-এর scholarship database-এ।')], [DE_DAAD_BD_BACHELOR, DE_DAAD_EPOS, DE_DEUTSCHLANDSTIPENDIUM, DE_DAAD_SCHOLARSHIP_DB]),
+    qa('scholarships', b('Are scholarships available?', 'Scholarship পাওয়া যায় কি?'), [b('Mostly for master’s and PhD: DAAD funding is in principle for research (master’s, PhD and above), for example EPOS: for graduates with at least two years of work experience, a degree usually no more than six years old and results in the upper third; it pays EUR 992 a month for a master’s (EUR 1,400 for a doctorate from February 2026) for 12–42 months, you apply directly to the course (maximum three), and each course sets its own deadline. Whether Bangladesh is eligible for the 2027/28 EPOS round is not verified here — the DAAD country list we read was valid for 2024–2025, so check the current list before planning. The Deutschlandstipendium pays EUR 300 a month. The DAAD scholarship database lists more.', 'মূলত master’s আর PhD-র জন্য: DAAD-এর funding মূলত research-এর জন্য (master’s, PhD ও তার উপরে), যেমন EPOS: অন্তত দুই বছরের কাজের অভিজ্ঞতা, সাধারণত ছয় বছরের বেশি পুরনো নয় এমন degree আর উপরের এক-তৃতীয়াংশে ফল থাকা graduate-দের জন্য; master’s-এ মাসে EUR 992 (doctorate-এ February ২০২৬ থেকে EUR 1,400), ১২–৪২ মাসের জন্য, আবেদন সরাসরি course-এ (সর্বোচ্চ তিনটি), প্রতিটি course-এর নিজের deadline। ২০২৭/২৮ EPOS round-এ Bangladesh যোগ্য কিনা এখানে যাচাই হয়নি — আমরা যে DAAD তালিকা পড়েছি তা ২০২৪–২০২৫-এর জন্য ছিল, তাই পরিকল্পনার আগে বর্তমান তালিকা দেখুন। Deutschlandstipendium মাসে EUR 300 দেয়। আরও আছে DAAD-এর scholarship database-এ।')], [DE_DAAD_BD_BACHELOR, DE_DAAD_EPOS, DE_DEUTSCHLANDSTIPENDIUM, DE_DAAD_SCHOLARSHIP_DB]),
     bangladeshKnow('know'),
   ],
   life: [
@@ -1119,7 +1121,7 @@ export const DE_GUIDE: CountryGuide = {
     qa(
       'health',
       b('What about health insurance?', 'Health insurance কেমন?'),
-      [b('You need health insurance to enrol. Public insurance costs about EUR 110 a month if you are 30 or younger (or up to 14 semesters of study); after that at least EUR 166. For the visa you need travel health insurance until enrolment.', 'ভর্তির জন্য health insurance লাগে। ৩০ বছর বা কম বয়সে (বা ১৪ semester পর্যন্ত) public insurance-এ মাসে প্রায় EUR 110; তারপর অন্তত EUR 166। Visa-র জন্য enrolment পর্যন্ত travel health insurance লাগে।')],
+      [b('You need health insurance to enrol. Public insurance costs about EUR 140 a month if you are 30 or younger (or up to 14 semesters of study); after that at least EUR 250. For the visa you need travel health insurance until enrolment.', 'ভর্তির জন্য health insurance লাগে। ৩০ বছর বা কম বয়সে (বা ১৪ semester পর্যন্ত) public insurance-এ মাসে প্রায় EUR 140; তারপর অন্তত EUR 250। Visa-র জন্য enrolment পর্যন্ত travel health insurance লাগে।')],
       [DE_SIG_FUNDING, DE_EMBASSY_STUDY],
     ),
     qa(

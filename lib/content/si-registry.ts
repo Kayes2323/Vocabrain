@@ -9,8 +9,9 @@ import { SI_READ, SI_UL, SI_UM, SI_UNG, SI_UP } from './si-sources';
  * of Slovenia, is open only to citizens of Western Balkan countries for
  * postgraduate study — it does not name Bangladesh, and no other verified
  * Slovenian government scholarship open to Bangladeshi students was found on
- * the pages read. See the guide's own scholarship answer for the full,
- * honest picture.
+ * the pages read (re-checked 2026-12-14; Ad Futura 2026 call is Western
+ * Balkan postgraduate only). No scholarship record means no reviewAt
+ * field here; next review 2027-06-14. See the guide's scholarship answer.
  */
 const META = { createdAt: SI_READ, updatedAt: SI_READ };
 

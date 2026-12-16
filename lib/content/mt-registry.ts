@@ -12,11 +12,16 @@ import { MT_READ } from './mt-sources';
  * schemes by MQF level but names no eligible-country list confirming
  * Bangladeshi eligibility for any currently open scheme on the pages read
  * for this guide, so no government scholarship record is added either.
- * Malta's scholarship registry is therefore honestly empty, the same way
- * Lithuania's, Switzerland's, Malaysia's and Poland's were when no real
- * programme covered Bangladesh.
+ * Re-verified 2026-12-14: Endeavour II (myscholarship.gov.mt, 5th Call
+ * 2026) requires a permanent residence permit for foreign nationals, so a
+ * new Bangladeshi student is not eligible; Commonwealth Scholarships fund
+ * study in the UK, not Malta. Specific UM Master-by-Research/PhD calls
+ * mention a possible 40%-100% fee waiver after acceptance while UM's
+ * general page says no scholarships are currently available — a
+ * call-specific discrepancy documented in mt-guide.ts, not a registry
+ * scholarship. Malta's scholarship registry is therefore honestly empty.
  */
-const META = { createdAt: MT_READ, updatedAt: MT_READ };
+const META = { createdAt: MT_READ, updatedAt: MT_READ, reviewAt: '2027-06-14' };
 
 const mkUni = (id: string, name: string, city: string, officialUrl: string): University => ({
   id,

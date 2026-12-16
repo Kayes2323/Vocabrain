@@ -1,24 +1,41 @@
 import type { Bilingual, SourceRef } from '@/lib/models';
 import type { CountryGuide, DegreeGuide, GuideAnswer, GuideCost, GuideDocument, GuideKind, GuideStatus } from '@/lib/abroad/guides';
 import {
+  IT_CIMEA,
+  IT_CIMEA_DIPLOME,
   IT_CISIA_TOLC,
+  IT_CODICE_FISCALE,
   IT_CONSULATE_PROCEDURE,
+  IT_CONSULATE_VISA_FEE,
   IT_EMB_CHECKLIST,
+  IT_EMB_CONSULAR,
+  IT_EMB_FEES,
   IT_EMB_MAECI_GRANTS,
   IT_EMB_NOTICE,
   IT_ERGO_GRANT,
+  IT_ERGO_CALL,
   IT_ERGO_INTL,
+  IT_INPS_ASSEGNO,
+  IT_MAECI_TRANSLATION,
   IT_MIGRANTS_STUDY,
   IT_MUR_CIRCULAR,
+  IT_MUR_DSU_AMOUNTS,
+  IT_MUR_DSU_CAPS,
   IT_MUR_POOR_COUNTRIES,
+  IT_NORMATTIVA_39BIS1,
   IT_POLIMI_FOREIGN_INCOME,
+  IT_PORTALE_COSTI,
+  IT_POSTE_PERMESSO,
   IT_READ,
+  IT_SALUTE_EXTRA_UE,
+  IT_SALUTE_SSN,
   IT_STUDY_IN_ITALY,
   IT_UNIBO_FEES,
   IT_UNIPI_PHD,
   IT_UNIPV_PREENROL,
   IT_UNIVERSITALY_PROCEDURE,
   IT_UNIVERSITALY_STEPS,
+  IT_UNIV_TURIN,
 } from './it-sources';
 
 /**
@@ -77,8 +94,20 @@ const universitaly = (id: string) =>
         'A validated pre-enrolment does not guarantee a visa appointment or a visa: the final decision belongs only to the Embassy, which also assesses whether the purpose of the journey is really to study (your family’s socio-economic situation, your previous studies and whether the chosen program fits them).',
         'Pre-enrolment validate হলেও visa appointment বা visa নিশ্চিত নয়: চূড়ান্ত সিদ্ধান্ত শুধু Embassy-র, যারা যাচাই করে যাত্রার উদ্দেশ্য সত্যিই পড়াশোনা কিনা (পরিবারের আর্থ-সামাজিক অবস্থা, আগের পড়াশোনা আর বেছে নেওয়া program তার সঙ্গে মেলে কিনা)।',
       ),
+      b(
+        'Two different deadlines — do not mix them. (1) Pre-enrolment: the MUR procedure checked on 14 December 2026 sets no single national opening or closing date; each institution must publish on its own portal the exact date for each course, and it can be months earlier than the visa deadline. Example: the University of Turin asks non-EU visa applicants for 2027-2028 to submit the Universitaly pre-enrolment by 15 July 2027. Your date is therefore on your program’s admission / international-students page (check it again in Universitaly when you choose that course), not on a national calendar; if the 2027/2028 opening date is not shown there yet, ask the university in writing and keep checking — do not assume a spring opening. (2) Visa: for degree courses (laurea, laurea magistrale, AFAM diplomas) the national last day to apply for the 2027/2028 visa is 31 October 2027. That date does not extend your university’s earlier pre-enrolment date.',
+        'দুটি আলাদা শেষ তারিখ — গুলিয়ে ফেলবেন না। (১) Pre-enrolment: ১৪ December ২০২৬-এ পড়া MUR procedure-এ জাতীয় একক খোলা বা বন্ধের তারিখ নেই; প্রতিটি institution-কে নিজের portal-এ প্রতিটি course-এর exact তারিখ দিতে হয়, আর তা visa শেষ দিনের কয়েক মাস আগেও হতে পারে। উদাহরণ: University of Turin ২০২৭-২০২৮-এর জন্য non-EU visa আবেদনকারীদের Universitaly pre-enrolment ১৫ July ২০২৭-এর মধ্যে জমা দিতে বলে। তাই আপনার তারিখ জাতীয় calendar-এ নয়, আপনার program-এর admission / international-students page-এ (course বাছার সময় Universitaly-তেও মিলিয়ে দেখুন); ২০২৭/২০২৮-এর খোলার তারিখ সেখানে এখনো না থাকলে university-কে লিখিতভাবে জিজ্ঞেস করে বারবার দেখুন — বসন্তে খুলবে ধরে নেবেন না। (২) Visa: degree course-এর (laurea, laurea magistrale, AFAM diploma) জন্য ২০২৭/২০২৮ visa আবেদনের জাতীয় শেষ দিন ৩১ October ২০২৭। এই তারিখ আপনার university-র আগের pre-enrolment তারিখ বাড়িয়ে দেয় না।',
+      ),
+      b(
+        'If you are late: missing your university’s pre-enrolment date normally means that course cannot validate you for that intake — 31 October 2027 does not rescue it; ask the university in writing whether any late validation is possible, otherwise plan for the next intake or another program whose date is still open. Missing 31 October 2027 for a degree course means no 2027/2028 visa application, unless MUR announces an extension (proroga); the procedure only lets consulates finish pre-enrolment applications received by the set dates if such an extension is granted. For Master, PhD, single and foundation courses there is no fixed national visa date, but the visa application cannot be later than the start of teaching.',
+        'দেরি হলে কী: university-র pre-enrolment তারিখ মিস করলে সাধারণত ওই course ওই intake-এর জন্য আপনাকে validate করতে পারবে না — ৩১ October ২০২৭ তা বাঁচাবে না; দেরিতে validation সম্ভব কিনা university-কে লিখিতভাবে জিজ্ঞেস করুন, নয়তো পরের intake বা তারিখ এখনো খোলা অন্য program-এর পরিকল্পনা করুন। Degree course-এ ৩১ October ২০২৭ মিস করলে ২০২৭/২০২৮-এর visa আবেদন হবে না, যদি না MUR মেয়াদ বাড়ায় (proroga); procedure অনুযায়ী মেয়াদ বাড়লেই কেবল consulate নির্ধারিত তারিখের মধ্যে পাওয়া pre-enrolment আবেদন শেষ করতে পারে। Master, PhD, single ও foundation course-এ নির্দিষ্ট জাতীয় visa তারিখ নেই, তবে কার্যক্রম শুরুর পরে visa আবেদন করা যাবে না।',
+      ),
+      b(
+        'What you do now: first get admission from the university, then pre-enrol on Universitaly with an email address you check every day — VFS Global writes to that same address. Do not pay anyone for an appointment: the Embassy says appointments, including through VFS, are always free of charge.',
+        'আপনি এখন কী করবেন: আগে university থেকে ভর্তি নিন, তারপর প্রতিদিন দেখেন এমন email দিয়ে Universitaly-তে pre-enrolment করুন — VFS Global ওই email-এই লেখে। Appointment-এর জন্য কাউকে টাকা দেবেন না: Embassy জানায় appointment সবসময় বিনামূল্যে, VFS-এর মাধ্যমেও।',
+      ),
     ],
-    [IT_UNIVERSITALY_STEPS, IT_UNIVERSITALY_PROCEDURE],
+    [IT_UNIVERSITALY_STEPS, IT_UNIVERSITALY_PROCEDURE, IT_EMB_CONSULAR, IT_UNIV_TURIN],
     { allDegrees: true },
   );
 
@@ -94,8 +123,8 @@ const visa = (id: string) =>
         'ধাপ ৩ — Appointment: ঢাকার Italy Embassy জানায়, Universitaly-তে নিবন্ধিত student-দের VFS Global email-এ appointment-এর জন্য যোগাযোগ করে — Universitaly-তে যে email দিয়েছেন, সেই email-এই।',
       ),
       b(
-        'Step 4 — Apply for the national (type "D") study visa with the checklist documents. For the 2026/2027 academic year the last day to submit is 30 November 2026 (for 2027/2028: 31 October 2027); your institution may set an earlier date for its program.',
-        'ধাপ ৪ — Checklist-এর document নিয়ে national ("D" type) study visa-র আবেদন। ২০২৬/২০২৭ শিক্ষাবর্ষের জন্য শেষ দিন ৩০ November ২০২৬ (২০২৭/২০২৮-এর জন্য ৩১ October ২০২৭); আপনার institution তার program-এর জন্য আগের তারিখও দিতে পারে।',
+        'Step 4 — Apply for the national (type "D") study visa with the checklist documents. The 2026/2027 deadline (30 November 2026) has passed; for 2027/2028 the last day is 31 October 2027, and your institution may set a much earlier date for its program. For PhD and other non-degree courses there is no fixed national deadline, but the visa application cannot be later than the start of activities.',
+        'ধাপ ৪ — Checklist-এর document নিয়ে national ("D" type) study visa-র আবেদন। ২০২৬/২০২৭-এর শেষ দিন (৩০ November ২০২৬) পার হয়ে গেছে; ২০২৭/২০২৮-এর জন্য শেষ দিন ৩১ October ২০২৭, আর আপনার institution তার program-এর জন্য অনেক আগের তারিখও দিতে পারে। PhD ও অন্যান্য non-degree course-এর নির্দিষ্ট জাতীয় শেষ তারিখ নেই, তবে কার্যক্রম শুরুর পরে visa আবেদন করা যাবে না।',
       ),
       b(
         'Step 5 — After arrival: apply for the residence permit for study within 8 working days of entering Italy.',
@@ -118,12 +147,16 @@ const visaTime = (id: string) =>
     b('How long does the visa take? How much is the fee?', 'Visa-তে কত সময় লাগে? Fee কত?'),
     [
       b(
-        'Not verified yet: the sources we read for Bangladesh do not state a processing time or visa fee. Check the Embassy of Italy in Dhaka / VFS Global Bangladesh before you apply.',
-        'এখনো যাচাই হয়নি: Bangladesh-এর জন্য আমরা যে source পড়েছি, তাতে processing time বা visa fee নেই। আবেদনের আগে ঢাকার Italy Embassy / VFS Global Bangladesh-এ দেখে নিন।',
+        'The consular fee for a national study visa (type D, over 90 days) is EUR 50 — not EUR 116, which is the fee for other national visas. It is paid in local currency at the quarterly consular exchange rate, so the taka amount and any VFS Global service fee in Bangladesh are not verified here; confirm them at VFS before you pay.',
+        'National study visa (type D, ৯০ দিনের বেশি)-এর consular fee EUR 50 — EUR 116 নয়, ওটা অন্য national visa-র fee। টাকাটা ত্রৈমাসিক consular exchange rate-এ স্থানীয় মুদ্রায় দিতে হয়, তাই Bangladesh-এ টাকার অঙ্ক আর VFS Global-এর service fee এখানে যাচাই হয়নি; টাকা দেওয়ার আগে VFS-এ নিশ্চিত করুন।',
+      ),
+      b(
+        'Processing time is not verified yet: the Embassy of Italy in Dhaka pages we read do not state one. Apply as early as your university allows — do not wait for the last day.',
+        'Processing time এখনো যাচাই হয়নি: ঢাকার Italy Embassy-র যে page আমরা পড়েছি, তাতে সময় লেখা নেই। University যত আগে অনুমতি দেয় তত আগে আবেদন করুন — শেষ দিনের জন্য অপেক্ষা করবেন না।',
       ),
     ],
-    [IT_EMB_CHECKLIST, IT_EMB_NOTICE],
-    { status: 'not-verified', allDegrees: true },
+    [IT_CONSULATE_VISA_FEE, IT_EMB_CHECKLIST, IT_EMB_NOTICE],
+    { status: 'partly-verified', allDegrees: true },
   );
 
 const funds = (id: string) =>
@@ -132,8 +165,12 @@ const funds = (id: string) =>
     b('How much money do you need to show?', 'কত টাকা দেখাতে হয়?'),
     [
       b(
-        'The minimum set in the Italian procedure is EUR 10,179.85 per academic year, plus about EUR 500 for repatriation (or a return ticket). These are minimums.',
-        'Italy-র procedure-এ নির্ধারিত minimum হলো প্রতি শিক্ষাবর্ষে EUR 10,179.85, সঙ্গে দেশে ফেরার জন্য প্রায় EUR 500 (অথবা ফেরার টিকিট)। এগুলো সর্বনিম্ন অঙ্ক।',
+        'The minimum set in the 2026/2027 and 2027/2028 procedure is EUR 10,179.85 per academic year, plus about EUR 500 for repatriation (or a return ticket). Calculation: EUR 10,179.85 + EUR 500 = EUR 10,679.85 to show as a minimum; tuition is separate. A scholarship does not exempt you from showing financial means (Dhaka checklist).',
+        '২০২৬/২০২৭ ও ২০২৭/২০২৮-এর procedure-এ নির্ধারিত minimum প্রতি শিক্ষাবর্ষে EUR 10,179.85, সঙ্গে দেশে ফেরার জন্য প্রায় EUR 500 (অথবা ফেরার টিকিট)। হিসাব: EUR 10,179.85 + EUR 500 = কমপক্ষে EUR 10,679.85 দেখাতে হবে; tuition আলাদা। Scholarship পেলেও আর্থিক সামর্থ্যের প্রমাণ থেকে ছাড় মেলে না (ঢাকার checklist)।',
+      ),
+      b(
+        'Do not use old figures: the assegno sociale (social allowance) in 2026 is EUR 546.24 for 13 months = EUR 7,101.12 a year, but that is not the visa amount — the visa minimum above is higher. If a website still says about EUR 6,000–7,000, it is out of date.',
+        'পুরনো অঙ্ক ব্যবহার করবেন না: ২০২৬-এ assegno sociale (সামাজিক ভাতা) মাসে EUR 546.24 × ১৩ মাস = বছরে EUR 7,101.12, কিন্তু এটা visa-র অঙ্ক নয় — visa-র minimum এর চেয়ে বেশি। কোনো website-এ এখনো প্রায় EUR 6,000–7,000 লেখা থাকলে তা পুরনো।',
       ),
       b(
         'Embassy of Italy in Dhaka checklist: the sponsor’s personal bank statement from a bank operating in Bangladesh covering the last 12 months, with any other proof of solvency (for example credit card statements). The funds must be justified — for example by salary income, property or financial products that are not recent.',
@@ -144,7 +181,7 @@ const funds = (id: string) =>
         'Sponsor কে হতে পারেন: Embassy-র June ২০২৬-এর notice অনুযায়ী আবেদনকারী নিজে, বা বাবা-মা, দাদা-দাদি/নানা-নানি, ভাই-বোন, চাচা-চাচি/মামা-মামি, কাজিন (যারা Italy-তে বৈধভাবে থাকতে বা Italy-র নাগরিকও হতে পারেন)। সাধারণ procedure নগদ টাকা বা সম্পত্তিকে সরাসরি অর্থের প্রমাণ হিসেবে নেয় না।',
       ),
     ],
-    [IT_CONSULATE_PROCEDURE, IT_EMB_CHECKLIST, IT_EMB_NOTICE],
+    [IT_CONSULATE_PROCEDURE, IT_EMB_CHECKLIST, IT_EMB_NOTICE, IT_INPS_ASSEGNO],
     {
       allDegrees: true,
       discrepancy: b(
@@ -167,8 +204,20 @@ const qualification = (id: string) =>
         'For admission itself, evaluating a foreign qualification is the university’s own decision; it may ask for the CIMEA statement or the Declaration of Value at its discretion. Certificates not in English, Spanish or French need an official Italian translation (University of Pavia).',
         'ভর্তির ক্ষেত্রে বিদেশি সনদ মূল্যায়নের সিদ্ধান্ত university-র নিজের; প্রয়োজনে সে CIMEA statement বা Declaration of Value চাইতে পারে। English, Spanish বা French ছাড়া অন্য ভাষার সনদের official Italian অনুবাদ লাগে (University of Pavia)।',
       ),
+      b(
+        'CIMEA issues two different statements: Comparability (the level of your qualification) and Verification (that it was really awarded to you by an official institution). Neither binds the university. On CIMEA-Diplome the Comparability & Verification service costs EUR 300 including VAT per qualification; the ordinary time is 60 working days (Monday–Friday) for each statement, counted only from payment and delivery of all required documents, and verification can take longer if the awarding institution is slow to answer. An urgent procedure exists for Comparability only: 30 working days for EUR 100 more; there is no urgent Verification. Apply yourself in your own DiploMe account — CIMEA does not process requests through intermediaries — and check in its service tool which service your qualification is assigned to before paying. Start early: CIMEA takes no new requests during its winter break, 21 December 2026 – 17 January 2027, and those closure days do not count in the 60.',
+        'CIMEA দুটি আলাদা statement দেয়: Comparability (আপনার সনদের level) আর Verification (সনদটি সত্যিই official প্রতিষ্ঠান আপনাকে দিয়েছে)। কোনোটাই university-কে বাধ্য করে না। CIMEA-Diplome-এ Comparability & Verification service-এর খরচ প্রতি সনদে VAT-সহ EUR 300; সাধারণ সময় প্রতিটি statement-এ ৬০ কর্মদিবস (সোম–শুক্র), হিসাব শুরু হয় টাকা দেওয়া ও সব দরকারি document পৌঁছানোর পর থেকে, আর সনদ দেওয়া প্রতিষ্ঠান উত্তর দিতে দেরি করলে verification-এ আরও বেশি লাগতে পারে। Urgent পদ্ধতি শুধু Comparability-র জন্য: আরও EUR 100 দিয়ে ৩০ কর্মদিবস; Verification-এর urgent নেই। নিজের DiploMe account-এ নিজেই আবেদন করুন — CIMEA মধ্যস্থতাকারীর মাধ্যমে আবেদন নেয় না — আর টাকা দেওয়ার আগে তার service tool-এ দেখুন আপনার সনদ কোন service-এ পড়ে। আগেভাগে শুরু করুন: শীতের ছুটিতে CIMEA নতুন আবেদন নেয় না, ২১ December ২০২৬ – ১৭ January ২০২৭, আর ওই বন্ধের দিন ৬০ দিনের হিসাবে ধরা হয় না।',
+      ),
+      b(
+        'Declaration of Value in Dhaka: free when it is for study in Italy (Embassy fee list from 1 January 2026), and the Dhaka checklist accepts the receipt of your DoV application in the visa file, not only the issued DoV. Honest limit: the Dhaka Embassy pages checked on 14 December 2026 publish no DoV document list and no processing time, so do not plan on a number of days from another consulate — ask the Embassy/VFS in writing what to submit and how long it takes, and keep the receipt.',
+        'ঢাকায় Declaration of Value: Italy-তে পড়ার জন্য বিনামূল্যে (১ January ২০২৬ থেকে Embassy-র fee তালিকা), আর ঢাকার checklist visa file-এ শুধু তৈরি DoV নয়, DoV আবেদনের receipt-ও নেয়। সৎ সীমা: ১৪ December ২০২৬-এ পড়া ঢাকার Embassy page-এ DoV-র document তালিকা বা processing time প্রকাশিত নেই, তাই অন্য consulate-এর দিনের হিসাব ধরে পরিকল্পনা করবেন না — কী জমা দিতে হবে ও কতদিন লাগবে Embassy/VFS-কে লিখিতভাবে জিজ্ঞেস করুন, আর receipt রেখে দিন।',
+      ),
+      b(
+        'How to choose: (1) Default for a Bangladeshi qualification and a Dhaka visa file — start with the free DoV, because the Embassy accepts its receipt; spend EUR 300 only for a reason. (2) Choose CIMEA if your university’s call asks for CIMEA statements by name, if you need both level and authenticity in one online file, or if your qualification was issued outside Bangladesh so Dhaka is not the competent Representation for a DoV (the DoV comes from the Italian Representation for the place where you studied). (3) Time decides the rest: CIMEA needs a full 60 working days from a complete file (30 for comparability only, +EUR 100, verification still 60), so if your university/visa date is closer than that, CIMEA cannot be the rescue plan — and neither document guarantees admission or a visa; the university and the Embassy decide.',
+        'কোনটা বেছে নেবেন: (১) বাংলাদেশি সনদ আর ঢাকার visa file-এর জন্য প্রথম পছন্দ বিনামূল্যের DoV দিয়ে শুরু করুন, কারণ Embassy তার receipt-ই নেয়; কারণ ছাড়া EUR 300 খরচ করবেন না। (২) CIMEA বেছে নিন যদি university-র call নাম ধরে CIMEA statement চায়, level ও সত্যতা দুটোই এক online file-এ লাগে, অথবা আপনার সনদ Bangladesh-এর বাইরে দেওয়া বলে ঢাকা DoV-র জন্য সংশ্লিষ্ট Representation নয় (DoV নিতে হয় যেখানে পড়াশোনা শেষ করেছেন সেখানকার Italian Representation থেকে)। (৩) বাকিটা সময় ঠিক করে: CIMEA-তে সম্পূর্ণ file থেকে পুরো ৬০ কর্মদিবস লাগে (শুধু comparability ৩০ দিন, +EUR 100, verification তবু ৬০), তাই university/visa-র তারিখ তার চেয়ে কাছে হলে CIMEA বাঁচানোর পরিকল্পনা হতে পারে না — আর কোনো document-ই ভর্তি বা visa নিশ্চিত করে না; সিদ্ধান্ত university ও Embassy-র।',
+      ),
     ],
-    [IT_EMB_NOTICE, IT_MUR_CIRCULAR, IT_UNIVERSITALY_PROCEDURE, IT_UNIPV_PREENROL],
+    [IT_EMB_NOTICE, IT_MUR_CIRCULAR, IT_UNIVERSITALY_PROCEDURE, IT_UNIPV_PREENROL, IT_CIMEA, IT_CIMEA_DIPLOME, IT_EMB_FEES, IT_EMB_CHECKLIST],
     { allDegrees: true },
   );
 
@@ -178,16 +227,22 @@ const languageVisa = (id: string) =>
     b('Which language certificate does the Embassy accept?', 'Embassy কোন ভাষার সনদ নেয়?'),
     [
       b(
-        'The Embassy of Italy in Dhaka accepts only certificates issued by globally recognised institutes or by universities that clearly state your level in listening (oral comprehension), reading, speaking and writing.',
-        'ঢাকার Italy Embassy শুধু বিশ্বব্যাপী স্বীকৃত প্রতিষ্ঠান বা university-র দেওয়া সনদ নেয়, যেখানে listening, reading, speaking আর writing — চারটি দক্ষতার level স্পষ্ট লেখা থাকে।',
+        'For English, the Dhaka checklist is strict: only IELTS is accepted, with a score of at least 6, issued no more than two years before the visa application — unless the university has already verified your language and reported it on Universitaly. For Italian and other European languages the checklist asks for at least B2 (CEFR).',
+        'English-এর ক্ষেত্রে ঢাকার checklist কঠোর: শুধু IELTS গ্রহণ করা হয়, score কমপক্ষে 6, আর visa আবেদনের দুই বছরের বেশি পুরনো হলে চলবে না — যদি না university ইতিমধ্যে আপনার ভাষা যাচাই করে Universitaly-তে জানিয়ে থাকে। Italian ও অন্যান্য European ভাষার জন্য checklist কমপক্ষে B2 (CEFR) চায়।',
       ),
       b(
-        'The general procedure sets at least B2 (CEFR) for programs taught in a foreign language; for Italian-taught programs the university tests Italian at least at B2, and for the visa only certificates from Italian Cultural Institutes or CLIQ-member bodies at B2 or above are valid.',
-        'সাধারণ procedure অনুযায়ী বিদেশি ভাষায় পড়ানো program-এর জন্য কমপক্ষে B2 (CEFR); Italian-এ পড়ানো program-এ university কমপক্ষে B2 Italian যাচাই করে, আর visa-র জন্য শুধু Italian Cultural Institute বা CLIQ-সদস্য প্রতিষ্ঠানের B2 বা তার বেশি সনদ গণ্য হয়।',
+        'The Embassy notice also says certificates must come from globally recognised institutes or universities and clearly state your level in listening, reading, speaking and writing. The general procedure sets at least B2 for foreign-language programs; for Italian-taught programs the university tests Italian at least at B2, and for the visa only certificates from Italian Cultural Institutes or CLIQ-member bodies at B2 or above are valid. You now do this: if your program is in English, plan for IELTS 6.0 or more, in date, even if the university accepts another test.',
+        'Embassy-র notice-এও বলা আছে সনদ বিশ্বব্যাপী স্বীকৃত প্রতিষ্ঠান বা university থেকে হতে হবে এবং listening, reading, speaking, writing — চারটি দক্ষতার level স্পষ্ট থাকতে হবে। সাধারণ procedure বিদেশি ভাষার program-এ কমপক্ষে B2 চায়; Italian program-এ university কমপক্ষে B2 Italian যাচাই করে, আর visa-র জন্য শুধু Italian Cultural Institute বা CLIQ-সদস্য প্রতিষ্ঠানের B2 বা তার বেশি সনদ গণ্য। আপনি এখন যা করবেন: program English-এ হলে IELTS 6.0 বা তার বেশি, মেয়াদের মধ্যে, পরিকল্পনা করুন — university অন্য test নিলেও।',
       ),
     ],
-    [IT_EMB_NOTICE, IT_CONSULATE_PROCEDURE],
-    { allDegrees: true },
+    [IT_EMB_CHECKLIST, IT_EMB_NOTICE, IT_CONSULATE_PROCEDURE],
+    {
+      allDegrees: true,
+      discrepancy: b(
+        'The general procedure allows any internationally recognised B2 certificate for a foreign-language program, but the Dhaka checklist accepts only IELTS (at least 6) for English. Follow the Dhaka checklist for your visa.',
+        'সাধারণ procedure বিদেশি ভাষার program-এ আন্তর্জাতিকভাবে স্বীকৃত যেকোনো B2 সনদ মানে, কিন্তু ঢাকার checklist English-এর জন্য শুধু IELTS (কমপক্ষে 6) নেয়। Visa-র জন্য ঢাকার checklist মেনে চলুন।',
+      ),
+    },
   );
 
 const work = (id: string) =>
@@ -218,11 +273,11 @@ const after = (id: string) =>
         'হ্যাঁ, একটি পথ আছে: Italy-তে post-secondary degree পাওয়া কেউ study permit-এর মেয়াদ শেষে "শেষ করা পড়ার সঙ্গে সামঞ্জস্যপূর্ণ" চাকরি খুঁজতে বা ব্যবসা শুরু করতে residence permit পেতে পারেন (Decree 71/2018)। মেয়াদ শেষের আগে study permit-কে work permit-এ রূপান্তরও করা যায়।',
       ),
       b(
-        'The length of that job-seeking permit is not verified here; check the government portal or your Questura.',
-        'চাকরি খোঁজার এই permit-এর মেয়াদ এখানে যাচাই হয়নি; সরকারি portal বা আপনার Questura-তে দেখে নিন।',
+        'Its length is set by law (art. 39-bis.1 of the Immigration Act): not less than 9 and not more than 12 months — so plan on 9–12 months, not a guaranteed 12. You must declare your immediate availability for work at the employment services and meet the income requirement (the assegno sociale level: EUR 7,101.12 a year in 2026). It is not a permanent residence permit.',
+        'এর মেয়াদ আইনে ঠিক করা (Immigration Act-এর art. 39-bis.1): ৯ মাসের কম নয়, ১২ মাসের বেশি নয় — তাই ৯–১২ মাস ধরে পরিকল্পনা করুন, নিশ্চিত ১২ মাস নয়। Employment service-এ কাজের জন্য তাৎক্ষণিক প্রস্তুতি ঘোষণা করতে হয় এবং আয়ের শর্ত পূরণ করতে হয় (assegno sociale-এর স্তর: ২০২৬-এ বছরে EUR 7,101.12)। এটা স্থায়ী বসবাসের permit নয়।',
       ),
     ],
-    [IT_MIGRANTS_STUDY],
+    [IT_MIGRANTS_STUDY, IT_NORMATTIVA_39BIS1, IT_INPS_ASSEGNO, IT_POSTE_PERMESSO],
     { status: 'partly-verified', allDegrees: true },
   );
 
@@ -244,11 +299,23 @@ const dsu = (id: string) =>
         'কারা পান: যারা call-এর আর্থিক, merit (প্রতি বছর নির্দিষ্ট ন্যূনতম credit) আর ভর্তির শর্ত পূরণ করেন। শুধু merit-এর ভিত্তিতে DSU grant নেই। প্রতি শিক্ষাবর্ষে আবেদন করতে হয়, ভর্তির আগেই আবেদন করা যায়; শেষ তারিখ পরিবর্তন হয় না।',
       ),
       b(
-        'Family income abroad: you get the documents from the competent authority in your home country, have them legalised (or apostilled where allowed) and translated, and you need an Italian tax code (codice fiscale). Bangladesh is on the MUR list of "particularly poor countries" for 2026/2027: for students from these countries the economic condition can be certified by the Italian Representation in the home country, stating that the student does not belong to a family known for high income and high social standing (Politecnico di Milano’s fee page).',
-        'বিদেশে পরিবারের আয়: নিজ দেশের সংশ্লিষ্ট কর্তৃপক্ষ থেকে document নিয়ে legalise (যেখানে অনুমতি আছে সেখানে apostille) ও অনুবাদ করাতে হয়, আর Italy-র tax code (codice fiscale) লাগে। ২০২৬/২০২৭-এর জন্য MUR-এর "particularly poor countries" তালিকায় Bangladesh আছে: এসব দেশের student-দের আর্থিক অবস্থা নিজ দেশের Italian Representation প্রত্যয়ন করতে পারে — যে student উচ্চ আয় ও উচ্চ সামাজিক অবস্থানের পরিবার থেকে আসেননি (Politecnico di Milano-র fee page)।',
+        'National figures for 2026/2027 (MUR decrees): the minimum scholarship is EUR 7,171.11 if you live away from home (fuori sede), EUR 4,190.71 if you commute (pendolare) and EUR 2,890.16 if you live in the university city (in sede). The national maximum to qualify is ISEE EUR 28,339.88 and ISPE EUR 61,608.48; your region can set lower limits, so the regional call decides.',
+        '২০২৬/২০২৭-এর জাতীয় অঙ্ক (MUR decree): বাড়ি থেকে দূরে থাকলে (fuori sede) minimum scholarship EUR 7,171.11, যাতায়াত করলে (pendolare) EUR 4,190.71, university-র শহরে থাকলে (in sede) EUR 2,890.16। যোগ্যতার জাতীয় সর্বোচ্চ সীমা ISEE EUR 28,339.88 আর ISPE EUR 61,608.48; আপনার region কম সীমাও দিতে পারে, তাই আঞ্চলিক call-ই চূড়ান্ত।',
+      ),
+      b(
+        'Family income abroad means an ISEE parificato. The documents (ER.GO’s 2026/2027 call as the worked example; your own region/university call decides) must show: family composition at the application deadline; each adult member’s activity or unemployment and gross income in the second year before the request (2025 for 2026/2027), certified by the public tax administration — or, if that certificate is unavailable, an employer certificate or payslips showing the full year; buildings owned anywhere in the country on 31 December of that year, with gross square metres, or a competent-authority declaration that no member owns property; any remaining mortgage; and each member’s movable assets on that 31 December. Self-declarations are not accepted. Italian official sources name the type of authority (tax administration, property authority, employer), not the Bangladeshi office for your case — before collecting anything, get your DSU agency or its partner CAF to confirm in writing which Bangladeshi document it will accept for each item.',
+        'বিদেশে পরিবারের আয় মানে ISEE parificato। Document-এ থাকতে হবে (উদাহরণ হিসেবে ER.GO-র ২০২৬/২০২৭ call; আপনার নিজের region/university call-ই চূড়ান্ত): আবেদনের শেষ তারিখে পরিবারের সদস্য তালিকা; প্রত্যেক প্রাপ্তবয়স্ক সদস্যের কাজ বা বেকারত্ব আর আবেদনের দুই বছর আগের বছরের (২০২৬/২০২৭-এর জন্য ২০২৫) মোট আয়, সরকারি কর প্রশাসনের সনদে — সেই সনদ না পেলে নিয়োগকর্তার সনদ বা পুরো বছর দেখানো payslip; সেই বছরের ৩১ December-এ দেশের যেকোনো জায়গায় থাকা বাড়ি, মোট বর্গমিটারসহ, অথবা কোনো সদস্যের সম্পত্তি নেই বলে সংশ্লিষ্ট কর্তৃপক্ষের ঘোষণা; বাকি mortgage থাকলে তা; আর ওই ৩১ December-এ প্রত্যেক সদস্যের চলমান সম্পদ। নিজের ঘোষণা (self-declaration) চলবে না। Italy-র official source কর্তৃপক্ষের ধরন বলে (কর প্রশাসন, সম্পত্তির কর্তৃপক্ষ, নিয়োগকর্তা), আপনার ক্ষেত্রে Bangladesh-এর কোন অফিস তা বলে না — কিছু জোগাড়ের আগে DSU সংস্থা বা তার অনুমোদিত CAF-এর কাছ থেকে লিখিতভাবে নিশ্চিত করুন প্রতিটি বিষয়ে Bangladesh-এর কোন document তারা নেবে।',
+      ),
+      b(
+        'Order of stamps for Bangladesh: (1) get the document from the competent Bangladeshi authority; (2) for a Bangladeshi public document, get the Ministry of Foreign Affairs apostille through MyGov — since June 2025 the Embassy of Italy in Dhaka says such documents do not also need legalisation at its Consular Office, and MAECI explains that an apostille replaces consular legalisation, so do not pay for both; (3) add a certified Italian translation (“per traduzione conforme”, by the competent Italian representation or an official translator; Dhaka lists authorised translators). A private document (for example an employer letter) is not automatically a public document: ask the CAF/agency and the Embassy in writing how that item must be authenticated before you apostille or translate it. Then submit everything to your university’s partner CAF (or the regional agency, as its call says), with your codice fiscale; that CAF/agency calculates the ISEE parificato — another CAF’s calculation may not be accepted.',
+        'Bangladesh-এর জন্য সিলের ক্রম: (১) সংশ্লিষ্ট বাংলাদেশি কর্তৃপক্ষ থেকে document নিন; (২) বাংলাদেশের সরকারি document হলে MyGov দিয়ে পররাষ্ট্র মন্ত্রণালয়ের apostille নিন — June ২০২৫ থেকে ঢাকার Italy Embassy বলে এসব document-এ তার Consular Office-এ আবার legalisation লাগে না, আর MAECI বোঝায় apostille consular legalisation-এর বিকল্প, তাই দুটোর জন্যই টাকা দেবেন না; (৩) প্রত্যয়িত Italian অনুবাদ যোগ করুন (“per traduzione conforme”, সংশ্লিষ্ট Italian Representation বা official translator দিয়ে; ঢাকায় অনুমোদিত translator-এর তালিকা আছে)। বেসরকারি document (যেমন নিয়োগকর্তার চিঠি) নিজে থেকে সরকারি document নয়: apostille বা অনুবাদের আগে CAF/সংস্থা ও Embassy-কে লিখিতভাবে জিজ্ঞেস করুন ওই কাগজ কীভাবে সত্যায়িত করতে হবে। তারপর codice fiscale-সহ সবকিছু আপনার university-র অনুমোদিত CAF-এ জমা দিন (বা আঞ্চলিক সংস্থায়, তার call যেভাবে বলে); সেই CAF/সংস্থাই ISEE parificato হিসাব করে — অন্য CAF-এর হিসাব নাও চলতে পারে।',
+      ),
+      b(
+        'Bangladesh is on the MUR “particularly poor countries” list for 2026/2027 (Ministerial Decree no. 176 of 24 February 2026). What that gives: where your university/DSU call applies it, your economic condition is assessed on the basis of a certificate from the Italian Representation in Bangladesh stating that you do not belong to a family known for high income and high social standing (some calls also accept a linked home-country university or an authorised Italian guarantee body) — so that single certificate can replace the full income and property document set for that assessment. What it does not give: it does not guarantee the scholarship, waive merit, enrolment or the DSU deadline, fix your scholarship amount by itself, or remove the visa proof of funds. Honest limit: the Dhaka Embassy pages checked on 14 December 2026 do not publish how to request that certificate, its fee or its processing time, and regions differ — ER.GO lists the full documents and then says particularly-poor students must produce the certificate. So before you skip any document, get written confirmation from both (a) your DSU agency/university or its partner CAF, that the certificate alone is enough for your call and how it is scored, and (b) the Embassy’s consular office in Dhaka, how to apply for it. Start months early either way.',
+        '২০২৬/২০২৭-এর জন্য MUR-এর “particularly poor countries” তালিকায় Bangladesh আছে (২৪ February ২০২৬-এর Ministerial Decree no. 176)। এতে যা মেলে: আপনার university/DSU call এটি প্রয়োগ করলে, আপনার আর্থিক অবস্থা মূল্যায়ন হয় Bangladesh-এ Italian Representation-এর একটি সনদের ভিত্তিতে — যে আপনি উচ্চ আয় ও উচ্চ সামাজিক অবস্থানের বলে পরিচিত পরিবারের নন (কোনো কোনো call-এ সংযুক্ত নিজ দেশের university বা অনুমোদিত Italian guarantee সংস্থার সনদও চলে) — ফলে ওই একটি সনদ ওই মূল্যায়নের জন্য পুরো আয় ও সম্পত্তির document-এর বদলে চলতে পারে। যা মেলে না: এতে scholarship নিশ্চিত হয় না, merit, ভর্তি বা DSU শেষ তারিখ মাফ হয় না, scholarship-এর অঙ্ক নিজে থেকে ঠিক হয় না, আর visa-র অর্থের প্রমাণও উঠে যায় না। সৎ সীমা: ১৪ December ২০২৬-এ পড়া ঢাকার Embassy page-এ ওই সনদ কীভাবে চাইতে হয়, fee বা সময় — কিছুই প্রকাশিত নেই, আর region অনুযায়ী নিয়ম আলাদা — ER.GO পুরো document-এর তালিকা দিয়ে তারপর বলে particularly-poor student-দের সনদটি দিতেই হবে। তাই কোনো document বাদ দেওয়ার আগে দুই জায়গা থেকে লিখিত নিশ্চিতকরণ নিন: (ক) আপনার DSU সংস্থা/university বা তার অনুমোদিত CAF — সনদ একাই আপনার call-এর জন্য যথেষ্ট কিনা ও কীভাবে হিসাব হবে; (খ) ঢাকায় Embassy-র consular office — সনদটির জন্য আবেদন কীভাবে করবেন। যেকোনো পথেই কয়েক মাস আগে শুরু করুন।',
       ),
     ],
-    [IT_ERGO_GRANT, IT_ERGO_INTL, IT_MUR_POOR_COUNTRIES, IT_POLIMI_FOREIGN_INCOME],
+    [IT_ERGO_GRANT, IT_ERGO_INTL, IT_ERGO_CALL, IT_MUR_POOR_COUNTRIES, IT_POLIMI_FOREIGN_INCOME, IT_MUR_DSU_AMOUNTS, IT_MUR_DSU_CAPS, IT_EMB_CONSULAR, IT_MAECI_TRANSLATION],
     { allDegrees: true },
   );
 
@@ -277,8 +344,8 @@ const living = (id: string) =>
     b('How much is the living cost?', 'থাকা-খাওয়ার খরচ কত?'),
     [
       b(
-        'Not verified yet: we did not find an official average living cost for students. The official minimum you must show for the visa is EUR 10,179.85 per academic year; real costs vary by city (housing is the largest part). Budget from your university’s or regional DSU agency’s own information.',
-        'এখনো যাচাই হয়নি: student-দের গড় থাকা-খাওয়ার খরচের কোনো official হিসাব আমরা পাইনি। Visa-র জন্য official minimum প্রতি শিক্ষাবর্ষে EUR 10,179.85; আসল খরচ শহর অনুযায়ী আলাদা (সবচেয়ে বড় অংশ বাসাভাড়া)। নিজের university বা আঞ্চলিক DSU সংস্থার তথ্য দেখে বাজেট করুন।',
+        'Not verified yet: we did not find an official average living cost for students, so no rent or monthly figure is given here. For scale only: the visa minimum EUR 10,179.85 a year is EUR 848.32 a month by simple division — that is an official minimum to show, not your real budget. Real costs vary by city (housing is the largest part). Budget from your university’s or regional DSU agency’s own information, and do not plan to cover living costs from part-time work alone.',
+        'এখনো যাচাই হয়নি: student-দের গড় থাকা-খাওয়ার খরচের কোনো official হিসাব আমরা পাইনি, তাই এখানে বাসাভাড়া বা মাসিক অঙ্ক দেওয়া হয়নি। শুধু ধারণার জন্য: visa-র minimum বছরে EUR 10,179.85 ভাগ করলে মাসে EUR 848.32 — এটা দেখাতে হয় এমন official minimum, আপনার আসল বাজেট নয়। আসল খরচ শহর অনুযায়ী আলাদা (সবচেয়ে বড় অংশ বাসাভাড়া)। নিজের university বা আঞ্চলিক DSU সংস্থার তথ্য দেখে বাজেট করুন, আর শুধু part-time কাজের উপর খরচ চালানোর পরিকল্পনা করবেন না।',
       ),
     ],
     [IT_CONSULATE_PROCEDURE],
@@ -295,7 +362,7 @@ export const IT_DOCUMENTS: GuideDocument[] = [
     who: b('Embassy of Italy in Dhaka (via VFS Global).', 'ঢাকার Italy Embassy (VFS Global-এর মাধ্যমে)।'),
     when: b('For Universitaly and at the visa application.', 'Universitaly-তে আর visa আবেদনের সময়।'),
     where: b('VFS Global, Dhaka.', 'VFS Global, ঢাকা।'),
-    prepare: b('A valid passport; check the validity rule on the Embassy checklist before you book the appointment.', 'বৈধ passport; appointment নেওয়ার আগে Embassy checklist-এ মেয়াদের নিয়ম দেখে নিন।'),
+    prepare: b('Valid for at least 3 months beyond the expiry of the visa, with at least two blank visa pages; submit the original, one copy of the bio pages and two recent ICAO photos (4.0 x 3.5 cm, white background, last 6 months).', 'Visa-র মেয়াদ শেষের পরেও কমপক্ষে ৩ মাস বৈধ, কমপক্ষে দুটি ফাঁকা visa page; মূল কপি, bio page-এর এক কপি আর দুটি সাম্প্রতিক ICAO ছবি (4.0 x 3.5 cm, সাদা পটভূমি, শেষ ৬ মাসের) জমা দিন।'),
     groups: ['general', 'visa'],
     sources: [IT_EMB_CHECKLIST],
   },
@@ -328,9 +395,9 @@ export const IT_DOCUMENTS: GuideDocument[] = [
     who: b('Required for the visa by the Embassy of Italy in Dhaka; a university may also ask for it.', 'Visa-র জন্য ঢাকার Italy Embassy চায়; university-ও চাইতে পারে।'),
     when: b('Before the visa appointment (start early).', 'Visa appointment-এর আগে (আগেভাগে শুরু করুন)।'),
     where: b('From CIMEA (online) or, for the Declaration of Value, the Italian Representation where you completed your studies.', 'CIMEA (online) থেকে, অথবা Declaration of Value-এর জন্য যেখানে পড়াশোনা শেষ করেছেন সেখানকার Italian Representation থেকে।'),
-    prepare: b('One of the two is enough for the Embassy.', 'Embassy-র জন্য দুটির যেকোনো একটি যথেষ্ট।'),
+    prepare: b('One of the two is enough for the Embassy. Default: free DoV in Dhaka for study (its application receipt is accepted; Dhaka publishes no DoV time — ask in writing). CIMEA Comparability & Verification: EUR 300 per qualification, 60 working days each from a complete paid file (urgent comparability 30 days, +EUR 100; no urgent verification), applied for by you personally on DiploMe.', 'Embassy-র জন্য দুটির যেকোনো একটি যথেষ্ট। প্রথম পছন্দ: পড়ার জন্য ঢাকায় বিনামূল্যের DoV (আবেদনের receipt-ই চলে; ঢাকায় DoV-র সময় প্রকাশিত নেই — লিখিতভাবে জিজ্ঞেস করুন)। CIMEA Comparability & Verification: প্রতি সনদে EUR 300, সম্পূর্ণ ও টাকা দেওয়া file থেকে প্রতিটিতে ৬০ কর্মদিবস (urgent comparability ৩০ দিন, +EUR 100; verification-এর urgent নেই), DiploMe-তে নিজে আবেদন করতে হয়।'),
     groups: ['visa', 'bangladesh'],
-    sources: [IT_EMB_NOTICE, IT_UNIPV_PREENROL],
+    sources: [IT_EMB_NOTICE, IT_UNIPV_PREENROL, IT_CIMEA_DIPLOME, IT_EMB_FEES, IT_EMB_CHECKLIST],
   },
   {
     id: 'language',
@@ -339,7 +406,7 @@ export const IT_DOCUMENTS: GuideDocument[] = [
     who: b('The university sets the score; the Embassy sets which certificates it accepts.', 'Score ঠিক করে university; কোন সনদ নেবে তা ঠিক করে Embassy।'),
     when: b('With the application and at the visa appointment.', 'আবেদনের সময় আর visa appointment-এ।'),
     where: b('Test centre of a globally recognised institute, or a university.', 'বিশ্বব্যাপী স্বীকৃত প্রতিষ্ঠানের test centre, বা university।'),
-    prepare: b('It must show your level in listening, reading, speaking and writing. The general procedure asks for at least B2.', 'এতে listening, reading, speaking আর writing — চারটির level থাকতে হবে। সাধারণ procedure কমপক্ষে B2 চায়।'),
+    prepare: b('Dhaka checklist: for English only IELTS, at least 6, issued within two years of the visa application (unless the university already verified it on Universitaly); Italian/other European languages at least B2. It must show listening, reading, speaking and writing.', 'ঢাকার checklist: English-এর জন্য শুধু IELTS, কমপক্ষে 6, visa আবেদনের দুই বছরের মধ্যে দেওয়া (university Universitaly-তে যাচাই করে থাকলে ব্যতিক্রম); Italian/অন্যান্য European ভাষা কমপক্ষে B2। Listening, reading, speaking, writing থাকতে হবে।'),
     groups: ['program', 'visa', 'bangladesh'],
     sources: [IT_EMB_NOTICE, IT_CONSULATE_PROCEDURE],
   },
@@ -419,20 +486,20 @@ export const IT_DOCUMENTS: GuideDocument[] = [
     who: b('Your university (fees) and the regional DSU agency (scholarship).', 'আপনার university (fee) আর আঞ্চলিক DSU সংস্থা (scholarship)।'),
     when: b('By the fee and DSU deadlines — you can apply before enrolling.', 'Fee আর DSU-র শেষ তারিখের মধ্যে — ভর্তির আগেই আবেদন করা যায়।'),
     where: b('Issued by the competent authority in Bangladesh; submitted as the university or agency says (for example through an authorised tax-assistance centre, CAF).', 'Bangladesh-এর সংশ্লিষ্ট কর্তৃপক্ষ দেয়; university বা সংস্থা যেভাবে বলে সেভাবে জমা (যেমন অনুমোদিত tax-assistance centre, CAF-এর মাধ্যমে)।'),
-    prepare: b('Family composition, income, property and financial assets, legalised by the Italian Representation and translated into Italian. As Bangladesh is on the MUR list of particularly poor countries, a certificate from the Italian Representation can be used instead to assess your economic condition. You also need an Italian tax code (codice fiscale).', 'পরিবারের সদস্য, আয়, সম্পত্তি ও আর্থিক সম্পদের document, Italian Representation-এ legalise করে Italian-এ অনুবাদ। Bangladesh MUR-এর particularly poor countries তালিকায় থাকায় আর্থিক অবস্থা মূল্যায়নে Italian Representation-এর একটি সনদও ব্যবহার করা যায়। Italy-র tax code (codice fiscale)-ও লাগবে।'),
+    prepare: b('For an ISEE parificato: family composition; each adult member’s activity/unemployment and gross income in the second year before the request, certified by the public tax administration (or employer certificate/payslips); buildings anywhere in the country at 31 December of that year with square metres, or a competent-authority no-property declaration; remaining mortgage; movable assets. Order: competent Bangladeshi authority → MoFA apostille via MyGov for public documents (since June 2025 no extra Embassy legalisation — apostille replaces it) → certified Italian translation → your university’s partner CAF / regional agency calculates it. Private documents (e.g. employer letters): ask CAF and Embassy in writing how to authenticate them first. Bangladesh is on the MUR particularly-poor list: where the call applies it, an Italian Representation certificate (not a high-income/high-status family) can replace the full set for the economic assessment — but it does not guarantee DSU, waive merit/deadlines or remove visa funds proof, and Dhaka publishes no request procedure, fee or time for it; get written confirmation from the DSU agency/CAF and the Embassy consular office before skipping documents. Codice fiscale also needed; Italian sources name the authority type, not your Bangladeshi office.', 'ISEE parificato-র জন্য: পরিবারের সদস্য তালিকা; প্রত্যেক প্রাপ্তবয়স্ক সদস্যের কাজ/বেকারত্ব আর আবেদনের দুই বছর আগের বছরের মোট আয়, সরকারি কর প্রশাসনের সনদে (বা নিয়োগকর্তার সনদ/payslip); সেই বছরের ৩১ December-এ দেশের যেকোনো জায়গার বাড়ি বর্গমিটারসহ, অথবা সংশ্লিষ্ট কর্তৃপক্ষের সম্পত্তি-নেই ঘোষণা; বাকি mortgage; চলমান সম্পদ। ক্রম: সংশ্লিষ্ট বাংলাদেশি কর্তৃপক্ষ → সরকারি document-এ MyGov দিয়ে পররাষ্ট্র মন্ত্রণালয়ের apostille (June ২০২৫ থেকে Embassy-তে বাড়তি legalisation নয় — apostille-ই তার বিকল্প) → প্রত্যয়িত Italian অনুবাদ → আপনার university-র অনুমোদিত CAF / আঞ্চলিক সংস্থার হিসাব। বেসরকারি document-এ (যেমন নিয়োগকর্তার চিঠি) আগে CAF ও Embassy-কে লিখিতভাবে জিজ্ঞেস করুন কীভাবে সত্যায়িত করতে হবে। Bangladesh MUR-এর particularly-poor তালিকায়: call প্রয়োগ করলে Italian Representation-এর সনদ (উচ্চ আয়/উচ্চ অবস্থানের পরিবার নয়) আর্থিক মূল্যায়নে পুরো document-এর বদলে চলতে পারে — কিন্তু তাতে DSU নিশ্চিত হয় না, merit/শেষ তারিখ মাফ হয় না, visa-র অর্থের প্রমাণও ওঠে না, আর ঢাকায় ওই সনদের আবেদন পদ্ধতি, fee বা সময় প্রকাশিত নেই; document বাদ দেওয়ার আগে DSU সংস্থা/CAF ও Embassy-র consular office থেকে লিখিত নিশ্চিতকরণ নিন। Codice fiscale-ও লাগবে; Italy-র source কর্তৃপক্ষের ধরন বলে, আপনার বাংলাদেশি অফিসের নাম বলে না।'),
     groups: ['program', 'bangladesh'],
-    sources: [IT_POLIMI_FOREIGN_INCOME, IT_ERGO_INTL, IT_MUR_POOR_COUNTRIES],
+    sources: [IT_POLIMI_FOREIGN_INCOME, IT_ERGO_INTL, IT_ERGO_CALL, IT_MUR_POOR_COUNTRIES, IT_EMB_CONSULAR, IT_MAECI_TRANSLATION],
   },
   {
     id: 'insurance',
     name: b('Health insurance', 'স্বাস্থ্যবীমা'),
-    why: b('Required for the residence permit.', 'Residence permit-এর জন্য লাগে।'),
-    who: b('Italian authorities (Questura).', 'Italy-র কর্তৃপক্ষ (Questura)।'),
-    when: b('When you apply for the residence permit after arrival.', 'পৌঁছে residence permit-এর আবেদনের সময়।'),
-    where: b('Questura (via the post office application kit).', 'Questura (post office-এর application kit-এর মাধ্যমে)।'),
-    prepare: b('Cover of at least EUR 30,000.', 'কমপক্ষে EUR 30,000-এর cover।'),
-    groups: ['arrival'],
-    sources: [IT_CONSULATE_PROCEDURE],
+    why: b('Required for the visa and for the residence permit.', 'Visa আর residence permit — দুটোর জন্যই লাগে।'),
+    who: b('Embassy of Italy in Dhaka (visa) and the Questura (permit).', 'ঢাকার Italy Embassy (visa) আর Questura (permit)।'),
+    when: b('At the visa appointment, and again when you apply for the residence permit after arrival.', 'Visa appointment-এ, আর পৌঁছে residence permit-এর আবেদনের সময় আবার।'),
+    where: b('VFS Global, Dhaka; then in Italy via the post office kit / ASL for SSN.', 'VFS Global, ঢাকা; তারপর Italy-তে post office kit / SSN-এর জন্য ASL।'),
+    prepare: b('Dhaka checklist: travel insurance valid for the whole Schengen area, covering medical fees, hospitalisation and repatriation up to EUR 30,000, for the whole period of stay. In Italy you can instead register voluntarily with the SSN (national health service) for EUR 700 a calendar year (1 January–31 December, not split) via F24; private policy prices are not verified here.', 'ঢাকার checklist: পুরো Schengen এলাকায় বৈধ travel insurance, চিকিৎসা, হাসপাতাল ও দেশে ফেরার খরচ EUR 30,000 পর্যন্ত, পুরো থাকার সময়ের জন্য। Italy-তে বিকল্পভাবে SSN (জাতীয় স্বাস্থ্যসেবা)-এ স্বেচ্ছায় নাম লেখানো যায় ক্যালেন্ডার বছরে (১ January–৩১ December, ভাগ করা যায় না) EUR 700 দিয়ে, F24-এর মাধ্যমে; private policy-র দাম এখানে যাচাই হয়নি।'),
+    groups: ['visa', 'arrival'],
+    sources: [IT_EMB_CHECKLIST, IT_CONSULATE_PROCEDURE, IT_SALUTE_SSN, IT_SALUTE_EXTRA_UE],
   },
   {
     id: 'residence-permit',
@@ -440,10 +507,10 @@ export const IT_DOCUMENTS: GuideDocument[] = [
     why: b('Your permit to stay in Italy for the length of your course.', 'কোর্সের মেয়াদ পর্যন্ত Italy-তে থাকার অনুমতি।'),
     who: b('Ministry of the Interior (Questura).', 'Italy-র স্বরাষ্ট্র মন্ত্রণালয় (Questura)।'),
     when: b('Within 8 working days of entering Italy.', 'Italy-তে ঢোকার ৮ কর্মদিবসের মধ্যে।'),
-    where: b('Questura of the city where you live.', 'যে শহরে থাকেন, সেখানকার Questura।'),
-    prepare: b('It lasts for the length of your course, subject to an annual check of your study progress.', 'কোর্সের মেয়াদ পর্যন্ত বৈধ, তবে প্রতি বছর পড়াশোনার অগ্রগতি যাচাই হয়।'),
+    where: b('Yellow-band kit at a Sportello Amico post office; the Questura of the city where you live then takes fingerprints.', 'Sportello Amico post office-এ হলুদ-ডোরার kit; তারপর যে শহরে থাকেন সেখানকার Questura fingerprint নেয়।'),
+    prepare: b('It lasts for the length of your course, subject to an annual check of your study progress. Cost: EUR 16 revenue stamp + EUR 30 post office + EUR 30.46 card + contribution EUR 40 (permit up to 1 year) or EUR 50 (1–2 years) = EUR 116.46 or EUR 126.46 in total. Keep the post office receipt — it proves you applied.', 'কোর্সের মেয়াদ পর্যন্ত বৈধ, তবে প্রতি বছর পড়াশোনার অগ্রগতি যাচাই হয়। খরচ: EUR 16 revenue stamp + EUR 30 post office + EUR 30.46 card + contribution EUR 40 (১ বছর পর্যন্ত permit) বা EUR 50 (১–২ বছর) = মোট EUR 116.46 বা EUR 126.46। Post office-এর receipt রেখে দিন — এটাই আবেদনের প্রমাণ।'),
     groups: ['arrival'],
-    sources: [IT_CONSULATE_PROCEDURE, IT_MIGRANTS_STUDY],
+    sources: [IT_CONSULATE_PROCEDURE, IT_MIGRANTS_STUDY, IT_POSTE_PERMESSO, IT_PORTALE_COSTI],
   },
 ];
 
@@ -487,10 +554,42 @@ const TOLC_FEE: GuideCost = {
   amount: { value: 35, currency: 'EUR', period: 'one-time' },
   source: IT_CISIA_TOLC,
 };
+const VISA_FEE: GuideCost = {
+  id: 'visa-fee',
+  label: b('National study visa fee (type D)', 'National study visa fee (type D)-এর খরচ'),
+  value: b('EUR 50 (paid in local currency at the quarterly consular exchange rate; VFS service fee not verified)', 'EUR 50 (ত্রৈমাসিক consular exchange rate-এ স্থানীয় মুদ্রায়; VFS service fee যাচাই হয়নি)'),
+  amount: { value: 50, currency: 'EUR', period: 'one-time' },
+  note: b('EUR 116 is the fee for other national visas, not study.', 'EUR 116 অন্য national visa-র fee, study-র নয়।'),
+  status: 'partly-verified',
+  source: IT_CONSULATE_VISA_FEE,
+};
+const CIMEA_FEE: GuideCost = {
+  id: 'cimea-fee',
+  label: b('CIMEA Comparability & Verification (only if you choose CIMEA; Declaration of Value in Dhaka is free for study)', 'CIMEA Comparability & Verification (শুধু CIMEA বেছে নিলে; পড়ার জন্য ঢাকায় Declaration of Value বিনামূল্যে)'),
+  value: b('EUR 300 including VAT per qualification; urgent comparability +EUR 100', 'প্রতি সনদে VAT-সহ EUR 300; urgent comparability +EUR 100'),
+  amount: { value: 300, currency: 'EUR', period: 'one-time' },
+  note: b('60 working days per statement from a complete paid file; urgent comparability 30 working days, no urgent verification.', 'সম্পূর্ণ ও টাকা দেওয়া file থেকে প্রতিটি statement-এ ৬০ কর্মদিবস; urgent comparability ৩০ কর্মদিবস, verification-এর urgent নেই।'),
+  source: IT_CIMEA_DIPLOME,
+};
+const PERMESSO: GuideCost = {
+  id: 'permesso',
+  label: b('Residence permit (permesso di soggiorno) application', 'Residence permit (permesso di soggiorno) আবেদন'),
+  value: b('EUR 116.46 in total (permit up to 1 year) or EUR 126.46 (1–2 years)', 'মোট EUR 116.46 (১ বছর পর্যন্ত permit) বা EUR 126.46 (১–২ বছর)'),
+  amount: { value: 116.46, max: 126.46, currency: 'EUR', period: 'one-time' },
+  note: b('EUR 16 stamp + EUR 30 post office + EUR 30.46 card + EUR 40/50 contribution.', 'EUR 16 stamp + EUR 30 post office + EUR 30.46 card + EUR 40/50 contribution।'),
+  status: 'partly-verified',
+  source: IT_POSTE_PERMESSO,
+};
+const SSN: GuideCost = {
+  id: 'ssn',
+  label: b('Voluntary SSN health registration (student)', 'SSN স্বাস্থ্য নিবন্ধন, স্বেচ্ছায় (student)'),
+  value: b('EUR 700 per calendar year (1 January–31 December, not split)', 'ক্যালেন্ডার বছরে EUR 700 (১ January–৩১ December, ভাগ করা যায় না)'),
+  amount: { value: 700, currency: 'EUR', period: 'year' },
+  note: b('Alternative: private insurance with at least EUR 30,000 cover; its price is not verified.', 'বিকল্প: কমপক্ষে EUR 30,000 cover-এর private insurance; তার দাম যাচাই হয়নি।'),
+  source: IT_SALUTE_SSN,
+};
 const NOT_VERIFIED_COSTS: GuideCost[] = [
   { id: 'living', label: b('Living cost (housing, food, transport)', 'থাকা-খাওয়ার খরচ (বাসা, খাবার, যাতায়াত)'), value: b('Not verified — varies by city', 'যাচাই হয়নি — শহর অনুযায়ী আলাদা'), status: 'not-verified', source: IT_CONSULATE_PROCEDURE },
-  { id: 'insurance', label: b('Health insurance', 'স্বাস্থ্যবীমা'), value: b('Price not verified; cover of at least EUR 30,000 required', 'দাম যাচাই হয়নি; কমপক্ষে EUR 30,000-এর cover লাগবে'), status: 'not-verified', source: IT_CONSULATE_PROCEDURE },
-  { id: 'visa-fee', label: b('Visa fee and residence permit fees', 'Visa fee আর residence permit-এর খরচ'), value: b('Not verified', 'যাচাই হয়নি'), status: 'not-verified', source: IT_EMB_CHECKLIST },
 ];
 
 // ------------------------------------------------------------------ Bachelor's
@@ -502,7 +601,7 @@ const BACHELORS: DegreeGuide = {
     "An Italian bachelor's (laurea, first cycle) needs a secondary-school diploma obtained after at least 12 years of schooling, so the HSC meets the basic rule. The university evaluates your certificate and may set an admission test such as a CISIA TOLC; you then pre-enrol on Universitaly and apply for the visa in Dhaka.",
     "Italy-র bachelor's (laurea, first cycle)-এর জন্য কমপক্ষে ১২ বছরের পড়াশোনা শেষে পাওয়া secondary-school diploma লাগে, তাই HSC দিয়ে মূল শর্ত পূরণ হয়। University আপনার সনদ মূল্যায়ন করে, CISIA TOLC-এর মতো ভর্তি পরীক্ষাও নিতে পারে; তারপর Universitaly-তে pre-enrolment করে ঢাকায় visa-র আবেদন।",
   ),
-  costs: { official: [UNIBO_FIXED, REGIONAL_TAX, TOLC_FEE, FUNDS, REPATRIATION], estimates: NOT_VERIFIED_COSTS },
+  costs: { official: [UNIBO_FIXED, REGIONAL_TAX, TOLC_FEE, FUNDS, REPATRIATION, VISA_FEE, CIMEA_FEE, PERMESSO, SSN], estimates: NOT_VERIFIED_COSTS },
   sections: [
     {
       id: 'eligibility',
@@ -631,11 +730,11 @@ const BACHELORS: DegreeGuide = {
           b('Can you study in English?', 'English-এ পড়া যায় কি?'),
           [
             b(
-              'Yes, where a program is taught in a foreign language; the general procedure asks for at least B2 (CEFR) in that language, from an internationally recognised body or the university, covering all four skills. How many bachelor’s programs are taught in English is not verified here.',
-              'হ্যাঁ, যেখানে program বিদেশি ভাষায় পড়ানো হয়; সাধারণ procedure সেই ভাষায় কমপক্ষে B2 (CEFR) চায়, আন্তর্জাতিকভাবে স্বীকৃত প্রতিষ্ঠান বা university থেকে, চারটি দক্ষতাসহ। English-এ কতগুলো bachelor’s program পড়ানো হয়, তা এখানে যাচাই হয়নি।',
+              'Yes, where a program is taught in English. For the visa in Dhaka, plan on IELTS at least 6 (only IELTS accepted, within two years) unless the university verifies your language on Universitaly. How many bachelor’s programs are taught in English is not verified here.',
+              'হ্যাঁ, যেখানে program English-এ পড়ানো হয়। ঢাকায় visa-র জন্য IELTS কমপক্ষে 6 ধরে পরিকল্পনা করুন (শুধু IELTS গ্রহণ করা হয়, দুই বছরের মধ্যে), যদি না university Universitaly-তে আপনার ভাষা যাচাই করে। English-এ কতগুলো bachelor’s program পড়ানো হয়, তা এখানে যাচাই হয়নি।',
             ),
           ],
-          [IT_CONSULATE_PROCEDURE],
+          [IT_EMB_CHECKLIST, IT_CONSULATE_PROCEDURE],
           { status: 'partly-verified' },
         ),
         qa(
@@ -643,8 +742,8 @@ const BACHELORS: DegreeGuide = {
           b('Do you need IELTS?', 'IELTS লাগবে কি?'),
           [
             b(
-              'Not necessarily IELTS by name: the Embassy of Italy in Dhaka accepts certificates from globally recognised institutes or universities that state your level in all four skills, and the procedure asks for at least B2. The exact test and score are set by each program.',
-              'নাম ধরে IELTS-ই লাগবে এমন নয়: ঢাকার Italy Embassy বিশ্বব্যাপী স্বীকৃত প্রতিষ্ঠান বা university-র সনদ নেয়, যেখানে চারটি দক্ষতার level থাকে, আর procedure কমপক্ষে B2 চায়। ঠিক কোন test আর কত score, তা প্রতিটি program ঠিক করে।',
+              'For the visa in Dhaka, yes for English programs: the Embassy checklist accepts only IELTS, at least 6, issued within two years — unless the university has already verified your language on Universitaly. The program may ask for a higher score.',
+              'ঢাকায় visa-র জন্য English program-এ হ্যাঁ: Embassy checklist শুধু IELTS নেয়, কমপক্ষে 6, দুই বছরের মধ্যে দেওয়া — যদি না university ইতিমধ্যে Universitaly-তে আপনার ভাষা যাচাই করে থাকে। Program আরও বেশি score চাইতে পারে।',
             ),
             CHECK_UNI,
           ],
@@ -691,11 +790,11 @@ const BACHELORS: DegreeGuide = {
           b('When are the deadlines?', 'শেষ তারিখ কখন?'),
           [
             b(
-              'Admission deadlines are set by each university; some run several intakes. Example — University of Pavia 2026/27: pre-enrolment by 25 May 2026 for its first and third intakes, 20 July 2026 for the fourth, and 31 August 2026 for restricted-access programs. The last day to submit the visa application for 2026/2027 is 30 November 2026.',
-              'ভর্তির শেষ তারিখ প্রতিটি university ঠিক করে; কেউ কেউ কয়েকটি intake চালায়। উদাহরণ — University of Pavia ২০২৬/২৭: প্রথম ও তৃতীয় intake-এর pre-enrolment ২৫ May ২০২৬-এর মধ্যে, চতুর্থটির ২০ July ২০২৬, আর restricted-access program-এর ৩১ August ২০২৬। ২০২৬/২০২৭-এর visa আবেদনের শেষ দিন ৩০ November ২০২৬।',
+              'Admission and Universitaly pre-enrolment deadlines are set by each university for each course — there is no single national pre-enrolment date; some run several intakes, often closing in spring–summer (example: University of Turin, Universitaly by 15 July 2027 for 2027-2028). The 2026/2027 visa deadline (30 November 2026) has passed; for 2027/2028 the last visa day is 31 October 2027, but that does not extend your university’s earlier date — you now check the program page for its 2027/2028 intake and pre-enrolment dates.',
+              'ভর্তি আর Universitaly pre-enrolment-এর শেষ তারিখ প্রতিটি university প্রতিটি course-এর জন্য ঠিক করে — জাতীয় একক pre-enrolment তারিখ নেই; কেউ কেউ কয়েকটি intake চালায়, প্রায়ই বসন্ত–গ্রীষ্মে বন্ধ হয় (উদাহরণ: University of Turin, ২০২৭-২০২৮-এর জন্য Universitaly ১৫ July ২০২৭-এর মধ্যে)। ২০২৬/২০২৭-এর visa শেষ দিন (৩০ November ২০২৬) পার হয়ে গেছে; ২০২৭/২০২৮-এর visa-র শেষ দিন ৩১ October ২০২৭, কিন্তু তা আপনার university-র আগের তারিখ বাড়ায় না — আপনি এখন program page-এ ২০২৭/২০২৮ intake ও pre-enrolment-এর তারিখ দেখুন।',
             ),
           ],
-          [IT_UNIPV_PREENROL, IT_UNIVERSITALY_PROCEDURE],
+          [IT_UNIPV_PREENROL, IT_UNIVERSITALY_PROCEDURE, IT_UNIV_TURIN],
         ),
       ],
     },
@@ -741,7 +840,7 @@ const MASTERS: DegreeGuide = {
     "An Italian master's (laurea magistrale, second cycle) needs a university degree, and each program checks that your background fits. Programs taught in English ask for a B2-level certificate; the Italian Government (MAECI) grants and regional DSU scholarships are both open to master's students.",
     "Italy-র master's (laurea magistrale, second cycle)-এর জন্য university degree লাগে, আর প্রতিটি program দেখে আপনার আগের পড়াশোনা মেলে কিনা। English-এ পড়ানো program B2 level-এর সনদ চায়; Italy সরকারের (MAECI) grant আর আঞ্চলিক DSU scholarship — দুটোই master's student-দের জন্য খোলা।",
   ),
-  costs: { official: [UNIBO_FIXED, REGIONAL_TAX, FUNDS, REPATRIATION], estimates: NOT_VERIFIED_COSTS },
+  costs: { official: [UNIBO_FIXED, REGIONAL_TAX, FUNDS, REPATRIATION, VISA_FEE, CIMEA_FEE, PERMESSO, SSN], estimates: NOT_VERIFIED_COSTS },
   sections: [
     {
       id: 'eligibility',
@@ -808,8 +907,8 @@ const MASTERS: DegreeGuide = {
           b('English-taught or Italian-taught — what do you need?', 'English-এ না Italian-এ — কী লাগবে?'),
           [
             b(
-              'English-taught: at least B2 (CEFR) from an internationally recognised body or the university, covering all four skills. Italian-taught: the university tests Italian at least at B2; for the visa only certificates from Italian Cultural Institutes or CLIQ-member bodies at B2 or above count.',
-              'English-এ: আন্তর্জাতিকভাবে স্বীকৃত প্রতিষ্ঠান বা university থেকে কমপক্ষে B2 (CEFR), চারটি দক্ষতাসহ। Italian-এ: university কমপক্ষে B2 Italian যাচাই করে; visa-র জন্য শুধু Italian Cultural Institute বা CLIQ-সদস্য প্রতিষ্ঠানের B2 বা তার বেশি সনদ গণ্য।',
+              'English-taught: for the Dhaka visa, IELTS at least 6 (only IELTS, within two years) unless the university verifies your language on Universitaly; the program may ask more. Italian-taught: the university tests Italian at least at B2; for the visa only certificates from Italian Cultural Institutes or CLIQ-member bodies at B2 or above count.',
+              'English-এ: ঢাকার visa-র জন্য IELTS কমপক্ষে 6 (শুধু IELTS, দুই বছরের মধ্যে), যদি না university Universitaly-তে ভাষা যাচাই করে; program আরও বেশি চাইতে পারে। Italian-এ: university কমপক্ষে B2 Italian যাচাই করে; visa-র জন্য শুধু Italian Cultural Institute বা CLIQ-সদস্য প্রতিষ্ঠানের B2 বা তার বেশি সনদ গণ্য।',
             ),
           ],
           [IT_CONSULATE_PROCEDURE],
@@ -819,8 +918,8 @@ const MASTERS: DegreeGuide = {
           b('IELTS, TOEFL or alternatives?', 'IELTS, TOEFL নাকি বিকল্প?'),
           [
             b(
-              'The Embassy of Italy in Dhaka accepts certificates from globally recognised institutes or universities that state your level in all four skills. Which tests and scores each program accepts (IELTS, TOEFL or a university’s own letter) is set by the program.',
-              'ঢাকার Italy Embassy বিশ্বব্যাপী স্বীকৃত প্রতিষ্ঠান বা university-র সনদ নেয়, যেখানে চারটি দক্ষতার level থাকে। কোন program কোন test আর score নেবে (IELTS, TOEFL বা university-র নিজের চিঠি), তা program ঠিক করে।',
+              'For admission a program may accept IELTS, TOEFL or its own letter — but for the visa, the Dhaka checklist accepts only IELTS (at least 6, within two years) for English, unless the university verified your language on Universitaly. Do not rely on TOEFL alone for the visa.',
+              'ভর্তির জন্য program IELTS, TOEFL বা নিজের চিঠি নিতে পারে — কিন্তু visa-র জন্য ঢাকার checklist English-এ শুধু IELTS নেয় (কমপক্ষে 6, দুই বছরের মধ্যে), যদি না university Universitaly-তে ভাষা যাচাই করে থাকে। শুধু TOEFL-এর উপর visa-র জন্য নির্ভর করবেন না।',
             ),
             CHECK_UNI,
           ],
@@ -844,8 +943,8 @@ const MASTERS: DegreeGuide = {
           b('What is the timeline?', 'সময়সূচি কেমন?'),
           [
             b(
-              'Apply to the program by its deadline (each university sets its own, often with several intakes), then pre-enrol on Universitaly and apply for the visa. The last day to submit a visa application for 2026/2027 is 30 November 2026; your university may ask for it earlier.',
-              'Program-এর শেষ তারিখের মধ্যে আবেদন করুন (প্রতিটি university নিজে ঠিক করে, প্রায়ই কয়েকটি intake), তারপর Universitaly-তে pre-enrolment আর visa-র আবেদন। ২০২৬/২০২৭-এর visa আবেদনের শেষ দিন ৩০ November ২০২৬; university আরও আগে চাইতে পারে।',
+              'Apply to the program by its deadline (each university sets its own, often with several intakes), then pre-enrol on Universitaly and apply for the visa. The 2026/2027 visa deadline (30 November 2026) has passed; for 2027/2028 the last visa day is 31 October 2027 and your university may ask much earlier.',
+              'Program-এর শেষ তারিখের মধ্যে আবেদন করুন (প্রতিটি university নিজে ঠিক করে, প্রায়ই কয়েকটি intake), তারপর Universitaly-তে pre-enrolment আর visa-র আবেদন। ২০২৬/২০২৭-এর visa শেষ দিন (৩০ November ২০২৬) পার হয়ে গেছে; ২০২৭/২০২৮-এর শেষ দিন ৩১ October ২০২৭ এবং university অনেক আগে চাইতে পারে।',
             ),
           ],
           [IT_UNIVERSITALY_PROCEDURE, IT_UNIPV_PREENROL],
@@ -888,7 +987,7 @@ const PHD: DegreeGuide = {
     "Italian PhD positions are filled through public calls (bando) that each university publishes, with a selection based on qualifications and usually an interview. Many positions come with a scholarship — for example EUR 16,243 gross a year in the University of Pisa's 2026/2027 calls — and the visa for a doctorate has no fixed national deadline, but must be requested before activities start.",
     "Italy-তে PhD-র আসন পূরণ হয় প্রতিটি university-র প্রকাশ করা public call (bando)-এর মাধ্যমে; যোগ্যতার ভিত্তিতে বাছাই, সাধারণত interview-সহ। অনেক আসনে scholarship থাকে — যেমন University of Pisa-র ২০২৬/২০২৭ call-এ বছরে gross EUR 16,243 — আর doctorate-এর visa-র কোনো নির্দিষ্ট জাতীয় শেষ তারিখ নেই, তবে কার্যক্রম শুরুর আগেই আবেদন করতে হবে।",
   ),
-  costs: { official: [REGIONAL_TAX, FUNDS, REPATRIATION], estimates: NOT_VERIFIED_COSTS },
+  costs: { official: [REGIONAL_TAX, FUNDS, REPATRIATION, VISA_FEE, CIMEA_FEE, PERMESSO, SSN], estimates: NOT_VERIFIED_COSTS },
   sections: [
     {
       id: 'eligibility',
@@ -1087,11 +1186,11 @@ export const IT_GUIDE: CountryGuide = {
       b('English-taught or Italian-taught?', 'English-এ না Italian-এ?'),
       [
         b(
-          'Both exist. Foreign-language programs ask for at least B2 in that language; Italian-taught ones test Italian at least at B2 (B1 for foundation courses).',
-          'দুটোই আছে। বিদেশি ভাষার program সেই ভাষায় কমপক্ষে B2 চায়; Italian program কমপক্ষে B2 Italian যাচাই করে (foundation course-এ B1)।',
+          'Both exist. For an English program, the Dhaka visa checklist accepts only IELTS at least 6 (within two years) unless the university verifies your language on Universitaly; Italian-taught programs test Italian at least at B2 (B1 for foundation courses).',
+          'দুটোই আছে। English program-এর জন্য ঢাকার visa checklist শুধু IELTS কমপক্ষে 6 নেয় (দুই বছরের মধ্যে), যদি না university Universitaly-তে ভাষা যাচাই করে; Italian program কমপক্ষে B2 Italian যাচাই করে (foundation course-এ B1)।',
         ),
       ],
-      [IT_CONSULATE_PROCEDURE],
+      [IT_EMB_CHECKLIST, IT_CONSULATE_PROCEDURE],
     ),
     qa(
       'admission',
@@ -1121,8 +1220,8 @@ export const IT_GUIDE: CountryGuide = {
       b('How does the student visa work?', 'Student visa কীভাবে কাজ করে?'),
       [
         b(
-          'After admission and a validated Universitaly pre-enrolment, VFS Global emails you for an appointment and you apply for a national ("D") study visa at the Embassy of Italy in Dhaka — by 30 November 2026 for 2026/2027. The Embassy decides, and also assesses whether your purpose is really to study.',
-          'ভর্তি আর validate করা Universitaly pre-enrolment-এর পরে VFS Global email-এ appointment দেয়, আর ঢাকার Italy Embassy-তে national ("D") study visa-র আবেদন করেন — ২০২৬/২০২৭-এর জন্য ৩০ November ২০২৬-এর মধ্যে। সিদ্ধান্ত Embassy-র, যারা যাচাই করে উদ্দেশ্য সত্যিই পড়াশোনা কিনা।',
+          'After admission and a validated Universitaly pre-enrolment, VFS Global emails you for an appointment (free of charge) and you apply for a national ("D") study visa, fee EUR 50. The 2026/2027 deadline (30 November 2026) has passed; for 2027/2028 the last day is 31 October 2027. The Embassy decides, and also assesses whether your purpose is really to study.',
+          'ভর্তি আর validate করা Universitaly pre-enrolment-এর পরে VFS Global email-এ appointment দেয় (বিনামূল্যে), আর national ("D") study visa-র আবেদন করেন, fee EUR 50। ২০২৬/২০২৭-এর শেষ দিন (৩০ November ২০২৬) পার হয়ে গেছে; ২০২৭/২০২৮-এর শেষ দিন ৩১ October ২০২৭। সিদ্ধান্ত Embassy-র, যারা যাচাই করে উদ্দেশ্য সত্যিই পড়াশোনা কিনা।',
         ),
       ],
       [IT_EMB_NOTICE, IT_UNIVERSITALY_PROCEDURE],
@@ -1130,16 +1229,16 @@ export const IT_GUIDE: CountryGuide = {
     qa(
       'timeline',
       b('What does the timeline look like?', 'সময়সূচি কেমন?'),
-      [b('Typical order for 2026/2027, using official dates:', '২০২৬/২০২৭-এর সাধারণ ক্রম, official তারিখসহ:')],
+      [b('Typical order for 2027/2028, using official dates (2026/2027 visa deadline has passed):', '২০২৭/২০২৮-এর সাধারণ ক্রম, official তারিখসহ (২০২৬/২০২৭-এর visa শেষ দিন পার হয়ে গেছে):')],
       [IT_EMB_MAECI_GRANTS, IT_UNIPV_PREENROL, IT_UNIVERSITALY_PROCEDURE, IT_CISIA_TOLC],
       {
         kind: 'guidance',
         list: [
           b('February–November: TOLC sessions (if your program uses one).', 'February–November: TOLC (program চাইলে)।'),
-          b("By late March: MAECI grant applications (26 March 2026 for 2026-2027; master's and PhD).", "March-এর শেষ দিকে: MAECI grant-এর আবেদন (২০২৬-২০২৭-এর জন্য ২৬ March ২০২৬; master's ও PhD)।"),
-          b('Spring–summer: university deadlines and pre-enrolment (example: University of Pavia, 25 May / 20 July / 31 August 2026).', 'বসন্ত–গ্রীষ্ম: university-র শেষ তারিখ আর pre-enrolment (উদাহরণ: University of Pavia, ২৫ May / ২০ July / ৩১ August ২০২৬)।'),
-          b('Summer–autumn: DSU call deadlines in your region.', 'গ্রীষ্ম–শরৎ: আপনার region-এর DSU call-এর শেষ তারিখ।'),
-          b('By 30 November 2026: last day for the visa application.', '৩০ November ২০২৬-এর মধ্যে: visa আবেদনের শেষ দিন।'),
+          b("MAECI grants: the 2026-2027 call closed 26 March 2026; the 2027-2028 call is not verified here — watch the Study in Italy portal (master's and PhD, not bachelor's).", "MAECI grant: ২০২৬-২০২৭ call বন্ধ হয়েছে ২৬ March ২০২৬; ২০২৭-২০২৮ call এখানে যাচাই হয়নি — Study in Italy portal দেখুন (master's ও PhD, bachelor's নয়)।"),
+          b('Spring–summer: university admission and Universitaly pre-enrolment deadlines (no national pre-enrolment date — each course sets its own on the university portal, often months before the visa deadline; example Turin 15 July 2027).', 'বসন্ত–গ্রীষ্ম: university ভর্তি আর Universitaly pre-enrolment-এর শেষ তারিখ (জাতীয় pre-enrolment তারিখ নেই — প্রতিটি course university portal-এ নিজের তারিখ দেয়, প্রায়ই visa শেষ দিনের কয়েক মাস আগে; উদাহরণ Turin ১৫ July ২০২৭)।'),
+          b('Summer–autumn: DSU call deadlines in your region (apply before enrolling; deadlines are final).', 'গ্রীষ্ম–শরৎ: আপনার region-এর DSU call-এর শেষ তারিখ (ভর্তির আগেই আবেদন; শেষ তারিখ পরিবর্তন হয় না)।'),
+          b('By 31 October 2027: last day for the 2027/2028 visa application.', '৩১ October ২০২৭-এর মধ্যে: ২০২৭/২০২৮ visa আবেদনের শেষ দিন।'),
           b('Within 8 working days of arrival: residence permit application.', 'পৌঁছানোর ৮ কর্মদিবসের মধ্যে: residence permit-এর আবেদন।'),
         ],
         status: 'partly-verified',
@@ -1158,37 +1257,40 @@ export const IT_GUIDE: CountryGuide = {
           b('A language certificate that does not show all four skills.', 'চারটি দক্ষতা না দেখানো ভাষার সনদ।'),
           b('Missing the CIMEA statement or Declaration of Value.', 'CIMEA statement বা Declaration of Value না থাকা।'),
           b('A bank statement shorter than the 12 months the Dhaka checklist asks for, or funds whose source cannot be explained.', 'ঢাকার checklist-এর চাওয়া ১২ মাসের চেয়ে কম সময়ের bank statement, বা যে টাকার উৎস ব্যাখ্যা করা যায় না।'),
-          b('Leaving the visa to the last day — universities can set earlier dates than 30 November.', 'Visa শেষ দিনের জন্য রেখে দেওয়া — university ৩০ November-এর আগের তারিখও দিতে পারে।'),
+          b('Leaving the visa to the last day — universities set much earlier dates than 31 October 2027.', 'Visa শেষ দিনের জন্য রেখে দেওয়া — university ৩১ October ২০২৭-এর অনেক আগের তারিখ দেয়।'),
+          b('Bringing TOEFL or another English test to Dhaka — the checklist accepts only IELTS at least 6 for English.', 'ঢাকায় TOEFL বা অন্য English test নিয়ে আসা — checklist English-এর জন্য শুধু IELTS কমপক্ষে 6 নেয়।'),
+          b('Paying an agent for an appointment — Embassy appointments, including through VFS, are free.', 'Appointment-এর জন্য agent-কে টাকা দেওয়া — Embassy appointment, VFS-এর মাধ্যমেও, বিনামূল্যে।'),
+          b('Thinking a scholarship removes the funds proof — the Dhaka checklist says it does not.', 'Scholarship পেলে অর্থের প্রমাণ লাগবে না ভাবা — ঢাকার checklist বলে লাগবে।'),
         ],
       },
     ),
   ],
   faqs: [
     qa('hsc', b("Can you apply for a Bachelor's with HSC?", "HSC দিয়ে কি Bachelor's-এ আবেদন করা যায়?"), [b('Yes: first-cycle degrees need a secondary-school diploma after at least 12 years of schooling, and SSC + HSC make 12 years. The university still evaluates your certificate and may set a test.', 'হ্যাঁ: first-cycle degree-র জন্য কমপক্ষে ১২ বছরের পড়াশোনা শেষে secondary-school diploma লাগে, আর SSC + HSC মিলে ১২ বছর। তবু university আপনার সনদ মূল্যায়ন করে, পরীক্ষাও নিতে পারে।')], [IT_MUR_CIRCULAR]),
-    qa('ielts', b('Do you need IELTS?', 'IELTS লাগবে কি?'), [b('You need a certificate of at least B2 in the language of the program, from a globally recognised institute or a university, showing all four skills; IELTS is one option. The exact test and score are set by the program.', 'Program-এর ভাষায় কমপক্ষে B2-এর সনদ লাগবে, বিশ্বব্যাপী স্বীকৃত প্রতিষ্ঠান বা university থেকে, চারটি দক্ষতাসহ; IELTS এর একটি বিকল্প। ঠিক কোন test আর score, তা program ঠিক করে।')], [IT_EMB_NOTICE, IT_CONSULATE_PROCEDURE]),
+    qa('ielts', b('Do you need IELTS?', 'IELTS লাগবে কি?'), [b('For an English program, yes for the Dhaka visa: only IELTS, at least 6, within two years — unless the university verified your language on Universitaly. The program may ask a higher score. Italian programs need B2 Italian.', 'English program-এর জন্য ঢাকার visa-তে হ্যাঁ: শুধু IELTS, কমপক্ষে 6, দুই বছরের মধ্যে — যদি না university Universitaly-তে ভাষা যাচাই করে থাকে। Program আরও বেশি score চাইতে পারে। Italian program-এ B2 Italian লাগে।')], [IT_EMB_CHECKLIST, IT_EMB_NOTICE, IT_CONSULATE_PROCEDURE]),
     qa('tolc', b('What is the TOLC?', 'TOLC কী?'), [b('An online admission test by CISIA, used by some universities, in types per field (TOLC-I for engineering, TOLC-E for economics, and others). It runs February–November, costs EUR 35 and can be taken at home (TOLC@HOME).', 'CISIA-র online ভর্তি পরীক্ষা, কিছু university ব্যবহার করে; বিষয় অনুযায়ী আলাদা ধরন (engineering-এ TOLC-I, economics-এ TOLC-E, ইত্যাদি)। February–November হয়, fee EUR 35, বাড়ি থেকেও দেওয়া যায় (TOLC@HOME)।')], [IT_CISIA_TOLC]),
     qa('cost', b('How much does it cost to study in Italy?', 'Italy-তে পড়ার খরচ কত?'), [b('Fees depend on the university, program and family income (Bologna: from EUR 157.04 a year plus a variable part). You must show at least EUR 10,179.85 per academic year for the visa. An official average living cost is not verified here.', 'Fee নির্ভর করে university, program আর পরিবারের আয়ের উপর (Bologna: বছরে EUR 157.04 থেকে, সঙ্গে পরিবর্তনশীল অংশ)। Visa-র জন্য প্রতি শিক্ষাবর্ষে কমপক্ষে EUR 10,179.85 দেখাতে হয়। গড় থাকা-খাওয়ার official হিসাব এখানে যাচাই হয়নি।')], [IT_UNIBO_FEES, IT_CONSULATE_PROCEDURE], { status: 'partly-verified' }),
     qa('funds', b('How much money must you show for the visa?', 'Visa-র জন্য কত টাকা দেখাতে হয়?'), [b('At least EUR 10,179.85 per academic year plus about EUR 500 for repatriation. The Dhaka checklist asks for the sponsor’s last 12 months of bank statements from a bank in Bangladesh, with the source of funds explained.', 'প্রতি শিক্ষাবর্ষে কমপক্ষে EUR 10,179.85, সঙ্গে দেশে ফেরার জন্য প্রায় EUR 500। ঢাকার checklist Bangladesh-এর ব্যাংকের sponsor-এর শেষ ১২ মাসের bank statement চায়, টাকার উৎসের ব্যাখ্যাসহ।')], [IT_CONSULATE_PROCEDURE, IT_EMB_CHECKLIST]),
     qa('dsu', b('What is the DSU scholarship and can Bangladeshi students get it?', 'DSU scholarship কী, Bangladesh-এর student-রা পান কি?'), [b('A regional right-to-study scholarship (money, full fee exemption, regional tax refund; housing and meals are separate benefits) based on economic, merit and enrolment requirements. International students can apply with their family’s income documents from abroad; Bangladesh is on the MUR list of particularly poor countries for 2026/2027, which changes how your economic condition is certified.', 'আঞ্চলিক right-to-study scholarship (টাকা, পুরো fee মাফ, regional tax ফেরত; থাকা আর খাবার আলাদা সুবিধা), আর্থিক, merit আর ভর্তির শর্তের ভিত্তিতে। International student-রা বিদেশে পরিবারের আয়ের document দিয়ে আবেদন করতে পারেন; ২০২৬/২০২৭-এর MUR-এর particularly poor countries তালিকায় Bangladesh আছে, যা আর্থিক অবস্থা প্রত্যয়নের পদ্ধতি বদলায়।')], [IT_ERGO_GRANT, IT_ERGO_INTL, IT_MUR_POOR_COUNTRIES, IT_POLIMI_FOREIGN_INCOME]),
     qa('scholarships', b('Which scholarships are there?', 'কী কী scholarship আছে?'), [b("Regional DSU scholarships (all regions run their own), university fee reductions, and the Italian Government (MAECI) grants of EUR 1,200 a month for master's, PhD and other advanced programs (not bachelor's).", "আঞ্চলিক DSU scholarship (প্রতিটি region নিজের), university-র fee ছাড়, আর Italy সরকারের (MAECI) মাসে EUR 1,200-এর grant — master's, PhD আর অন্যান্য উচ্চতর program-এর জন্য (bachelor's নয়)।")], [IT_ERGO_GRANT, IT_EMB_MAECI_GRANTS]),
-    qa('visa', b('How do you get the student visa?', 'Student visa কীভাবে পাবেন?'), [b('Admission → Universitaly pre-enrolment validated by the university → VFS Global emails you an appointment → national "D" visa application at the Embassy of Italy in Dhaka (by 30 November 2026 for 2026/2027) → residence permit within 8 working days of arrival. Processing time and fee are not verified here.', 'ভর্তি → university validate করা Universitaly pre-enrolment → VFS Global email-এ appointment দেয় → ঢাকার Italy Embassy-তে national "D" visa-র আবেদন (২০২৬/২০২৭-এর জন্য ৩০ November ২০২৬-এর মধ্যে) → পৌঁছে ৮ কর্মদিবসের মধ্যে residence permit। Processing time আর fee এখানে যাচাই হয়নি।')], [IT_EMB_NOTICE, IT_UNIVERSITALY_PROCEDURE, IT_CONSULATE_PROCEDURE], { status: 'partly-verified' }),
+    qa('visa', b('How do you get the student visa?', 'Student visa কীভাবে পাবেন?'), [b('Admission → Universitaly pre-enrolment validated by the university → VFS Global emails you a free appointment → national "D" study visa application, fee EUR 50 (2026/2027 deadline 30 November 2026 has passed; 2027/2028 by 31 October 2027) → residence permit within 8 working days of arrival. Processing time is not verified here.', 'ভর্তি → university validate করা Universitaly pre-enrolment → VFS Global email-এ বিনামূল্যে appointment দেয় → national "D" study visa-র আবেদন, fee EUR 50 (২০২৬/২০২৭-এর শেষ দিন ৩০ November ২০২৬ পার হয়ে গেছে; ২০২৭/২০২৮-এর জন্য ৩১ October ২০২৭-এর মধ্যে) → পৌঁছে ৮ কর্মদিবসের মধ্যে residence permit। Processing time এখানে যাচাই হয়নি।')], [IT_EMB_NOTICE, IT_UNIVERSITALY_PROCEDURE, IT_CONSULATE_PROCEDURE, IT_CONSULATE_VISA_FEE], { status: 'partly-verified' }),
     qa('documents', b('Which documents are needed?', 'কী কী documents লাগে?'), [b('For admission: certificates and transcripts, a language certificate, and whatever the program adds (TOLC, CV, motivation letter, portfolio, research proposal). For the visa: the D-visa form, passport, validated pre-enrolment, CIMEA statement or Declaration of Value, the sponsor’s 12-month bank statement, accommodation proof and a flight booking. Each degree guide explains every document once.', 'ভর্তির জন্য: সনদ ও transcript, ভাষার সনদ, আর program যা যোগ করে (TOLC, CV, motivation letter, portfolio, research proposal)। Visa-র জন্য: D-visa form, passport, validate করা pre-enrolment, CIMEA statement বা Declaration of Value, sponsor-এর ১২ মাসের bank statement, থাকার প্রমাণ আর বিমান booking। প্রতিটি degree guide-এ প্রতিটি document একবার ব্যাখ্যা করা আছে।')], [IT_EMB_CHECKLIST, IT_EMB_NOTICE, IT_MUR_CIRCULAR]),
     qa('work', b('Can you work part-time?', 'Part-time কাজ করা যায় কি?'), [b('Yes: up to 20 hours a week and no more than 1,040 hours a year with a study residence permit.', 'হ্যাঁ: study residence permit-এ সপ্তাহে সর্বোচ্চ ২০ ঘণ্টা আর বছরে ১,০৪০ ঘণ্টার বেশি নয়।')], [IT_MIGRANTS_STUDY]),
-    qa('after', b('Can you stay after graduating?', 'পড়া শেষে থাকা যায় কি?'), [b('Yes: graduates can get a residence permit to look for work or start a business consistent with their studies, or convert the study permit into a work permit before it expires. The length of the job-seeking permit is not verified here.', 'হ্যাঁ: degree শেষে পড়ার সঙ্গে মিল রেখে চাকরি খুঁজতে বা ব্যবসা শুরু করতে residence permit পাওয়া যায়, অথবা মেয়াদ শেষের আগে study permit-কে work permit-এ রূপান্তর করা যায়। চাকরি খোঁজার permit-এর মেয়াদ এখানে যাচাই হয়নি।')], [IT_MIGRANTS_STUDY], { status: 'partly-verified' }),
+    qa('after', b('Can you stay after graduating?', 'পড়া শেষে থাকা যায় কি?'), [b('Yes: graduates can get a job-search / entrepreneurship residence permit of 9–12 months (art. 39-bis.1), if they register as available for work and meet the income requirement, or convert the study permit into a work permit before it expires.', 'হ্যাঁ: degree শেষে ৯–১২ মাসের চাকরি খোঁজা / ব্যবসার residence permit পাওয়া যায় (art. 39-bis.1), কাজের জন্য প্রস্তুতি নিবন্ধন ও আয়ের শর্ত পূরণ করলে; অথবা মেয়াদ শেষের আগে study permit-কে work permit-এ রূপান্তর করা যায়।')], [IT_MIGRANTS_STUDY, IT_NORMATTIVA_39BIS1], { status: 'partly-verified' }),
     qa('italian', b('Do you need to speak Italian?', 'Italian জানা লাগবে কি?'), [b('Only for Italian-taught programs (at least B2, tested by the university). For English-taught programs Italian is not an admission requirement in the sources we read, though it helps in daily life.', 'শুধু Italian-এ পড়ানো program-এ (কমপক্ষে B2, university যাচাই করে)। আমরা যে source পড়েছি, তাতে English program-এ Italian ভর্তির শর্ত নয়, যদিও দৈনন্দিন জীবনে কাজে লাগে।')], [IT_CONSULATE_PROCEDURE]),
     qa('bachelors', b("What do you need for a Bachelor's?", "Bachelor's-এ কী লাগে?"), [b('12 years of schooling (HSC), the university’s admission (sometimes a TOLC), a B2 language certificate, Universitaly pre-enrolment and the visa.', '১২ বছরের পড়াশোনা (HSC), university-র ভর্তি (কখনো TOLC), B2 ভাষার সনদ, Universitaly pre-enrolment আর visa।')], [IT_MUR_CIRCULAR, IT_CISIA_TOLC]),
     qa('masters', b("What do you need for a Master's?", "Master's-এ কী লাগে?"), [b("A bachelor's degree whose background the program accepts, a B2 language certificate for the language of instruction, and whatever the call adds; then pre-enrolment and the visa.", "এমন bachelor's degree যার background program মেনে নেয়, পড়ানোর ভাষায় B2 সনদ, আর call যা যোগ করে; তারপর pre-enrolment আর visa।")], [IT_UNIPV_PREENROL, IT_CONSULATE_PROCEDURE]),
     qa('phd', b('What do you need for a PhD?', 'PhD-তে কী লাগে?'), [b("A master's-level degree and a successful application to a university's PhD call (bando), which sets the documents, selection and scholarship.", "Master's-level degree আর university-র PhD call (bando)-তে সফল আবেদন; document, বাছাই আর scholarship call-ই ঠিক করে।")], [IT_UNIPI_PHD], { status: 'partly-verified' }),
     qa('universities', b('Which universities are there?', 'কোন কোন university আছে?'), [b('State universities, legally recognised non-state ones and AFAM institutions. Examples on each degree page (Politecnico di Milano, Sapienza University of Rome, University of Bologna, University of Padua, University of Pisa) are listed alphabetically, not ordered by quality.', 'রাষ্ট্রীয় university, আইনত স্বীকৃত বেসরকারি university আর AFAM প্রতিষ্ঠান। প্রতিটি degree page-এ উদাহরণ (Politecnico di Milano, Sapienza University of Rome, University of Bologna, University of Padua, University of Pisa) বর্ণানুক্রমে দেওয়া, মান অনুযায়ী সাজানো নয়।')], [IT_EMB_MAECI_GRANTS]),
     qa('bangladesh', b('What should a Bangladeshi student know?', 'Bangladesh-এর student-দের কী জানা দরকার?'), [
-      b('From the Embassy of Italy in Dhaka: VFS Global contacts you by email for the appointment (same email as Universitaly); you need a CIMEA statement or Declaration of Value; language certificates must show all four skills; funds may come from you or close relatives (parents, grandparents, siblings, uncles, aunts, cousins); the last day for 2026/2027 visa applications is 30 November 2026.', 'ঢাকার Italy Embassy থেকে: VFS Global email-এ appointment-এর জন্য যোগাযোগ করে (Universitaly-র email-এই); CIMEA statement বা Declaration of Value লাগবে; ভাষার সনদে চারটি দক্ষতা থাকতে হবে; অর্থ আপনার বা নিকট আত্মীয়ের হতে পারে (বাবা-মা, দাদা-দাদি, ভাই-বোন, চাচা-মামা, কাজিন); ২০২৬/২০২৭-এর visa আবেদনের শেষ দিন ৩০ November ২০২৬।'),
+      b('From the Embassy of Italy in Dhaka: VFS Global contacts you by email for a free appointment (same email as Universitaly); you need a CIMEA statement or Declaration of Value (free in Dhaka for study); for English only IELTS at least 6 within two years; funds may come from you or close relatives (parents, grandparents, siblings, uncles, aunts, cousins) with 12 months of bank statements; Bangladesh public documents need a MoFA apostille via MyGov; the 2026/2027 visa deadline (30 November 2026) has passed, 2027/2028 is 31 October 2027.', 'ঢাকার Italy Embassy থেকে: VFS Global email-এ বিনামূল্যে appointment-এর জন্য যোগাযোগ করে (Universitaly-র email-এই); CIMEA statement বা Declaration of Value লাগবে (পড়ার জন্য ঢাকায় বিনামূল্যে); English-এর জন্য শুধু IELTS কমপক্ষে 6, দুই বছরের মধ্যে; অর্থ আপনার বা নিকট আত্মীয়ের হতে পারে (বাবা-মা, দাদা-দাদি, ভাই-বোন, চাচা-মামা, কাজিন), ১২ মাসের bank statement-সহ; Bangladesh-এর সরকারি document-এ MyGov দিয়ে পররাষ্ট্র মন্ত্রণালয়ের apostille লাগে; ২০২৬/২০২৭-এর visa শেষ দিন (৩০ November ২০২৬) পার হয়ে গেছে, ২০২৭/২০২৮-এর জন্য ৩১ October ২০২৭।'),
       b('Bangladesh is on the MUR list of particularly poor countries for 2026/2027, which matters for fees and DSU scholarships.', '২০২৬/২০২৭-এর MUR-এর particularly poor countries তালিকায় Bangladesh আছে, যা fee আর DSU scholarship-এ গুরুত্বপূর্ণ।'),
-    ], [IT_EMB_NOTICE, IT_EMB_CHECKLIST, IT_MUR_POOR_COUNTRIES]),
+    ], [IT_EMB_NOTICE, IT_EMB_CHECKLIST, IT_MUR_POOR_COUNTRIES, IT_EMB_CONSULAR, IT_EMB_FEES]),
   ],
   life: [
     qa('housing', b('Where will you live?', 'কোথায় থাকবেন?'), [b('For the visa you show at least 30 days of booked accommodation, a rental contract or a hospitality declaration. Regional DSU agencies also offer places in university residences through their calls. Rents are not verified here.', 'Visa-র জন্য কমপক্ষে ৩০ দিনের থাকার booking, ভাড়ার চুক্তি বা hospitality declaration দেখাতে হয়। আঞ্চলিক DSU সংস্থা তাদের call-এর মাধ্যমে university residence-এও জায়গা দেয়। বাসাভাড়া এখানে যাচাই হয়নি।')], [IT_EMB_CHECKLIST, IT_ERGO_GRANT], { status: 'partly-verified' }),
-    qa('health', b('What about health insurance?', 'স্বাস্থ্যবীমা কেমন?'), [b('You need cover of at least EUR 30,000, shown when you apply for the residence permit.', 'কমপক্ষে EUR 30,000-এর cover লাগবে, residence permit-এর আবেদনের সময় দেখাতে হয়।')], [IT_CONSULATE_PROCEDURE]),
-    qa('arrival', b('What do you do after arriving?', 'পৌঁছানোর পর কী করবেন?'), [b('Apply for the residence permit for study within 8 working days, finish enrolment at your university, and get an Italian tax code (codice fiscale) if you have not yet — you need it for DSU benefits.', '৮ কর্মদিবসের মধ্যে study residence permit-এর আবেদন করুন, university-তে ভর্তি সম্পন্ন করুন, আর Italy-র tax code (codice fiscale) না থাকলে নিয়ে নিন — DSU সুবিধার জন্য লাগে।')], [IT_CONSULATE_PROCEDURE, IT_ERGO_INTL, IT_UNIVERSITALY_STEPS], { kind: 'guidance' }),
+    qa('health', b('What about health insurance?', 'স্বাস্থ্যবীমা কেমন?'), [b('For the visa, insurance valid across Schengen covering medical care, hospitalisation and repatriation up to EUR 30,000 for the whole stay. In Italy you can register voluntarily with the SSN for EUR 700 per calendar year (January–December, not split, via F24) instead of a private policy, whose price is not verified here.', 'Visa-র জন্য পুরো Schengen-এ বৈধ insurance, চিকিৎসা, হাসপাতাল ও দেশে ফেরা EUR 30,000 পর্যন্ত, পুরো থাকার সময়ের জন্য। Italy-তে private policy-র বদলে SSN-এ স্বেচ্ছায় নাম লেখানো যায় ক্যালেন্ডার বছরে EUR 700 দিয়ে (January–December, ভাগ করা যায় না, F24 দিয়ে); private policy-র দাম এখানে যাচাই হয়নি।')], [IT_EMB_CHECKLIST, IT_SALUTE_SSN, IT_SALUTE_EXTRA_UE]),
+    qa('arrival', b('What do you do after arriving?', 'পৌঁছানোর পর কী করবেন?'), [b('Within 8 working days, submit the yellow-band residence-permit kit at a Sportello Amico post office (EUR 116.46 total for a permit up to 1 year) and keep the receipt; finish enrolment; your temporary codice fiscale from Universitaly is finalised at the Questura when you apply for the permit — you need it for DSU, SSN and a bank account.', '৮ কর্মদিবসের মধ্যে Sportello Amico post office-এ হলুদ-ডোরার residence-permit kit জমা দিন (১ বছর পর্যন্ত permit-এ মোট EUR 116.46) আর receipt রেখে দিন; ভর্তি সম্পন্ন করুন; Universitaly থেকে পাওয়া অস্থায়ী codice fiscale permit আবেদনের সময় Questura-তে চূড়ান্ত হয় — DSU, SSN আর bank account-এর জন্য লাগে।')], [IT_CONSULATE_PROCEDURE, IT_POSTE_PERMESSO, IT_CODICE_FISCALE, IT_ERGO_INTL], { kind: 'guidance' }),
   ],
   documents: IT_DOCUMENTS,
   degrees: { bachelors: BACHELORS, masters: MASTERS, phd: PHD },
@@ -1197,8 +1299,8 @@ export const IT_GUIDE: CountryGuide = {
     { id: 'funds-to-show', kind: 'fact', status: 'verified', value: { min: 10179.85, unit: 'EUR/year', text: b('At least EUR 10,179.85 per academic year, plus about EUR 500 for repatriation.', 'প্রতি শিক্ষাবর্ষে কমপক্ষে EUR 10,179.85, সঙ্গে দেশে ফেরার জন্য প্রায় EUR 500।') }, source: IT_CONSULATE_PROCEDURE },
     { id: 'living-cost', kind: 'estimate', status: 'not-verified' },
     { id: 'work-during-study', kind: 'fact', status: 'verified', value: { max: 20, unit: 'hours/week', text: b('Up to 20 hours a week, no more than 1,040 hours a year.', 'সপ্তাহে সর্বোচ্চ ২০ ঘণ্টা, বছরে ১,০৪০ ঘণ্টার বেশি নয়।') }, source: IT_MIGRANTS_STUDY },
-    { id: 'post-study-stay', kind: 'fact', status: 'partly-verified', value: { unit: 'permit', text: b('A job-seeking / business permit after an Italian degree exists; its length is not verified.', 'Italy-র degree-র পরে চাকরি খোঁজা / ব্যবসার permit আছে; মেয়াদ যাচাই হয়নি।') }, source: IT_MIGRANTS_STUDY },
+    { id: 'post-study-stay', kind: 'fact', status: 'partly-verified', value: { min: 9, max: 12, unit: 'months', text: b('Job-search / entrepreneurship permit after an Italian degree: 9–12 months (art. 39-bis.1).', 'Italy-র degree-র পরে চাকরি খোঁজা / ব্যবসার permit: ৯–১২ মাস (art. 39-bis.1)।') }, source: IT_NORMATTIVA_39BIS1 },
     { id: 'english-programs', kind: 'fact', status: 'partly-verified', value: { unit: 'programs', text: b('Foreign-language (including English) programs exist; count not verified.', 'বিদেশি ভাষার (English-সহ) program আছে; সংখ্যা যাচাই হয়নি।') }, source: IT_CONSULATE_PROCEDURE },
-    { id: 'visa-fee', kind: 'fact', status: 'not-verified' },
+    { id: 'visa-fee', kind: 'fact', status: 'partly-verified', value: { min: 50, unit: 'EUR', text: b('National study visa (type D) consular fee EUR 50; taka amount and VFS service fee not verified.', 'National study visa (type D) consular fee EUR 50; টাকার অঙ্ক আর VFS service fee যাচাই হয়নি।') }, source: IT_CONSULATE_VISA_FEE },
   ],
 };

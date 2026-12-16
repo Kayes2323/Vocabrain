@@ -13,7 +13,7 @@ import { IE_GALWAY, IE_HEA_GOIIES, IE_READ, IE_TCD, IE_UCC, IE_UCD } from './ie-
  * or exclude Bangladesh, and unlike France's Eiffel scholarship a student
  * applies to it directly online once they hold an offer, rather than only
  * through an institution's own nomination. See the guide's own scholarship
- * answer for the full picture, including that the 2026 call is closed.
+ * answer for the full picture, including that the 2026 call closed 12 March 2026 and 2027 dates were unpublished at 14 December 2026.
  */
 const META = { createdAt: IE_READ, updatedAt: IE_READ };
 const fact = (value: string, source: SourceRef, opts: { status?: SourcedValue<string>['status']; notes?: string } = {}): SourcedValue<string> => ({
@@ -21,7 +21,7 @@ const fact = (value: string, source: SourceRef, opts: { status?: SourcedValue<st
   source,
   lastVerified: IE_READ,
   reviewedAt: IE_READ,
-  reviewAt: '2027-03-01',
+  reviewAt: '2027-06-14',
   status: opts.status ?? 'verified',
   confidence: source.sourceType === 'official-government' || source.sourceType === 'official-scholarship' ? 'high' : 'medium',
   ...(opts.notes ? { notes: opts.notes } : {}),
@@ -57,7 +57,7 @@ export const IE_SCHOLARSHIPS: Scholarship[] = [
       IE_HEA_GOIIES,
     ),
     applicationMethod: fact('Apply directly online via the GOI-IES application portal (not through an institution’s nomination), with two references uploaded through the portal; a maximum of one application per candidate per cycle.', IE_HEA_GOIIES),
-    deadline: fact('2026-03-12', IE_HEA_GOIIES, { notes: 'The 2026 call closed on 12 March 2026 (5pm Irish time); the page states the 2026 call is now closed, so the next cycle’s dates were not available at the time of this research.', status: 'needs-review' }),
+    deadline: fact('2026-03-12', IE_HEA_GOIIES, { notes: 'The 2026 call closed on 12 March 2026 (5pm Irish time); as read 14 December 2026 HEA says 2027 call information will be published in due course; no verified 2027/28 deadline yet.', status: 'needs-review' }),
     officialUrl: IE_HEA_GOIIES.url!,
     ...META,
   },

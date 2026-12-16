@@ -10,7 +10,7 @@ const uni = (name: string, url: string): SourceRef => ({ name, url, sourceType: 
 const sch = (name: string, url: string): SourceRef => ({ name, url, sourceType: 'official-scholarship' });
 
 /** Read on this date; re-check within six months. */
-export const GB_READ = '2026-09-28';
+export const GB_READ = '2026-12-14';
 
 // GOV.UK / UK Visas and Immigration
 export const GB_VISA = gov('GOV.UK – Student visa: overview (eligibility, when to apply, fees, how long you can stay)', 'https://www.gov.uk/student-visa');
@@ -36,7 +36,7 @@ export const GB_CHEVENING_ELIG = sch('Chevening – Eligibility criteria', 'http
 export const GB_CHEVENING_COVER = sch('Chevening – What does a Chevening Scholarship cover?', 'https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/');
 export const GB_CSC_MASTERS = sch('Commonwealth Scholarship Commission – Commonwealth Master’s Scholarships (2027/28)', 'https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/');
 export const GB_CSC_PHD = sch('Commonwealth Scholarship Commission – Commonwealth PhD Scholarships (2027/28)', 'https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/');
-export const GB_GREAT_BD = sch('British Council Study UK – GREAT Scholarships: Bangladesh (2026-27)', 'https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/bangladesh');
+export const GB_GREAT_BD = sch('British Council Study UK – GREAT Scholarships: Bangladesh (2027-28)', 'https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/bangladesh');
 export const GB_UKRI = gov('UKRI – Support for UKRI-funded students (minimum stipend and fee)', 'https://www.ukri.org/manage-your-award/support-for-ukri-funded-students/');
 
 // Universities (their own websites)
@@ -50,3 +50,8 @@ export const GB_KCL = uni("King's College London", 'https://www.kcl.ac.uk/');
 export const GB_MANCHESTER = uni('University of Manchester', 'https://www.manchester.ac.uk/');
 export const GB_OXFORD = uni('University of Oxford', 'https://www.ox.ac.uk/');
 export const GB_UCL = uni('University College London', 'https://www.ucl.ac.uk/');
+
+export const GB_HC584 = gov('GOV.UK – Statement of Changes HC 584 (3 Sep 2026): maintenance uplift from 30 Nov 2026', 'https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-584-3-september-2026/explanatory-memorandum-to-the-statement-of-changes-in-immigration-rules-hc-584-3-september-2026-accessible');
+export const GB_TB_CLINICS = gov('GOV.UK – Tuberculosis testing in Bangladesh (clinics and fees)', 'https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-bangladesh/tuberculosis-testing-in-bangladesh');
+export const GB_CHEVENING_BD = sch('Chevening – Bangladesh (2027-2028 applications closed)', 'https://www.chevening.org/scholarship/bangladesh/');
+export const GB_GRADUATE_RULES = gov('GOV.UK – Immigration Rules: Appendix Graduate', 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-graduate');

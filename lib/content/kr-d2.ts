@@ -1,5 +1,5 @@
 import type { DocumentKind, DocumentRequirement, SourceRef, VisaCategory, WorkRule } from '@/lib/models';
-import { KR_EASYLAW_INSURANCE, KR_EASYLAW_VISA, KR_EASYLAW_WORK, KR_EMBASSY_BD_VISA, KR_KIS_NAVIGATOR, KR_NIIED_GUIDEBOOK, KR_SIK_VISA, KR_SIK_WORK, krFact } from './kr-sources';
+import { KR_EASYLAW_INSURANCE, KR_EASYLAW_VISA, KR_EASYLAW_WORK, KR_EMBASSY_BD_VISA, KR_CAPITAL_AREA_LAW, KR_EMBASSY_SE_IEQAS, KR_KIS_NAVIGATOR, KR_MOJ_FINANCE_2023, KR_MOJ_IEQAS_2026, KR_NIIED_GUIDEBOOK, KR_SIK_RESIDENCE_WORK, KR_SIK_VISA, KR_SIK_WORK, krFact } from './kr-sources';
 
 // C2.7 · Only the older NIIED guidebook (quoting the Korea Immigration Service) states these → re-check.
 const GUIDEBOOK_ONLY = { status: 'needs-review' as const, notes: 'From the older Study in Korea guidebook (undated; rules cited to Nov 2023), quoting the Korea Immigration Service. Confirm with the Embassy / Visa Application Center.' };
@@ -136,7 +136,7 @@ export const KR_D2: VisaCategory = {
         },
       ],
     },
-    // 04 · Money to show. No official amount was found, so none is shown (never estimated or converted).
+    // 04 · Money to show: Ministry of Justice standard since 2023-07-03 (re-verified 2026-12-14).
     finances: {
       facts: [
         {
@@ -160,20 +160,38 @@ export const KR_D2: VisaCategory = {
           label: { en: 'How much it must cover', bn: 'কতটা cover করতে হবে' },
           fact: krFact('An amount equal to tuition and living expenses for one year.', KR_NIIED_GUIDEBOOK, 'medium', GUIDEBOOK_ONLY),
         },
+        {
+          label: { en: 'Official amount (degree, D-2)', bn: 'Official অঙ্ক (degree, D-2)' },
+          fact: krFact(
+            'KRW 20,000,000 for a university in the capital area (수도권: Seoul, Incheon and Gyeonggi-do, by law); KRW 16,000,000 for a university anywhere else (the provinces). Judge by the address of the campus where you will study. Ministry of Justice standard since 3 July 2023, changed from US dollars to won. Your university may state its own exact figure in its admission guide.',
+            KR_MOJ_FINANCE_2023,
+            'medium',
+            { notes: 'Ministry of Justice press release 2023-06-23 via Seoul Foreign Portal; capital-area definition: Enforcement Decree of the Seoul Metropolitan Area Readjustment Planning Act, Art. 2 (law.go.kr); both re-read 2026-12-14. A university admission guide example (Dong-A, Busan) asking KRW 16,000,000 matches the provincial figure.' },
+          ),
+        },
+        {
+          label: { en: 'Certified (IEQAS) university — Bangladesh', bn: 'Certified (IEQAS) university — Bangladesh' },
+          fact: krFact(
+            'IEQAS (교육국제화역량 인증제) is the joint Ministry of Justice / Ministry of Education yearly accreditation of universities for how they recruit, support and manage international students; accredited universities get relaxed visa screening. Check yours in the IEQAS list on Study in Korea (degree and language programs separately, right campus), then confirm current status with the university in writing, as accreditation can be withdrawn after annual monitoring. At an accredited university, education and financial proof may not be required in general; but Bangladesh is on the Ministry of Justice designated-country list and the Dhaka Embassy asks Bangladeshi students for bank and tax papers, so prepare the full proof unless your university and the Visa Application Center confirm otherwise in writing.',
+            KR_MOJ_IEQAS_2026,
+            'high',
+            { status: 'partly-verified', notes: 'Accreditation list and relaxed-screening rule: Ministry of Justice / Ministry of Education 2026 IEQAS results. Designated-country list incl. Bangladesh, as shown on a participating university page: Sungkyunkwan University (modified 2026-12-01). General IEQAS exemption wording: Embassy of Korea in Sweden. Dhaka-specific waiver not verified.' },
+          ),
+        },
       ],
       explanation: {
-        en: 'This is the official proof the visa asks for. It is not your full study budget, and the official amount is not verified yet: ask your university and the Korean embassy for the exact figure.',
-        bn: 'এটা visa-র জন্য দরকারি official প্রমাণ। এটা আপনার পুরো পড়াশোনার budget নয়, আর official amount এখনো verified নয়। সঠিক অঙ্ক university আর Korean embassy থেকে জেনে নিন।',
+        en: 'This is the official proof the visa asks for, not a fee and not your full study budget. What you do now: check whether your campus is in the capital area (Seoul, Incheon or Gyeonggi-do: KRW 20,000,000) or elsewhere (KRW 16,000,000), then follow the exact figure in its admission guide.',
+        bn: 'এটা visa-র জন্য দরকারি official প্রমাণ, কোনো fee নয়, আপনার পুরো পড়াশোনার budget-ও নয়। আপনি এখন কী করবেন: আপনার campus রাজধানী এলাকায় (Seoul, Incheon বা Gyeonggi-do: KRW 20,000,000) নাকি অন্য কোথাও (KRW 16,000,000) তা দেখুন, তারপর admission guide-এর সঠিক অঙ্কটা মানুন।',
       },
       blocks: [
         {
           id: 'kr-d2-funds-amount',
           title: { en: 'Official amount', bn: 'Official amount' },
           guidance: {
-            en: 'Official amount not verified yet. No official source we checked states one amount for D-2; we never estimate or convert it.',
-            bn: 'Official amount এখনো verified নয়। আমরা যে official source দেখেছি, তার কোনোটাতে D-2-এর জন্য একটা নির্দিষ্ট অঙ্ক নেই; আমরা নিজে থেকে অনুমান বা convert করি না।',
+            en: 'Degree (D-2): KRW 20,000,000 in the capital area (Seoul, Incheon, Gyeonggi-do) or KRW 16,000,000 anywhere else, Ministry of Justice standard since 3 July 2023. We never convert it; your university admission guide may state its own exact figure.',
+            bn: 'Degree (D-2): রাজধানী এলাকায় (Seoul, Incheon, Gyeonggi-do) KRW 20,000,000, অন্য সব জায়গায় KRW 16,000,000, ৩ July ২০২৩ থেকে Ministry of Justice-এর মান। আমরা convert করি না; আপনার university-র admission guide-এ নিজের সঠিক অঙ্ক থাকতে পারে।',
           },
-          links: [KR_SIK_VISA, KR_EMBASSY_BD_VISA],
+          links: [KR_MOJ_FINANCE_2023, KR_CAPITAL_AREA_LAW, KR_MOJ_IEQAS_2026, KR_SIK_VISA, KR_EMBASSY_BD_VISA, KR_EMBASSY_SE_IEQAS],
         },
       ],
     },
@@ -247,17 +265,17 @@ export const KR_D2: VisaCategory = {
           ),
         },
         {
-          label: { en: 'Graduate students below TOPIK 4 at a certified university', bn: 'TOPIK 4-এর নিচে graduate student, certified university-তে' },
+          label: { en: 'Graduate students below TOPIK 4', bn: 'TOPIK 4-এর নিচে graduate student' },
           fact: krFact(
-            'The official sources differ: Easylaw (Ministry of Government Legislation, as of 2026-08-15) shows 15 hours a week; Study in Korea (NIIED) shows 10 hours a week on weekdays.',
-            KR_EASYLAW_WORK,
+            'Up to 15 hours a week in total (weekdays and weekends together; no unlimited weekends). The certified-university bonus (35 weekday hours, weekends unlimited) applies only when the Korean proficiency standard (TOPIK 4 or equivalent) is met.',
+            KR_SIK_RESIDENCE_WORK,
             'medium',
-            { status: 'needs-review', applicableDegree: 'masters, phd', notes: 'Source conflict, not resolved: ask the immigration office (1345) before relying on either value.' },
+            { applicableDegree: 'masters, phd', notes: 'Study in Korea part-time table re-read 2026-12-14; Easylaw table (2023-07 rules) agrees on 15 / 30 / 35.' },
           ),
           appliesTo: { degreeLevels: ['masters', 'phd'] },
         },
       ],
-      links: [KR_EASYLAW_WORK, KR_SIK_WORK],
+      links: [KR_EASYLAW_WORK, KR_SIK_WORK, KR_SIK_RESIDENCE_WORK],
       explanation: {
         en: 'Your weekly hours depend on your degree, your year and your Korean level. Answer the questions below to see the rule that fits you; you still need the permission before you start.',
         bn: 'সপ্তাহে কত ঘণ্টা কাজ করা যাবে, তা আপনার degree, বর্ষ আর Korean level-এর উপর নির্ভর করে। নিচের প্রশ্নগুলোর উত্তর দিন; কাজ শুরুর আগে permission লাগবেই।',
@@ -279,7 +297,7 @@ const TOPIK = (from: number) => [3, 4, 5, 6].filter((n) => n >= from).map((n) =>
 const BELOW = (level: number) => ['none', 'beginner', ...[1, 2, 3].filter((n) => n < level).map((n) => `topik-${n}`)];
 const hours = (value: string, opts: Parameters<typeof krFact>[3] = {}) =>
   krFact(value, KR_EASYLAW_WORK, 'medium', { notes: 'Study in Korea (NIIED) shows the same table.', ...opts });
-const MET_UG = 'Weekdays: up to 25 hours a week. Weekends and vacations: no hour limit. Up to 30 weekday hours at a certified university or with excellent grades or Korean.';
+const MET_UG = 'Weekdays: up to 25 hours a week. Weekends and vacations: no hour limit, so no single weekly total. At a certified university or with excellent grades or Korean, the weekday cap is 30 hours instead; weekends and vacations stay unlimited.';
 
 export const KR_D2_WORK_RULES: WorkRule[] = [
   {
@@ -290,7 +308,7 @@ export const KR_D2_WORK_RULES: WorkRule[] = [
   {
     id: 'kr-d2-ug12-below',
     conditions: { pathway: ['degree'], degreeLevel: ['bachelors'], yearOfStudy: ['1-2'], korean: BELOW(3) },
-    outcome: hours('Up to 10 hours a week (without TOPIK 3 or the equivalent Social Integration Program level 3 / King Sejong Institute Intermediate 1).'),
+    outcome: hours('Up to 10 hours a week in total, weekdays and weekends together, with no unlimited weekends (without TOPIK 3 or the equivalent Social Integration Program level 3 / King Sejong Institute Intermediate 1).'),
   },
   {
     id: 'kr-d2-ug34-met',
@@ -300,19 +318,19 @@ export const KR_D2_WORK_RULES: WorkRule[] = [
   {
     id: 'kr-d2-ug34-below',
     conditions: { pathway: ['degree'], degreeLevel: ['bachelors'], yearOfStudy: ['3-4'], korean: BELOW(4) },
-    outcome: hours('Up to 10 hours a week (without TOPIK 4 or the equivalent Social Integration Program level 4 / King Sejong Institute Intermediate 2).'),
+    outcome: hours('Up to 10 hours a week in total, weekdays and weekends together, with no unlimited weekends (without TOPIK 4 or the equivalent Social Integration Program level 4 / King Sejong Institute Intermediate 2).'),
   },
   {
     id: 'kr-d2-grad-met',
     conditions: { pathway: ['degree'], degreeLevel: ['masters', 'phd'], korean: TOPIK(4) },
-    outcome: hours('Weekdays: up to 30 hours a week. Weekends and vacations: no hour limit. Up to 35 weekday hours at a certified university or with excellent grades or Korean.'),
+    outcome: hours('Weekdays: up to 30 hours a week. Weekends and vacations: no hour limit, so no single weekly total. At a certified university or with excellent grades or Korean, the weekday cap is 35 hours instead; weekends and vacations stay unlimited.'),
   },
   {
     id: 'kr-d2-grad-below',
     conditions: { pathway: ['degree'], degreeLevel: ['masters', 'phd'], korean: BELOW(4) },
     // C1.3 re-read of both tables (HTML cell spans): 15 hours covers weekdays AND weekends/vacations in both.
     outcome: hours('Up to 15 hours a week, on weekdays and on weekends and vacations alike (without TOPIK 4 or the equivalent Social Integration Program level 4 / King Sejong Institute Intermediate 2).', {
-      notes: 'Easylaw (15 hours across all columns) and Study in Korea (15 hours across weekdays and weekends/vacations) agree. Only the certified-university column differs; see the work part.',
+      notes: 'Easylaw (15 hours across all columns) and Study in Korea (15 hours across weekdays and weekends/vacations) agree on this base row. The certified-university bonus row (35 hours) was not independently cross-checked between the two tables in this pass.',
     }),
   },
 ];

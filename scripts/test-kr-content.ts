@@ -33,8 +33,15 @@ test('C2.1: education, admission, language and application are filled from the o
   for (const f of allFacts) {
     assert.equal(f.fact.source.sourceType, 'official-government', f.label.en);
     assert.ok(f.fact.lastVerified && f.fact.reviewedAt && f.fact.reviewAt && f.fact.confidence, f.label.en);
-    // Only "verified", or "needs review" with a note saying why (an older document is the only source).
-    assert.ok(f.fact.status === 'verified' || (f.fact.status === 'needs-review' && /older|Older/.test(f.fact.notes ?? '')), f.label.en);
+    // Only "verified"; "needs review" with a note saying why (an older document is the only source);
+    // or "partly verified" with its own note explaining what is and isn't covered by the official source
+    // (e.g. an official range is confirmed, but the exact per-institution figure is not centrally knowable).
+    assert.ok(
+      f.fact.status === 'verified' ||
+        (f.fact.status === 'needs-review' && /older|Older/.test(f.fact.notes ?? '')) ||
+        (f.fact.status === 'partly-verified' && !!f.fact.notes),
+      f.label.en,
+    );
     assert.ok(f.label.en && f.label.bn, 'every label in both languages');
   }
   assert.match(KR_NIIED_GUIDEBOOK.name, /undated; cites rules to Nov 2023/, 'an undated document says how recent it is');
@@ -81,14 +88,14 @@ test('C2.1: the guide lists the guidebook once in its sources, with the date it 
   assert.equal(hits[0].lastVerified, '2026-09-27');
 });
 
-test('C2.2 D-4: the 10 million KRW figure is shown, but flagged for re-checking because only the older guidebook states it', () => {
+test('C2.2 D-4: the 10 million KRW figure is shown, verified against the dated 2023 Ministry of Justice standard', () => {
   const blocks = guide('language').sections.finances;
   const amount = blocks.flatMap((b) => b.facts).find((f) => f.label.en === 'Amount')!;
-  assert.match(String(amount.fact.value), /10 million KRW/);
-  assert.equal(factStatus(amount.fact, 'visa', NOW), 'needs-review');
-  assert.match(amount.fact.notes!, /undated; rules cited to Nov 2023/);
+  assert.match(String(amount.fact.value), /KRW 10,000,000/);
+  assert.equal(factStatus(amount.fact, 'visa', NOW), 'verified');
+  assert.match(amount.fact.notes!, /Ministry of Justice/);
   assert.ok(blocks.flatMap((b) => b.facts).some((f) => /within 30 days/.test(String(f.fact.value))));
-  assert.ok(!values('degree-bachelors', 'finances').some((v) => /10 million KRW/.test(v)), 'the D-4 amount never reaches the degree guide');
+  assert.ok(!values('degree-bachelors', 'finances').some((v) => /KRW 10,000,000/.test(v)), 'the D-4 amount never reaches the degree guide');
 });
 
 test('C2.2 D-4: health insurance starts six months after entry (current Easylaw); D-2 keeps its own rule; both get the 50% premium', () => {
@@ -153,12 +160,14 @@ test('C2.6 programs: only fields read on the official page; semester tuition is 
   for (const r of rows) assert.ok(r.program.officialSource?.url && r.program.studyLanguages?.source.url);
 });
 
-test('C2.8 arrival: what the law requires is kept apart from practical steps; current rules from Easylaw, older figures flagged', () => {
+test('C2.8 arrival: what the law requires is kept apart from practical steps; current rules from Easylaw, the registration fee from a dated Ministry of Justice notice', () => {
   const blocks = KR_SECTIONS.arrival!.blocks!;
   assert.deepEqual(blocks.map((b) => b.id), ['kr-arrival-required', 'kr-arrival-practical']);
   const req = blocks[0].facts!;
   assert.ok(req.filter((f) => f.label.en !== 'Registration fee').every((f) => /easylaw/.test(f.fact.source.url!) && /2026-08-15/.test(f.fact.notes ?? '')));
-  assert.equal(req.find((f) => f.label.en === 'Registration fee')!.fact.status, 'needs-review');
+  const fee = req.find((f) => f.label.en === 'Registration fee')!.fact;
+  assert.equal(fee.status, 'verified');
+  assert.match(fee.notes ?? '', /Ministry of Justice/);
   assert.match(blocks[1].title.en, /not legal requirements/);
   const g = guide('degree-bachelors');
   assert.ok(g.sections['before-departure'].some((b) => b.key === 'arrival:kr-arrival-required'));

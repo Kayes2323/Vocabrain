@@ -1,5 +1,5 @@
 import type { Scholarship, SourceRef, SourcedValue, University } from '@/lib/models';
-import { PL_AGH_FEES, PL_AMU_TUITION, PL_NAWA_BANACH, PL_READ, PL_STUDY_GOV_BANACH, PL_UJ_FEES, PL_UW_FEES, PL_WUT_HOW_TO_APPLY } from './pl-sources';
+import { PL_AGH_FEES, PL_AMU_TUITION, PL_NAWA_BANACH, PL_NAWA_BANACH_2026, PL_READ, PL_UJ_FEES, PL_UW_FEES, PL_WUT_HOW_TO_APPLY } from './pl-sources';
 
 /**
  * Poland: university examples, built the same way as my-registry.ts /
@@ -21,7 +21,7 @@ const fact = (value: string, source: SourceRef, opts: { status?: SourcedValue<st
   source,
   lastVerified: PL_READ,
   reviewedAt: PL_READ,
-  reviewAt: '2027-03-01',
+  reviewAt: '2027-06-14',
   status: opts.status ?? 'verified',
   confidence: source.sourceType === 'official-government' || source.sourceType === 'official-scholarship' ? 'high' : 'medium',
   ...(opts.notes ? { notes: opts.notes } : {}),
@@ -53,16 +53,15 @@ export const PL_SCHOLARSHIPS: Scholarship[] = [
     countryCode: 'PL',
     degreeLevels: ['masters'],
     coverage: fact(
-      'NAWA’s own programme page states the scholarship covers Master’s-level studies in Polish or English at Polish universities supervised by the Minister of Science and Higher Education, and includes a monthly stipend, exemption from tuition fees at public universities (or for a preparatory course), a one-off travel allowance of PLN 2,500, and for the English track a Polish-language-and-culture course.',
-      PL_NAWA_BANACH,
+      'Banach NAWA call No. 16/2026: full-time second-cycle studies in Polish or English, monthly scholarship PLN 2,500 (max 12 months/year), tuition exemption at public universities/preparatory course, one-off travel lump sum PLN 2,500.',
+      PL_NAWA_BANACH_2026,
     ),
     eligibility: fact(
-      'NAWA’s own programme page and study.gov.pl’s own reproduction of the official call for proposals name the Programme’s 36 eligible "countries covered by Polish Aid" exhaustively — Albania, Angola, Argentina, Armenia, Azerbaijan, Belarus, Bosnia and Herzegovina, Brazil, Montenegro, Philippines, Georgia, India, Indonesia, Iraq, Iran, Jordan, Kazakhstan, Kenya, Kosovo, Lebanon, North Macedonia, Mexico, Moldova, Mongolia, Nigeria, Palestine, Papua New Guinea, Peru, Rwanda, Senegal, Serbia, Tanzania, Tunisia, Ukraine, Uzbekistan and Vietnam — and Bangladesh was not found named anywhere on that list, so Bangladeshi eligibility for the Banach Programme is not confirmed.',
-      PL_STUDY_GOV_BANACH,
-      { status: 'not-verified' },
+      'Call No. 16/2026 named 36 eligible countries (Albania, Angola, Argentina, Armenia, Azerbaijan, Belarus, Bosnia and Herzegovina, Brazil, Montenegro, Philippines, Georgia, India, Indonesia, Iraq, Iran, Jordan, Kazakhstan, Kenya, Kosovo, Lebanon, North Macedonia, Mexico, Moldova, Mongolia, Nigeria, Palestine, Papua New Guinea, Peru, Rwanda, Senegal, Serbia, Tanzania, Tunisia, Ukraine, Uzbekistan, Vietnam). Bangladesh was not listed, so Bangladeshi citizens could not apply in the 2026 call; check the next call announcement, as lists change.',
+      PL_NAWA_BANACH_2026,
     ),
-    applicationMethod: fact('Through NAWA’s own online application system, following the official call for proposals; applicants may apply for Master’s studies starting 2026/2027, or a preparatory course followed by Master’s studies starting 2027/2028.', PL_NAWA_BANACH),
-    deadline: fact('Not itemized in full detail on the pages read for this guide; NAWA’s own page points applicants to the official call for proposals for exact dates, which were not independently read in full for this guide.', PL_NAWA_BANACH, { status: 'partly-verified' }),
+    applicationMethod: fact('Through the NAWA ICT system under the official call; 2026 call was for studies/preparatory course from winter semester 2026/27. No 2027 call found on 14 December 2026.', PL_NAWA_BANACH_2026),
+    deadline: fact('2026 call closed 8 May 2026, 15:00 Warsaw time (or earlier at group caps); results by 31 July 2026. Next call not announced as of 14 December 2026.', PL_NAWA_BANACH_2026),
     officialUrl: PL_NAWA_BANACH.url!,
     ...META,
   },

@@ -23,7 +23,7 @@ const fact = (value: string, source: SourceRef, opts: { status?: SourcedValue<st
   source,
   lastVerified: AU_READ,
   reviewedAt: AU_READ,
-  reviewAt: '2027-03-28',
+  reviewAt: '2027-06-14',
   status: opts.status ?? 'verified',
   confidence: 'high',
   ...(opts.notes ? { notes: opts.notes } : {}),

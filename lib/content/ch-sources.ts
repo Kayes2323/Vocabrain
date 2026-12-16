@@ -22,7 +22,7 @@ const sch = (name: string, url: string): SourceRef => ({ name, url, sourceType: 
 const uni = (name: string, url: string): SourceRef => ({ name, url, sourceType: 'official-university' });
 
 /** Read on this date; re-check within six months. */
-export const CH_READ = '2026-10-18';
+export const CH_READ = '2026-12-14';
 
 // SEM (sem.admin.ch) — State Secretariat for Migration: work rights, post-study job search, entry/visa
 export const CH_SEM_WORK_FAQ = gov('SEM – FAQ: Working (non-EU/EFTA students; after-graduation job search)', 'https://www.sem.admin.ch/sem/en/home/themen/arbeit/faq.html');
@@ -72,6 +72,28 @@ export const CH_UZH_LANGUAGE_REQUIREMENTS = uni('University of Zurich – Langua
 // University of Geneva (UNIGE)
 export const CH_UNIGE = uni('University of Geneva', 'https://www.unige.ch/en/university/presentation/');
 export const CH_UNIGE_FEES = uni('University of Geneva – Tuition fees (register at UNIGE)', 'https://www.unige.ch/immatriculations/en/informations/fees');
+
+// Added 2026-12-14 re-verification (Batch 7): swissuniversities, cantons, BAG student page
+export const CH_SWISSUNI_TUITION = gov('swissuniversities – Tuition Fees at Universities (academic year 2026–27)', 'https://www.swissuniversities.ch/en/themen/lehre-studium/information-on-studies/tuition-fees/tuition-fees-at-universities');
+export const CH_ETHZ_ADMISSION_BD = uni('ETH Zurich – Admission requirements 2026/27 by country (incl. Bangladesh HSC)', 'https://ethz.ch/content/dam/ethz/main/education/admission/bachelor/andere-qual/ETH-ZulassungsbedingungenHS2026_EN.pdf');
+export const CH_UNIBE_ADMISSION_BD = uni('University of Bern – Admission Requirements 2026/2027 (Bangladesh: 1st university degree)', 'https://www.unibe.ch/unibe/portal/content/e1006/e15237/e1466586/Zulassungbedingungen_e_26-27_eng.pdf');
+export const CH_UZH_VISA_GUIDELINES = uni('University of Zurich – Guidelines for Students with Visa Requirements (Canton Zurich CHF 21,000)', 'https://www.uzh.ch/en/studies/application/entry/guidelines.html');
+export const CH_UZH_DEADLINES = uni('University of Zurich – Application Deadlines (visa applicants 28 February)', 'https://www.uzh.ch/en/studies/application/deadlines.htm');
+export const CH_GE_STUDENT_FAQ = gov('Canton of Geneva (ge.ch) – Student permit FAQ: financial means CHF 20,000/year, work', 'https://www.ge.ch/en/ask-student-permit/frequently-asked-questions');
+export const CH_GE_FAMILY = gov('Canton of Geneva (ge.ch) – Family reunification, non-EU/EFTA nationals', 'https://www.ge.ch/en/applying-residence-permit-my-family-family-reunification/i-am-national-non-eu/efta-state');
+export const CH_BAG_STUDENTS = gov('Federal Office of Public Health (BAG) – Health insurance: foreign students in Switzerland (exemption)', 'https://www.bag.admin.ch/en/health-insurance-foreign-students-in-switzerland');
+export const CH_ETHZ_FINANCIAL = uni('ETH Zurich – Financial: living and study costs CHF 20,000–26,000 p.a.', 'https://ethz.ch/en/studies/financial.html');
+export const CH_ETHZ_MASTER_DATES = uni('ETH Zurich – Application Dates Autumn Semester 2027 (Master, international Bachelor 1–30 November 2026)', 'https://ethz.ch/en/studies/master/application/dates.html');
+export const CH_ETHZ_RESIDENCE = uni('ETH Zurich – Applying for a residence permit (permit/registration fees, CHF 21,000)', 'https://ethz.ch/en/studies/international/after-arrival/residence-permit/applying.html');
+export const CH_EPFL_RESIDENCE = uni('EPFL – Residence permit (Vaud, register within 14 days)', 'https://www.epfl.ch/education/studies/en/epfl-studies/immigration-en/residence-permit/');
+export const CH_SBFI_SGS_FAQ = sch('SBFI – Swiss Government Excellence Scholarships FAQ (postdoctoral discontinued from 2027/28)', 'https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships');
+export const CH_EDA_BD_CHECKLIST_2026 = gov('Embassy of Switzerland in Bangladesh – Student Visa Checklist (Dhaka, 18.10.2026)', 'https://backend.switzerland-bangladesh.eda.admin.ch/fileservice/sdweb-docs-prod-chbgdeda-files/files/2026/10/20/8110edef-e00b-4bd2-ba30-d4451d6acc67.pdf');
+
+// Added 2026-12-14 reader-test round 1: Zurich fee ordinance, UZH registration, national family law
+export const CH_ZH_FEE_ORDINANCE = gov('Canton of Zurich – Ausländerrechtliche Gebührenordnung LS 142.21 (visa authorisation CHF 95, item 2.1.1)', 'https://www.notes.zh.ch/appl/zhlex_r.nsf/WebView/061645AC009A7341C1258D2A00283967/$File/142.21_7.1.11_131.pdf');
+export const CH_UZH_REGISTRATION = uni('University of Zurich – After Entering Switzerland (registration CHF 40 + permit CHF 144, non-EU/EFTA)', 'https://www.uzh.ch/en/studies/application/entry/registration.html');
+export const CH_AIG_FAMILY = gov('Fedlex – Foreign Nationals and Integration Act (AIG), Art. 44 family reunification for B-permit holders', 'https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2007/758/20231015/de/html/fedlex-data-admin-ch-eli-cc-2007-758-20231015-de-html.html');
+export const CH_CH_FAMILY = gov('ch.ch (Swiss authorities portal) – Application for family reunification in Switzerland', 'https://www.ch.ch/en/family-and-partnership/family-reunification/');
 
 // QS World University Rankings 2027 (topuniversities.com)
 export const CH_ETHZ_QS = uni('QS World University Rankings 2027 – ETH Zurich (topuniversities.com)', 'https://www.topuniversities.com/universities/eth-zurich');

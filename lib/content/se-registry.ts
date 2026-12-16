@@ -1,5 +1,5 @@
 import type { Scholarship, SourceRef, SourcedValue, University } from '@/lib/models';
-import { SE_CHALMERS, SE_KTH, SE_LUND, SE_READ, SE_SISGP, SE_SU, SE_UU } from './se-sources';
+import { SE_CHALMERS, SE_KTH, SE_LUND, SE_READ, SE_SI_WOMEN, SE_SISGP, SE_SU, SE_UU } from './se-sources';
 
 /**
  * Sweden: university examples and scholarships. Universities are examples
@@ -12,7 +12,7 @@ const fact = (value: string, source: SourceRef): SourcedValue<string> => ({
   source,
   lastVerified: SE_READ,
   reviewedAt: SE_READ,
-  reviewAt: '2027-03-29',
+  reviewAt: '2027-06-14',
   status: 'verified',
   confidence: 'high',
 });
@@ -42,10 +42,22 @@ export const SE_SCHOLARSHIPS: Scholarship[] = [
     provider: 'government',
     countryCode: 'SE',
     degreeLevels: ['masters'],
-    coverage: fact('Full tuition fee coverage, a living allowance of SEK 12,000 a month and a one-time travel grant of SEK 15,000 (insurance is not included).', SE_SISGP),
-    eligibility: fact("Citizens of the 34 eligible countries, which include Bangladesh, applying for full-time master's studies in Sweden, with demonstrated work experience (3,000 hours for most countries) and leadership experience.", SE_SISGP),
-    applicationMethod: fact('Apply to the Swedish Institute in its application period (9–25 February 2026 for the autumn 2026 intake), using the application number from your University Admissions application.', SE_SISGP),
+    coverage: fact('Full tuition fee coverage, a living allowance of SEK 12,000 a month and a one-time travel grant of SEK 15,000 (insurance and the University Admissions application fee are not included; no extra grant for family members).', SE_SISGP),
+    eligibility: fact("Citizens of the 34 eligible countries, which include Bangladesh, applying for an eligible full-time master's programme in Governance, Public Health, Entrepreneurship and Innovation or STEM, with at least 3,000 hours of work experience before February 2027 (Bangladesh; maximum three employers) and leadership experience.", SE_SISGP),
+    applicationMethod: fact('First apply to master\'s programmes through University Admissions (16 October 2026–15 January 2027 for autumn 2027), then apply to the Swedish Institute in its portal 8–24 February 2027 (closes 14:59 CET); you must be admitted to an eligible programme on 1 April 2027, results 22 April 2027.', SE_SISGP),
     officialUrl: SE_SISGP.url!,
+    ...META,
+  },
+  {
+    id: 'se-si-women-stem',
+    name: 'Swedish Institute Pioneering Women in STEM',
+    provider: 'government',
+    countryCode: 'SE',
+    degreeLevels: ['masters'],
+    coverage: fact('Full tuition fee coverage, a living allowance of SEK 12,000 a month and a one-time travel grant of SEK 15,000 (insurance and the University Admissions application fee are not included; no extra grant for family members).', SE_SI_WOMEN),
+    eligibility: fact("Female citizens of the 10 eligible countries, which include Bangladesh, applying for an eligible full-time STEM master's programme in Sweden, with at least 3,000 hours of work experience before February 2027 (maximum three employers) and leadership experience.", SE_SI_WOMEN),
+    applicationMethod: fact('First apply to master\'s programmes through University Admissions (16 October 2026–15 January 2027 for autumn 2027), then apply to the Swedish Institute in its portal 8–24 February 2027 (closes 14:59 CET); you must be admitted to an eligible programme on 1 April 2027, results 22 April 2027.', SE_SI_WOMEN),
+    officialUrl: SE_SI_WOMEN.url!,
     ...META,
   },
 ];

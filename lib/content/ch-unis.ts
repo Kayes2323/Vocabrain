@@ -24,6 +24,10 @@ import {
   CH_UZH_LANGUAGE_REQUIREMENTS,
   CH_UZH_MASTER_ADMISSION,
   CH_UZH_QS,
+  CH_SWISSUNI_TUITION,
+  CH_ETHZ_ADMISSION_BD,
+  CH_UZH_DEADLINES,
+  CH_ETHZ_MASTER_DATES,
 } from './ch-sources';
 
 /**
@@ -70,8 +74,8 @@ const ETHZ: UniversityProfile = {
   ),
   tuition: {
     ...txt(
-      'ETH Zurich charges the same official rate to every Bachelor’s/Master’s student in a given fee group: CHF 730/semester (the "simple" fee) for students with Swiss or Liechtenstein citizenship, or who were resident in Switzerland/Liechtenstein when they obtained their university entrance qualification, or who meet specific family-reunification/permit criteria; CHF 2,190/semester (the "threefold" fee) for everyone else, which from Autumn Semester 2025 includes most foreign Bachelor’s and Master’s students who did not already live in Switzerland before their studies. The fee-group assignment happens once before the start of studies and is not revisited on progressing from Bachelor’s to Master’s.',
-      'ETH Zurich একই official rate প্রতিটি fee group-এর Bachelor\'s/Master\'s student-কে চার্জ করে: CHF 730/semester ("simple" fee) Swiss বা Liechtenstein নাগরিকত্ব থাকা, বা university entrance qualification পাওয়ার সময় Switzerland/Liechtenstein-এ resident ছিলেন, বা নির্দিষ্ট family-reunification/permit শর্ত পূরণ করা student-দের জন্য; CHF 2,190/semester ("threefold" fee) বাকি সবার জন্য, যা Autumn Semester 2025 থেকে পড়ার আগে Switzerland-এ না থাকা অধিকাংশ বিদেশি Bachelor\'s আর Master\'s student-কে অন্তর্ভুক্ত করে। Fee-group assignment পড়া শুরুর আগে একবার হয় আর Bachelor\'s থেকে Master\'s-এ progress করার সময় আবার দেখা হয় না।',
+      'ETH Zurich charges the same official rate to every Bachelor’s/Master’s student in a given fee group: CHF 730/semester (the "simple" fee) for students with Swiss or Liechtenstein citizenship, or who were resident in Switzerland/Liechtenstein when they obtained their university entrance qualification, or who meet specific family-reunification/permit criteria; CHF 2,190/semester (the "threefold" fee) for everyone else, which from Autumn Semester 2025 includes most foreign Bachelor’s and Master’s students who did not already live in Switzerland before their studies. The fee-group assignment happens once before the start of studies and is not revisited on progressing from Bachelor’s to Master’s. Other compulsory fees are CHF 74/semester (2026/27), so the foreign-student semester bill is CHF 2,264.',
+      'ETH Zurich একই official rate প্রতিটি fee group-এর Bachelor\'s/Master\'s student-কে চার্জ করে: CHF 730/semester ("simple" fee) Swiss বা Liechtenstein নাগরিকত্ব থাকা, বা university entrance qualification পাওয়ার সময় Switzerland/Liechtenstein-এ resident ছিলেন, বা নির্দিষ্ট family-reunification/permit শর্ত পূরণ করা student-দের জন্য; CHF 2,190/semester ("threefold" fee) বাকি সবার জন্য, যা Autumn Semester 2025 থেকে পড়ার আগে Switzerland-এ না থাকা অধিকাংশ বিদেশি Bachelor\'s আর Master\'s student-কে অন্তর্ভুক্ত করে। Fee-group assignment পড়া শুরুর আগে একবার হয় আর Bachelor\'s থেকে Master\'s-এ progress করার সময় আবার দেখা হয় না। অন্য compulsory fee সেমিস্টারে CHF 74 (2026/27), তাই বিদেশি student-এর সেমিস্টার bill CHF 2,264।',
       'verified',
       [CH_ETHZ_TUITION, CH_ETHZ_FEES_PDF],
     ),
@@ -79,7 +83,7 @@ const ETHZ: UniversityProfile = {
   },
   deadlines: txt('For Bachelor’s applicants with a non-Swiss matriculation certificate, the application period runs 1 December to 31 March (23:59 CET) for an Autumn Semester start — ETH Zurich admits Bachelor’s students only in Autumn. A German-language certificate is due by 31 March; for applicants needing the ETH Entrance Examination, the certificate of university admission is due later (e.g. by 15 October for Autumn Semester 2026).', 'Non-Swiss matriculation সনদসম্পন্ন Bachelor\'s আবেদনকারীদের জন্য, একটি Autumn Semester শুরুর জন্য application period 1 December থেকে 31 March (23:59 CET) পর্যন্ত চলে — ETH Zurich শুধু Autumn-এ Bachelor\'s student ভর্তি করে। একটি German-language সনদ 31 March-এর মধ্যে চাই; ETH Entrance Examination লাগা আবেদনকারীদের জন্য, university admission-এর সনদ পরে চাই (যেমন Autumn Semester 2026-এর জন্য 15 October-এর মধ্যে)।', 'verified', [CH_ETHZ_BACHELOR_APPLY, CH_ETHZ_BACHELOR_DATES]),
   nextIntake: intake('confirmed', [CH_ETHZ_BACHELOR_APPLY], b('Autumn Semester only (Bachelor’s)', 'শুধু Autumn Semester (Bachelor\'s)')),
-  admission: txt('Applicants with a non-Swiss upper-secondary school-leaving certificate apply online via eApply; admission requirements are country- and certificate-specific, and some applicants must pass the ETH Entrance Examination. A German-language certificate meeting ETH’s requirement must be submitted by the application deadline.', 'Non-Swiss upper-secondary school-leaving সনদসম্পন্ন আবেদনকারীরা eApply-এর মাধ্যমে online আবেদন করেন; ভর্তির শর্ত দেশ- আর সনদ-নির্দিষ্ট, আর কিছু আবেদনকারীকে ETH Entrance Examination পাস করতে হয়। ETH-র শর্ত পূরণ করা একটি German-language সনদ application deadline-এর মধ্যে জমা দিতে হয়।', 'verified', [CH_ETHZ_BACHELOR_APPLY]),
+  admission: txt('Applicants with a non-Swiss upper-secondary school-leaving certificate apply online via eApply; admission requirements are country- and certificate-specific. Bangladesh 2026/27: HSC + admission to the desired subject at a recognised Bangladeshi university + reduced ETH entrance examination, otherwise the comprehensive examination. German C1-level certificate by 31 March. Master’s with a foreign Bachelor’s: only 1–30 November window (Autumn 2027 window closed 30 November 2026).', 'Non-Swiss upper-secondary school-leaving সনদসম্পন্ন আবেদনকারীরা eApply-এর মাধ্যমে online আবেদন করেন; ভর্তির শর্ত দেশ- আর সনদ-নির্দিষ্ট, আর কিছু আবেদনকারীকে ETH Entrance Examination পাস করতে হয়। ETH-র শর্ত পূরণ করা একটি German-language সনদ application deadline-এর মধ্যে জমা দিতে হয়।', 'verified', [CH_ETHZ_BACHELOR_APPLY]),
   english: NOT_VERIFIED_FEE([CH_ETHZ_BACHELOR_APPLY]),
   documents: {
     required: [b('Non-Swiss upper-secondary school-leaving certificate', 'Non-Swiss upper-secondary school-leaving সনদ'), b('German-language certificate meeting ETH’s requirement, by the application deadline', 'Application deadline-এর মধ্যে ETH-র শর্ত পূরণ করা German-language সনদ'), b('Online application via eApply', 'eApply-এর মাধ্যমে online application')],
@@ -142,8 +146,8 @@ const EPFL: UniversityProfile = {
   ),
   tuition: {
     ...txt(
-      'EPFL charges the same federal fee structure as ETH Zurich: CHF 730/semester for students who qualify for the simple-fee group (Swiss/Liechtenstein citizenship or equivalent residence history), and CHF 2,190/semester for other students since autumn 2025 — which covers most foreign students who did not already live in Switzerland before their studies. Students not undertaking any credited study work for a whole semester pay only CHF 50 for that semester.',
-      'EPFL ETH Zurich-এর মতোই একই federal fee structure চার্জ করে: simple-fee group-এর জন্য যোগ্য student-দের (Swiss/Liechtenstein নাগরিকত্ব বা সমতুল্য residence history) জন্য CHF 730/semester, আর 2025 autumn থেকে অন্য student-দের জন্য CHF 2,190/semester — যা পড়ার আগে Switzerland-এ না থাকা অধিকাংশ বিদেশি student-কে কভার করে। একটি সম্পূর্ণ সেমিস্টারের জন্য কোনো credited study work না করা student সেই সেমিস্টারে শুধু CHF 50 দেন।',
+      'EPFL charges the same federal fee structure as ETH Zurich: CHF 730/semester for students who qualify for the simple-fee group (Swiss/Liechtenstein citizenship or equivalent residence history), and CHF 2,190/semester for other students since autumn 2025 — which covers most foreign students who did not already live in Switzerland before their studies. Compulsory charges add CHF 50/semester (2026/27 swissuniversities range CHF 25–50), so the foreign-student semester bill is about CHF 2,240.',
+      'EPFL ETH Zurich-এর মতোই একই federal fee structure চার্জ করে: simple-fee group-এর জন্য যোগ্য student-দের (Swiss/Liechtenstein নাগরিকত্ব বা সমতুল্য residence history) জন্য CHF 730/semester, আর 2025 autumn থেকে অন্য student-দের জন্য CHF 2,190/semester — যা পড়ার আগে Switzerland-এ না থাকা অধিকাংশ বিদেশি student-কে কভার করে। Compulsory charge সেমিস্টারে CHF 50 যোগ হয় (2026/27 swissuniversities range CHF 25–50), তাই বিদেশি student-এর সেমিস্টার bill প্রায় CHF 2,240।',
       'verified',
       [CH_EPFL_TUITION],
     ),
@@ -151,7 +155,7 @@ const EPFL: UniversityProfile = {
   },
   deadlines: txt('Bachelor’s admission criteria are assessed on an ongoing basis per EPFL’s own admission page; Master’s applications close either 15 December or 31 March, whichever window the applicant chooses.', 'EPFL-এর নিজের admission page অনুযায়ী Bachelor\'s ভর্তির শর্ত চলমান ভিত্তিতে মূল্যায়ন করা হয়; Master\'s application আবেদনকারীর বাছা window অনুযায়ী 15 December বা 31 March-এ বন্ধ হয়।', 'partly-verified', [CH_EPFL_BACHELOR_ADMISSION, CH_EPFL_MASTER_ONLINE_APPLY]),
   nextIntake: intake('confirmed', [CH_EPFL_MASTER_ONLINE_APPLY], b('Autumn', 'Autumn')),
-  admission: txt('Bachelor’s: EPFL requires CEFR B2-level French for all applicants, including those from EU/EFTA/UK countries, the International Baccalaureate, or any other upper-secondary system, unless French was part of their upper-secondary education. Master’s: open to anyone holding a relevant Bachelor’s degree from a university, limited to one programme application per academic year, with an application fee of CHF 150 for a foreign Bachelor’s-degree holder (CHF 0 for an EPFL Bachelor’s graduate).', 'Bachelor\'s: EPFL সব আবেদনকারীর জন্য CEFR B2-level ফ্রেঞ্চ চায়, EU/EFTA/UK দেশ, International Baccalaureate, বা অন্য কোনো upper-secondary system থেকে আসা আবেদনকারীসহ, যদি না তাদের upper-secondary শিক্ষায় ফ্রেঞ্চ ছিল। Master\'s: একটি university-র সম্পর্কিত Bachelor\'s degree থাকা যে কারো জন্য খোলা, প্রতি academic year-এ একটি programme application-এ সীমাবদ্ধ, একটি বিদেশি Bachelor\'s-degree holder-এর জন্য CHF 150 application fee সহ (EPFL Bachelor\'s graduate-এর জন্য CHF 0)।', 'verified', [CH_EPFL_BACHELOR_ADMISSION, CH_EPFL_MASTER_ONLINE_APPLY]),
+  admission: txt('Bachelor’s: non-EU/EFTA/UK certificates (incl. Bangladesh HSC) go through the EPFL entrance examination; first-year places capped at 3,000 since 2025 (everyone who passes the exam is admitted). EPFL requires CEFR B2-level French (C1 recommended) for all applicants, including those from EU/EFTA/UK countries, the International Baccalaureate, or any other upper-secondary system, unless French was part of their upper-secondary education. Master’s: open to anyone holding a relevant Bachelor’s degree from a university, limited to one programme application per academic year, with an application fee of CHF 150 for a foreign Bachelor’s-degree holder (CHF 0 for an EPFL Bachelor’s graduate).', 'Bachelor\'s: non-EU/EFTA/UK সনদ (Bangladesh HSC-সহ) EPFL entrance examination দিয়ে যায়; 2025 থেকে প্রথম বছরের জায়গা 3,000-এ সীমাবদ্ধ (exam পাস করলে নিশ্চিত)। EPFL সব আবেদনকারীর জন্য CEFR B2-level ফ্রেঞ্চ চায় (C1 সুপারিশ), EU/EFTA/UK দেশ, International Baccalaureate, বা অন্য কোনো upper-secondary system থেকে আসা আবেদনকারীসহ, যদি না তাদের upper-secondary শিক্ষায় ফ্রেঞ্চ ছিল। Master\'s: একটি university-র সম্পর্কিত Bachelor\'s degree থাকা যে কারো জন্য খোলা, প্রতি academic year-এ একটি programme application-এ সীমাবদ্ধ, একটি বিদেশি Bachelor\'s-degree holder-এর জন্য CHF 150 application fee সহ (EPFL Bachelor\'s graduate-এর জন্য CHF 0)।', 'verified', [CH_EPFL_BACHELOR_ADMISSION, CH_EPFL_MASTER_ONLINE_APPLY]),
   english: txt('Not required at Bachelor’s level (French B2 is required instead). At Master’s level, the programme’s own language of instruction applies (several, including Computer Science, are taught entirely in English); TOEFL/IELTS certificates are welcomed but not required for Computer Science.', 'Bachelor\'s level-এ আবশ্যক না (এর পরিবর্তে French B2 লাগে)। Master\'s level-এ, programme-এর নিজস্ব পড়ানোর ভাষা প্রযোজ্য (Computer Science-সহ কয়েকটি সম্পূর্ণ ইংরেজিতে পড়ানো হয়); Computer Science-এর জন্য TOEFL/IELTS সনদ স্বাগত কিন্তু আবশ্যক না।', 'verified', [CH_EPFL_BACHELOR_ADMISSION, CH_EPFL_MASTER_ADMISSION]),
   documents: {
     required: [b('CEFR B2 French-proficiency attestation (Bachelor’s, unless exempt)', 'CEFR B2 French-দক্ষতার attestation (Bachelor\'s, exempt না হলে)'), b('University degree certificate(s) (Master’s, once available)', 'University degree সনদ (Master\'s, available হলে)'), b('Online application form', 'Online application form')],
@@ -191,15 +195,15 @@ const UZH: UniversityProfile = {
   ),
   tuition: {
     ...txt(
-      'A base tuition fee of CHF 720 per semester applies to all students, plus a surcharge for foreign students: CHF 500/semester at Bachelor’s level, or CHF 100/semester at Master’s, PhD or Teacher-training level. The application fee itself is CHF 100 generally, or CHF 150 for Bachelor’s/Master’s applicants with a foreign qualification (from 1 January 2025).',
-      'সব student-এর জন্য একটি CHF 720 base tuition fee প্রতি সেমিস্টারে প্রযোজ্য, সঙ্গে বিদেশি student-দের জন্য একটি surcharge: Bachelor\'s level-এ CHF 500/semester, বা Master\'s, PhD, বা Teacher-training level-এ CHF 100/semester। Application fee নিজেই সাধারণত CHF 100, বা বিদেশি যোগ্যতাসম্পন্ন Bachelor\'s/Master\'s আবেদনকারীদের জন্য CHF 150 (1 January 2025 থেকে)।',
+      'A base tuition fee of CHF 720 per semester applies to all students, plus a surcharge for foreign students: CHF 500/semester at Bachelor’s level, or CHF 100/semester at Master’s, PhD or Teacher-training level. Other compulsory fees are CHF 59/semester (2026/27): foreign Bachelor semester bill CHF 1,279, Master CHF 879. Application fee CHF 150 with a foreign qualification.',
+      'সব student-এর জন্য একটি CHF 720 base tuition fee প্রতি সেমিস্টারে প্রযোজ্য, সঙ্গে বিদেশি student-দের জন্য একটি surcharge: Bachelor\'s level-এ CHF 500/semester, বা Master\'s, PhD, বা Teacher-training level-এ CHF 100/semester। অন্য compulsory fee সেমিস্টারে CHF 59 (2026/27): বিদেশি Bachelor সেমিস্টার bill CHF 1,279, Master CHF 879। বিদেশি যোগ্যতায় application fee CHF 150।',
       'verified',
       [CH_UZH_FEES],
     ),
     money: { amount: 720, max: 1220, currency: 'CHF', period: 'semester' },
   },
-  deadlines: NOT_VERIFIED_FEE([CH_UZH_BACHELOR_ADMISSION]),
-  nextIntake: intake('not-published', [CH_UZH_BACHELOR_ADMISSION]),
+  deadlines: txt('Autumn: visa-requiring applicants 1 January–28 February (2027: by 28 February 2027); others to 30 April. Spring visa applicants 1–31 July. Deadlines cannot be extended.', 'Autumn: visa-প্রয়োজন আবেদনকারী 1 January–28 February (2027: 28 February 2027-এর মধ্যে); অন্যরা 30 April পর্যন্ত। Spring visa আবেদনকারী 1–31 July। Deadline বাড়ানো যায় না।', 'verified', [CH_UZH_DEADLINES]),
+  nextIntake: intake('confirmed', [CH_UZH_DEADLINES], b('Autumn (visa applicants by 28 February)', 'Autumn (visa আবেদনকারী 28 February-এর মধ্যে)')),
   admission: txt('Bachelor’s: requires a diploma (at least a Bachelor’s-level qualification) from a state-accredited non-Swiss university, or an upper-secondary qualification recognised as equivalent, per country-specific rules published by swissuniversities.ch; some applicants must sit the Complementary Examination (ECUS). Master’s: academic admission requirements are set per faculty/programme and a complete application dossier generally takes up to three months to assess.', 'Bachelor\'s: একটি state-accredited non-Swiss university থেকে একটি diploma (অন্তত Bachelor\'s-level যোগ্যতা), বা swissuniversities.ch-এর প্রকাশিত দেশ-নির্দিষ্ট নিয়ম অনুযায়ী সমতুল্য স্বীকৃত একটি upper-secondary যোগ্যতা লাগে; কিছু আবেদনকারীকে Complementary Examination (ECUS) দিতে হয়। Master\'s: academic ভর্তির শর্ত প্রতি faculty/programme ঠিক হয় আর একটি সম্পূর্ণ application dossier মূল্যায়ন করতে সাধারণত তিন মাস পর্যন্ত সময় লাগে।', 'verified', [CH_UZH_BACHELOR_ADMISSION, CH_UZH_MASTER_ADMISSION]),
   english: txt('For English-taught study programmes: IELTS Academic 7.0 overall (minimum 6.5 in Speaking and Writing, certificate not older than 2 years), or TOEFL iBT 100 (test date before 21 January 2026; a new scale of 5, with minimum 5 in Speaking/Writing, applies for test dates from that date), or C1 Advanced grade B, or C2 Proficiency. A UZH Bachelor’s degree exempts an applicant from this requirement.', 'ইংরেজি-মাধ্যম study programme-এর জন্য: IELTS Academic 7.0 overall (Speaking আর Writing-এ ন্যূনতম 6.5, সনদ 2 বছরের বেশি পুরনো না), বা TOEFL iBT 100 (21 January 2026-এর আগে test date; সেই তারিখ থেকে Speaking/Writing-এ ন্যূনতম 5 সহ একটি নতুন 5-স্কেল প্রযোজ্য), বা C1 Advanced grade B, বা C2 Proficiency। একটি UZH Bachelor\'s degree একজন আবেদনকারীকে এই শর্ত থেকে exempt করে।', 'verified', [CH_UZH_LANGUAGE_REQUIREMENTS]),
   documents: {
@@ -247,9 +251,9 @@ const UNIGE: UniversityProfile = {
     ),
     money: { amount: 500, currency: 'CHF', period: 'semester' },
   },
-  deadlines: NOT_VERIFIED_FEE([CH_UNIGE_FEES]),
-  nextIntake: intake('not-published', [CH_UNIGE_FEES]),
-  admission: NOT_VERIFIED_FEE([CH_UNIGE_FEES]),
+  deadlines: txt('Autumn 2027: foreign-diploma / visa-requiring candidates by 28 February 2027 (programme sheets); Swiss-diploma non-visa candidates by 30 April 2027.', 'Autumn 2027: বিদেশি-diploma / visa-প্রয়োজন প্রার্থী 28 February 2027-এর মধ্যে (programme sheet); Swiss-diploma non-visa প্রার্থী 30 April 2027-এর মধ্যে।', 'partly-verified', [CH_UNIGE_FEES]),
+  nextIntake: intake('confirmed', [CH_UNIGE_FEES], b('Autumn (foreign diploma by 28 February 2027)', 'Autumn (বিদেশি diploma 28 February 2027-এর মধ্যে)')),
+  admission: txt('Teaching mainly in French; non-Francophones generally face UNIGE’s eliminatory French test (B2 level) unless exempt by certificate. Bangladesh HSC equivalence was not confirmed 14 December 2026 — ask UNIGE admissions in writing before paying.', 'পড়ানো মূলত French-এ; non-Francophone-দের সাধারণত UNIGE-র eliminatory French test (B2 level) দিতে হয়, সনদে exempt না হলে। Bangladesh HSC সমতুল্যতা 14 December 2026-এ নিশ্চিত হয়নি — টাকা দেওয়ার আগে UNIGE admissions-কে লিখে জিজ্ঞাসা করুন।', 'partly-verified', [CH_UNIGE_FEES]),
   english: NOT_VERIFIED_FEE([CH_UNIGE_FEES]),
   documents: {
     required: [],
@@ -257,7 +261,7 @@ const UNIGE: UniversityProfile = {
     status: 'not-verified',
     sources: [CH_UNIGE_FEES],
   },
-  applicationFee: txt('Registration fees of CHF 500/semester (CHF 65 fixed + CHF 435 administrative) are stated on UNIGE’s own page; a distinct one-off application fee separate from this registration fee was not itemized on the page read for this guide.', 'UNIGE-র নিজের page-এ CHF 500/semester (CHF 65 fixed + CHF 435 administrative) registration fee বলা আছে; এই registration fee থেকে আলাদা একটি স্বতন্ত্র one-off application fee এই guide-এর জন্য পড়া page-এ তালিকাভুক্ত ছিল না।', 'partly-verified', [CH_UNIGE_FEES]),
+  applicationFee: txt('Registration fees of CHF 500/semester (CHF 65 fixed + CHF 435 administrative) are stated on UNIGE’s own page; swissuniversities 2026/27 lists a one-time fee of CHF 65 for non-Swiss qualifications.', 'UNIGE-র নিজের page-এ CHF 500/semester (CHF 65 fixed + CHF 435 administrative) registration fee বলা আছে; swissuniversities 2026/27 non-Swiss যোগ্যতার জন্য একবারের CHF 65 fee তালিকাভুক্ত করে।', 'partly-verified', [CH_UNIGE_FEES]),
   scholarships: NOT_VERIFIED_FEE([CH_UNIGE_FEES]),
   applicationRoute: NOT_VERIFIED_FEE([CH_UNIGE_FEES]),
   steps: {
@@ -286,9 +290,9 @@ export const CH_UNI_LAYER: CountryUniversityLayer = {
     },
     {
       id: 'ch-minimum-funds-amount',
-      label: b('A single official nationwide minimum-funds figure for the student visa', 'Student visa-র জন্য একটি একক official জাতীয় ন্যূনতম-funds সংখ্যা'),
+      label: b('A single official nationwide minimum-funds figure / Vaud non-EU figure', 'একক official জাতীয় ন্যূনতম-funds সংখ্যা / Vaud non-EU সংখ্যা'),
       status: 'not-verified',
-      note: 'The Embassy of Switzerland in Bangladesh’s own checklist assesses a sponsor declaration and financial documents per application rather than naming one fixed amount; cantons may also set their own figures, which were not itemized on an official page read for this guide.',
+      note: 'Cantonal figures verified 2026-12-14: Zurich CHF 21,000/year own-name FINMA bank, Geneva CHF 20,000/year. Vaud non-EU figure and a single nationwide amount remain not verified.',
     },
   ],
   lastVerified: READ,

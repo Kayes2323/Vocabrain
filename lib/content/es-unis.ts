@@ -2,6 +2,7 @@ import type { Bilingual, SourceRef } from '@/lib/models';
 import type { CountryUniversityLayer, DataStatus, IntakeInfo, ProgramProfile, SourcedText, UniversityProfile } from '@/lib/abroad/university-layer';
 import {
   ES_EMBAJADA_DHAKA,
+  ES_GENCAT_PREUS,
   ES_IEU_ADMISSION_PROCESS,
   ES_IEU_BIR_FEES,
   ES_IEU_ENTRY_REQUIREMENTS,
@@ -15,10 +16,13 @@ import {
   ES_UAM_QS,
   ES_UAM_STUDY_ABROAD,
   ES_UB_INTERNATIONAL,
+  ES_UB_ENROLMENT,
   ES_UB_PREUS,
   ES_UB_QS,
   ES_UCM_APPLICATION,
   ES_UCM_FEES,
+  ES_UCM_PRECIOS_GRADO,
+  ES_UCM_PRECIOS_MASTER,
   ES_UCM_QS,
 } from './es-sources';
 
@@ -33,10 +37,10 @@ import {
  * profile. Unlike a country with one national tuition figure, Spain's
  * public universities' fees are set per autonomous region (Madrid,
  * Catalonia) and charged per ECTS credit, so the exact current
- * euro-per-credit figures are left not-verified where this guide could
- * not independently confirm them from each university's own linked price
- * tables; IE University, a private institution, publishes its own
- * figures directly and those are shown as verified. Anything that could
+ * euro-per-credit figures were re-verified 2026-12-14 (UCM grado/master,
+ * UB/UAB master non-EU); UB/UAB non-EU grado price and UAM's own PDF
+ * remain unverified. IE University, a private institution, publishes
+ * its own figures directly and those are shown as verified. Anything that could
  * not be verified on an official page is left marked unverified — never
  * guessed.
  */
@@ -49,7 +53,7 @@ const intake = (status: IntakeInfo['status'], sources: SourceRef[], value?: Bili
 const NOT_VERIFIED_FEE = (sources: SourceRef[]) => txt('Not verified — check the institution’s official admissions page.', 'যাচাই হয়নি — institution-এর official admissions page দেখুন।', 'not-verified', sources);
 const VISA_STEP = {
   title: b('Apply for Spain’s long-stay study authorisation', 'Spain-র long-stay study authorisation-এর আবেদন করুন'),
-  body: b('Once admitted, apply in person before the Embassy of Spain in Dhaka (the Spanish mission with jurisdiction over Bangladesh) for the long-stay study authorisation, at least two months before studies begin. The Ministerio de Inclusión’s own page states a decision is due within one month (silence counts as refusal); an approved visa must be collected within two months. See the Spain student-visa section on the country page.', 'ভর্তি হলে, পড়াশোনা শুরুর অন্তত দুই মাস আগে, Dhaka-তে Spain-র Embassy (Bangladesh-এর উপর jurisdiction থাকা Spanish mission)-এ ব্যক্তিগতভাবে long-stay study authorisation-এর আবেদন করুন। Ministerio de Inclusión-এর নিজের page বলে সিদ্ধান্ত এক মাসের মধ্যে হওয়ার কথা (silence প্রত্যাখ্যান হিসেবে গণনা হয়); একটি অনুমোদিত visa দুই মাসের মধ্যে সংগ্রহ করতে হয়। Country page-এর Spain student-visa অংশ দেখুন।'),
+  body: b('Once admitted, apply at least two months before studies begin. Confirm the desk in writing first: the Embassy page (23 Nov 2026) says national visas are handed in at BLS Banani by phone appointment, BLS still says students apply directly at the Embassy; fee on the BLS page is BDT 12,587 + BDT 2,402 service. Decision within one month (silence is refusal); collect an approved visa within two months.', 'ভর্তি হলে পড়াশোনা শুরুর অন্তত দুই মাস আগে আবেদন করুন। আগে desk লিখিতভাবে নিশ্চিত করুন: Embassy page (23 Nov 2026) বলে national visa ফোনে appointment নিয়ে BLS Banani-তে জমা, BLS এখনো বলে student সরাসরি Embassy-তে; BLS page-এ fee BDT 12,587 + service BDT 2,402। সিদ্ধান্ত এক মাসে (নীরবতা প্রত্যাখ্যান); অনুমোদিত visa দুই মাসের মধ্যে তুলুন।'),
 };
 
 // ------------------------------------------------------------------ universities
@@ -69,11 +73,12 @@ const UCM: UniversityProfile = {
   ),
   tuition: {
     ...txt(
-      'Set annually by the Comunidad de Madrid (Madrid’s regional government), charged per registered ECTS credit at a rate that depends on the "nivel de experimentalidad" (experimental level) of the degree. International students without permanent residence, or from a country without an exchange agreement with Spain, pay the higher "fourth registration" per-credit rate from their first year, per UCM’s own page — the exact current euro-per-credit figures sit in a linked price table that was not independently read for this guide, so no single euro figure is confirmed here.',
-      'Comunidad de Madrid (Madrid-র regional government) প্রতি বছর এটা ঠিক করে, প্রতি registered ECTS credit-এ চার্জ করা হয় degree-র "nivel de experimentalidad" (experimental level)-এর উপর নির্ভর করা একটি rate-এ। Permanent residence না থাকা, বা Spain-র সাথে exchange agreement না থাকা দেশের international student-রা, UCM-এর নিজের page অনুযায়ী, প্রথম বছর থেকে উচ্চতর "fourth registration" per-credit rate দেন — সঠিক চলতি euro-per-credit সংখ্যা একটি সংযুক্ত price table-এ আছে যা এই guide-এর জন্য স্বাধীনভাবে পড়া হয়নি, তাই এখানে একটি euro সংখ্যা নিশ্চিত হয়নি।',
-      'partly-verified',
-      [ES_UCM_FEES],
+      '2026/27: Madrid charges non-resident grado students the fourth-registration rate, EUR 113.71–136.44 per ECTS by experimental level = EUR 6,823–8,186 for 60 ECTS (EU/resident first registration EUR 16.92–20.68/credit is not your price). General master non-resident third-registration EUR 84.07/credit = EUR 5,044 for 60 ECTS. Plus small secretariat fees.',
+      '2026/27: Madrid non-resident grado student-দের fourth-registration rate নেয়, experimental level অনুযায়ী প্রতি ECTS EUR 113.71–136.44 = 60 ECTS-এ EUR 6,823–8,186 (EU/resident first registration প্রতি credit EUR 16.92–20.68 আপনার দাম নয়)। সাধারণ master-এ non-resident third-registration প্রতি credit EUR 84.07 = 60 ECTS-এ EUR 5,044। সঙ্গে ছোট secretariat fee।',
+      'verified',
+      [ES_UCM_PRECIOS_GRADO, ES_UCM_PRECIOS_MASTER],
     ),
+    money: { amount: 6823, currency: 'EUR', period: 'year' },
   },
   deadlines: NOT_VERIFIED_FEE([ES_UCM_APPLICATION]),
   nextIntake: intake('not-published', [ES_UCM_APPLICATION]),
@@ -111,11 +116,12 @@ const UB: UniversityProfile = {
   ),
   tuition: {
     ...txt(
-      'UB’s own "Preu de la matrícula" page states that for the 2026-2027 academic year, fees are fixed by DECRET 96/2026, de 16 de juny, pel qual es fixen els preus dels serveis acadèmics a les universitats públiques de Catalunya (the Catalan regional government’s own decree) — the exact current euro-per-credit figures were not independently read from UB’s own linked price tables for this guide, so no single euro figure is confirmed here.',
-      'UB-এর নিজের "Preu de la matrícula" page বলে 2026-2027 academic year-এর জন্য, fee DECRET 96/2026, de 16 de juny, pel qual es fixen els preus dels serveis acadèmics a les universitats públiques de Catalunya (Catalan regional government-এর নিজের decree) দিয়ে ঠিক হয় — এই guide-এর জন্য UB-এর নিজের সংযুক্ত price table থেকে সঠিক চলতি euro-per-credit সংখ্যা স্বাধীনভাবে পড়া হয়নি, তাই এখানে একটি euro সংখ্যা নিশ্চিত হয়নি।',
+      'Master 2026/27 (Decret 96/2026): non-EU non-resident EUR 82/credit = EUR 4,920 for 60 ECTS (EU/resident EUR 19.37/credit), plus enrolment charges. Grado general Catalan price is EUR 17.69/credit = EUR 1,061/60 ECTS, but UB’s non-EU non-resident grado price was not confirmed on an official page read 2026-12-14 — get it in writing before budgeting.',
+      'Master 2026/27 (Decret 96/2026): non-EU non-resident প্রতি credit EUR 82 = 60 ECTS-এ EUR 4,920 (EU/resident প্রতি credit EUR 19.37), সঙ্গে enrolment charge। Grado-র সাধারণ Catalan দাম প্রতি credit EUR 17.69 = 60 ECTS-এ EUR 1,061, কিন্তু UB-র non-EU non-resident grado দাম 2026-12-14-এ পড়া official page-এ নিশ্চিত হয়নি — বাজেটের আগে লিখিতভাবে নিন।',
       'partly-verified',
-      [ES_UB_PREUS],
+      [ES_UB_ENROLMENT, ES_GENCAT_PREUS],
     ),
+    money: { amount: 4920, currency: 'EUR', period: 'year' },
   },
   deadlines: NOT_VERIFIED_FEE([ES_UB_INTERNATIONAL]),
   nextIntake: intake('not-published', [ES_UB_INTERNATIONAL]),
@@ -152,12 +158,12 @@ const UAB: UniversityProfile = {
   ),
   tuition: {
     ...txt(
-      'UAB’s own "Prices" page for university master’s degrees states a general fee of EUR 19.37 per credit for most non-professional-oriented master’s degrees, plus a separate "equivalence study for foreign degrees to gain access to master from outside the European Union" fee specifically for non-EU applicants — the exact current euro amount of that equivalence-study fee was not itemized on the page read for this guide.',
-      'UAB-এর নিজের university master\'s degree-র "Prices" page অধিকাংশ non-professional-oriented master\'s degree-র জন্য প্রতি credit-এ সাধারণ fee EUR 19.37 বলে, সঙ্গে European Union-এর বাইরের আবেদনকারীদের জন্য বিশেষভাবে একটি আলাদা "equivalence study for foreign degrees to gain access to master from outside the European Union" fee — এই guide-এর জন্য পড়া page-এ সেই equivalence-study fee-র সঠিক চলতি euro পরিমাণ তালিকাভুক্ত ছিল না।',
+      'Official master 2026/27: professional-qualifying masters non-UE EUR 66/credit = EUR 3,960 for 60 ECTS (UE EUR 17.69); other masters UE EUR 19.37/credit with the non-UE price in UAB’s fees calculator — check your programme. Equivalence study for a non-EU degree EUR 218.15; record/services about EUR 139.80. Grado general Catalan price EUR 17.69/credit; UAB non-EU grado price not confirmed officially today.',
+      'Official master 2026/27: professional-qualifying master-এ non-UE প্রতি credit EUR 66 = 60 ECTS-এ EUR 3,960 (UE EUR 17.69); অন্য master-এ UE প্রতি credit EUR 19.37, non-UE দাম UAB fees calculator-এ — নিজের programme দেখুন। Non-EU degree-র equivalence study EUR 218.15; record/services প্রায় EUR 139.80। Grado সাধারণ Catalan দাম প্রতি credit EUR 17.69; UAB non-EU grado দাম আজ officially নিশ্চিত হয়নি।',
       'partly-verified',
-      [ES_UAB_PRICES],
+      [ES_UAB_PRICES, ES_GENCAT_PREUS],
     ),
-    money: { amount: 19.37, currency: 'EUR', period: 'semester' },
+    money: { amount: 3960, currency: 'EUR', period: 'year' },
   },
   deadlines: NOT_VERIFIED_FEE([ES_UAB_ADMISSION]),
   nextIntake: intake('not-published', [ES_UAB_ADMISSION]),
@@ -195,8 +201,8 @@ const UAM: UniversityProfile = {
   ),
   tuition: {
     ...txt(
-      'UAM’s own "Precios públicos" page lists downloadable PDFs for the per-credit price of Bachelor’s (Grado) programmes and a separate PDF specifically titled "precios para estudiantes extranjeros" (prices for foreign students) — these are set by the Comunidad de Madrid, as at UCM, but the exact current euro figures in those PDFs were not independently read for this guide, so no single euro figure is confirmed here.',
-      'UAM-এর নিজের "Precios públicos" page Bachelor\'s (Grado) programme-এর per-credit price-এর জন্য downloadable PDF তালিকাভুক্ত করে, সঙ্গে বিশেষভাবে "precios para estudiantes extranjeros" (foreign student-দের জন্য price) নামের একটি আলাদা PDF — এগুলো UCM-এর মতোই Comunidad de Madrid দিয়ে ঠিক হয়, কিন্তু এই guide-এর জন্য সেই PDF-এর সঠিক চলতি euro সংখ্যা স্বাধীনভাবে পড়া হয়নি, তাই এখানে একটি euro সংখ্যা নিশ্চিত হয়নি।',
+      'UAM is under the same Comunidad de Madrid price decree as UCM, where non-resident grado students pay the fourth-registration rate (UCM 2026/27: EUR 113.71–136.44/credit = EUR 6,823–8,186 for 60 ECTS). UAM’s own foreign-student price PDF was not independently read today, so confirm your exact UAM price in writing rather than assuming the UCM table.',
+      'UAM UCM-এর মতোই Comunidad de Madrid price decree-র অধীনে, যেখানে non-resident grado student fourth-registration rate দেন (UCM 2026/27: প্রতি credit EUR 113.71–136.44 = 60 ECTS-এ EUR 6,823–8,186)। UAM-এর নিজের foreign-student price PDF আজ স্বাধীনভাবে পড়া হয়নি, তাই UCM table ধরে না নিয়ে নিজের সঠিক UAM দাম লিখিতভাবে নিশ্চিত করুন।',
       'partly-verified',
       [ES_UAM_PRECIOS],
     ),
@@ -233,8 +239,8 @@ const IEU_BIR: ProgramProfile = {
     ...txt('EUR 27,300 for the first year of the programme (tuition is reviewed and adjusted annually for the full duration of the degree), per IE University’s own page — well above public-university levels.', 'Programme-এর প্রথম বছরের জন্য EUR 27,300 (tuition প্রতি বছর পুনর্বিবেচিত আর পুরো degree-র জন্য সমন্বিত হয়), IE University-র নিজের page অনুযায়ী — public-university level-এর থেকে অনেক বেশি।', 'verified', [ES_IEU_BIR_FEES]),
     money: { amount: 27300, currency: 'EUR', period: 'year' },
   },
-  deadline: NOT_VERIFIED_FEE([ES_IEU_ADMISSION_PROCESS]),
-  nextIntake: intake('confirmed', [ES_IEU_ADMISSION_PROCESS], b('2027-2028 admissions cycle, run across several rounds', '2027-2028 admissions cycle, কয়েকটি round জুড়ে')),
+  deadline: txt('2027/28 rounds: Round 2 by 15 January 2027 (decision by 19 February), Round 3 by 5 March 2027 (decision by 23 April); Early Round and Round 1 closed.', '2027/28 round: Round 2 15 January 2027-এর মধ্যে (সিদ্ধান্ত 19 February-এর মধ্যে), Round 3 5 March 2027-এর মধ্যে (সিদ্ধান্ত 23 April-এর মধ্যে); Early Round ও Round 1 বন্ধ।', 'verified', [ES_IEU_ADMISSION_PROCESS]),
+  nextIntake: intake('confirmed', [ES_IEU_ADMISSION_PROCESS], b('September 2027 entry; Round 2 closes 15 January 2027', 'September 2027 entry; Round 2 বন্ধ 15 January 2027')),
   requirements: txt('A secondary-school qualification recognised as giving access to Spanish university study, assessed per the applicant’s own education system (IE University’s own entry-requirements page details specific rules for IB, A-Levels and other systems); an IEU admissions test measuring verbal, logical and numerical skills; and, for non-EU applicants, timely attention to the visa process once admitted.', 'আবেদনকারীর নিজের education system অনুযায়ী মূল্যায়ন করা, Spanish university study-এর access দেওয়ার মতো স্বীকৃত একটি secondary-school যোগ্যতা (IE University-র নিজের entry-requirements page IB, A-Levels, আর অন্য system-এর জন্য নির্দিষ্ট নিয়ম বর্ণনা করে); verbal, logical, আর numerical দক্ষতা মাপা একটি IEU admissions test; আর, non-EU আবেদনকারীদের জন্য, ভর্তি হলে visa process-এর প্রতি সময়মতো মনোযোগ।', 'verified', [ES_IEU_ENTRY_REQUIREMENTS, ES_IEU_ADMISSION_PROCESS]),
   english: txt('Minimum TOEFL 100 (105 recommended), minimum IELTS 7 (7.5 recommended), or minimum Duolingo English Test score of 130, per IE University’s own admission-process page.', 'IE University-র নিজের admission-process page অনুযায়ী, ন্যূনতম TOEFL 100 (105 সুপারিশ করা), ন্যূনতম IELTS 7 (7.5 সুপারিশ করা), বা ন্যূনতম Duolingo English Test স্কোর 130।', 'verified', [ES_IEU_ADMISSION_PROCESS]),
   applyVia: b('IE University’s own online application system', 'IE University-র নিজস্ব online application system'),
@@ -258,15 +264,15 @@ const IEU: UniversityProfile = {
   ),
   tuition: {
     ...txt(
-      'Set entirely by IE University itself, far above public-university levels, and published directly on its own programme pages — e.g. EUR 27,300 for the first year of the Bachelor in International Relations and EUR 34,500 for the Master in International Relations (both reviewed annually), plus a one-time EUR 1,200 IE Foundation contribution and a EUR 150 admission fee.',
-      'সম্পূর্ণভাবে IE University নিজেই ঠিক করে, public-university level-এর থেকে অনেক বেশি, আর সরাসরি নিজের programme page-এ প্রকাশ করে — যেমন Bachelor in International Relations-এর প্রথম বছরের জন্য EUR 27,300 আর Master in International Relations-এর জন্য EUR 34,500 (দুটোই প্রতি বছর পুনর্বিবেচিত), সঙ্গে একবারের EUR 1,200 IE Foundation contribution আর একটি EUR 150 admission fee।',
+      'Set entirely by IE University itself, far above public-university levels, and published directly on its own programme pages — e.g. EUR 27,300 for the first year of the Bachelor in International Relations and EUR 36,000 for the Master in International Relations (both reviewed annually), plus a one-time EUR 1,200 IE Foundation contribution and a EUR 150 admission fee.',
+      'সম্পূর্ণভাবে IE University নিজেই ঠিক করে, public-university level-এর থেকে অনেক বেশি, আর সরাসরি নিজের programme page-এ প্রকাশ করে — যেমন Bachelor in International Relations-এর প্রথম বছরের জন্য EUR 27,300 আর Master in International Relations-এর জন্য EUR 36,000 (দুটোই প্রতি বছর পুনর্বিবেচিত), সঙ্গে একবারের EUR 1,200 IE Foundation contribution আর একটি EUR 150 admission fee।',
       'verified',
       [ES_IEU_BIR_FEES, ES_IEU_MIR_FEES],
     ),
     money: { amount: 27300, currency: 'EUR', period: 'year' },
   },
-  deadlines: txt('IE University’s own admissions page states its admissions process runs across several rounds; applying earlier gives a sooner decision and greater capacity, which the university itself recommends for non-EU candidates needing time for the visa process.', 'IE University-র নিজের admissions page বলে তার admissions process কয়েকটি round জুড়ে চলে; আগে আবেদন করলে আগে সিদ্ধান্ত পাওয়া যায় আর বেশি capacity থাকে, যা university নিজেই visa process-এর জন্য সময় লাগা non-EU প্রার্থীদের সুপারিশ করে।', 'verified', [ES_IEU_ADMISSION_PROCESS]),
-  nextIntake: intake('confirmed', [ES_IEU_ADMISSION_PROCESS], b('2027-2028 admissions cycle, run across several rounds', '2027-2028 admissions cycle, কয়েকটি round জুড়ে')),
+  deadlines: txt('2027/28 undergraduate rounds: Round 2 by 15 January 2027 (decision by 19 February), Round 3 by 5 March 2027 (decision by 23 April); Early Round (18 Sep 2026) and Round 1 (6 Nov 2026) closed.', '2027/28 undergraduate round: Round 2 15 January 2027-এর মধ্যে (সিদ্ধান্ত 19 February-এর মধ্যে), Round 3 5 March 2027-এর মধ্যে (সিদ্ধান্ত 23 April-এর মধ্যে); Early Round (18 Sep 2026) ও Round 1 (6 Nov 2026) বন্ধ।', 'verified', [ES_IEU_ADMISSION_PROCESS]),
+  nextIntake: intake('confirmed', [ES_IEU_ADMISSION_PROCESS], b('September 2027 entry; Round 2 closes 15 January 2027', 'September 2027 entry; Round 2 বন্ধ 15 January 2027')),
   admission: txt('IE University’s own entry-requirements page states that, as a general rule, applicants must meet the university-entry requirements of their own country of residence to be officially enrolled in Spain, and that all students must also sit the IEU Admissions Test (verbal, logical and numerical reasoning).', 'IE University-র নিজের entry-requirements page বলে, একটি সাধারণ নিয়ম হিসেবে, Spain-এ officially enrolled হওয়ার জন্য আবেদনকারীদের নিজের বসবাসের দেশের university-entry শর্ত পূরণ করতে হয়, আর সব student-কে IEU Admissions Test (verbal, logical, আর numerical reasoning)-এও বসতে হয়।', 'verified', [ES_IEU_ENTRY_REQUIREMENTS]),
   english: txt('Minimum TOEFL 100 (105 recommended), minimum IELTS 7 (7.5 recommended), or minimum Duolingo English Test score of 130, per IE University’s own admission-process page.', 'IE University-র নিজের admission-process page অনুযায়ী, ন্যূনতম TOEFL 100 (105 সুপারিশ করা), ন্যূনতম IELTS 7 (7.5 সুপারিশ করা), বা ন্যূনতম Duolingo English Test স্কোর 130।', 'verified', [ES_IEU_ADMISSION_PROCESS]),
   documents: {
@@ -306,13 +312,13 @@ export const ES_UNI_LAYER: CountryUniversityLayer = {
       id: 'es-public-tuition-figures',
       label: b('Exact current per-credit public-university tuition figures for non-EU students', 'Non-EU student-দের জন্য public-university-র সঠিক চলতি per-credit tuition সংখ্যা'),
       status: 'not-verified',
-      note: 'UCM’s and UAM’s own pages describe the mechanism (a regionally set per-ECTS-credit rate, with a higher "fourth registration" tier for international students without permanent residence or an exchange agreement), and UB’s and UAB’s own pages confirm the regional decree/price basis, but the exact current euro-per-credit figures sit in linked PDF price tables that were not independently read for this guide, so no single figure is confirmed here for any of the four public universities.',
+      note: 'Verified 2026-12-14: UCM grado non-resident EUR 113.71–136.44/credit and master EUR 84.07/credit (2026/27); UB master non-EU EUR 82/credit; UAB qualifying master non-UE EUR 66/credit, other masters via fees calculator. Still unverified: UB/UAB non-EU non-resident grado price (general Catalan price EUR 17.69/credit) and UAM’s own foreign-student PDF figures.',
     },
     {
       id: 'es-aecid-bangladesh-eligibility',
       label: b('Bangladesh’s eligibility for any AECID "Latin America, Africa and Asia" scholarship programme', 'AECID-র কোনো "Latin America, Africa and Asia" scholarship programme-এর জন্য Bangladesh-এর যোগ্যতা'),
       status: 'not-verified',
-      note: 'AECID’s own convocatoria page names the broad group "Latin America, Africa and Asia", but the individual programme call texts read for this guide (the África-Med Máster programme) name specific eligible countries, mostly in Africa and the Middle East, without Bangladesh; the Escuela Diplomática programme’s country list was not independently read in full for this guide.',
+      note: 'Resolved 2026-12-14 for the 2026/2027 calls: AECID FAQ country list (Escuela Diplomática) names the Philippines in Asia, not Bangladesh; África-Med lists Africa/Middle East only. Kept here so the next call is re-checked rather than assumed.',
     },
   ],
   lastVerified: READ,

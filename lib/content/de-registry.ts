@@ -11,7 +11,7 @@ const fact = (value: string, source: SourceRef, opts: { status?: SourcedValue<st
   source,
   lastVerified: DE_READ,
   reviewedAt: DE_READ,
-  reviewAt: '2027-03-28',
+  reviewAt: '2027-06-14',
   status: opts.status ?? 'verified',
   confidence: source.sourceType === 'official-university' ? 'high' : 'medium',
   ...(opts.notes ? { notes: opts.notes } : {}),
