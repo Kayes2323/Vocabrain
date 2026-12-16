@@ -23,7 +23,7 @@ import { MINO_ACTIONS, isMinoAction, type MinoActionId } from '@/lib/ai/actions'
 import { MINO_PROMPT_IDS, type MinoPromptId } from '@/lib/ai/capabilities';
 import type { AIMessage, MinoCapabilityId, MinoContext } from '@/lib/ai/types';
 import { MINO } from '@/lib/constants';
-import { setPlanMode } from '@/lib/engine';
+import { overallBand, setPlanMode } from '@/lib/engine';
 import type { NextAction } from '@/lib/models';
 import { cn } from '@/lib/utils';
 import { MinoContextSummary } from './MinoContextSummary';
@@ -234,10 +234,26 @@ export function MinoChat({ context, actions, greeting }: { context: MinoContext;
     if (asked.current || !loaded) return;
     const params = new URLSearchParams(window.location.search);
     const ask = params.get('ask');
-    if (ask !== 'result' && ask !== 'plan' && ask !== 'feedback' && ask !== 'abroad' && ask !== 'lesson' && ask !== 'foundation' && ask !== 'foundation-review' && ask !== 'pos-final' && ask !== 'final' && ask !== 'abroad-next' && ask !== 'abroad-fit' && ask !== 'abroad-section' && ask !== 'abroad-step' && ask !== 'abroad-unis' && ask !== 'abroad-doc' && ask !== 'abroad-visa' && ask !== 'abroad-compare' && ask !== 'abroad-option' && ask !== 'reading') return;
+    if (ask !== 'result' && ask !== 'plan' && ask !== 'feedback' && ask !== 'abroad' && ask !== 'lesson' && ask !== 'foundation' && ask !== 'foundation-review' && ask !== 'pos-final' && ask !== 'final' && ask !== 'abroad-next' && ask !== 'abroad-fit' && ask !== 'abroad-section' && ask !== 'abroad-step' && ask !== 'abroad-unis' && ask !== 'abroad-doc' && ask !== 'abroad-visa' && ask !== 'abroad-compare' && ask !== 'abroad-option' && ask !== 'reading' && ask !== 'band') return;
     asked.current = true;
     window.history.replaceState(null, '', '/mino');
-    if (ask === 'reading') {
+    if (ask === 'band') {
+      // Only validated bands (0–9 in half steps) from the URL reach the prompt text.
+      const band = (key: string) => {
+        const n = Number(params.get(key));
+        return params.get(key) !== null && Number.isFinite(n) && n >= 0 && n <= 9 && Number.isInteger(n * 2) ? n : undefined;
+      };
+      const [l, r, w, s2, target] = ['l', 'r', 'w', 's', 't'].map(band);
+      if (l !== undefined && r !== undefined && w !== undefined && s2 !== undefined) {
+        const overall = overallBand({ listening: l, reading: r, writing: w, speaking: s2 }) as number;
+        send(
+          target !== undefined
+            ? t('calculator.askPromptTarget', { l, r, w, s: s2, overall, target })
+            : t('calculator.askPrompt', { l, r, w, s: s2, overall }),
+          'ielts-coach',
+        );
+      }
+    } else if (ask === 'reading') {
       // Only a sentence that really is in a library passage is sent, word for word.
       const passage = getLibraryPassage(params.get('passage') ?? '');
       const sentence = (params.get('s') ?? '').slice(0, 400);
