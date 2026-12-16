@@ -17,3 +17,8 @@ Built (all local, nothing pushed):
 - Poster art: drawn from brand tokens and the approved Mino artwork; no country photos (unlicensed).
 Checks so far: `scripts/test-home-content.ts` 14/14; `home-dashboard` e2e 38/38 (order, carousel with a fake clock, hover pause, reduced motion, revision-first next step, install card in native, iOS, manual and installed states, Bangla, 360 to 1440 no overflow). Screenshots: `docs/home-dashboard/screens/p1-*`.
 Still to do before calling Phase 1 done: existing Home-related e2e regression (running), final screenshot review at 360 and 390.
+
+### Phase 1 regression (existing specs, 2026-12-16)
+- Pass: `first-entry` 20/20, `qa-fixes` 15/15 (updated for the Home install card), `plan` 70/70, `mino-living` 21/21, `home-dashboard` 38/38, `test-home-content` 14/14.
+- `home` 10/11, `abroad` 89/90 (hub-sections), `brain` and `curriculum` (`#hub-practice`): each fails at the same step on `main` before this work (checked `brain` and `curriculum` on c1f7831). The Home parts of `brain` and `curriculum` pass; `curriculum` was updated to read the next-step title from `next-step-title`.
+- Phase 1 accepted. Moving to Phase 2.

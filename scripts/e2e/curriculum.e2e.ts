@@ -28,7 +28,7 @@ const cont = async (p: Page) => {
   const link = p.getByTestId('home-continue');
   return {
     kind: await link.getAttribute('data-kind'),
-    title: (await link.locator('span > span').nth(1).innerText()).trim(),
+    title: (await p.getByTestId('next-step-title').innerText()).trim(),
     href: await link.getAttribute('href'),
   };
 };
