@@ -41,10 +41,16 @@ export interface HomeUpdate {
   summary: Bilingual;
   /** An in-app route or an https link. */
   ctaHref: string;
+  /** Optional longer text for the detail page: plain paragraphs separated by blank lines. Never HTML. */
+  body?: Bilingual;
   publishedAt: string;
+  /** Set when the update was revised after publishing; the detail page shows it. */
+  updatedAt?: string;
   status: ContentStatus;
   pinned?: boolean;
   endsAt?: string;
+  /** An optional link to a related video. The update feed itself never lists videos. */
+  relatedVideoId?: string;
 }
 
 export type VideoCategory = 'ielts' | 'foundation' | 'abroad' | 'getting-started' | 'features';

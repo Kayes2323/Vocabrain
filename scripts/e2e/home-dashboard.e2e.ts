@@ -44,7 +44,7 @@ async function main() {
       check('phone order: greeting, spotlight, next step, goal, continue learning, what\'s new, install', order.every((v, i) => v >= 0 && (i === 0 || v > order[i - 1])), JSON.stringify(order));
       check('no videos section when there are no published videos', (await p.getByTestId('latest-videos').count()) === 0);
       check('what\'s new shows only real, dated updates (no video items, 3 at most)', (await p.getByTestId('whats-new-item').count()) === 3);
-      check('"see all" links are hidden until their pages exist', (await p.getByTestId('whats-new-all').count()) === 0 && (await p.getByTestId('videos-all').count()) === 0);
+      check('"see all updates" is on Home; "see all videos" waits for the video library', (await p.getByTestId('whats-new-all').count()) === 1 && (await p.getByTestId('videos-all').count()) === 0);
       check('the install card is on Home for a browser that has not installed MINO', (await p.getByTestId('install-card').count()) === 1);
       check('the first viewport is not crowded: poster and next step are both visible at 390x844', (await y(p, '[data-testid="next-step"]')) < 844);
 

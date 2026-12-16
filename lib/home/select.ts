@@ -43,3 +43,11 @@ export function latestVideos(videos: readonly HomeVideo[], now: number, limit = 
     .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
     .slice(0, limit);
 }
+
+/** A link that is safe to render: an in-app path or an https URL. Anything else (javascript:, data:, http:, protocol-relative) is dropped. */
+export function safeHref(href: string | undefined): string | undefined {
+  if (!href) return undefined;
+  if (href.startsWith('/') && !href.startsWith('//')) return href;
+  if (/^https:\/\/[^\s]+$/i.test(href)) return href;
+  return undefined;
+}

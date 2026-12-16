@@ -96,3 +96,61 @@ ok('swipe: horizontal moves count, vertical scrolls and tiny moves do not', () =
   assert.equal(swipeDirection(5, 90), 0);
 });
 console.log(`${pass} passed`);
+
+// ---- Updates Center
+import { PAGE_SIZE, categoryCounts, currentUpdates, endedUpdates, findUpdate, isUnread, markAllRead, markRead, unreadCount } from '../lib/home/updates';
+{
+  const u = (o: Partial<HomeUpdate>): HomeUpdate => ({ id: 'u', category: 'announcement', title: { en: 't' }, summary: { en: 's' }, ctaHref: '/ielts', publishedAt: '2026-12-10T00:00:00Z', status: 'published', ...o });
+  const list = [
+    u({ id: 'a1', category: 'announcement', publishedAt: '2026-12-15T00:00:00Z' }),
+    u({ id: 'f1', category: 'feature', publishedAt: '2026-12-14T00:00:00Z' }),
+    u({ id: 's1', category: 'system', publishedAt: '2026-12-13T00:00:00Z', pinned: true }),
+    u({ id: 'o-ended', category: 'offer', publishedAt: '2026-11-01T00:00:00Z', endsAt: '2026-12-01T00:00:00Z' }),
+    u({ id: 'o-live', category: 'offer', publishedAt: '2026-12-12T00:00:00Z', endsAt: '2026-12-31T00:00:00Z' }),
+    u({ id: 'draft', status: 'draft' }),
+    u({ id: 'future', publishedAt: '2027-01-01T00:00:00Z' }),
+  ];
+  ok('updates: current excludes drafts, future and ended; pinned first then newest', () => {
+    assert.deepEqual(currentUpdates(list, NOW).map((x) => x.id), ['s1', 'a1', 'f1', 'o-live']);
+  });
+  ok('updates: category filter', () => {
+    assert.deepEqual(currentUpdates(list, NOW, 'offer').map((x) => x.id), ['o-live']);
+    assert.deepEqual(currentUpdates(list, NOW, 'event'), []);
+  });
+  ok('updates: an ended offer is archived, never current', () => {
+    assert.deepEqual(endedUpdates(list, NOW).map((x) => x.id), ['o-ended']);
+    assert.ok(!currentUpdates(list, NOW).some((x) => x.id === 'o-ended'));
+  });
+  ok('updates: counts per category (current only)', () => {
+    const c = categoryCounts(list, NOW);
+    assert.equal(c.all, 4);
+    assert.equal(c.offer, 1);
+    assert.equal(c.event, 0);
+  });
+  ok('read state: unread by default, read after opening, and per update', () => {
+    const cur = currentUpdates(list, NOW);
+    assert.equal(unreadCount(cur, undefined), 4);
+    const s = markRead(undefined, 'a1');
+    assert.equal(isUnread(list[0], s), false);
+    assert.equal(unreadCount(cur, s), 3);
+    assert.deepEqual(markRead(s, 'a1'), s);
+  });
+  ok('read state: mark all read covers earlier updates only; later ones are unread again', () => {
+    const s = markAllRead(markRead(undefined, 'a1'), '2026-12-15T12:00:00Z');
+    assert.equal(unreadCount(currentUpdates(list, NOW), s), 0);
+    assert.equal(s.readIds.length, 0);
+    assert.equal(isUnread({ id: 'new', publishedAt: '2026-12-16T01:00:00Z' }, s), true);
+  });
+  ok('read state: a student with no state at all (an old profile) loads as all unread', () => {
+    assert.equal(isUnread(list[0], undefined), true);
+  });
+  ok('detail lookup: only published and already-published items; a draft id is not found', () => {
+    assert.equal(findUpdate(list, 'a1', NOW)?.id, 'a1');
+    assert.equal(findUpdate(list, 'draft', NOW), undefined);
+    assert.equal(findUpdate(list, 'future', NOW), undefined);
+    assert.equal(findUpdate(list, 'nope', NOW), undefined);
+    assert.equal(findUpdate(list, 'o-ended', NOW)?.id, 'o-ended', 'an ended item can still be opened from the archive (marked ended on the page)');
+  });
+  ok('page size is 10', () => assert.equal(PAGE_SIZE, 10));
+  console.log(`${pass} passed`);
+}

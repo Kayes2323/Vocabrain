@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { useProfile } from '@/components/providers/ProfileProvider';
@@ -13,9 +13,10 @@ import { LatestVideos } from '@/components/home/LatestVideos';
 import { SpotlightCarousel } from '@/components/home/SpotlightCarousel';
 import { TodayNextStep } from '@/components/home/TodayNextStep';
 import { WhatsNew } from '@/components/home/WhatsNew';
-import { DEFAULT_SLIDES, DEFAULT_UPDATES } from '@/lib/home/default-content';
-import { PREVIEW_UPDATES, PREVIEW_VIDEOS } from '@/lib/home/preview-fixtures';
+import { NotificationBell } from '@/components/home/NotificationBell';
 import { activeSlides, latestUpdates, latestVideos } from '@/lib/home/select';
+import { currentUpdates } from '@/lib/home/updates';
+import { useHomeContent } from '@/lib/home/useHomeContent';
 
 function greetingKey(date = new Date()): string {
   const h = date.getHours();
@@ -42,17 +43,12 @@ export default function HomePage() {
   const { user, isGuest } = useAuth();
   const { t } = useLocale();
   const { profile } = useProfile();
-  const [now] = useState(() => Date.now());
-  // Development only: `?homePreview=1` shows clearly marked sample videos and a sample notice so the layout can be reviewed.
-  const [preview, setPreview] = useState(false);
-  useEffect(() => {
-    if (process.env.NODE_ENV !== 'production') setPreview(new URLSearchParams(window.location.search).get('homePreview') === '1');
-  }, []);
-
-  const slides = useMemo(() => activeSlides(DEFAULT_SLIDES, now), [now]);
-  const updates = useMemo(() => latestUpdates(preview ? [...PREVIEW_UPDATES, ...DEFAULT_UPDATES] : DEFAULT_UPDATES, now, 3), [now, preview]);
-  // There are no published videos yet, so the shelf stays hidden outside the development preview.
-  const videos = useMemo(() => (preview ? latestVideos(PREVIEW_VIDEOS, now, 3) : []), [now, preview]);
+  const content = useHomeContent();
+  const { now } = content;
+  const slides = useMemo(() => activeSlides(content.slides, now), [content.slides, now]);
+  const updates = useMemo(() => latestUpdates(content.updates, now, 3), [content.updates, now]);
+  const unreadPool = useMemo(() => currentUpdates(content.updates, now), [content.updates, now]);
+  const videos = useMemo(() => latestVideos(content.videos, now, 3), [content.videos, now]);
 
   if (!profile) return <ScreenSkeleton />;
 
@@ -60,10 +56,13 @@ export default function HomePage() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-        {t(greetingKey())}
-        {name ? `, ${name}` : ''} 👋
-      </h1>
+      <div className="flex items-start justify-between gap-3">
+        <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+          {t(greetingKey())}
+          {name ? `, ${name}` : ''} 👋
+        </h1>
+        <NotificationBell updates={unreadPool} />
+      </div>
 
       {isGuest && (
         <Callout tone="warning" title={t('guest.bannerTitle')}>
