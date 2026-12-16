@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test:rules": "npx -y firebase-tools@15 emulators:exec --only auth,firestore --project demo-mino \"node scripts/test-firestore-rules.mjs\"",
+    "test:band": "npx -y tsx scripts/test-band-planner.ts",
     "test:ielts": "npx -y tsx scripts/test-ielts-engine.ts",
     "test:examiner": "npx -y tsx scripts/test-examiner.ts",
     "examiner-audio": "npx -y tsx scripts/examiner-audio.ts",

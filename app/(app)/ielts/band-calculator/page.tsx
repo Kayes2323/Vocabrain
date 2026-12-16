@@ -1,6 +1,6 @@
 'use client';
 
-import { BandCalculator } from '@/components/ielts/BandCalculator';
+import { BandPlanner } from '@/components/band-calculator/BandPlanner';
 import { PageHeader } from '@/components/ds';
 import { useLocale } from '@/components/providers/LocaleProvider';
 
@@ -14,7 +14,7 @@ export default function BandCalculatorPage() {
         backHref="/ielts"
         backLabel={t('nav.ielts')}
       />
-      <BandCalculator />
+      <BandPlanner />
     </div>
   );
 }
