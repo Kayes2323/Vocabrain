@@ -304,12 +304,12 @@ export function AnnotationScope({ scopeId, className, children }: { scopeId: str
         <div role="toolbar" aria-label={t('tests.highlight.menu')} data-testid="highlight-menu" onMouseDown={(e) => e.preventDefault()} style={place(menu, 280)} className="z-50 flex gap-1 rounded-lg border bg-popover p-1 shadow-lg">
           {menu.canHighlight && (
             <button type="button" data-testid="highlight-add" onClick={() => apply('highlight')} className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium hover:bg-muted">
-              <Highlighter className="size-4 text-yellow-600" aria-hidden /> {t('tests.highlight.add')}
+              <Highlighter className="size-4 text-yellow-600 dark:text-yellow-400" aria-hidden /> {t('tests.highlight.add')}
             </button>
           )}
           {menu.canNote && (
             <button type="button" data-testid="note-add" onClick={startNote} className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium hover:bg-muted">
-              <StickyNote className="size-4 text-blue-600" aria-hidden /> {t('tests.highlight.note')}
+              <StickyNote className="size-4 text-blue-600 dark:text-blue-400" aria-hidden /> {t('tests.highlight.note')}
             </button>
           )}
           {menu.canClear && (

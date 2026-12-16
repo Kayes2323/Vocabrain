@@ -22,7 +22,7 @@ Premium, modern EdTech with the calm of a productivity app. Mobile-first, access
 | `border` | Hairlines |
 | `--radius` | 14px base; cards use `rounded-2xl` |
 
-Light and dark palettes are both defined; dark mode is ready for a future toggle.
+Light and dark palettes are both defined and live: Profile, Appearance and preferences lets a student pick Light, Dark or System (stored on the device as `mino-theme`). Dark is Midnight Navy + Blue + MINO Purple (see `docs/profile-center/README.md`). Always bind to semantic tokens so a screen follows the theme; never hard-code a light or dark colour.
 
 ## Type scale
 

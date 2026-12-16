@@ -64,7 +64,7 @@ Read `docs/DESIGN_SYSTEM.md` and `docs/MINO_MOTION.md` first. Tokens live in `ap
 - Env vars: see `.env.example` (Firebase public keys, `GEMINI_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MINO_*`)
 
 ## Docs map
-`docs/ARCHITECTURE.md` (IA + layout), `docs/MINO.md` (mentor), `docs/DESIGN_SYSTEM.md`, one `*_CURRICULUM.md` per learning area. Learning-process work (P0 to P5): `docs/mino-learning-process-*-report.md`, `docs/mino-learning-process-bug-log.md`, `docs/mino-learning-process-final-review.md`. Shared error taxonomy: `lib/learning/error-codes.ts`; revision engine and four measures: `lib/learning/revision.ts`, `lib/learning/metrics.ts`.
+`docs/profile-center/README.md` (Profile sections and the global Light/Dark/System theme), `docs/ARCHITECTURE.md` (IA + layout), `docs/MINO.md` (mentor), `docs/DESIGN_SYSTEM.md`, one `*_CURRICULUM.md` per learning area. Learning-process work (P0 to P5): `docs/mino-learning-process-*-report.md`, `docs/mino-learning-process-bug-log.md`, `docs/mino-learning-process-final-review.md`. Shared error taxonomy: `lib/learning/error-codes.ts`; revision engine and four measures: `lib/learning/revision.ts`, `lib/learning/metrics.ts`.
 
 ## Adding new tools
 When a new skill, plugin, MCP server or template looks useful: review its files first (no `curl | bash`, no surprise hooks,

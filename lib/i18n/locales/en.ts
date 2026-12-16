@@ -3,9 +3,11 @@
  * this file is the fallback for any key missing in another locale.
  */
 import { saEn } from './sa.en';
+import { pcEn } from './pc.en';
 
 export const en = {
   sa: saEn,
+  pc: pcEn,
   common: {
     back: 'Back',
     continue: 'Continue',

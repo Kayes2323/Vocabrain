@@ -77,18 +77,18 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-lg"
+            className="absolute top-4 right-4 p-2 hover:bg-muted rounded-lg"
           >
-            <X className="w-5 h-5 text-gray-500" />
+            <X className="w-5 h-5 text-muted-foreground" />
           </button>
 
           {/* Header */}
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-2 mb-2">
-              <Sparkles className="w-6 h-6 text-yellow-500" />
-              <h2 className="text-3xl font-bold text-gray-800">Unlock Premium</h2>
+              <Sparkles className="w-6 h-6 text-warning" />
+              <h2 className="text-3xl font-bold text-foreground">Unlock Premium</h2>
             </div>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               Get unlimited access to all lessons, analytics, and AI features
             </p>
           </div>
@@ -99,13 +99,13 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
             <Card
               className={`p-6 cursor-pointer border-2 transition-all ${
                 selectedPlan === 'monthly'
-                  ? 'border-blue-600 bg-blue-50'
-                  : 'border-gray-200 hover:border-gray-300'
+                  ? 'border-brand bg-brand-soft'
+                  : 'border-border hover:border-foreground/30'
               }`}
               onClick={() => setSelectedPlan('monthly')}
             >
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-semibold text-gray-800">Monthly</h3>
+                <h3 className="text-lg font-semibold text-foreground">Monthly</h3>
                 <input
                   type="radio"
                   checked={selectedPlan === 'monthly'}
@@ -113,24 +113,24 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
                   className="w-4 h-4"
                 />
               </div>
-              <p className="text-3xl font-bold text-gray-800 mb-2">$4.99<span className="text-lg text-gray-600">/month</span></p>
-              <p className="text-sm text-gray-600">Perfect for trying premium features</p>
+              <p className="text-3xl font-bold text-foreground mb-2">$4.99<span className="text-lg text-muted-foreground">/month</span></p>
+              <p className="text-sm text-muted-foreground">Perfect for trying premium features</p>
             </Card>
 
             {/* Yearly Plan */}
             <Card
               className={`p-6 cursor-pointer border-2 transition-all relative ${
                 selectedPlan === 'yearly'
-                  ? 'border-green-600 bg-green-50'
-                  : 'border-gray-200 hover:border-gray-300'
+                  ? 'border-success bg-success-soft'
+                  : 'border-border hover:border-foreground/30'
               }`}
               onClick={() => setSelectedPlan('yearly')}
             >
-              <div className="absolute top-2 right-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-semibold">
+              <div className="absolute top-2 right-2 bg-success text-background px-2 py-1 rounded text-xs font-semibold">
                 Save 33%
               </div>
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-semibold text-gray-800">Yearly</h3>
+                <h3 className="text-lg font-semibold text-foreground">Yearly</h3>
                 <input
                   type="radio"
                   checked={selectedPlan === 'yearly'}
@@ -138,39 +138,39 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
                   className="w-4 h-4"
                 />
               </div>
-              <p className="text-3xl font-bold text-gray-800 mb-2">$39.99<span className="text-lg text-gray-600">/year</span></p>
-              <p className="text-sm text-gray-600">Only $3.33/month billed annually</p>
+              <p className="text-3xl font-bold text-foreground mb-2">$39.99<span className="text-lg text-muted-foreground">/year</span></p>
+              <p className="text-sm text-muted-foreground">Only $3.33/month billed annually</p>
             </Card>
           </div>
 
           {/* Features */}
           <div className="mb-8">
-            <h4 className="font-semibold text-gray-800 mb-4">Premium includes:</h4>
+            <h4 className="font-semibold text-foreground mb-4">Premium includes:</h4>
             <div className="grid grid-cols-2 gap-3">
               {features.map((feature, index) => (
                 <div key={index} className="flex items-center gap-2">
-                  <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                  <span className="text-sm text-gray-700">{feature.label}</span>
+                  <Check className="w-5 h-5 text-success flex-shrink-0" />
+                  <span className="text-sm text-foreground/80">{feature.label}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Pricing Calculation */}
-          <div className="bg-gray-50 rounded-lg p-4 mb-8">
-            <div className="flex items-center justify-between mb-3 pb-3 border-b border-gray-200">
-              <span className="text-gray-600">Subtotal</span>
-              <span className="font-semibold text-gray-800">
+          <div className="bg-muted rounded-lg p-4 mb-8">
+            <div className="flex items-center justify-between mb-3 pb-3 border-b border-border">
+              <span className="text-muted-foreground">Subtotal</span>
+              <span className="font-semibold text-foreground">
                 {selectedPlan === 'monthly' ? '$4.99' : '$39.99'}
               </span>
             </div>
             <div className="flex items-center justify-between font-semibold text-lg">
-              <span className="text-gray-800">Total</span>
-              <span className="text-blue-600">
+              <span className="text-foreground">Total</span>
+              <span className="text-brand">
                 {selectedPlan === 'monthly' ? '$4.99' : '$39.99'}
               </span>
             </div>
-            <p className="text-xs text-gray-500 mt-2">Billing: {selectedPlan === 'monthly' ? 'Monthly' : 'Yearly'}</p>
+            <p className="text-xs text-muted-foreground mt-2">Billing: {selectedPlan === 'monthly' ? 'Monthly' : 'Yearly'}</p>
           </div>
 
           {/* CTA Buttons */}
@@ -178,7 +178,7 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
             <Button
               onClick={() => handleCheckout(selectedPlan)}
               disabled={loading}
-              className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-6 text-lg font-semibold"
+              className="w-full bg-brand text-brand-foreground hover:bg-brand/90 py-6 text-lg font-semibold"
             >
               {loading ? 'Processing...' : `Upgrade to Premium - ${selectedPlan === 'monthly' ? '$4.99' : '$39.99'}`}
             </Button>
@@ -193,7 +193,7 @@ export default function PremiumPaywall({ user, subscription, onClose, onSuccess 
           </div>
 
           {/* Trust Info */}
-          <p className="text-xs text-gray-500 text-center mt-4">
+          <p className="text-xs text-muted-foreground text-center mt-4">
             ✓ Secure payment with Stripe · By subscribing you agree to our{' '}
             <a href="/terms" className="underline">Terms</a> and{' '}
             <a href="/privacy" className="underline">Privacy Policy</a>
