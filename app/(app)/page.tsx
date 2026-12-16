@@ -15,7 +15,6 @@ import { TodayNextStep } from '@/components/home/TodayNextStep';
 import { WhatsNew } from '@/components/home/WhatsNew';
 import { NotificationBell } from '@/components/home/NotificationBell';
 import { activeSlides, latestUpdates, latestVideos } from '@/lib/home/select';
-import { currentUpdates } from '@/lib/home/updates';
 import { useHomeContent } from '@/lib/home/useHomeContent';
 
 function greetingKey(date = new Date()): string {
@@ -47,7 +46,6 @@ export default function HomePage() {
   const { now } = content;
   const slides = useMemo(() => activeSlides(content.slides, now), [content.slides, now]);
   const updates = useMemo(() => latestUpdates(content.updates, now, 3), [content.updates, now]);
-  const unreadPool = useMemo(() => currentUpdates(content.updates, now), [content.updates, now]);
   const videos = useMemo(() => latestVideos(content.videos, now, 3), [content.videos, now]);
 
   if (!profile) return <ScreenSkeleton />;
@@ -61,7 +59,7 @@ export default function HomePage() {
           {t(greetingKey())}
           {name ? `, ${name}` : ''} 👋
         </h1>
-        <NotificationBell updates={unreadPool} />
+        <NotificationBell />
       </div>
 
       {isGuest && (

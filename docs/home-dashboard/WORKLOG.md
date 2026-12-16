@@ -44,3 +44,11 @@ Still to do before calling Phase 1 done: existing Home-related e2e regression (r
 - The install popup no longer shows on Home (never two prompts); it keeps its frequency cap on `/ielts`, `/profile`, `/abroad`.
 - No offline wording anywhere: the service worker has no fetch handler.
 - Checks: `home-dashboard` e2e 38/38 (native event and tap, iOS guide, manual guide, standalone, installed), `qa-fixes` 15/15. `scripts/test-pwa-install.ts` still fails on the placeholder contact address (known, unchanged).
+
+## 2026-12-16 Phase 5 (Notification inbox): done
+- `/notifications`: a calm in-app list built from published updates and videos (`lib/home/notifications.ts`): newest first, an unread important (system) notice first, unread dots, mark one and mark all read, deep links to `/updates/[id]` and `/videos/[id]`, honest empty state.
+- Read state is shared with the Updates pages (an update's id, a video's `video:<id>`), stored in `profile.updates`; no per-student write on publish.
+- Choices: each kind except system notices can be switched off (`mutedKinds`); nothing is pushed to the phone and the app never asks for notification permission (a test watches `Notification.requestPermission`).
+- Home bell now opens the inbox and shows the unread count across updates and videos.
+- Checks: `test-home-content` 33/33, `home-notifications` e2e 19/19, `home-updates` e2e 25/25.
+- Not built, by design: push notifications (a provider is a new vendor and cost) and per-student frequency caps (there is nothing to cap while nothing is pushed).

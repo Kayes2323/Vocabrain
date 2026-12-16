@@ -43,8 +43,8 @@ export function markRead(state: UpdatesReadState | undefined, id: string): Updat
 }
 
 /** Everything published so far counts as read. Later updates are unread again. The id list is no longer needed. */
-export function markAllRead(_state: UpdatesReadState | undefined, now: string): UpdatesReadState {
-  return { readIds: [], allReadAt: now };
+export function markAllRead(state: UpdatesReadState | undefined, now: string): UpdatesReadState {
+  return { ...state, readIds: [], allReadAt: now };
 }
 
 export const categoryCounts = (updates: readonly HomeUpdate[], now: number): Record<UpdateFilter, number> => {

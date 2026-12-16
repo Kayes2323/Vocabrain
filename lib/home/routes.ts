@@ -4,5 +4,5 @@
 export const HOME_ROUTES = {
   updates: true,
   videos: true,
-  notifications: false,
+  notifications: true,
 } as const;

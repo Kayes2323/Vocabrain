@@ -570,6 +570,8 @@ export interface RevisionProgress {
 export interface UpdatesReadState {
   readIds: string[];
   allReadAt?: ISODate;
+  /** Notification kinds the student switched off in the inbox (never system notices). */
+  mutedKinds?: string[];
 }
 
 export interface UserProfile {

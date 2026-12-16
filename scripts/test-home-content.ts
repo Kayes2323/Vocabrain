@@ -189,3 +189,45 @@ import { safeHref } from '../lib/home/select';
   });
   console.log(`${pass} passed`);
 }
+
+// ---- Notification inbox
+import { MUTABLE_KINDS, buildInbox, inboxUnread, isMuted, toggleMute } from '../lib/home/notifications';
+{
+  const u = (o: Partial<HomeUpdate>): HomeUpdate => ({ id: 'u', category: 'announcement', title: { en: 't' }, summary: { en: 's' }, ctaHref: '/ielts', publishedAt: '2026-12-10T00:00:00Z', status: 'published', ...o });
+  const vid = (o: Partial<HomeVideo>): HomeVideo => ({ id: 'v', title: { en: 'Video' }, category: 'ielts', youtubeId: 'abcdefghijk', publishedAt: '2026-12-14T00:00:00Z', status: 'published', ...o });
+  const ups = [u({ id: 'f1', category: 'feature', publishedAt: '2026-12-15T00:00:00Z' }), u({ id: 'sys', category: 'system', publishedAt: '2026-12-11T00:00:00Z' }), u({ id: 'draft', status: 'draft' }), u({ id: 'old', category: 'event', publishedAt: '2026-12-01T00:00:00Z' })];
+  ok('inbox: updates and videos, newest first; an unread important notice leads', () => {
+    const items = buildInbox(ups, [vid({})], NOW, undefined);
+    assert.deepEqual(items.map((i) => i.key), ['update:sys', 'update:f1', 'video:v', 'update:old']);
+    assert.equal(items[0].important, true);
+    assert.equal(items.find((i) => i.key === 'video:v')!.href, '/videos/v');
+    assert.equal(items.find((i) => i.key === 'update:f1')!.href, '/updates/f1');
+  });
+  ok('inbox: once the important notice is read it sorts by date like the rest', () => {
+    const items = buildInbox(ups, [vid({})], NOW, { readIds: ['sys'] });
+    assert.deepEqual(items.map((i) => i.key), ['update:f1', 'video:v', 'update:sys', 'update:old']);
+  });
+  ok('inbox: drafts never appear; unread counts per item; read state is shared with the Updates pages', () => {
+    const items = buildInbox(ups, [vid({})], NOW, undefined);
+    assert.ok(!items.some((i) => i.key === 'update:draft'));
+    assert.equal(inboxUnread(items, undefined), 4);
+    assert.equal(inboxUnread(items, markRead(undefined, 'f1')), 3);
+    assert.equal(inboxUnread(items, markRead(undefined, 'video:v')), 3);
+  });
+  ok('inbox: a muted kind disappears and stops counting, but a system notice can never be muted', () => {
+    const muted = toggleMute(undefined, 'video');
+    assert.equal(isMuted(muted, 'video'), true);
+    assert.ok(!buildInbox(ups, [vid({})], NOW, muted).some((i) => i.kind === 'video'));
+    assert.deepEqual(toggleMute(undefined, 'system'), { readIds: [] });
+    assert.equal(isMuted({ readIds: [], mutedKinds: ['system'] }, 'system'), false);
+    assert.deepEqual(toggleMute(muted, 'video').mutedKinds, []);
+    assert.ok(!MUTABLE_KINDS.includes('system'));
+  });
+  ok('inbox: mark all read keeps the mute choices', () => {
+    const s = markAllRead(toggleMute(undefined, 'offer'), '2026-12-16T00:00:00Z');
+    assert.deepEqual(s.mutedKinds, ['offer']);
+    assert.equal(inboxUnread(buildInbox(ups, [vid({})], NOW, s), s), 0);
+  });
+  ok('inbox: nothing published means an empty inbox, not made-up items', () => assert.deepEqual(buildInbox([], [], NOW, undefined), []));
+  console.log(`${pass} passed`);
+}
