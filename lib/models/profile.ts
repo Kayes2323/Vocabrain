@@ -563,6 +563,17 @@ export interface RevisionProgress {
   schemaVersion?: 1;
 }
 
+/**
+ * Read state for updates, kept small on purpose: publishing an update never writes anything for any student. An update is unread
+ * when it was published after `allReadAt` and its id is not in `readIds`.
+ */
+export interface UpdatesReadState {
+  readIds: string[];
+  allReadAt?: ISODate;
+  /** Notification kinds the student switched off in the inbox (never system notices). */
+  mutedKinds?: string[];
+}
+
 export interface UserProfile {
   userId: ID;
   displayName?: string;
@@ -580,6 +591,8 @@ export interface UserProfile {
   listening: ListeningProgress;
   /** Spaced revision of recurring weaknesses. Absent on older profiles. */
   revision?: RevisionProgress;
+  /** Which MINO updates the student has read (lib/home/updates.ts). Absent on older profiles. */
+  updates?: UpdatesReadState;
   updatedAt: ISODate;
 }
 

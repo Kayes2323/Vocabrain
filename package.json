@@ -136,7 +136,9 @@
     "test:dev-check": "npx -y tsx scripts/test-dev-check.ts",
     "test:e2e:dev-check": "bash scripts/e2e/run.sh dev-check",
     "test:auth-errors": "npx -y tsx scripts/test-auth-errors.ts",
-    "test:evidence": "tsx scripts/test-evidence.ts"
+    "test:evidence": "tsx scripts/test-evidence.ts",
+    "test:home": "tsx scripts/test-home-content.ts",
+    "test:install-mode": "tsx scripts/test-install-mode.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

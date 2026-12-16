@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Panel, ProgressBar } from '@/components/ds';
@@ -10,7 +10,6 @@ import { useSetLanguage } from '@/components/providers/useSetLanguage';
 import { formatBand, ieltsJourney } from '@/lib/engine';
 import { cn } from '@/lib/utils';
 import type { UserProfile } from '@/lib/models';
-import { useContinue } from '@/components/ielts/ContinueCard';
 import { JourneyStages } from './JourneyStages';
 
 /** "Where am I going?" and "Where am I now?" */
@@ -84,7 +83,6 @@ function WelcomeCard() {
 function GoalJourney({ profile, target }: { profile: UserProfile; target: number }) {
   const { t } = useLocale();
   const journey = ieltsJourney(profile);
-  const next = useContinue(profile, journey);
 
   return (
     <Panel className="space-y-4" data-testid="progress-card">
@@ -99,14 +97,6 @@ function GoalJourney({ profile, target }: { profile: UserProfile; target: number
         </div>
       </div>
       <ProgressBar value={journey.percent} label={t('journey.preparation')} />
-      {/* The same next step as the IELTS page's Continue Learning. */}
-      <Link href={next.href} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-muted/60" data-testid="home-continue" data-kind={next.kind}>
-        <span className="min-w-0 flex-1">
-          <span className="block text-xs text-muted-foreground">{t('ielts.continue.label')}</span>
-          <span className="block truncate text-[15px] font-medium">{next.title}</span>
-        </span>
-        <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-      </Link>
       <Collapsible>
         <CollapsibleTrigger className="group flex w-full items-center justify-between gap-3 text-left text-[15px]">
           <span>{t('home.currentStage', { stage: t(`journey.stages.${journey.current}`) })}</span>

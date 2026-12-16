@@ -151,9 +151,10 @@ async function main() {
         }, outcome);
       const stored = () => a.evaluate(() => JSON.parse(localStorage.getItem('mino.install') ?? '{}'));
       const prompt = a.getByTestId('install-prompt');
+      // The popup shows on calm hub screens other than Home (Home has its own permanent Install card).
       const home = async () => {
-        await a.goto(BASE, { waitUntil: 'load' });
-        await a.getByTestId('mino-card').waitFor({ timeout: 60_000 });
+        await a.goto(BASE + '/ielts', { waitUntil: 'load' });
+        await a.getByRole('heading', { level: 1 }).first().waitFor({ timeout: 60_000 });
       };
 
       // What Android reads when installing: the served manifest and the page's install metadata say "Mino".
@@ -177,9 +178,9 @@ async function main() {
 
       // Not shown at once: only after some use (here 6 s instead of 45 s).
       await a.evaluate(() => localStorage.setItem('mino.installDelayMs', '6000'));
-      await a.goto(BASE, { waitUntil: 'load' });
+      await a.goto(BASE + '/ielts', { waitUntil: 'load' });
       await fireNative('dismissed');
-      await a.getByTestId('mino-card').waitFor({ timeout: 60_000 });
+      await a.getByRole('heading', { level: 1 }).first().waitFor({ timeout: 60_000 });
       await a.waitForTimeout(500);
       check('not shown immediately (waits for some use)', (await prompt.count()) === 0);
       await a.waitForTimeout(1500);

@@ -22,10 +22,11 @@ import {
  * and not again soon after "Not now". "Install" opens the browser's own prompt.
  */
 /**
- * Only on calm hub screens. It must never sit over a working screen: the Mino chat composer (its Send button is at the
+ * Only on calm hub screens, and never on Home: Home has its own permanent Install card, and two install prompts must never show
+ * together. It must never sit over a working screen: the Mino chat composer (its Send button is at the
  * bottom right), lessons, tests and exams all have controls where the card appears.
  */
-const CALM_SCREENS = ['/', '/ielts', '/profile', '/abroad'];
+const CALM_SCREENS = ['/ielts', '/profile', '/abroad'];
 
 export function InstallPrompt() {
   const { t } = useLocale();
