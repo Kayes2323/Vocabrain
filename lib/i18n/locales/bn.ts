@@ -1,4 +1,5 @@
 import { saBn } from './sa.bn';
+import { pcBn } from './pc.bn';
 import type { LocaleDictionary } from './types';
 
 /**
@@ -8,6 +9,7 @@ import type { LocaleDictionary } from './types';
  */
 export const bn: LocaleDictionary = {
   sa: saBn,
+  pc: pcBn,
   common: {
     back: 'পেছনে',
     continue: 'এগিয়ে যান',

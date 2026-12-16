@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Noto_Sans_Bengali } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { APP_NAME, APP_TAGLINE } from '@/lib/constants'
 import './globals.css'
+import { ThemeProvider } from '@/components/theme-provider'
 import { PwaBoot } from '@/components/pwa/PwaBoot'
 
 // latin-ext: the dotless ı of the Mino wordmark (loaded only where used, via unicode-range).
@@ -59,7 +60,11 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#fafafc',
+  // The browser bar follows the theme the page is showing.
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafafc' },
+    { media: '(prefers-color-scheme: dark)', color: '#080e20' },
+  ],
 }
 
 export default function RootLayout({
@@ -68,10 +73,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${notoBengali.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${notoBengali.variable}`}>
       <body className="font-sans antialiased">
-        <PwaBoot />
-        {children}
+        {/* next-themes puts a tiny script in <head> that sets the class before first paint, so there is no flash of the wrong theme. */}
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="mino-theme" themes={['light', 'dark']}>
+          <PwaBoot />
+          {children}
+        </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
