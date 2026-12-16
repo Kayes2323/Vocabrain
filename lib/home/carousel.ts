@@ -1,9 +1,9 @@
 /**
  * The spotlight carousel's rules, as pure functions so every one is tested without a browser.
- * One slide at a time; moves on every 5 seconds unless the reader is interacting, the tab is hidden, or the reader prefers
+ * One slide at a time; moves on every 5.5 seconds unless the reader is interacting, the tab is hidden, or the reader prefers
  * reduced motion; a manual move pauses it for a while; it wraps around (a finite list, never an endless feed).
  */
-export const AUTOPLAY_MS = 5000;
+export const AUTOPLAY_MS = 5500;
 /** After a manual move, wait this long before moving on by itself. */
 export const MANUAL_PAUSE_MS = 10_000;
 

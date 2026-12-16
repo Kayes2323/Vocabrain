@@ -26,6 +26,14 @@ export interface HomeSlide {
   imageAlt?: Bilingual;
   /** CSS object-position for the image, e.g. "center 30%". */
   imagePosition?: string;
+  /** Width divided by height of the supplied art. Lets the carousel fit any shape of banner without cropping it. */
+  imageAspect?: number;
+  /** Finished artwork: the picture already carries the headline and button, so the slide is the picture plus one link. */
+  artOnly?: boolean;
+  /** `install` runs the browser's install prompt (or shows the steps) instead of opening a page. */
+  action?: 'install';
+  /** Show this slide only while it is true: `videos` (published videos exist), `install` (this device can install MINO). */
+  requires?: 'videos' | 'install';
   status: ContentStatus;
   startsAt?: string;
   endsAt?: string;

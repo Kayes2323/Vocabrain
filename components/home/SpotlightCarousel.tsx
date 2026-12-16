@@ -1,12 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { MINO_POSTER_SRC } from '@/components/mino/MinoCoachMascot';
 import { AUTOPLAY_MS, advance, goTo, initialCarousel, next, prev, resize, shouldAutoplay, swipeDirection } from '@/lib/home/carousel';
 import { localized } from '@/lib/home/select';
+import { useInstall } from '@/lib/pwa/useInstall';
 import type { HomeSlide, SlideCategory } from '@/lib/home/types';
 import { cn } from '@/lib/utils';
 
@@ -19,14 +20,19 @@ const CATEGORY_LABEL: Record<SlideCategory, { en: string; bn: string }> = {
 };
 
 const UI = {
-  en: { region: 'Spotlight', prev: 'Previous slide', next: 'Next slide', dot: (i: number, n: number) => `Go to slide ${i} of ${n}` },
-  bn: { region: 'স্পটলাইট', prev: 'আগের স্লাইড', next: 'পরের স্লাইড', dot: (i: number, n: number) => `${n}টির মধ্যে ${i} নম্বর স্লাইডে যান` },
+  en: { region: 'Spotlight', prev: 'Previous slide', next: 'Next slide', dot: (i: number, n: number) => `Go to slide ${i} of ${n}`, count: (i: number, n: number) => `Slide ${i} of ${n}` },
+  bn: { region: 'স্পটলাইট', prev: 'আগের স্লাইড', next: 'পরের স্লাইড', dot: (i: number, n: number) => `${n}টির মধ্যে ${i} নম্বর স্লাইডে যান`, count: (i: number, n: number) => `${n}টির মধ্যে ${i} নম্বর স্লাইড` },
 } as const;
 
+/** Up to this many slides get one dot each; more than that (the poster set is large) get a counter, which stays readable on a phone. */
+const MAX_DOTS = 8;
+
 /**
- * Home's one hero: a calm poster carousel. One slide at a time, moves on every 5 seconds unless the reader hovers, focuses or
- * swipes, the tab is hidden or reduced motion is on. Each slide is drawn from the brand with real text, so it reads well on a
- * phone, can be localised and is accessible; art supplied by an admin replaces the drawing and falls back to it if it fails.
+ * Home's one hero: a calm poster carousel. One slide at a time, moves on every 5.5 seconds unless the reader hovers, focuses or
+ * swipes, the tab is hidden or reduced motion is on; arrows, dots or a counter, swipe and the arrow keys all move it by hand.
+ * Finished poster art (`artOnly`) is shown whole, never cropped: a fixed 16:5 frame on desktop and a taller one on a phone, the
+ * picture fitted inside and a blurred copy of it filling any spare space. Only the current slide and its two neighbours load
+ * their picture. A slide without art is drawn from the brand with real text, and art that fails to load falls back to that.
  */
 export function SpotlightCarousel({ slides }: { slides: HomeSlide[] }) {
   const { locale } = useLocale();
@@ -40,6 +46,16 @@ export function SpotlightCarousel({ slides }: { slides: HomeSlide[] }) {
   const touch = useRef<{ x: number; y: number } | null>(null);
   const live = useRef(state);
   live.current = state;
+  const { install } = useInstall();
+
+  // The install poster: the browser's own prompt where there is one, otherwise open the steps that the install card on Home shows.
+  const runInstall = useCallback(async () => {
+    const r = await install();
+    if (r !== 'unavailable') return;
+    const cta = document.querySelector<HTMLButtonElement>('[data-testid="install-card-cta"]');
+    cta?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (cta && cta.getAttribute('aria-expanded') !== 'true') cta.click();
+  }, [install]);
 
   useEffect(() => setState((s) => resize(s, slides.length)), [slides.length]);
 
@@ -106,7 +122,7 @@ export function SpotlightCarousel({ slides }: { slides: HomeSlide[] }) {
         <ul className="flex transition-transform duration-500 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${state.index * 100}%)` }} aria-live={focused || hovered ? 'polite' : 'off'}>
           {slides.map((slide, i) => (
             <li key={slide.id} className="w-full shrink-0" role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`} aria-hidden={i !== state.index} data-testid="spotlight-slide" data-slide={slide.id} inert={i !== state.index}>
-              <Poster slide={slide} lang={lang} />
+              <Poster slide={slide} lang={lang} near={near(i, state.index, slides.length)} current={i === state.index} onInstall={runInstall} />
             </li>
           ))}
         </ul>
@@ -123,7 +139,7 @@ export function SpotlightCarousel({ slides }: { slides: HomeSlide[] }) {
         )}
       </div>
 
-      {slides.length > 1 && (
+      {slides.length > 1 && slides.length <= MAX_DOTS && (
         <div className="mt-3 flex items-center justify-center gap-1" role="group" aria-label={ui.region}>
           {slides.map((slide, i) => (
             <button
@@ -141,17 +157,70 @@ export function SpotlightCarousel({ slides }: { slides: HomeSlide[] }) {
           ))}
         </div>
       )}
+
+      {slides.length > MAX_DOTS && (
+        <div className="mt-2 flex items-center justify-center gap-2" role="group" aria-label={ui.region}>
+          <button type="button" aria-label={ui.prev} data-testid="spotlight-prev-compact" onClick={() => setState((s) => prev(s, now()))} className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring md:hidden">
+            <ChevronLeft className="size-5" aria-hidden />
+          </button>
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5 md:max-w-xs">
+            <span className="text-xs font-medium text-muted-foreground tabular-nums" data-testid="spotlight-counter" aria-label={ui.count(state.index + 1, slides.length)}>
+              {state.index + 1} / {slides.length}
+            </span>
+            <span className="block h-1 w-full overflow-hidden rounded-full bg-foreground/10" aria-hidden>
+              <span className="block h-full rounded-full bg-brand transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${((state.index + 1) / slides.length) * 100}%` }} />
+            </span>
+          </div>
+          <button type="button" aria-label={ui.next} data-testid="spotlight-next-compact" onClick={() => setState((s) => next(s, now()))} className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring md:hidden">
+            <ChevronRight className="size-5" aria-hidden />
+          </button>
+        </div>
+      )}
     </section>
   );
 }
 
-function Poster({ slide, lang }: { slide: HomeSlide; lang: 'en' | 'bn' }) {
+/** A slide is "near" the current one (it and its two neighbours, wrapping around) and so loads its picture. */
+function near(i: number, current: number, count: number): boolean {
+  if (count <= 3) return true;
+  const d = Math.abs(i - current);
+  return d <= 1 || d === count - 1;
+}
+
+function Poster({ slide, lang, near, current, onInstall }: { slide: HomeSlide; lang: 'en' | 'bn'; near: boolean; current: boolean; onInstall: () => void }) {
   const [imageFailed, setImageFailed] = useState(false);
   const title = localized(slide.title, lang).text;
   const subtitle = localized(slide.subtitle, lang).text;
   const cta = localized(slide.ctaLabel, lang).text;
   const alt = localized(slide.imageAlt, lang).text;
   const showImage = Boolean(slide.imageUrl) && !imageFailed;
+  const label = useMemo(() => `${alt || title}. ${cta}`, [alt, title, cta]);
+
+  if (slide.artOnly && showImage) {
+    const art = (
+      <>
+        {near && (
+          <>
+            {/* The same picture, enlarged and blurred, fills whatever the fitted picture leaves, so no banner is ever cropped. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={slide.imageUrl} alt="" aria-hidden draggable={false} className="pointer-events-none absolute inset-0 size-full scale-125 object-cover opacity-70 blur-2xl" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={slide.imageUrl} alt="" draggable={false} loading={current ? 'eager' : 'lazy'} decoding="async" onError={() => setImageFailed(true)} data-testid="spotlight-art" className="relative size-full object-contain" />
+          </>
+        )}
+      </>
+    );
+    const frame = 'relative block aspect-[27/10] w-full overflow-hidden bg-tint-lavender focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:aspect-[16/5]';
+    return slide.action === 'install' ? (
+      <button type="button" onClick={onInstall} aria-label={label} data-testid="spotlight-cta" className={cn(frame, 'cursor-pointer')}>
+        {art}
+      </button>
+    ) : (
+      <Link href={slide.ctaHref} aria-label={label} data-testid="spotlight-cta" className={frame}>
+        {art}
+      </Link>
+    );
+  }
 
   return (
     <div className="relative isolate flex h-60 w-full items-stretch overflow-hidden bg-gradient-to-br from-brand to-tint-lavender-fg text-brand-foreground lg:h-72">

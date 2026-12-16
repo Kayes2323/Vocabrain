@@ -56,3 +56,7 @@ Still to do before calling Phase 1 done: existing Home-related e2e regression (r
 ## 2026-12-16 Phase 6 (design only) and Phase 7 (QA): done
 - Phase 6 stopped for approval: `PHASE_6_DESIGN.md`.
 - Phase 7: keyboard, focus-indicator and accessible-name checks added to `home-dashboard` (45/45); final regression green (see FINAL_REPORT.md); final screenshots in `docs/home-dashboard/screens/final-*`.
+
+
+## 2026-12-16: spotlight poster banners
+Nine owner-supplied collage sheets were cut into 54 banners; 53 are in the spotlight data (one cut excluded for a misspelling) and 52 show today (the Video Library poster waits for real videos). Baked arrows and dots were removed, art exported as WebP, carousel reworked for finished art (16:5 desktop frame, taller phone frame, contain plus blurred backdrop, windowed images, counter for many slides, 5.5 s autoplay). Details, owner decisions and the admin data model: `docs/home-dashboard/BANNERS.md`. Checks: `test-home-content` 37/37, e2e `home-dashboard` 53/53, new e2e `home-banners` 16/16, `pnpm build` passes. Not pushed or deployed.
