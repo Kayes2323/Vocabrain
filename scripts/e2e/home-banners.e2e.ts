@@ -73,7 +73,7 @@ async function main() {
       const order: number[] = [];
       for (let i = 0; i < total * 2 + 1; i++) {
         order.push(await idx(p));
-        await p.clock.runFor(4900);
+        await p.clock.runFor(1900);
         await p.waitForTimeout(20);
       }
       // Sampling a little faster than the timer can see the same poster twice, never a poster skipped: collapse repeats, then compare.

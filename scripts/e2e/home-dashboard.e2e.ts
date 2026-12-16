@@ -49,9 +49,12 @@ async function main() {
       check('the first viewport is not crowded: poster and next step are both visible at 390x844', (await y(p, '[data-testid="next-step"]')) < 844);
 
       // carousel manual controls. The Video Library poster waits for real videos, so it is not a slide yet.
+      // The pointer rests on the carousel so the 2 second autoplay cannot race these manual-control checks.
+      await p.getByTestId('spotlight').hover();
       const total = await p.getByTestId('spotlight-slide').count();
       check('every default poster is a slide except the one that waits for videos (' + total + ' of ' + DEFAULT_SLIDES.length + ')', total === DEFAULT_SLIDES.length - 1, String(total));
       check('starts on slide 1; no dots, no counter, no "n / total" anywhere', (await idx(p)) === 0 && (await p.getByTestId('spotlight-dot').count()) === 0 && (await p.getByTestId('spotlight-window').count()) === 0 && !/\d+\s*\/\s*\d+/.test(await p.getByTestId('spotlight').innerText()));
+      check('the app opens on the IELTS to your dream country poster, the Europe universities one is next', (await p.getByTestId('spotlight-slide').first().getAttribute('data-slide')) === 'banner-ielts-to-dream-country' && (await p.getByTestId('spotlight-slide').nth(1).getAttribute('data-slide')) === 'banner-explore-universities-europe');
       const focusCurrent = () => p.locator('[data-testid="spotlight-slide"]:not([aria-hidden="true"]) a').first().focus();
       await focusCurrent();
       await p.keyboard.press('ArrowRight');
@@ -93,7 +96,7 @@ async function main() {
       }
       check('every poster link opens a real page', allOk);
       const hrefs = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-testid="spotlight-slide"]')].map((li) => [li.getAttribute('data-slide'), li.querySelector('a')?.getAttribute('href') ?? null])));
-      check('a poster goes to its own page', hrefs['banner-listening-practice'] === '/ielts/practice/listening' && hrefs['banner-writing-studio'] === '/ielts/writing-studio' && hrefs['banner-ielts-band-calculator'] === '/ielts/band-calculator' && hrefs['banner-speaking-practice'] === '/ielts/practice/speaking');
+      check('a poster goes to its own page', hrefs['banner-explore-universities-europe'] === '/abroad/universities' && hrefs['banner-ielts-to-dream-country'] === '/ielts' && hrefs['banner-listening-practice'] === '/ielts/practice/listening' && hrefs['banner-writing-studio'] === '/ielts/writing-studio' && hrefs['banner-ielts-band-calculator'] === '/ielts/band-calculator' && hrefs['banner-speaking-practice'] === '/ielts/practice/speaking');
       check('the video poster is not offered while there are no videos', !('banner-video-library' in hrefs));
       await ctx.close();
     }
@@ -103,14 +106,14 @@ async function main() {
       const { ctx, p } = await guest(browser);
       await p.clock.install({ time: new Date('2026-12-16T10:00:00Z') });
       await enterGuest(p);
-      await p.clock.runFor(5300);
-      check('autoplay moves to slide 2 after about 5 seconds', (await idx(p)) === 1, String(await idx(p)));
+      await p.clock.runFor(2300);
+      check('autoplay moves to slide 2 after about 2 seconds', (await idx(p)) === 1, String(await idx(p)));
       await p.setViewportSize({ width: 1280, height: 900 });
       await p.getByTestId('spotlight').hover();
       await p.clock.runFor(12_000);
       check('autoplay pauses while the pointer is over the carousel', (await idx(p)) === 1, String(await idx(p)));
       await p.mouse.move(5, 5);
-      await p.clock.runFor(5300);
+      await p.clock.runFor(2300);
       check('and resumes after the pointer leaves', (await idx(p)) === 2, String(await idx(p)));
       await p.getByTestId('spotlight').hover();
       await p.getByTestId('spotlight-prev').click();

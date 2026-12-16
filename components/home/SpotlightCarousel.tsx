@@ -25,7 +25,7 @@ const UI = {
 } as const;
 
 /**
- * Home's one hero: a calm poster carousel. One slide at a time, moves on every 5 seconds unless the reader hovers, focuses or
+ * Home's one hero: a calm poster carousel. One slide at a time, moves on every 2 seconds unless the reader hovers, focuses or
  * swipes, the tab is hidden or reduced motion is on; swipe, the arrow keys and (desktop, on hover) side arrows move it by hand. There is no count and no dots.
  * Finished poster art (`artOnly`) is shown whole, never cropped: one steady frame (2:1 on a phone, 21:8 from tablet up, at most 360px tall), the
  * picture fitted inside and a blurred copy of it filling any spare space. Only the current slide and its two neighbours load
