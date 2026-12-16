@@ -56,3 +56,8 @@ pushed to `claude/busy-meitner-m8oi8v`. The owner has not yet looked at it.
   model only) and `tsc --noEmit` + `pnpm build` after every phase.
 - Read `WORKLOG.md` (this file's sibling) before starting, so as not to
   redo work or contradict an earlier decision.
+
+## After Phase 5 + 6
+1. Get official-source verification for the pilot programmes (needs host access or founder help) and add structured qualification, nationality and grade rules so "fit" becomes reachable.
+2. Feed Profile Passport answers into the country match.
+3. Phase 7: scholarships, free-tuition, cost planner (three-money model).

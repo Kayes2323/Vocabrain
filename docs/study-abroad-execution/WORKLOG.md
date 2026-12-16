@@ -74,3 +74,6 @@ Append-only. Newest entry on top. See `NEXT_STEP.md` for what to pick up next.
 - New `pnpm test:catalog` (16 tests). Existing `test:study-abroad` 228, `test:kr` 13,
   `test:abroad` 5, `test:passport` 16 all pass; `tsc` clean (known `sharp` only); `pnpm build` clean.
 - Detail and live coverage matrix: `PHASE_4_REPORT.md`.
+
+## Phase 5 + 6: programme finder and eligibility
+Engine, parser, filters, finder/detail/compare UI, `sa.finder.*` copy (EN+BN), tests (`test:eligibility`, `test:finder`, `test:e2e:finder` 34/34), report `PHASE_5_6_REPORT.md`. No programme reaches "fit" until structured entry rules are in the catalog.

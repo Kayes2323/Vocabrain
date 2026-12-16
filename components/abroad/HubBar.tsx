@@ -14,7 +14,7 @@ export const ABROAD_HUBS = [
   {
     id: 'home',
     href: '/abroad',
-    match: (p: string) => p === '/abroad' || /^\/abroad\/(journey|roadmap|countries|compare|country-match|match|universities|profile)/.test(p),
+    match: (p: string) => p === '/abroad' || /^\/abroad\/(journey|roadmap|countries|compare|country-match|match|universities|programmes|profile)/.test(p),
   },
   { id: 'money', href: '/abroad/scholarships', match: (p: string) => /^\/abroad\/(scholarships|cost)/.test(p) },
   { id: 'apply', href: '/abroad/documents', match: (p: string) => /^\/abroad\/(documents|deadlines|applications)/.test(p) },

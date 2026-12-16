@@ -82,9 +82,9 @@ export interface Subscores {
 
 export type RequirementValue =
   | { kind: 'language-test'; test: string; overall: number | null; subscores: Subscores | null; text?: string }
-  | { kind: 'academic'; text: string }
-  | { kind: 'min-grade'; value: number; scale: string; text?: string }
-  | { kind: 'nationality'; text: string }
+  | { kind: 'academic'; text: string; /** Qualification ids (MINO's EducationLevel, e.g. "hsc") the programme explicitly accepts. Only set from a published rule; prose is never interpreted. */ acceptsQualifications?: string[] }
+  | { kind: 'min-grade'; value: number; /** Same ids as GradeScale in the student profile ("cgpa-5", "cgpa-4", "percentage"). Never converted between scales. */ scale: string; text?: string }
+  | { kind: 'nationality'; text: string; /** Nationality ids the programme explicitly accepts ("bangladesh"), or "all" when the published rule says it is open to every nationality. */ acceptsNationalities?: string[] | 'all' }
   | { kind: 'subject'; text: string }
   | { kind: 'other-test'; text: string }
   | { kind: 'other-language'; language: string; text: string };

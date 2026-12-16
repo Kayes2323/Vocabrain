@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
-import { Building2, Check, Columns3, ExternalLink, Plus, Sparkles, Trash2, UserRound } from 'lucide-react';
+import { Building2, Check, Columns3, ExternalLink, Plus, Search, Sparkles, Trash2, UserRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PageHeader, Panel, ScreenSkeleton, Section, StatusChip } from '@/components/ds';
@@ -56,9 +56,14 @@ function Universities() {
       <HubBar />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <CountrySelect value={code} onChange={setCode} abroad={a} />
-        <Link href="/abroad/profile" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand">
-          <UserRound className="size-4" aria-hidden /> {t('sa.profileQ.title')}
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-4">
+          <Link href="/abroad/programmes" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-brand" data-testid="to-finder">
+            <Search className="size-4" aria-hidden /> {t('sa.finder.seeAlso')}
+          </Link>
+          <Link href="/abroad/profile" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-brand">
+            <UserRound className="size-4" aria-hidden /> {t('sa.profileQ.title')}
+          </Link>
+        </div>
       </div>
 
       <Section
