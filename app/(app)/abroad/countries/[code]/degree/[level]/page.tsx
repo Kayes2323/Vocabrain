@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useLocale } from '@/components/providers/LocaleProvider';
+import { ChapterGuideView } from '@/components/abroad/guide/ChapterGuideView';
 import { DegreeGuideView } from '@/components/abroad/guide/DegreeGuideView';
 import { isGuideDegree } from '@/lib/abroad/guides';
 import { countryHref } from '@/lib/abroad/countries';
@@ -25,5 +26,8 @@ export default function DegreeGuidePage() {
       </div>
     );
   }
+  // Phase 1 chapter-layout prototype (brief section 5): Germany only for now; every other
+  // country keeps the existing `DegreeGuideView` unchanged. See docs/study-abroad-execution/PHASE_1_UX_REPORT.md.
+  if (country.code === 'DE') return <ChapterGuideView country={country} guide={guide} level={level} />;
   return <DegreeGuideView country={country} guide={guide} level={level} />;
 }
