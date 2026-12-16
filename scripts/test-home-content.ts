@@ -89,14 +89,16 @@ ok('every poster has its picture file, alt text, a shape, a unique id and a rout
     assert.ok(routeExists(s.ctaHref), `route ${s.ctaHref} has no page`);
   }
 });
-ok('the posters are the owner\'s eleven, in his order, each with its own page; the video one waits for videos', () => {
-  assert.deepEqual(DEFAULT_SLIDES.map((x) => x.id.replace('banner-', '')), ['listening-practice', 'reading-practice', 'writing-studio', 'my-brain', 'mino-ai-mentor', 'study-abroad', 'ielts-band-calculator', 'video-library', 'reading-passage-library', 'speaking-practice', 'ielts-to-dream-country']);
+ok('the posters are the owner\'s twelve, in his order, each with its own page; the video one waits for videos', () => {
+  assert.deepEqual(DEFAULT_SLIDES.map((x) => x.id.replace('banner-', '')), ['ielts-to-dream-country', 'explore-universities-europe', 'listening-practice', 'reading-practice', 'writing-studio', 'my-brain', 'mino-ai-mentor', 'study-abroad', 'ielts-band-calculator', 'video-library', 'reading-passage-library', 'speaking-practice']);
   assert.equal(DEFAULT_SLIDES.find((x) => x.ctaHref === '/videos')?.requires, 'videos');
   assert.equal(DEFAULT_SLIDES.find((x) => x.ctaHref === '/ielts/practice/speaking')?.id, 'banner-speaking-practice');
+  assert.equal(DEFAULT_SLIDES.find((x) => x.id === 'banner-explore-universities-europe')?.ctaHref, '/abroad/universities');
+  assert.equal(DEFAULT_SLIDES.find((x) => x.id === 'banner-explore-universities-europe')?.ctaHref, '/abroad/universities');
 });
 
 // ---- carousel
-ok('autoplay interval is 5 seconds', () => assert.equal(AUTOPLAY_MS, 5000));
+ok('autoplay interval is 2 seconds', () => assert.equal(AUTOPLAY_MS, 2000));
 ok('autoplay advances and wraps; it does not start a manual pause', () => {
   let s = initialCarousel(3);
   s = advance(s); s = advance(s); s = advance(s);

@@ -1,6 +1,6 @@
 # Home spotlight banners
 
-The spotlight shows eleven finished poster banners, in the owner's order. They replace the earlier set (53 banners cut from the
+The spotlight shows twelve finished poster banners, in the owner's order. They replace the earlier set (53 banners cut from the
 collage sheets and three single images), which was removed on the owner's instruction. Source: the owner's
 `MINO_Feature_Banners_and_Claude_Prompt.zip` (ten posters) plus the "IELTS to your dream country" image.
 
@@ -23,7 +23,7 @@ collage sheets and three single images), which was removed on the owner's instru
   dots, no numbered pagination and no arrows baked into the art.
 - One steady frame so the page below never jumps: 2:1 on a phone (about 180 px tall at 390 px), 21:8 from tablet up and never taller
   than 360 px. The art is fitted whole (`object-fit: contain`), never cropped; a blurred copy of the same picture fills any spare edge.
-- Autoplay every 5 seconds, wrapping around. It pauses on hover, keyboard focus, a hidden tab, a manual move (10 s) and when reduced
+- Autoplay every 2 seconds, wrapping around. It pauses on hover, keyboard focus, a hidden tab, a manual move (10 s) and when reduced
   motion is on. Swipe, the Left and Right arrow keys, and on desktop small side arrows on hover move it by hand. The interval is
   `AUTOPLAY_MS` in `lib/home/carousel.ts`.
 - Only the current poster and its two neighbours load their picture.
