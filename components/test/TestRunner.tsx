@@ -15,6 +15,7 @@ import { writeJSON } from '@/lib/services/local-store';
 import { cn } from '@/lib/utils';
 import { formatClock } from './labels';
 import { AnnotationScope } from './AnnotationScope';
+import { CambridgePlayer, recordings, type CambridgeTrack } from './CambridgePlayer';
 import { ListeningPlayer } from './ListeningPlayer';
 import { canPractiseByPart, PracticeListeningPlayer } from './PracticeListeningPlayer';
 import { QuestionGroupView } from './QuestionGroupView';
@@ -30,6 +31,8 @@ export function TestRunner({ test, skill }: { test: PracticeTest; skill: Objecti
   const section = test.sections[skill] as ObjectiveSection;
   const { t } = useLocale();
   const { session, setSession, resumable, start, retry, save } = useTestSession(test, skill);
+
+  const audio = skill === 'listening' ? recordings[test.id] : undefined;
 
   if (!session) {
     if (resumable === undefined) return <ScreenSkeleton />;
@@ -60,16 +63,18 @@ export function TestRunner({ test, skill }: { test: PracticeTest; skill: Objecti
     );
   }
 
-  return <ActiveTest test={test} section={section} session={session} setSession={setSession} save={save} />;
+  return <ActiveTest key={session.id} audio={audio} test={test} section={section} session={session} setSession={setSession} save={save} />;
 }
 
 function ActiveTest({
+  audio,
   test,
   section,
   session,
   setSession,
   save,
 }: {
+  audio?: CambridgeTrack;
   test: PracticeTest;
   section: ObjectiveSection;
   session: TestSession;
@@ -89,6 +94,8 @@ function ActiveTest({
   const remaining = remainingSeconds(session);
   // Practice mode: no exam clock. The time spent counts up and nothing is submitted for the student.
   const practice = isPractice(session);
+
+  const [clockRunning, setClockRunning] = useState(!audio || practice);
 
   // Persist: straight away for answers/flags/position, every 15s for the timer.
   const latest = useRef(session);
@@ -110,7 +117,7 @@ function ActiveTest({
   useEffect(() => {
     const flush = () => void saveRef.current(latest.current);
     const id = window.setInterval(() => {
-      if (document.visibilityState === 'visible') setSession((s) => (s ? tick(s, 1) : s));
+      if (clockRunning && document.visibilityState === 'visible') setSession((s) => (s ? tick(s, 1) : s));
     }, 1000);
     const onHide = () => document.visibilityState === 'hidden' && flush();
     document.addEventListener('visibilitychange', onHide);
@@ -120,7 +127,7 @@ function ActiveTest({
       document.removeEventListener('visibilitychange', onHide);
       window.removeEventListener('pagehide', flush);
     };
-  }, [setSession]);
+  }, [setSession, clockRunning]);
 
   // Time's up: submit automatically, as in the real test.
   useEffect(() => {
@@ -175,7 +182,10 @@ function ActiveTest({
       </header>
 
       {section.skill === 'listening' &&
-        (practice && canPractiseByPart(section) ? (
+        (audio ? (
+          <CambridgePlayer track={audio} elapsed={session.elapsedSeconds} practice={practice && !full} onClock={setClockRunning}
+            onPart={p => { const first = slots.find(s => s.partId === section.parts[p]?.id); if (first) jump(first.number); }} />
+        ) : practice && canPractiseByPart(section) ? (
           <PracticeListeningPlayer section={section} onPartStart={(p) => jump(slots.find((s) => s.partId === section.parts[p].id)!.number)} />
         ) : (
           <ListeningPlayer sessionId={session.id} section={section} examConditions={full || !practice} onPartStart={(p) => jump(slots.find((s) => s.partId === section.parts[p].id)!.number)} />
