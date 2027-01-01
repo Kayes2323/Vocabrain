@@ -1,0 +1,1686 @@
+{
+  "id": "cambridge-15-test-3",
+  "bookId": "cambridge-15",
+  "number": 3,
+  "title": "Cambridge IELTS 15 · Test 3",
+  "module": "academic",
+  "source": "Cambridge IELTS 15 Academic",
+  "sourceType": "licensed-publisher",
+  "licenseStatus": "licensed",
+  "dateAdded": "2027-01-01",
+  "sections": {
+    "listening": {
+      "skill": "listening",
+      "timeLimitMinutes": 30,
+      "parts": [
+        {
+          "id": "cambridge-15-test-3-l1",
+          "number": 1,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-3-l1-q1-10",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p52-q1-10.webp",
+                "alt": "Cambridge IELTS 15, questions 1–10, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-l1-q1-10-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "furniture"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l1-q1-10-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "meetings"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l1-q1-10-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "diary"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l1-q1-10-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "detail",
+                      "details"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l1-q1-10-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "1 year",
+                      "one year"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l1-q1-10-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "deliveries"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l1-q1-10-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "tidy"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l1-q1-10-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "team"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l1-q1-10-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "heavy"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l1-q1-10-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "customer"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-15-test-3-l2",
+          "number": 2,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-3-l2-q11-16",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p54-q11-16.webp",
+                "alt": "Cambridge IELTS 15, questions 11–16, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-l2-q11-16-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-3-l2-q11-16-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-3-l2-q11-16-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-3-l2-q11-16-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-3-l2-q11-16-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-3-l2-q11-16-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cambridge-15-test-3-l2-q17-18",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p55-q17-18.webp",
+                "alt": "Cambridge IELTS 15, questions 17–18, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-l2-q17-18-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-l2-q17-18-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-15-test-3-l2-q19-20",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p55-q19-20.webp",
+                "alt": "Cambridge IELTS 15, questions 19–20, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-l2-q19-20-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-l2-q19-20-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            }
+          ]
+        },
+        {
+          "id": "cambridge-15-test-3-l3",
+          "number": 3,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-3-l3-q21-26",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p56-q21-26.webp",
+                "alt": "Cambridge IELTS 15, questions 21–26, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-l3-q21-26-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "page"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l3-q21-26-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "size"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l3-q21-26-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "graphic",
+                      "graphics"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l3-q21-26-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "structure"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l3-q21-26-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "purpose"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l3-q21-26-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "assumption",
+                      "assumptions"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            },
+            {
+              "id": "cambridge-15-test-3-l3-q27-30",
+              "type": "matching",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p56-q27-30.webp",
+                "alt": "Cambridge IELTS 15, questions 27–30, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-l3-q27-30-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-l3-q27-30-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-l3-q27-30-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-l3-q27-30-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-15-test-3-l4",
+          "number": 4,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-3-l4-q31-40",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p57-q31-40.webp",
+                "alt": "Cambridge IELTS 15, questions 31–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-l4-q31-40-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "mud"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l4-q31-40-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "clay"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l4-q31-40-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "metal"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l4-q31-40-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "hair"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l4-q31-40-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "bath",
+                      "baths"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l4-q31-40-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "disease",
+                      "diseases"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l4-q31-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "perfume"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l4-q31-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "salt"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l4-q31-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "science"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-l4-q31-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "tax"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "skill": "reading",
+      "timeLimitMinutes": 60,
+      "parts": [
+        {
+          "id": "cambridge-15-test-3-r1",
+          "number": 1,
+          "passage": {
+            "title": "Henry Moore (1898–1986)",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "Henry Moore (1898-1986)"
+              },
+              {
+                "id": "2",
+                "text": "The British sculptor Henry Moore was a leading figure in the 20th-century art world"
+              },
+              {
+                "id": "3",
+                "text": "Henry Moore was born in Castleford, a small town near Leeds in the north of England. He"
+              },
+              {
+                "id": "4",
+                "text": "was the seventh child of Raymond Moore and his wife Mary Baker. He studied at Castleford Grammar School from 1909 to 1915, where his early interest in art was encouraged by his teacher Alice Gostick. After leaving school, Moore hoped to become a sculptor, but instead he complied with his father’s wish that he train as a schoolteacher. He had to abandon his training in 1917 when he was sent to France to fight in the First World War."
+              },
+              {
+                "id": "5",
+                "text": "After the war, Moore enrolled at the Leeds School of Art, where he studied for two years. In his first year, he spent most of his time drawing. Although he wanted to study sculpture, no teacher was appointed until his second year. At the end of that year, he passed the sculpture examination and was awarded a scholarship to the Royal College of Art in London. In September 1921, he moved to London and began three years of advanced study in sculpture."
+              },
+              {
+                "id": "6",
+                "text": "Alongside the instruction he received at the Royal College, Moore visited many of the London museums, particularly the British Museum, which had a wide-ranging collection of ancient sculpture. During these visits, he discovered the power and beauty of ancient Egyptian and ‘African sculpture. As he became increasingly interested in these ‘primitive’ forms of art, he turned away from European sculptural traditions."
+              },
+              {
+                "id": "7",
+                "text": "After graduating, Moore spent the first six months of 1925 travelling in France. When he visited the Trocadero Museum in Paris, he was impressed by a cast of a Mayan’ sculpture of the rain spirit. It was a male reclining figure with its knees drawn up together, and its head at a right angle to its body. Moore became fascinated with this stone sculpture, which he thought had a power and originality that no other stone sculpture possessed. He himself started carving a variety of subjects in stone, including depictions of reclining women, mother-and-child groups, and masks."
+              },
+              {
+                "id": "8",
+                "text": "Moore’s exceptional talent soon gained recognition, and in 1926 he started work as a sculpture instructor at the Royal College. In 1933, he became a member of a group of young artists called Unit One. The aim of the group was to convince the English public of the merits of the emerging international movement in modern art and architecture."
+              },
+              {
+                "id": "9",
+                "text": "“Mayan: belonging to an ancient civilisation that inhabited parts of current-day Mexico, Guatemala, Belize, El Salvador and Honduras."
+              },
+              {
+                "id": "10",
+                "text": "Around this time, Moore moved away from the human figure to experiment with abstract shapes. In 1931, he held an exhibition at the Leicester Galleries in London. His work was enthusiastically welcomed by fellow sculptors, but the reviews in the press were extremely negative and turned Moore into a notorious figure. There were calls for his resignation from the Royal College,"
+              },
+              {
+                "id": "11",
+                "text": "and the following year, when his contract expired, he left to start a sculpture department at the Chelsea School of Art in London."
+              },
+              {
+                "id": "12",
+                "text": "Throughout the 1930s, Moore did not show any inclination to please the British public. He became interested in the paintings of the Spanish artist Pablo Picasso, whose work inspired him to distort the human body in a radical way. At times, he seemed to abandon the human figure altogether. The pages of his sketchbooks from this period show his ideas for abstract sculptures that bore little resemblance to the human form."
+              },
+              {
+                "id": "13",
+                "text": "In 1940, during the Second World War, Moore stopped teaching at the Chelsea School and moved to a farmhouse about 20 miles north of London. A shortage of materials forced him to focus"
+              },
+              {
+                "id": "14",
+                "text": "on drawing. He did numerous small sketches of Londoners, later turning these ideas into large coloured drawings in his studio. In 1942, he returned to Castleford to make a series of sketches of the miners who worked there."
+              },
+              {
+                "id": "15",
+                "text": "In 1944, Harlow, a town near London, offered Moore a commission for a sculpture depicting"
+              },
+              {
+                "id": "16",
+                "text": "a family. The resulting work signifies a dramatic change in Moore’s style, away from the experimentation of the 1930s towards a more natural and humanistic subject matter. He did dozens of studies in clay for the sculpture, and these were cast in bronze and issued in editions of seven to nine copies each. In this way, Moore’s work became available to collectors all over the world. The boost to his income enabled him to take on ambitious projects and start working on the scale he felt his sculpture demanded."
+              },
+              {
+                "id": "17",
+                "text": "Critics who had begun to think that Moore had become less revolutionary were proven wrong"
+              },
+              {
+                "id": "18",
+                "text": "by the appearance, in 1950, of the first of Moore’s series of standing figures in bronze, with their harsh and angular pierced forms and distinct impression of menace. Moore also varied his subject matter in the 1950s with such works as Warrior with Shield and Falling Warrior. These were rare examples of Moore’s use of the male figure and owe something to his visit to Greece in 1951, when he had the opportunity to study ancient works of art."
+              },
+              {
+                "id": "19",
+                "text": "In his final years, Moore created the Henry Moore Foundation to promote art appreciation and"
+              },
+              {
+                "id": "20",
+                "text": "to display his work. Moore was the first modern English sculptor to achieve international critical acclaim and he is still regarded as one of the most important sculptors of the 20th century."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-15/p58-passage.webp",
+              "/ielts/cambridge-15/p59-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-3-r1-q1-7",
+              "type": "true-false-not-given",
+              "instructions": "Select TRUE, FALSE or NOT GIVEN.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p60-q1-7.webp",
+                "alt": "Cambridge IELTS 15, questions 1–7, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-r1-q1-7-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r1-q1-7-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r1-q1-7-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r1-q1-7-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r1-q1-7-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r1-q1-7-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r1-q1-7-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ]
+            },
+            {
+              "id": "cambridge-15-test-3-r1-q8-13",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p61-q8-13.webp",
+                "alt": "Cambridge IELTS 15, questions 8–13, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-r1-q8-13-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "resignation"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-r1-q8-13-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "materials"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-r1-q8-13-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "miners"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-r1-q8-13-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "family"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-r1-q8-13-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "collectors"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-r1-q8-13-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "income"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "cambridge-15-test-3-r2",
+          "number": 2,
+          "passage": {
+            "title": "The Desolenator: producing clean water",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "The Desolenator: producing clean water"
+              },
+              {
+                "id": "2",
+                "text": "Travelling around Thailand in the 1990s, William Janssen was impressed with the basic rooftop solar heating systems that were on many homes, where energy from the sun was absorbed by a plate and then used to heat water for domestic use. Two decades later Janssen developed that basic idea he saw in Southeast Asia into a portable device that uses the power from the sun to purify water."
+              },
+              {
+                "id": "3",
+                "text": "The Desolenator operates as a mobile desalination unit that can take water from different places, such as the sea, rivers, boreholes and rain, and purify it for human consumption. It is particularly valuable in regions where natural groundwater reserves have been polluted, or where seawater is the only water source available."
+              },
+              {
+                "id": "4",
+                "text": "Janssen saw that there was a need for a sustainable way to clean water in both the developing and the developed countries when he moved to the United Arab Emirates and saw large-scale water processing. ‘I was confronted with the enormous carbon footprint that the Gulf nations have because of all of the desalination that they do,’ he says."
+              },
+              {
+                "id": "5",
+                "text": "The Desolenator can produce 15 litres of drinking water per day, enough to sustain"
+              },
+              {
+                "id": "6",
+                "text": "a family for cooking and drinking. Its main selling point is that unlike standard desalination techniques, it doesn’t require a generated power supply: just sunlight. It measures 120cm by 90cm, and is easy to transport, thanks to its two wheels. Water enters through a pipe, and flows as a thin film between a sheet of double glazing and the surface of a solar panel, where it is heated by the sun. The warm water flows into a small boiler (heated by a solar-powered battery) where it is converted to steam. When the steam cools, it becomes distilled water. The device has a very simple filter to trap particles, and this can easily be shaken to remove them. There are two tubes for liquid coming out: one for the waste — salt from seawater, fluoride, etc. — and another for the distilled water. The performance of the unit is shown on an LCD screen and transmitted to the company which provides servicing when necessary."
+              },
+              {
+                "id": "7",
+                "text": "A recent analysis found that at least two-thirds of the world’s population lives"
+              },
+              {
+                "id": "8",
+                "text": "with severe water scarcity for at least a month every year. Janssen says that by 2030 half of the world’s population will be living with water stress — where the demand exceeds the supply over a certain period of time. ‘It is really important that a sustainable solution is brought to the market that is able to help these people,’"
+              },
+              {
+                "id": "9",
+                "text": "he says. Many countries ‘don’t have the money for desalination plants, which are very expensive to build. They don’t have the money to operate them, they are very maintenance intensive, and they don’t have the money to buy the diesel to run the desalination plants, so it is a really bad situation.’"
+              },
+              {
+                "id": "10",
+                "text": "E"
+              },
+              {
+                "id": "11",
+                "text": "The device is aimed at a wide variety of users — from homeowners in the developing world who do not have a constant supply of water to people living off the grid in rural parts of the US. The first commercial versions of the Desolenator are expected to be in operation in India early next year, after field tests are carried out. The market for the self-sufficient devices in developing countries is twofold — those who cannot afford the money for the device outright and pay through microfinance, and middle- income homes that can lease their own equipment. ‘People in India don’t pay for a fridge outright; they pay for it over six months. They would put the Desolenator on their roof and hook it up to their municipal supply and they would get very reliable drinking water on a daily basis,’ Janssen says. In the developed world, it is aimed"
+              },
+              {
+                "id": "12",
+                "text": "at niche markets where tap water is unavailable — for camping, on boats, or for the military, for instance."
+              },
+              {
+                "id": "13",
+                "text": "Prices will vary according to where it is bought. In the developing world, the price will depend on what deal aid organisations can negotiate. In developed countries, it is likely to come in at $1,000 (£685) a unit, said Janssen. ‘We are a venture with a social mission. We are aware that the product we have envisioned is mainly finding application in the developing world and humanitarian sector and that this is the way we will proceed. We do realise, though, that to be a viable company there is a bottom line to keep in mind, he says."
+              },
+              {
+                "id": "14",
+                "text": "The company itself is based at Imperial College London, although Janssen, its chief executive, still lives in the UAE. It has raised £340,000 in funding so far. Within two years, he says, the company aims to be selling 1,000 units a month, mainly in the humanitarian field. They are expected to be sold in areas such as Australia, northern Chile, Peru, Texas and California."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-15/p63-passage.webp",
+              "/ielts/cambridge-15/p64-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-3-r2-q14-20",
+              "type": "matching-headings",
+              "instructions": "Select the correct heading for each section.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p62-q14-20.webp",
+                "alt": "Cambridge IELTS 15, questions 14–20, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-r2-q14-20-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "iii"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r2-q14-20-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "vi"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r2-q14-20-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "v"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r2-q14-20-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "x"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r2-q14-20-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "iv"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r2-q14-20-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "viii"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r2-q14-20-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "i"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "i",
+                  "text": "i"
+                },
+                {
+                  "id": "ii",
+                  "text": "ii"
+                },
+                {
+                  "id": "iii",
+                  "text": "iii"
+                },
+                {
+                  "id": "iv",
+                  "text": "iv"
+                },
+                {
+                  "id": "v",
+                  "text": "v"
+                },
+                {
+                  "id": "vi",
+                  "text": "vi"
+                },
+                {
+                  "id": "vii",
+                  "text": "vii"
+                },
+                {
+                  "id": "viii",
+                  "text": "viii"
+                },
+                {
+                  "id": "ix",
+                  "text": "ix"
+                },
+                {
+                  "id": "x",
+                  "text": "x"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-15-test-3-r2-q21-26",
+              "type": "summary-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p65-q21-26.webp",
+                "alt": "Cambridge IELTS 15, questions 21–26, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-r2-q21-26-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "wheels"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-r2-q21-26-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "film"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-r2-q21-26-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "filter"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-r2-q21-26-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "waste"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-r2-q21-26-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "performance"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-3-r2-q21-26-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "servicing"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "cambridge-15-test-3-r3",
+          "number": 3,
+          "passage": {
+            "title": "Why fairy tales are really scary tales",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "Why fairy tales are really scary tales"
+              },
+              {
+                "id": "2",
+                "text": "Some people think that fairy tales are just stories to amuse children, but their universal and enduring appeal may be due to more serious reasons"
+              },
+              {
+                "id": "3",
+                "text": "People of every culture tell each other fairy tales but the same story often takes a variety of forms in different parts of the world. In the story of Little Red Riding Hood that European children are familiar with, a young girl on the way to see her grandmother meets a wolf and tells him where she is going. The wolf runs on ahead and disposes of the grandmother, then gets into bed dressed in the grandmother's clothes to wait for Little Red Riding Hood. You may think you know the story — but which version? In some versions, the wolf swallows up the grandmother, while in others it locks her in a cupboard. In some stories Red Riding Hood gets the better of the wolf on her own, while in others a hunter or a woodcutter hears her cries and comes to her rescue."
+              },
+              {
+                "id": "4",
+                "text": "The universal appeal of these tales is frequently attributed to the idea that they contain cautionary messages: in the case of Little Red Riding Hood, to listen to your mother, and avoid talking"
+              },
+              {
+                "id": "5",
+                "text": "to strangers. ‘It might be what we find interesting about this story is that it’s got this survival- relevant information in it, says anthropologist Jamie Tehrani at Durham University in the UK. But his research suggests otherwise. ‘We have this huge gap in our knowledge about the history and prehistory of storytelling, despite the fact that we know this genre is an incredibly ancient one,’ he says. That hasn’t stopped anthropologists, folklorists” and other academics devising theories to explain the importance of fairy tales in human society. Now Tehrani has found a way to test these ideas, borrowing a technique from evolutionary biologists."
+              },
+              {
+                "id": "6",
+                "text": "To work out the evolutionary history, development and relationships among groups of organisms, biologists compare the characteristics of living species in a process called ‘phylogenetic analysis’. Tehrani has used the same approach to compare related versions of fairy tales to discover how they have evolved and which elements have survived longest."
+              },
+              {
+                "id": "7",
+                "text": "Tehrani’s analysis focused on Little Red Riding Hood in its many forms, which include another Western fairy tale known as The Wolf and the Kids. Checking for variants of these two tales and similar stories from Africa, East Asia and other regions, he ended up with 58 stories recorded from oral traditions. Once his phylogenetic analysis had established that they were indeed related, he used the same methods to explore how they have developed and altered over time."
+              },
+              {
+                "id": "8",
+                "text": "First he tested some assumptions about which aspects of the story alter least as it evolves, indicating their importance. Folklorists believe that what happens in a story is more central to the story than the characters in it — that visiting a relative, only to be met by a scary animal in disguise, is"
+              },
+              {
+                "id": "9",
+                "text": "“Folklorists: those who study traditional stories"
+              },
+              {
+                "id": "10",
+                "text": "more fundamental than whether the visitor is a little girl or three siblings, or the animal is a tiger instead of a wolf."
+              },
+              {
+                "id": "11",
+                "text": "However, Tehrani found no significant difference in the rate of evolution of incidents compared with that of characters. ‘Certain episodes are very stable because they are crucial to the story, but there are lots of other details that can evolve quite freely,’ he says. Neither did his analysis support the theory that the central section of a story is the most conserved part. He found no significant difference in the flexibility of events there compared with the beginning or the end."
+              },
+              {
+                "id": "12",
+                "text": "But the really big surprise came when he looked at the cautionary elements of the story. ‘Studies on hunter-gatherer folk tales suggest that these narratives include really important information about the environment and the possible dangers that may be faced there — stuff that’s relevant"
+              },
+              {
+                "id": "13",
+                "text": "to survival,’ he says. Yet in his analysis such elements were just as flexible as seemingly trivial details. What, then, is important enough to be reproduced from generation to generation?"
+              },
+              {
+                "id": "14",
+                "text": "The answer, it would appear, is fear — blood-thirsty and gruesome aspects of the story, such as the eating of the grandmother by the wolf, turned out to be the best preserved of all. Why are these details retained by generations of storytellers, when other features are not? Tehrani has an idea: ‘In an oral context, a story won’t survive because of one great teller. It also needs to be interesting when it’s told by someone who's not necessarily a great storyteller.” Maybe being swallowed whole by a wolf, then cut out of its stomach alive is so gripping that it helps the story remain popular, no matter how badly it’s told."
+              },
+              {
+                "id": "15",
+                "text": "Jack Zipes at the University of Minnesota, Minneapolis, is unconvinced by Tehrani’s views on fairy tales. ‘Even if they’re gruesome, they won’t stick unless they matter, he says. He believes the perennial theme of women as victims in stories like Little Red Riding Hood explains why they continue to feel relevant. But Tehrani points out that although this is often the case in Western versions, it is not always true elsewhere. In Chinese and Japanese versions, often known as The Tiger Grandmother, the villain is a woman, and in both Iran and Nigeria, the victim is a boy."
+              },
+              {
+                "id": "16",
+                "text": "Mathias Clasen at Aarhus University in Denmark isn’t surprised by Tehrani’s findings. ‘Habits and morals change, but the things that scare us, and the fact that we seek out entertainment that’s designed to scare us — those are constant,’ he says. Clasen believes that scary stories teach us what it feels like to be afraid without having to experience real danger, and so build up resistance to negative emotions."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-15/p66-passage.webp",
+              "/ielts/cambridge-15/p67-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-3-r3-q27-31",
+              "type": "matching-sentence-endings",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p68-q27-31.webp",
+                "alt": "Cambridge IELTS 15, questions 27–31, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-r3-q27-31-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r3-q27-31-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r3-q27-31-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r3-q27-31-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r3-q27-31-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-15-test-3-r3-q32-36",
+              "type": "summary-completion",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p69-q32-36.webp",
+                "alt": "Cambridge IELTS 15, questions 32–36, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-r3-q32-36-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r3-q32-36-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r3-q32-36-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r3-q32-36-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-3-r3-q32-36-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "G"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                },
+                {
+                  "id": "H",
+                  "text": "H"
+                },
+                {
+                  "id": "I",
+                  "text": "I"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-15-test-3-r3-q37-40",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p70-q37-40.webp",
+                "alt": "Cambridge IELTS 15, questions 37–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-3-r3-q37-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-3-r3-q37-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-3-r3-q37-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-3-r3-q37-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "skill": "writing",
+      "timeLimitMinutes": 60,
+      "tasks": [
+        {
+          "id": "cambridge-15-test-3-w1",
+          "task": 1,
+          "prompt": "The diagram below shows how instant noodles are manufactured.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "image": {
+            "src": "/ielts/cambridge-15/p71-writing.webp",
+            "alt": "Original Writing Task 1 chart or diagram"
+          },
+          "minWords": 150,
+          "suggestedMinutes": 20
+        },
+        {
+          "id": "cambridge-15-test-3-w2",
+          "task": 2,
+          "prompt": "Some people say that advertising is extremely successful at persuading us to buy things. Other people think that advertising is so common that we no longer pay attention to it.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+          "minWords": 250,
+          "suggestedMinutes": 40
+        }
+      ]
+    },
+    "speaking": {
+      "skill": "speaking",
+      "parts": [
+        {
+          "id": "cambridge-15-test-3-s1",
+          "part": 1,
+          "topic": "Swimming",
+          "questions": [
+            "Did you learn to swim when you were a child? [Why/Why not?]",
+            "How often do you go swimming now? [Why/Why not?]",
+            "What places are there for swimming where you live? [Why?]",
+            "Do you think it would be more enjoyable to go swimming outdoors or at an indoor pool? [Why?]"
+          ]
+        },
+        {
+          "id": "cambridge-15-test-3-s2",
+          "part": 2,
+          "topic": "Describe a famous business person that you know about.",
+          "questions": [],
+          "cueCard": {
+            "task": "Describe a famous business person that you know about.",
+            "points": [
+              "who this person is",
+              "what kind of business this person is involved in",
+              "what you know about this business person"
+            ],
+            "closing": "and explain what you think of this business person."
+          },
+          "prepSeconds": 60,
+          "speakSeconds": 120
+        },
+        {
+          "id": "cambridge-15-test-3-s3",
+          "part": 3,
+          "topic": "Famous people today; Advantages of being famous",
+          "questions": [
+            "What kinds of people are most famous in your country today?",
+            "Why are there so many stories about famous people in the news?",
+            "Do you agree or disagree that many young people today want to be famous?",
+            "Do you think it is easy for famous people to earn a lot of money?",
+            "Why might famous people enjoy having fans?",
+            "In what ways could famous people use their influence to do good things in the world?"
+          ]
+        }
+      ]
+    }
+  }
+}

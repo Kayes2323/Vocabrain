@@ -1,0 +1,1722 @@
+{
+  "id": "cambridge-16-test-2",
+  "bookId": "cambridge-16",
+  "number": 2,
+  "title": "Cambridge IELTS 16 · Test 2",
+  "module": "academic",
+  "source": "Cambridge IELTS 16 Academic",
+  "sourceType": "licensed-publisher",
+  "licenseStatus": "licensed",
+  "dateAdded": "2027-01-01",
+  "sections": {
+    "listening": {
+      "skill": "listening",
+      "timeLimitMinutes": 30,
+      "parts": [
+        {
+          "id": "cambridge-16-test-2-l1",
+          "number": 1,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-2-l1-q1-10",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p33-q1-10.webp",
+                "alt": "Cambridge IELTS 16, questions 1–10, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-l1-q1-10-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "frame"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l1-q1-10-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "195"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l1-q1-10-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "payment"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l1-q1-10-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "Grandparents"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l1-q1-10-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "colour",
+                      "color"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l1-q1-10-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "hand"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l1-q1-10-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "background"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l1-q1-10-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "focus"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l1-q1-10-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "ten days",
+                      "10 days"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l1-q1-10-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "plastic"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-16-test-2-l2",
+          "number": 2,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-2-l2-q11-15",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p34-q11-15.webp",
+                "alt": "Cambridge IELTS 16, questions 11–15, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-l2-q11-15-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-l2-q11-15-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-l2-q11-15-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-l2-q11-15-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-l2-q11-15-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-2-l2-q16-18",
+              "type": "matching",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p35-q16-18.webp",
+                "alt": "Cambridge IELTS 16, questions 16–18, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-l2-q16-18-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-l2-q16-18-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-l2-q16-18-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-2-l2-q19-20",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p35-q19-20.webp",
+                "alt": "Cambridge IELTS 16, questions 19–20, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-l2-q19-20-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-l2-q19-20-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            }
+          ]
+        },
+        {
+          "id": "cambridge-16-test-2-l3",
+          "number": 3,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-2-l3-q21-24",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p36-q21-24.webp",
+                "alt": "Cambridge IELTS 16, questions 21–24, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-l3-q21-24-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-l3-q21-24-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-l3-q21-24-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-l3-q21-24-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-2-l3-q25-30",
+              "type": "flow-chart-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p37-q25-30.webp",
+                "alt": "Cambridge IELTS 16, questions 25–30, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-l3-q25-30-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "history"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l3-q25-30-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "paper"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l3-q25-30-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "humans",
+                      "people"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l3-q25-30-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "stress"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l3-q25-30-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "graph"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l3-q25-30-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "evaluate"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "cambridge-16-test-2-l4",
+          "number": 4,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-2-l4-q31-40",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p38-q31-40.webp",
+                "alt": "Cambridge IELTS 16, questions 31–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-l4-q31-40-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "creativity"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l4-q31-40-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "therapy"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l4-q31-40-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "fitness"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l4-q31-40-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "balance"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l4-q31-40-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "brain"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l4-q31-40-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "motivation"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l4-q31-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "isolation"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l4-q31-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "calories"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l4-q31-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "obesity"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-l4-q31-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "habit"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "skill": "reading",
+      "timeLimitMinutes": 60,
+      "parts": [
+        {
+          "id": "cambridge-16-test-2-r1",
+          "number": 1,
+          "passage": {
+            "title": "The White Horse of Uffington",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "The White Horse of Uffington"
+              },
+              {
+                "id": "2",
+                "text": "The cutting of huge figures or ‘geoglyphs’ into the earth of English hillsides has taken place for more than 3,000 years. There are 56 hill figures scattered around England, with the vast majority on the chalk downlands of the country’s southern counties. The figures include giants, horses, crosses and regimental badges. Although the majority of these geoglyphs date within the last 300 years or so, there are one or two that are much older."
+              },
+              {
+                "id": "3",
+                "text": "The most famous of these figures is perhaps also the most mysterious — the Uffington White Horse in Oxfordshire. The White Horse has recently been re-dated and shown"
+              },
+              {
+                "id": "4",
+                "text": "to be even older than its previously assigned ancient pre-Roman Iron Age\" date. More controversial is the date of the enigmatic Long Man of Wilmington in Sussex. While many historians are convinced the figure is prehistoric, others believe that it was the work of an artistic monk from a nearby priory and was created between the 11th and 15th centuries."
+              },
+              {
+                "id": "5",
+                "text": "The method of cutting these huge figures was simply to remove the overlying grass to reveal the gleaming white chalk below. However, the grass would soon grow over the geoglyph again unless it was regularly cleaned or scoured by a fairly large team of people. One reason that the vast majority of hill figures have disappeared is that when the traditions associated with the figures faded, people no longer bothered or remembered to clear away the grass to expose the chalk outline. Furthermore, over hundreds of years the outlines would sometimes change due to people not always cutting in exactly the same place, thus creating a different shape to the original geoglyph. The fact that any ancient hill figures survive at all in England today is testament to the strength and continuity of local customs and beliefs which, in one case at least, must stretch back over millennia."
+              },
+              {
+                "id": "6",
+                "text": "“Iron Age: a period (in Britain 800 BCE ~ 43 CE) that is characterised by the use of iron tools"
+              },
+              {
+                "id": "7",
+                "text": "The Uffington White Horse is a unique, stylised representation of a horse consisting of along, sleek back, thin disjointed legs, a streaming tail, and a bird-like beaked head. The elegant creature almost melts into the landscape. The horse is situated 2.5 km from Uffington village on a steep slope close to the Late Bronze Age” (c. 7th century BCE) hillfort of Uffington Castle and below the Ridgeway, a long-distance Neolithic** track."
+              },
+              {
+                "id": "8",
+                "text": "The Uffington Horse is also surrounded by Bronze Age burial mounds. It is not far from"
+              },
+              {
+                "id": "9",
+                "text": "the Bronze Age cemetery of Lambourn Seven Barrows, which consists of more than 30 well-preserved burial mounds. The carving has been placed in such a way as to make it extremely difficult to see from close quarters, and like many geoglyphs is best appreciated from the air. Nevertheless, there are certain areas of the Vale of the White Horse, the valley containing and named after the enigmatic creature, from which an adequate impression may be gained. Indeed on a clear day the carving can be seen from up to 30 km away."
+              },
+              {
+                "id": "10",
+                "text": "The earliest evidence of a horse at Uffington is from the 1070s CE when ‘White Horse Hill is mentioned in documents from the nearby Abbey of Abingdon, and the first reference to the horse itself is soon after, in 1190 CE. However, the carving is believed to date back much further than that. Due to the similarity of the Uffington White Horse to the stylised depictions of horses on 1st century BCE coins, it had been thought that the creature must also date to that period."
+              },
+              {
+                "id": "11",
+                "text": "However, in 1995 Optically Stimulated Luminescence (OSL) testing was carried out by the Oxford Archaeological Unit on soil from two of the lower layers of the horse’s body, and from another cut near the base. The result was a date for the horse's construction somewhere between 1400 and 600 BCE - in other words, it had a Late Bronze Age or Early Iron Age origin."
+              },
+              {
+                "id": "12",
+                "text": "The latter end of this date range would tie the carving of the horse in with occupation of the nearby Uffington hillfort, indicating that it may represent a tribal emblem marking the land of the inhabitants of the hillfort. Alternatively, the carving may have been carried out during a Bronze or Iron Age ritual. Some researchers see the horse as representing the Celtic*** horse goddess Epona, who was worshipped as a protector of horses, and for her associations with fertility. However, the cult of Epona was not imported from Gaul (France) until around the first century CE. This date is at least six centuries after the Uffington Horse was probably carved. Nevertheless, the horse had great ritual and economic significance during the Bronze and Iron Ages, as attested by its depictions on jewellery and other metal objects. It is possible that the carving represents a goddess in native mythology, such as Rhiannon, described in later Welsh mythology as a beautiful woman dressed in gold and riding a white horse."
+              },
+              {
+                "id": "13",
+                "text": "The fact that geoglyphs can disappear easily, along with their associated rituals and meaning, indicates that they were never intended to be anything more than temporary gestures. But this does not lessen their importance. These giant carvings are a fascinating glimpse into the minds of their creators and how they viewed the landscape in which they lived."
+              },
+              {
+                "id": "14",
+                "text": "“Bronze Age: a period (in Britain c, 2,500 BCE — 800 BCE) that is characterised by the development of bronze tools"
+              },
+              {
+                "id": "15",
+                "text": "“Neolithic: a period (in Britain c. 4,000 BCE ~ c. 2,500 BCE) that is significant for the spread of agricultural practices, and the use of stone tools"
+              },
+              {
+                "id": "16",
+                "text": "“Celtic: an ancient people who migrated from Europe to Britain before the Romans"
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-16/p39-passage.webp",
+              "/ielts/cambridge-16/p40-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-2-r1-q1-8",
+              "type": "true-false-not-given",
+              "instructions": "Select TRUE, FALSE or NOT GIVEN.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p41-q1-8.webp",
+                "alt": "Cambridge IELTS 16, questions 1–8, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-r1-q1-8-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r1-q1-8-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r1-q1-8-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r1-q1-8-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r1-q1-8-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r1-q1-8-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r1-q1-8-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r1-q1-8-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-2-r1-q9-13",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p42-q9-13.webp",
+                "alt": "Cambridge IELTS 16, questions 9–13, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-r1-q9-13-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "Ridgeway"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-r1-q9-13-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "documents"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-r1-q9-13-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "soil"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-r1-q9-13-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "fertility"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-2-r1-q9-13-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "Rhiannon"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "cambridge-16-test-2-r2",
+          "number": 2,
+          "passage": {
+            "title": "I contain multitudes",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "I contain multitudes"
+              },
+              {
+                "id": "2",
+                "text": "Wendy Moore reviews Ed Yong’s book about microbes"
+              },
+              {
+                "id": "3",
+                "text": "Microbes, most of them bacteria, have populated this planet since long before animal life developed and they will outlive us. Invisible to the naked eye, they are ubiquitous. They inhabit the soil, air, rocks and water and are present within every form of life, from seaweed and coral to dogs and humans. And, as Yong explains in his utterly absorbing and hugely important book, we mess with them at our peril."
+              },
+              {
+                "id": "4",
+                "text": "Every species has its own colony of microbes, called a ‘microbiome’, and these microbes"
+              },
+              {
+                "id": "5",
+                "text": "vary not only between species but also between individuals and within different parts of each individual. What is amazing is that while the number of human cells in the average person is about 30 trillion, the number of microbial ones is higher — about 39 trillion. At best, Yong informs us, we are only 50 per cent human. Indeed, some scientists even suggest we should think of each species and its microbes as a single unit, dubbed a ‘holobiont’,"
+              },
+              {
+                "id": "6",
+                "text": "In each human there are microbes that live only in the stomach, the mouth or the armpit and by and large they do so peacefully. So ‘bad’ microbes are just microbes out of context, Microbes that sit contentedly in the human gut (where there are more microbes than there are stars in"
+              },
+              {
+                "id": "7",
+                "text": "the galaxy) can become deadly if they find their way into the bloodstream. These communities are constantly changing too. The right hand shares just one sixth of its microbes with the left hand. And, of course, we are surrounded by microbes. Every time we eat, we swallow a million microbes in each gram of food; we are continually swapping microbes with other humans, pets and the world at large."
+              },
+              {
+                "id": "8",
+                "text": "It’s a fascinating topic and Yong, a young British science journalist, is an extraordinarily adept guide. Writing with lightness and panache, he has a knack of explaining complex science in terms that are both easy to understand and totally enthralling. Yong is on a mission. Leading us gently by the hand, he takes us into the world of microbes — a bizarre, alien planet — in a bid to persuade us to love them as much as he does. By the end, we do."
+              },
+              {
+                "id": "9",
+                "text": "For most of human history we had no idea that microbes existed. The first man to see these extraordinarily potent creatures was a Dutch lens-maker called Antony van Leeuwenhoek in the 1670s. Using microscopes of his own design that could magnify up to 270 times, he examined a drop of water from a nearby lake and found it teeming with tiny creatures he called ‘animalcules’. It wasn’t until nearly two hundred years later that the research of French biologist Louis Pasteur indicated that some microbes caused disease. It was Pasteur’s ‘germ theory’ that gave bacteria the poor image that endures today."
+              },
+              {
+                "id": "10",
+                "text": "- © @thompson_english"
+              },
+              {
+                "id": "11",
+                "text": "‘Yong’s book is in many ways a plea for microbial tolerance, pointing out that while fewer than one hundred species of bacteria bring disease, many thousands more play a vital role in maintaining our health. The book also acknowledges that our attitude towards bacteria is not a simple one. We tend to see the dangers posed by bacteria, yet at the same time we are sold yoghurts and drinks that supposedly nurture ‘friendly’ bacteria. In reality, says Yong, bacteria should not be viewed as either friends or foes, villains or heroes. Instead we should realise we have a symbiotic relationship, that can be mutually beneficial or mutually destructive."
+              },
+              {
+                "id": "12",
+                "text": "What then do these millions of organisms do? The answer is pretty much everything. New research is now unravelling the ways in which bacteria aid digestion, regulate our immune systems, eliminate toxins, produce vitamins, affect our behaviour and even combat obesity. ‘They actually help us become who we are,’ says Yong. But we are facing a growing problem. Our obsession with hygiene, our overuse of antibiotics and our unhealthy, low-fibre diets are disrupting the bacterial balance and may be responsible for soaring rates of allergies and immune problems, such as inflammatory bowel disease (IBD)."
+              },
+              {
+                "id": "13",
+                "text": "The most recent research actually turns accepted norms upside down. For example, there are studies indicating that the excessive use of household detergents and antibacterial products actually destroys the microbes that normally keep the more dangerous germs at bay. Other studies show that keeping a dog as a pet gives children early exposure to a diverse range of bacteria, which may help protect them against allergies later."
+              },
+              {
+                "id": "14",
+                "text": "The readers of Yong’s book must be prepared for a decidedly unglamorous world. Among the less appealing case studies is one about a fungus that is wiping out entire populations of frogs and that can be halted by a rare microbial bacterium. Another is about squid that carry luminescent bacteria that protect them against predators. However, if you can overcome your distaste for some of the investigations, the reasons for Yong’s enthusiasm become clear. The microbial world is a place of wonder. Already, in an attempt to stop mosquitoes spreading dengue fever — a disease that infects 400 million people a year — mosquitoes are being loaded with a bacterium to block the disease. In the future, our ability to manipulate microbes means we could construct buildings with useful microbes built into their walls to fight off infections. Just imagine a neonatal hospital ward coated in a specially mixed cocktail of microbes so that babies get the best start in life."
+              },
+              {
+                "id": "15",
+                "text": "© @thompson_english 43"
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-16/p43-passage.webp",
+              "/ielts/cambridge-16/p44-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-2-r2-q14-16",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p45-q14-16.webp",
+                "alt": "Cambridge IELTS 16, questions 14–16, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-r2-q14-16-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-r2-q14-16-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-r2-q14-16-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-2-r2-q17-20",
+              "type": "summary-completion",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p46-q17-20.webp",
+                "alt": "Cambridge IELTS 16, questions 17–20, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-r2-q17-20-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "G"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r2-q17-20-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r2-q17-20-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "H"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r2-q17-20-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                },
+                {
+                  "id": "H",
+                  "text": "H"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-2-r2-q21-26",
+              "type": "yes-no-not-given",
+              "instructions": "Select YES, NO or NOT GIVEN.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p47-q21-26.webp",
+                "alt": "Cambridge IELTS 16, questions 21–26, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-r2-q21-26-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "YES"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r2-q21-26-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "NO"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r2-q21-26-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r2-q21-26-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "YES"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r2-q21-26-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r2-q21-26-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "NO"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-16-test-2-r3",
+          "number": 3,
+          "passage": {
+            "title": "How to make wise decisions",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "How to make wise decisions"
+              },
+              {
+                "id": "2",
+                "text": "Across cultures, wisdom has been considered one of the most revered human qualities. Although the truly wise may seem few and far between, empirical research examining wisdom suggests that it isn’t an exceptional trait possessed by a small handful of bearded philosophers after all — in fact, the latest studies suggest that most of us have the ability to make wise decisions, given the right context."
+              },
+              {
+                "id": "3",
+                "text": "‘It appears that experiential, situational, and cultural factors are even more powerful in shaping wisdom than previously imagined, says Associate Professor Igor Grossmann of the University"
+              },
+              {
+                "id": "4",
+                "text": "of Waterloo in Ontario, Canada. ‘Recent empirical findings from cognitive, developmental, social, and personality psychology cumulatively suggest that people’s ability to reason wisely varies dramatically across experiential and situational contexts. Understanding the role of such contextual factors offers unique insights into understanding wisdom in daily life, as well as how it can be enhanced and taught.’"
+              },
+              {
+                "id": "5",
+                "text": "It seems that it’s not so much that some people simply possess wisdom and others lack it, but that our ability to reason wisely depends on a variety of external factors. ‘It is impossible to characterize thought processes attributed to wisdom without considering the role of contextual factors,’ explains Grossmann. ‘In other words, wisdom is not solely an “inner quality” but rather unfolds as a function of situations people happen to be in. Some situations are more likely to promote wisdom than others.”"
+              },
+              {
+                "id": "6",
+                "text": "Coming up with a definition of wisdom is challenging, but Grossmann and his colleagues have identified four key characteristics as part of a framework of wise reasoning. One is intellectual humility or recognition of the limits of our own knowledge, and another is appreciation of perspectives wider than the issue at hand. Sensitivity to the possibility of change in social relations is also key, along with compromise or integration of different attitudes and beliefs."
+              },
+              {
+                "id": "7",
+                "text": "Grossmann and his colleagues have also found that one of the most reliable ways to support wisdom in our own day-to-day decisions is to look at scenarios from a third-party perspective, as though giving advice to a friend. Research suggests that when adopting a first-person viewpoint we focus on ‘the focal features of the environment’ and when we adopt a third-person, ‘observer’ viewpoint we reason more broadly and focus more on interpersonal and moral ideals such as justice and impartiality. Looking at problems from this more expansive viewpoint appears to foster cognitive processes related to wise decisions."
+              },
+              {
+                "id": "8",
+                "text": "What are we to do, then, when confronted with situations like a disagreement with a spouse or negotiating a contract at work, that require us to take a personal stake? Grossmann argues that even when we aren’t able to change the situation, we can still evaluate these experiences from"
+              },
+              {
+                "id": "9",
+                "text": "different perspectives."
+              },
+              {
+                "id": "10",
+                "text": "For example, in one experiment that took place during the peak of a recent economic recession, graduating college seniors were asked to reflect on their job prospects. The students were instructed to imagine their career either ‘as if you were a distant observer’ or ‘before your own eyes as if you were right there’. Participants in the group assigned to the ‘distant observer’ role displayed more wisdom-related reasoning (intellectual humility and recognition of change) than did participants in the control group."
+              },
+              {
+                "id": "11",
+                "text": "In another study, couples in long-term romantic relationships were instructed to visualize"
+              },
+              {
+                "id": "12",
+                "text": "an unresolved relationship conflict either through the eyes of an outsider or from their own perspective. Participants then discussed the incident with their partner for 10 minutes, after which they wrote down their thoughts about it. Couples in the ‘other’s eyes’ condition were significantly more likely to rely on wise reasoning — recognizing others’ perspectives and searching for a compromise — compared to the couples in the egocentric condition."
+              },
+              {
+                "id": "13",
+                "text": "“Ego-decentering promotes greater focus on others and enables a bigger picture, conceptual view of the experience, affording recognition of intellectual humility and change,’ says Grossmann."
+              },
+              {
+                "id": "14",
+                "text": "We might associate wisdom with intelligence or particular personality traits, but research shows only a small positive relationship between wise thinking and crystallized intelligence and the personality traits of openness and agreeableness. ‘It is remarkable how much people can vary in their wisdom from one situation to the next, and how much stronger such contextual effects are for understanding the relationship between wise judgment and its social and affective outcomes as compared to the generalized “traits”, Grossmann explains. ‘That is, knowing how wisely a person behaves in a given situation is more informative for understanding their emotions or likelihood to forgive [or] retaliate as compared to knowing whether the person may be wise “‘in general”?"
+              },
+              {
+                "id": "15",
+                "text": "48 © @thompson_english"
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-16/p48-passage.webp",
+              "/ielts/cambridge-16/p49-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-2-r3-q27-30",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p50-q27-30.webp",
+                "alt": "Cambridge IELTS 16, questions 27–30, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-r3-q27-30-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-r3-q27-30-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-r3-q27-30-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-2-r3-q27-30-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-2-r3-q31-35",
+              "type": "summary-completion",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p51-q31-35.webp",
+                "alt": "Cambridge IELTS 16, questions 31–35, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-r3-q31-35-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r3-q31-35-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r3-q31-35-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r3-q31-35-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r3-q31-35-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "G"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                },
+                {
+                  "id": "H",
+                  "text": "H"
+                },
+                {
+                  "id": "I",
+                  "text": "I"
+                },
+                {
+                  "id": "J",
+                  "text": "J"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-2-r3-q36-40",
+              "type": "true-false-not-given",
+              "instructions": "Select TRUE, FALSE or NOT GIVEN.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p52-q36-40.webp",
+                "alt": "Cambridge IELTS 16, questions 36–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-2-r3-q36-40-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r3-q36-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r3-q36-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r3-q36-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-2-r3-q36-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "skill": "writing",
+      "timeLimitMinutes": 60,
+      "tasks": [
+        {
+          "id": "cambridge-16-test-2-w1",
+          "task": 1,
+          "prompt": "The diagram below shows the manufacturing process for making sugar from sugar cane.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "image": {
+            "src": "/ielts/cambridge-16/p53-writing.webp",
+            "alt": "Original Writing Task 1 chart or diagram"
+          },
+          "minWords": 150,
+          "suggestedMinutes": 20
+        },
+        {
+          "id": "cambridge-16-test-2-w2",
+          "task": 2,
+          "prompt": "In their advertising, businesses nowadays usually emphasise that their products are new in some way.\n\nWhy is this? Do you think it is a positive or negative development?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+          "minWords": 250,
+          "suggestedMinutes": 40
+        }
+      ]
+    },
+    "speaking": {
+      "skill": "speaking",
+      "parts": [
+        {
+          "id": "cambridge-16-test-2-s1",
+          "part": 1,
+          "topic": "Flowers and plants",
+          "questions": [
+            "Do you have a favourite flower or plant? [Why/Why not?]",
+            "What kinds of flowers and plants grow near where you live? [Why/Why not?]",
+            "Is it important to you to have flowers and plants in your home? [Why/Why not?]",
+            "Have you ever bought flowers for someone else? [Why/Why not?]"
+          ]
+        },
+        {
+          "id": "cambridge-16-test-2-s2",
+          "part": 2,
+          "topic": "Describe a review you read about a product or service.",
+          "questions": [],
+          "cueCard": {
+            "task": "Describe a review you read about a product or service.",
+            "points": [
+              "where you read the review",
+              "what the product or service was",
+              "what information the review gave about the product or service"
+            ],
+            "closing": "and explain what you did as a result of reading this review."
+          },
+          "prepSeconds": 60,
+          "speakSeconds": 120
+        },
+        {
+          "id": "cambridge-16-test-2-s3",
+          "part": 3,
+          "topic": "Online reviews; Customer service",
+          "questions": [
+            "What kinds of things do people write online reviews about in your country?",
+            "Why do some people write online reviews?",
+            "Do you think that online reviews are good for both shoppers and companies?",
+            "What do you think it might be like to work in a customer service job?",
+            "Do you agree that customers are more likely to complain nowadays?",
+            "How important is it for companies to take all customer complaints seriously?"
+          ]
+        }
+      ]
+    }
+  }
+}

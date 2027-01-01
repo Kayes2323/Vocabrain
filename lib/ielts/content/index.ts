@@ -3,6 +3,8 @@
 // with `sourceType: 'licensed-publisher'` and `licenseStatus: 'licensed'`.
 import type { IELTSSkillId, ObjectiveSkill, PracticeTest, TestBook } from '../model';
 import { isPublishable } from '../validate';
+import { cambridge15Book } from './cambridge-15';
+import { cambridge16Book } from './cambridge-16';
 import { cambridge17Book } from './cambridge-17';
 import { cambridge18Book } from './cambridge-18';
 import { cambridge19Book } from './cambridge-19';
@@ -42,7 +44,7 @@ export const BOOKS: TestBook[] = ALL_BOOKS.filter(isPublishable)
   .sort((a, b) => b.order - a.order);
 
 /** Licensed Cambridge IELTS editions wired into the Cambridge Test Library. */
-export const CAMBRIDGE_BOOKS: TestBook[] = [cambridge17Book, cambridge18Book, cambridge19Book, cambridge20Book, cambridge21Book]
+export const CAMBRIDGE_BOOKS: TestBook[] = [cambridge15Book, cambridge16Book, cambridge17Book, cambridge18Book, cambridge19Book, cambridge20Book, cambridge21Book]
   .filter(isPublishable)
   .map((b) => ({ ...b, tests: b.tests.filter(isPublishable) }))
   .sort((a, b) => b.order - a.order);
