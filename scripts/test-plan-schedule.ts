@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {
   addDays, applyMyPlan, dayTasks, generateMyPlan, isStudyDay, planDates, planDay, planProgress, rebasePlan, scheduleTo, sectionsByDate, setDaySkipped, skillRotation,
-  taskHref, type ActivityContext,
+  taskStatus, taskHref, type ActivityContext,
 } from '../lib/engine';
 import { emptyProfile, type PlanAnswers, type UserProfile } from '../lib/models';
 
@@ -37,6 +37,22 @@ const studyDaysFrom = (plan: NonNullable<UserProfile['ielts']['plan']>, from: st
   for (let d = from; out.length < n && d <= scheduleTo(plan); d = addDays(d, 1)) if (isStudyDay(plan, d)) out.push(d);
   return out;
 };
+
+test('full mock requires timed sections of one paper on the same day', () => {
+  const section = (skill: string) => ({ skill, id: 'test-' + skill, bookId: 'book', testId: 'one', status: 'submitted', submittedAt: NOW.toISOString() });
+  const l = section('listening'), r = section('reading'), w = section('writing');
+  const status = (rows: ReturnType<typeof section>[], full = true) =>
+    taskStatus({ kind: 'mock', minutes: 150, count: 1, full }, TODAY, ctx(emptyProfile('u'), { sections: sectionsByDate(rows) }));
+  assert.equal(status([]), 'todo');
+  assert.equal(status([l, r, w]), 'done');
+  assert.equal(status([l, r, r]), 'partial');
+  assert.equal(status([l, r, { ...w, testId: 'two' }]), 'partial');
+  assert.equal(status([l, r, { ...w, bookId: 'other' }]), 'partial');
+  assert.equal(status([l, r, { ...w, id: w.id + '-pr' }]), 'partial');
+  assert.equal(status([l, r, { ...w, status: 'in-progress' }]), 'partial');
+  assert.equal(status([l, r, { ...w, submittedAt: '2026-09-30T10:00:00' }]), 'partial');
+  assert.equal(status([l], false), 'done');
+});
 
 test('schedule runs from today to the day before the test; rest day each week; the test day is marked', () => {
   const plan = withPlan().ielts.plan!;

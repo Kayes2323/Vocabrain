@@ -7,6 +7,7 @@
 // A task's status is never stored or ticked by hand: it is read from what the
 // student actually did that day — lessons completed, passages finished, test
 // sections submitted, recall sessions, reviews.
+import { isPractice } from '@/lib/ielts/session';
 import { IELTS_SKILLS, type IELTSSkill } from '@/lib/constants';
 import { nextLesson } from '@/lib/foundation/progress';
 import { lessonHref } from '@/lib/foundation/curriculum';
@@ -132,21 +133,38 @@ export function dayTasks(plan: MyPlan, date: string): ScheduleTask[] {
 export type TaskStatus = 'todo' | 'partial' | 'done';
 
 /** What the student did, by local date. Test sections come from test sessions. */
+type DailySections = IELTSSkill[] & { fullMock?: boolean };
 export interface ActivityContext {
   profile: UserProfile;
   /** Submitted test sections: date key → skills. */
-  sections: Record<string, IELTSSkill[]>;
+  sections: Record<string, DailySections>;
   today: string;
   /** Words due for recall today (to know there is nothing to recall). */
   brain?: { total: number; due: number };
 }
 
-export function sectionsByDate(sessions: { skill: string; status: string; submittedAt?: string }[]): Record<string, IELTSSkill[]> {
-  const out: Record<string, IELTSSkill[]> = {};
+type SectionSubmission = {
+  skill: string; status: string; submittedAt?: string;
+  id?: string; testId?: string; bookId?: string;
+};
+
+export function sectionsByDate(sessions: SectionSubmission[]): Record<string, DailySections> {
+  const out: Record<string, DailySections> = {};
+  // Each timed section has its own session ID. Group by paper and local day.
+  const papers = new Map<string, Set<string>>();
   for (const s of sessions) {
     if (s.status !== 'submitted' || !s.submittedAt) continue;
-    const key = localDateKey(new Date(s.submittedAt));
-    (out[key] ??= []).push(s.skill as IELTSSkill);
+    const submitted = new Date(s.submittedAt);
+    if (Number.isNaN(submitted.getTime())) continue;
+    const key = localDateKey(submitted);
+    const day: DailySections = (out[key] ??= []);
+    day.push(s.skill as IELTSSkill);
+    if (!s.id || !s.testId || !s.bookId || isPractice({ id: s.id })) continue;
+    const paper = JSON.stringify([key, s.bookId, s.testId]);
+    const skills = papers.get(paper) ?? new Set<string>();
+    skills.add(s.skill);
+    papers.set(paper, skills);
+    if (skills.has('listening') && skills.has('reading') && skills.has('writing')) day.fullMock = true;
   }
   return out;
 }
@@ -177,9 +195,8 @@ export function taskStatus(task: ScheduleTask, date: string, ctx: ActivityContex
       return (d?.reviews ?? 0) + (d?.quizzes ?? 0) > 0 ? 'done' : 'todo';
     }
     case 'mock': {
-      const written = (['listening', 'reading', 'writing'] as const).filter((s) => sec.includes(s)).length;
       if (!task.full) return sec.length > 0 ? 'done' : 'todo';
-      return written === 3 ? 'done' : sec.length > 0 ? 'partial' : 'todo';
+      return sec.fullMock ? 'done' : sec.length > 0 ? 'partial' : 'todo';
     }
     case 'light-review': {
       const any = lessonsOn(p, date) > 0 || (p.study.days[date]?.done.length ?? 0) > 0 || sec.length > 0 || (p.foundation?.days[date]?.reviews ?? 0) > 0;
