@@ -13,6 +13,19 @@ import type { HomeSlide } from './types';
 
 export const BANNER_SLIDES: HomeSlide[] = [
   {
+    id: 'banner-cambridge-ielts-15-21',
+    category: 'learning',
+    status: 'published',
+    sortOrder: 0,
+    title: { en: 'Cambridge IELTS 15–21: 28 practice tests with Listening audio.', bn: 'Cambridge IELTS ১৫–২১: লিসেনিং অডিওসহ ২৮টি প্র্যাকটিস টেস্ট।' },
+    ctaLabel: { en: 'Start Practicing', bn: 'প্র্যাকটিস শুরু করুন' },
+    ctaHref: '/ielts/cambridge',
+    imageUrl: '/home/banners/cambridge-ielts-15-21.webp',
+    imageAlt: { en: 'New update: Cambridge IELTS 15–21. 28 practice tests with Listening audio.', bn: 'নতুন আপডেট: Cambridge IELTS ১৫–২১। লিসেনিং অডিওসহ ২৮টি প্র্যাকটিস টেস্ট।' },
+    imageAspect: 2.403,
+    artOnly: true,
+  },
+  {
     id: 'banner-ielts-to-dream-country',
     category: 'learning',
     status: 'published',

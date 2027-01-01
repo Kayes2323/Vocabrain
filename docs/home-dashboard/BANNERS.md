@@ -1,22 +1,24 @@
 # Home spotlight banners
 
-The spotlight shows twelve finished poster banners, in the owner's order. They replace the earlier set (53 banners cut from the
+The spotlight shows thirteen finished poster banners, with the new Cambridge IELTS announcement first and the owner's existing order preserved. They replace the earlier set (53 banners cut from the
 collage sheets and three single images), which was removed on the owner's instruction. Source: the owner's
 `MINO_Feature_Banners_and_Claude_Prompt.zip` (ten posters) plus the "IELTS to your dream country" image.
 
 | # | Poster | Opens | Note |
 |---|---|---|---|
-| 1 | Listening Practice | `/ielts/practice/listening` | |
-| 2 | Reading Practice | `/ielts/reading` | |
-| 3 | Writing Studio | `/ielts/writing-studio` | |
-| 4 | My Brain | `/ielts/vocabulary/notebook` | |
-| 5 | MINO AI Mentor | `/mino` | |
-| 6 | Study Abroad | `/abroad` | |
-| 7 | IELTS Band Calculator | `/ielts/band-calculator` | |
-| 8 | Video Library | `/videos` | Hidden until a published video exists (see below) |
-| 9 | Reading Passage Library | `/ielts/reading` | Same page as #2: the reading library is the only reading page |
-| 10 | Speaking Practice | `/ielts/practice/speaking` | |
-| 11 | IELTS to your dream country | `/ielts` | |
+| 1 | Cambridge IELTS 15–21 | `/ielts/cambridge` | 28 practice tests with Listening audio |
+| 2 | IELTS to your dream country | `/ielts` | |
+| 3 | Explore universities across Europe | `/abroad/universities` | |
+| 4 | Listening Practice | `/ielts/practice/listening` | |
+| 5 | Reading Practice | `/ielts/reading` | |
+| 6 | Writing Studio | `/ielts/writing-studio` | |
+| 7 | My Brain | `/ielts/vocabulary/notebook` | |
+| 8 | MINO AI Mentor | `/mino` | |
+| 9 | Study Abroad | `/abroad` | |
+| 10 | IELTS Band Calculator | `/ielts/band-calculator` | |
+| 11 | Video Library | `/videos` | Hidden until a published video exists (see below) |
+| 12 | Reading Passage Library | `/ielts/reading` | Same page as #5: the reading library is the only reading page |
+| 13 | Speaking Practice | `/ielts/practice/speaking` | |
 
 ## How the carousel shows them
 - One poster at a time, the whole poster is the link (accessible name from its description and button label). No count, no

@@ -89,8 +89,10 @@ ok('every poster has its picture file, alt text, a shape, a unique id and a rout
     assert.ok(routeExists(s.ctaHref), `route ${s.ctaHref} has no page`);
   }
 });
-ok('the posters are the owner\'s twelve, in his order, each with its own page; the video one waits for videos', () => {
-  assert.deepEqual(DEFAULT_SLIDES.map((x) => x.id.replace('banner-', '')), ['ielts-to-dream-country', 'explore-universities-europe', 'listening-practice', 'reading-practice', 'writing-studio', 'my-brain', 'mino-ai-mentor', 'study-abroad', 'ielts-band-calculator', 'video-library', 'reading-passage-library', 'speaking-practice']);
+ok('the posters are the owner\'s original twelve plus the Cambridge announcement, in order, each with its own page; the video one waits for videos', () => {
+  assert.deepEqual(DEFAULT_SLIDES.map((x) => x.id.replace('banner-', '')), ['cambridge-ielts-15-21', 'ielts-to-dream-country', 'explore-universities-europe', 'listening-practice', 'reading-practice', 'writing-studio', 'my-brain', 'mino-ai-mentor', 'study-abroad', 'ielts-band-calculator', 'video-library', 'reading-passage-library', 'speaking-practice']);
+  assert.equal(activeSlides(DEFAULT_SLIDES, NOW)[0]?.id, 'banner-cambridge-ielts-15-21');
+  assert.equal(DEFAULT_SLIDES[0]?.ctaHref, '/ielts/cambridge');
   assert.equal(DEFAULT_SLIDES.find((x) => x.ctaHref === '/videos')?.requires, 'videos');
   assert.equal(DEFAULT_SLIDES.find((x) => x.ctaHref === '/ielts/practice/speaking')?.id, 'banner-speaking-practice');
   assert.equal(DEFAULT_SLIDES.find((x) => x.id === 'banner-explore-universities-europe')?.ctaHref, '/abroad/universities');
