@@ -35,7 +35,7 @@ export interface CambridgeBookMeta {
 }
 
 function testsFor(edition: number): CambridgeTestMeta[] {
-  const wired = edition === 18 || edition === 19 || edition === 20 || edition === 21;
+  const wired = edition === 17 || edition === 18 || edition === 19 || edition === 20 || edition === 21;
   return [1, 2, 3, 4].map((number) => ({
     id: `cambridge-${edition}-test-${number}`,
     number: number as 1 | 2 | 3 | 4,

@@ -1,0 +1,1834 @@
+{
+  "id": "cambridge-17-test-1",
+  "bookId": "cambridge-17",
+  "number": 1,
+  "title": "Cambridge IELTS 17 · Test 1",
+  "module": "academic",
+  "source": "Cambridge IELTS 17 Academic",
+  "sourceType": "licensed-publisher",
+  "licenseStatus": "licensed",
+  "dateAdded": "2027-01-01",
+  "sections": {
+    "listening": {
+      "skill": "listening",
+      "timeLimitMinutes": 30,
+      "parts": [
+        {
+          "id": "cambridge-17-test-1-l1",
+          "number": 1,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-17-test-1-l1-q1-10",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p3-q1-10.webp",
+                "alt": "Cambridge IELTS 17, questions 1–10, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-l1-q1-10-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "litter"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l1-q1-10-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "dogs"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l1-q1-10-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "insects"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l1-q1-10-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "butterflies"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l1-q1-10-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "wall"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l1-q1-10-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "island"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l1-q1-10-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "boots"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l1-q1-10-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "beginners"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l1-q1-10-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "spoons"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l1-q1-10-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "35",
+                      "thirty five"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-17-test-1-l2",
+          "number": 2,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-17-test-1-l2-q11-14",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p4-q11-14.webp",
+                "alt": "Cambridge IELTS 17, questions 11–14, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-l2-q11-14-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-l2-q11-14-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-l2-q11-14-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-l2-q11-14-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cambridge-17-test-1-l2-q15-16",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p5-q15-16.webp",
+                "alt": "Cambridge IELTS 17, questions 15–16, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-l2-q15-16-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-l2-q15-16-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-17-test-1-l2-q17-18",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p5-q17-18.webp",
+                "alt": "Cambridge IELTS 17, questions 17–18, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-l2-q17-18-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-l2-q17-18-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-17-test-1-l2-q19-20",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p5-q19-20.webp",
+                "alt": "Cambridge IELTS 17, questions 19–20, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-l2-q19-20-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-l2-q19-20-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            }
+          ]
+        },
+        {
+          "id": "cambridge-17-test-1-l3",
+          "number": 3,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-17-test-1-l3-q21-26",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p6-q21-26.webp",
+                "alt": "Cambridge IELTS 17, questions 21–26, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-l3-q21-26-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-l3-q21-26-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-l3-q21-26-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-l3-q21-26-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-l3-q21-26-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-l3-q21-26-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cambridge-17-test-1-l3-q27-30",
+              "type": "matching",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p7-q27-30.webp",
+                "alt": "Cambridge IELTS 17, questions 27–30, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-l3-q27-30-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-l3-q27-30-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-l3-q27-30-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-l3-q27-30-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-17-test-1-l4",
+          "number": 4,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-17-test-1-l4-q31-40",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p8-q31-40.webp",
+                "alt": "Cambridge IELTS 17, questions 31–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-l4-q31-40-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "puzzle"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l4-q31-40-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "logic"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l4-q31-40-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "confusion"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l4-q31-40-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "meditation"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l4-q31-40-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "stone"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l4-q31-40-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "coins"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l4-q31-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "tree"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l4-q31-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "breathing"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l4-q31-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "paper"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-l4-q31-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "anxiety"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "skill": "reading",
+      "timeLimitMinutes": 60,
+      "parts": [
+        {
+          "id": "cambridge-17-test-1-r1",
+          "number": 1,
+          "passage": {
+            "title": "The development of the London underground railway",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "In the first half of the 1800s, London’s population grew at an astonishing rate, and the central"
+              },
+              {
+                "id": "2",
+                "text": "area became increasingly congested. In addition, the expansion of the overground railway network resulted in more and more passengers arriving in the capital. However, in 1846, a Royal Commission decided that the railways should not be allowed to enter the City, the capital’s historic and business centre. The result was that the overground railway stations formed a ring around the City. The area within consisted of poorly built, overcrowded slums and the streets were full of horse-drawn traffic. Crossing the City became a nightmare. It could take an hour and a half to travel 8 km by horse-drawn carriage or bus. Numerous schemes were proposed to resolve these problems, but few succeeded."
+              },
+              {
+                "id": "3",
+                "text": "Amongst the most vocal advocates for a solution to London’s traffic problems was Charles Pearson, who worked as a solicitor for the City of London. He saw both social and economic advantages in building an underground railway that would link the overground railway stations together and clear London slums at the same time. His idea was to relocate the poor workers who lived in the inner-city slums to newly constructed suburbs, and to provide cheap rail travel for them to get to work. Pearson’s ideas gained support amongst some businessmen and in 1851 he submitted a plan to Parliament. It was rejected, but coincided with a proposal from another group for an underground connecting line, which Parliament passed."
+              },
+              {
+                "id": "4",
+                "text": "The two groups merged and established the Metropolitan Railway Company in August 1854. The company’s plan was to construct an underground railway line from the Great Western Railway’s (GWR) station at Paddington to the edge of the City at Farringdon Street — a distance of almost 5 km. The organisation had difficulty in raising the funding for such a radical and expensive scheme, not least because of the critical articles printed by the press. Objectors argued that the tunnels would collapse under the weight of traffic overhead, buildings would be shaken and passengers would be poisoned by the emissions from the train engines. However, Pearson and his partners persisted."
+              },
+              {
+                "id": "5",
+                "text": "The GWR, aware that the new line would finally enable them to run trains into the heart of"
+              },
+              {
+                "id": "6",
+                "text": "the City, invested almost £250,000 in the scheme. Eventually, over a five-year period, £1m was raised. The chosen route ran beneath existing main roads to minimise the expense of"
+              },
+              {
+                "id": "7",
+                "text": "demolishing buildings. Originally scheduled to be completed in 21 months, the construction of the underground line took three years. It was built just below street level using a technique known as ‘cut and cover’. A trench about ten metres wide and six metres deep was dug, and the sides temporarily held up with timber beams. Brick walls were then constructed, and finally a brick arch was added to create a tunnel. A two-metre-deep layer of soil was laid on top of the tunnel and the road above rebuilt."
+              },
+              {
+                "id": "8",
+                "text": "The Metropolitan line, which opened on 10 January 1863, was the world’s first underground railway. On its first day, almost 40,000 passengers were carried between Paddington and Farringdon, the journey taking about 18 minutes. By the end of the Metropolitan’s first year of operation, 9.5 million journeys had been made."
+              },
+              {
+                "id": "9",
+                "text": "Even as the Metropolitan began operation, the first extensions to the line were being authorised; these were built over the next five years, reaching Moorgate in the east of London and Hammersmith in the west. The original plan was to pull the trains with steam locomotives, using firebricks in the boilers to provide steam, but these engines were never introduced. Instead, the line used specially designed locomotives that were fitted with water tanks in which steam could be condensed. However, smoke and fumes remained a problem, even though ventilation shafts were added to the tunnels."
+              },
+              {
+                "id": "10",
+                "text": "Despite the extension of the underground railway, by the 1880s, congestion on London’s streets had become worse. The problem was partly that the existing underground lines formed a circuit around the centre of London and extended to the suburbs, but did not cross the capital’s centre. The ‘cut and cover’ method of construction was not an option in this part of the capital. The only alternative was to tunnel deep underground."
+              },
+              {
+                "id": "11",
+                "text": "Although the technology to create these tunnels existed, steam locomotives could not be used in such a confined space. It wasn’t until the development of a reliable electric motor, and a means of transferring power from the generator to a moving train, that the world’s first deep-level electric railway, the City & South London, became possible. The line opened in 1890, and ran from the City to Stockwell, south of the River Thames. The trains were made up of three carriages and driven by electric engines. The carriages were narrow and had tiny windows just below the roof because it was thought that passengers would not want to look out at the tunnel walls. The line was not without its problems, mainly caused by an unreliable power supply. Although the City & South London Railway was a great technical achievement, it did not make a profit. Then, in 1900, the Central London Railway, known as the ‘Tuppenny Tube’, began operation using new electric locomotives. It was very popular and soon afterwards new railways and extensions were added to the growing tube network. By 1907, the heart of today’s Underground system was in place."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-17/p9-passage.webp",
+              "/ielts/cambridge-17/p10-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-17-test-1-r1-q1-6",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p11-q1-6.webp",
+                "alt": "Cambridge IELTS 17, questions 1–6, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-r1-q1-6-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "population"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-r1-q1-6-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "suburbs"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-r1-q1-6-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "businessmen"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-r1-q1-6-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "funding"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-r1-q1-6-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "press"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-r1-q1-6-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "soil"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            },
+            {
+              "id": "cambridge-17-test-1-r1-q7-13",
+              "type": "true-false-not-given",
+              "instructions": "Select TRUE, FALSE or NOT GIVEN.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p12-q7-13.webp",
+                "alt": "Cambridge IELTS 17, questions 7–13, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-r1-q7-13-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r1-q7-13-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r1-q7-13-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r1-q7-13-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r1-q7-13-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r1-q7-13-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r1-q7-13-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-17-test-1-r2",
+          "number": 2,
+          "passage": {
+            "title": "Stadiums: past, present and future",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "A __ Stadiums are among the oldest forms of urban architecture: vast stadiums where the public could watch sporting events were at the centre of western city life as far back as the ancient Greek and Roman Empires, well before the construction of the great medieval cathedrals and the grand 19th- and 20th-century railway stations which dominated urban skylines in later eras."
+              },
+              {
+                "id": "2",
+                "text": "Today, however, stadiums are regarded with growing scepticism. Construction costs can soar above £1 billion, and stadiums finished for major events such as the Olympic Games or the FIFA World Cup have notably fallen into disuse and disrepair."
+              },
+              {
+                "id": "3",
+                "text": "But this need not be the case. History shows that stadiums can drive urban development and adapt to the culture of every age. Even today, architects and planners are finding new ways to adapt the mono-functional sports arenas which became emblematic of modernisation during the 20th century."
+              },
+              {
+                "id": "4",
+                "text": "B The amphitheatre* of Arles in southwest France, with a capacity of 25,000 spectators, is perhaps the best example of just how versatile stadiums can be. Built by the Romans in 90 AD, it became a fortress with four towers after the fifth century, and was then transformed into a village containing more than 200 houses. With the growing interest in conservation during the 19th century, it was converted back into an arena for the staging of bullfights, thereby returning the structure to its original use as a venue for public spectacles."
+              },
+              {
+                "id": "5",
+                "text": "Another example is the imposing arena of Verona in northern Italy, with space for 30,000 spectators, which was built 60 years before the Arles amphitheatre and 40 years before Rome’s famous Colosseum. It has endured the centuries and is currently considered one of the world’s prime sites for opera, thanks to its outstanding acoustics."
+              },
+              {
+                "id": "6",
+                "text": "C_ The area in the centre of the Italian town of Lucca, known as the Piazza dell’ Anfiteatro, is yet another impressive example of an amphitheatre becoming absorbed into the fabric of the city. The site evolved in a similar way to Arles and was progressively filled with buildings from the Middle Ages until the 19th century, variously used as houses, a salt depot and a prison. But rather than reverting to an arena, it became a market square, designed by Romanticist architect Lorenzo Nottolini. Today, the ruins of the amphitheatre remain embedded in the various shops and residences surrounding the public square."
+              },
+              {
+                "id": "7",
+                "text": "D_ There are many similarities between modern stadiums and the ancient amphitheatres intended for games. But some of the flexibility was lost at the beginning of the 20th century, as stadiums were developed using new products such as steel and reinforced concrete, and made use of bright lights for night-time matches."
+              },
+              {
+                "id": "8",
+                "text": "* amphitheatre: (especially in Greek and Roman architecture) an open circular or oval building with a central space surrounded by tiers of seats for spectators, for the presentation of dramatic or sporting events"
+              },
+              {
+                "id": "9",
+                "text": "Many such stadiums are situated in suburban areas, designed for sporting use only and surrounded by parking lots. These factors mean that they may not be as accessible to the general public, require more energy to run and contribute to urban heat."
+              },
+              {
+                "id": "10",
+                "text": "But many of today’s most innovative architects see scope for the stadium to help improve the city. Among the current strategies, two seem to be having particular success: the stadium as an urban hub, and as a power plant."
+              },
+              {
+                "id": "11",
+                "text": "There’s a growing trend for stadiums to be equipped with public spaces and services that serve a function beyond sport, such as hotels, retail outlets, conference centres, restaurants and bars, children’s playgrounds and green space. Creating mixed-use developments such as this reinforces compactness and multi-functionality, making more efficient use of land and helping to regenerate urban spaces."
+              },
+              {
+                "id": "12",
+                "text": "This opens the space up to families and a wider cross-section of society, instead of catering only to sportspeople and supporters. There have been many examples of this in the UK: the mixed-use facilities at Wembley and Old Trafford have become a blueprint for many other stadiums in the world."
+              },
+              {
+                "id": "13",
+                "text": "The phenomenon of stadiums as power stations has arisen from the idea that energy problems can be overcome by integrating interconnected buildings by means of a smart grid, which is an electricity supply network that uses digital communications technology to detect and react to local changes in usage, without significant energy losses. Stadiums are ideal"
+              },
+              {
+                "id": "14",
+                "text": "for these purposes, because their canopies have a large surface area for fitting photovoltaic panels and rise high enough (more than 40 metres) to make use of micro wind turbines."
+              },
+              {
+                "id": "15",
+                "text": "Freiburg Mage Solar Stadium in Germany is the first of a new wave of stadiums as power plants, which also includes the Amsterdam Arena and the Kaohsiung Stadium. The latter, inaugurated in 2009, has 8,844 photovoltaic panels producing up to 1.14 GWh of electricity annually. This reduces the annual output of carbon dioxide by 660 tons and supplies up"
+              },
+              {
+                "id": "16",
+                "text": "to 80 percent of the surrounding area when the stadium is not in use. This is proof that a stadium can serve its city, and have a decidedly positive impact in terms of reduction of CO2 emissions."
+              },
+              {
+                "id": "17",
+                "text": "Sporting arenas have always been central to the life and culture of cities. In every era, the stadium has acquired new value and uses: from military fortress to residential village, public space to theatre and most recently a field for experimentation in advanced engineering."
+              },
+              {
+                "id": "18",
+                "text": "The stadium of today now brings together multiple functions, thus helping cities to create a sustainable future."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-17/p13-passage.webp",
+              "/ielts/cambridge-17/p14-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-17-test-1-r2-q14-17",
+              "type": "matching-information",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p15-q14-17.webp",
+                "alt": "Cambridge IELTS 17, questions 14–17, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-r2-q14-17-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r2-q14-17-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r2-q14-17-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r2-q14-17-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-17-test-1-r2-q18-22",
+              "type": "summary-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p15-q18-22.webp",
+                "alt": "Cambridge IELTS 17, questions 18–22, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-r2-q18-22-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "fortress"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-r2-q18-22-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "bullfights"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-r2-q18-22-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "opera"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-r2-q18-22-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "salt"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-17-test-1-r2-q18-22-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "shops"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            },
+            {
+              "id": "cambridge-17-test-1-r2-q23-24",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p16-q23-24.webp",
+                "alt": "Cambridge IELTS 17, questions 23–24, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-r2-q23-24-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r2-q23-24-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-17-test-1-r2-q25-26",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p16-q25-26.webp",
+                "alt": "Cambridge IELTS 17, questions 25–26, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-r2-q25-26-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r2-q25-26-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            }
+          ]
+        },
+        {
+          "id": "cambridge-17-test-1-r3",
+          "number": 3,
+          "passage": {
+            "title": "To catch a king",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "Anna Keay reviews Charles Spencers book about the hunt for King Charles IT during the English Civil War of the seventeenth century"
+              },
+              {
+                "id": "2",
+                "text": "Charles Spencer’s latest book, To Catch a King, tells us the story of the hunt for King Charles II in the six weeks after his resounding defeat at the Battle of Worcester in September 1651. And what a story it is. After his father was executed by the Parliamentarians in 1649, the young Charles II sacrificed one of the very principles his father had died for and"
+              },
+              {
+                "id": "3",
+                "text": "did a deal with the Scots, thereby accepting Presbyterianism* as the national religion in return for being crowned King of Scots. His arrival in Edinburgh prompted the English Parliamentary army to invade Scotland in a pre-emptive strike. This was followed by a Scottish invasion of England. The two sides finally faced one another at Worcester in"
+              },
+              {
+                "id": "4",
+                "text": "the west of England in 1651. After being comprehensively defeated on the meadows outside the city by the Parliamentarian army, the 21-year-old king found himself the subject of a national manhunt, with a huge sum offered for his capture. Over the following"
+              },
+              {
+                "id": "5",
+                "text": "six weeks he managed, through a series of heart-poundingly close escapes, to evade the Parliamentarians before seeking refuge in France. For the next nine years, the penniless and defeated Charles wandered around Europe with only a small group of loyal supporters."
+              },
+              {
+                "id": "6",
+                "text": "Years later, after his restoration as king, the 50-year-old Charles II requested a meeting"
+              },
+              {
+                "id": "7",
+                "text": "* Presbyterianism: part of the reformed Protestant religion"
+              },
+              {
+                "id": "8",
+                "text": "with the writer and diarist Samuel Pepys. His intention when asking Pepys to commit his story to paper was to ensure that this most extraordinary episode was never forgotten. Over two three-hour sittings, the king related to him in great detail his personal recollections of the six weeks he had spent as a fugitive. As the king and secretary settled down (a scene that is surely a gift for a future scriptwriter), Charles commenced his story: ‘After the battle was so absolutely lost as to be beyond hope of recovery, I began to think of the best way of saving myself.’"
+              },
+              {
+                "id": "9",
+                "text": "One of the joys of Spencer’s book, a result not least of its use of Charles II’s own narrative"
+              },
+              {
+                "id": "10",
+                "text": "as well as those of his supporters, is just how close the reader gets to the action. The day-by- day retelling of the fugitives’ doings provides delicious details: the cutting of the king’s long hair with agricultural shears, the use of walnut leaves to dye his pale skin, and the day Charles spent lying on a branch of the great oak tree in Boscobel Wood as the Parliamentary soldiers scoured the forest floor below. Spencer draws out both the humour — such as the preposterous refusal of Charles’s friend Henry Wilmot"
+              },
+              {
+                "id": "11",
+                "text": "to adopt disguise on the grounds that it was beneath his dignity — and the emotional tension when the secret of the king’s presence was cautiously revealed to his supporters."
+              },
+              {
+                "id": "12",
+                "text": "Charles’s adventures after losing the Battle of Worcester hide the uncomfortable truth that whilst almost everyone in England had been appalled by the execution of his father, they had not welcomed the arrival of his son with the Scots army, but had instead firmly bolted their doors. This was partly because he rode at the head of what looked like a foreign invasion force and partly because, after almost a decade of civil war, people were desperate to avoid"
+              },
+              {
+                "id": "13",
+                "text": "it beginning again. This makes it all the more interesting that Charles II himself loved the story so much ever after. As well as retelling"
+              },
+              {
+                "id": "14",
+                "text": "it to anyone who would listen, causing eye- rolling among courtiers, he set in train a series of initiatives to memorialise it. There was to be a new order of chivalry, the Knights of the Royal Oak. A series of enormous oil paintings depicting the episode were produced, including a two-metre-wide canvas of Boscobel Wood and a set of six similarly enormous paintings of the king on the run. In 1660, Charles II commissioned the artist John Michael Wright to paint a flying squadron of cherubs* carrying an oak tree to the heavens on the ceiling of his bedchamber. It is hard to imagine many other kings marking the lowest point in their life so enthusiastically, or indeed pulling off such an escape in the first place."
+              },
+              {
+                "id": "15",
+                "text": "Charles Spencer is the perfect person to pass the story on to a new generation. His"
+              },
+              {
+                "id": "16",
+                "text": "* cherub: an image of angelic children used in paintings"
+              },
+              {
+                "id": "17",
+                "text": "‘ile 1718867188"
+              },
+              {
+                "id": "18",
+                "text": "pacey, readable prose steers deftly clear of modern idioms and elegantly brings to life the details of the great tale. He has even-handed sympathy for both the fugitive king and the fierce republican regime that hunted him,"
+              },
+              {
+                "id": "19",
+                "text": "and he succeeds in his desire to explore far more of the background of the story than previous books on the subject have done. Indeed, the opening third of the book is about how Charles II found himself at Worcester in the first place, which for some will be reason alone to read To Catch a King."
+              },
+              {
+                "id": "20",
+                "text": "The tantalising question left, in the end, is that of what it all meant. Would Charles II have been a different king had these six weeks never happened? The days and nights spent in hiding must have affected him in some way. Did the need to assume disguises, to survive on wit and charm alone, to use trickery and subterfuge to escape from tight corners help form him? This is the one area where the book doesn’t quite hit the mark. Instead its depiction of Charles II in his final years as an ineffective, pleasure-loving monarch doesn’t do justice to the man (neither is it accurate), or to the complexity of his character. But this one niggle aside, Zo Catch a King is an excellent read, and those who come to it knowing little of the famous tale will find they have a treat in store."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-17/p17-passage.webp",
+              "/ielts/cambridge-17/p18-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-17-test-1-r3-q27-31",
+              "type": "summary-completion",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p19-q27-31.webp",
+                "alt": "Cambridge IELTS 17, questions 27–31, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-r3-q27-31-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "H"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r3-q27-31-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "J"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r3-q27-31-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r3-q27-31-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r3-q27-31-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                },
+                {
+                  "id": "H",
+                  "text": "H"
+                },
+                {
+                  "id": "I",
+                  "text": "I"
+                },
+                {
+                  "id": "J",
+                  "text": "J"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-17-test-1-r3-q32-35",
+              "type": "yes-no-not-given",
+              "instructions": "Select YES, NO or NOT GIVEN.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p19-q32-35.webp",
+                "alt": "Cambridge IELTS 17, questions 32–35, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-r3-q32-35-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r3-q32-35-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "NO"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r3-q32-35-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "NO"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-17-test-1-r3-q32-35-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "YES"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ]
+            },
+            {
+              "id": "cambridge-17-test-1-r3-q36-40",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-17/p20-q36-40.webp",
+                "alt": "Cambridge IELTS 17, questions 36–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-17-test-1-r3-q36-40-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-r3-q36-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-r3-q36-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-r3-q36-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-17-test-1-r3-q36-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "skill": "writing",
+      "timeLimitMinutes": 60,
+      "tasks": [
+        {
+          "id": "cambridge-17-test-1-w1",
+          "task": 1,
+          "prompt": "The maps below show an industrial area in the town of Norbiton, and planned future development of the site.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "image": {
+            "src": "/ielts/cambridge-17/p21-writing.webp",
+            "alt": "Original Writing Task 1 chart or diagram"
+          },
+          "minWords": 150,
+          "suggestedMinutes": 20
+        },
+        {
+          "id": "cambridge-17-test-1-w2",
+          "task": 2,
+          "prompt": "It is important for people to take risks, both in their professional lives and their personal lives.\n\nDo you think the advantages of taking risks outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+          "minWords": 250,
+          "suggestedMinutes": 40
+        }
+      ]
+    },
+    "speaking": {
+      "skill": "speaking",
+      "parts": [
+        {
+          "id": "cambridge-17-test-1-s1",
+          "part": 1,
+          "topic": "History",
+          "questions": [
+            "What did you study in history lessons when you were at school?",
+            "Did you enjoy studying history at school? [Why/Why not?]",
+            "How often do you watch TV programmes about history now? [Why/Why not?]",
+            "What period in history would you like to learn more about? [Why?]"
+          ]
+        },
+        {
+          "id": "cambridge-17-test-1-s2",
+          "part": 2,
+          "topic": "Describe the neighbourhood you lived in when you were a child.",
+          "questions": [],
+          "cueCard": {
+            "task": "Describe the neighbourhood you lived in when you were a child.",
+            "points": [
+              "where in your town/city the neighbourhood was",
+              "what kind of people lived there",
+              "what it was like to live in this neighbourhood"
+            ],
+            "closing": "and explain whether you would like to live in this neighbourhood in the future."
+          },
+          "prepSeconds": 60,
+          "speakSeconds": 120
+        },
+        {
+          "id": "cambridge-17-test-1-s3",
+          "part": 3,
+          "topic": "Neighbours; Facilities in cities",
+          "questions": [
+            "What sort of things can neighbours do to help each other?",
+            "How well do people generally know their neighbours in your country?",
+            "How important do you think it is to have good neighbours?",
+            "Which facilities are most important to people living in cities?",
+            "How does shopping in small local shops differ from shopping in large city centre shops?",
+            "Do you think that children should always go to the school nearest to where they live?"
+          ]
+        }
+      ]
+    }
+  }
+}
