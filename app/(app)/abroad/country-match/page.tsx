@@ -106,7 +106,7 @@ function Questions({ abroad, onSave }: { abroad: StudyAbroadProfile; onSave: (a:
 }
 
 export default function CountryMatchPage() {
-  const { t, m } = useLocale();
+  const { t, m, locale } = useLocale();
   const { profile, updateProfile } = useProfile();
   const [editing, setEditing] = useState(false);
   const [compare, setCompare] = useState<string[]>([]);
@@ -118,6 +118,7 @@ export default function CountryMatchPage() {
     <>
       <PageHeader title={t('match.title')} subtitle={t('match.subtitle')} />
       <HubBar />
+      <Button asChild variant="outline"><Link href="/abroad/adviser"><Sparkles />{locale === 'bn' ? 'ব্যক্তিগত স্টাডি অ্যাব্রড অ্যাডভাইজার' : 'Personal Study Abroad Adviser'}</Link></Button>
     </>
   );
 

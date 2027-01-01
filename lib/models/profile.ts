@@ -129,6 +129,8 @@ export interface StudyAbroadProfile {
   annualBudget?: Money;
   /** Weights sum to 100. Personalised in Country Match. */
   priorities?: Partial<Record<PriorityFactor, number>>;
+  /** Saved research preferences for the personalized study adviser. */
+  adviser?: import('@/lib/abroad/adviser').AdviserOptions;
   /** Shortlisted countries (the dream country may be one of them). */
   preferredCountryCodes?: string[];
   /** The one country the active journey is for. */
