@@ -16,4 +16,8 @@ export const recordings: Partial<Record<string, CambridgeTrack>> = {
   'cambridge-20-test-2': { edition: 20, n: 2, parts: [409, 836, 1258], end: 1790, url: '/audio/c20/2.mp3' },
   'cambridge-20-test-3': { edition: 20, n: 3, parts: [422, 882, 1321], end: 1799, url: '/audio/c20/3.mp3' },
   'cambridge-20-test-4': { edition: 20, n: 4, parts: [417, 889, 1360], end: 1913, url: '/audio/c20/4.mp3' },
+  'cambridge-21-test-1': { edition: 21, n: 1, parts: [461, 900, 1311], end: 1793, url: '/audio/c21/1.mp3' },
+  'cambridge-21-test-2': { edition: 21, n: 2, parts: [501, 863, 1303], end: 1761, url: '/audio/c21/2.mp3' },
+  'cambridge-21-test-3': { edition: 21, n: 3, parts: [429, 834, 1220], end: 1729, url: '/audio/c21/3.mp3' },
+  'cambridge-21-test-4': { edition: 21, n: 4, parts: [423, 850, 1234], end: 1613, url: '/audio/c21/4.mp3' },
 };
