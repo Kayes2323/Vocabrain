@@ -2,13 +2,16 @@
 
 import { notFound, useParams } from 'next/navigation';
 import { BookOpen } from 'lucide-react';
-import { Callout, ListRow, PageHeader, RowGroup, Section, StatusChip } from '@/components/ds';
+import { testSkills } from '@/lib/ielts/content';
+import { ListRow, PageHeader, RowGroup, Section, StatusChip } from '@/components/ds';
+import { recordings } from '@/components/test/CambridgePlayer';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { getCambridgeBook, launchableTest } from '@/lib/ielts/content/cambridge-catalog';
 
 export default function CambridgeBookPage() {
   const { bookId } = useParams<{ bookId: string }>();
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const bn = locale === 'bn';
 
   const book = getCambridgeBook(bookId);
   if (!book) notFound();
@@ -20,7 +23,9 @@ export default function CambridgeBookPage() {
       <Section title={t('ielts.groups.test')} variant="label">
         <RowGroup>
           {book.tests.map((test) => {
-            const available = launchableTest(test) !== undefined;
+            const real = launchableTest(test);
+            const available = Boolean(real);
+            const audio = recordings[test.id];
             return (
               <ListRow
                 key={test.id}
@@ -28,15 +33,15 @@ export default function CambridgeBookPage() {
                 icon={BookOpen}
                 iconTone={available ? 'success' : 'neutral'}
                 title={t('cambridge.testN', { n: test.number })}
-                description={book.title}
-                trailing={<StatusChip tone={available ? 'success' : 'neutral'}>{available ? t('cambridge.available') : t('cambridge.comingSoon')}</StatusChip>}
+                description={real ? testSkills(real).map(skill => t(`skills.${skill}`)).join(' · ') : book.title}
+                trailing={<StatusChip tone={audio ? 'success' : 'neutral'}>{available ? (audio ? (bn ? 'অডিওসহ' : 'Audio') : (bn ? 'অডিও নেই' : 'No audio')) : t('cambridge.comingSoon')}</StatusChip>}
               />
             );
           })}
         </RowGroup>
       </Section>
 
-      <Callout>{t('cambridge.bookNote')}</Callout>
+
     </div>
   );
 }
