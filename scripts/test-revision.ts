@@ -141,6 +141,10 @@ ok('revision answers: a match succeeds, anything else is unsure (never wrong)', 
   assert.equal(checkRevisionAnswer('The chart shows', 'the chart shows.'), 'success');
   assert.equal(checkRevisionAnswer('The chart shows', 'The chart is showing'), 'unsure');
   assert.equal(checkRevisionAnswer('The chart shows', '   '), 'unsure');
+  assert.equal(checkRevisionAnswer('an apple', 'I do not want an apple'), 'unsure');
+  assert.equal(checkRevisionAnswer('is', 'this'), 'unsure');
+  assert.equal(checkRevisionAnswer('The chart shows', '  THE   chart shows! '), 'success');
+  assert.equal(checkRevisionAnswer('!!!', '!!!'), 'unsure');
 });
 ok('exercises come only from the learner\'s own mistakes with that code, newest first, no duplicates', () => {
   const ms = [
