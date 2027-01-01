@@ -11,7 +11,7 @@
   "sections": {
     "listening": {
       "skill": "listening",
-      "timeLimitMinutes": 30,
+      "timeLimitMinutes": 32,
       "parts": [
         {
           "id": "cambridge-15-test-2-l1",

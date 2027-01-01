@@ -9,6 +9,10 @@ export type CambridgeTrack = {
 };
 
 export const recordings: Partial<Record<string, CambridgeTrack>> = {
+  'cambridge-15-test-1': { edition: 15, n: 1, parts: [448, 867, 1300], end: 1847, url: '/audio/c15/1.mp3' },
+  'cambridge-15-test-2': { edition: 15, n: 2, parts: [484, 907, 1333], end: 1874, url: '/audio/c15/2.mp3' },
+  'cambridge-15-test-3': { edition: 15, n: 3, parts: [442, 867, 1277], end: 1948, url: '/audio/c15/3.mp3' },
+  'cambridge-15-test-4': { edition: 15, n: 4, parts: [475, 856, 1275], end: 1743, url: '/audio/c15/4.mp3' },
   'cambridge-16-test-1': { edition: 16, n: 1, parts: [408, 825, 1226], end: 1810, url: '/audio/c16/1.mp3' },
   'cambridge-16-test-2': { edition: 16, n: 2, parts: [348, 744, 1137], end: 1599, url: '/audio/c16/2.mp3' },
   'cambridge-16-test-3': { edition: 16, n: 3, parts: [493, 901, 1312], end: 1863, url: '/audio/c16/3.mp3' },
