@@ -15,7 +15,7 @@ import { writeJSON } from '@/lib/services/local-store';
 import { cn } from '@/lib/utils';
 import { formatClock } from './labels';
 import { AnnotationScope } from './AnnotationScope';
-import { CambridgePlayer, useCambridgeAudio, type LocalTrack } from './CambridgePlayer';
+import { CambridgePlayer, recordings, type CambridgeTrack } from './CambridgePlayer';
 import { ListeningPlayer } from './ListeningPlayer';
 import { canPractiseByPart, PracticeListeningPlayer } from './PracticeListeningPlayer';
 import { QuestionGroupView } from './QuestionGroupView';
@@ -32,8 +32,7 @@ export function TestRunner({ test, skill }: { test: PracticeTest; skill: Objecti
   const { t } = useLocale();
   const { session, setSession, resumable, start, retry, save } = useTestSession(test, skill);
 
-  const { audio, picker, required } = useCambridgeAudio(test.id, skill === 'listening');
-  if (required && !audio && session?.status !== 'submitted') return picker;
+  const audio = skill === 'listening' ? recordings[test.id] : undefined;
 
   if (!session) {
     if (resumable === undefined) return <ScreenSkeleton />;
@@ -48,7 +47,6 @@ export function TestRunner({ test, skill }: { test: PracticeTest; skill: Objecti
         ]}
         bullets={skill === 'listening' ? [t('tests.listening.introOnce'), t('tests.listening.introHeadphones'), t('tests.introReview')] : undefined}
         resumable={resumable}
-        extra={picker}
         onStart={start}
       />
     );
@@ -76,7 +74,7 @@ function ActiveTest({
   setSession,
   save,
 }: {
-  audio?: LocalTrack;
+  audio?: CambridgeTrack;
   test: PracticeTest;
   section: ObjectiveSection;
   session: TestSession;
