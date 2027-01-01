@@ -182,14 +182,13 @@ export function taskStatus(task: ScheduleTask, date: string, ctx: ActivityContex
       return n > 0 || (date === ctx.today && p.foundation?.inProgress) ? 'partial' : 'todo';
     }
     case 'vocabulary':
-      if (doneOn(p, date, 'vocabulary')) return 'done';
-      return date === ctx.today && ctx.brain && ctx.brain.total > 0 && ctx.brain.due === 0 ? 'done' : 'todo';
+      return doneOn(p, date, 'vocabulary') ? 'done' : 'todo';
     case 'reading':
     case 'writing':
     case 'speaking':
       return doneOn(p, date, task.kind) || sec.includes(task.kind) ? 'done' : 'todo';
     case 'listening':
-      return sec.includes('listening') ? 'done' : 'todo';
+      return doneOn(p, date, 'listening') || sec.includes('listening') ? 'done' : 'todo';
     case 'review': {
       const d = p.foundation?.days[date];
       return (d?.reviews ?? 0) + (d?.quizzes ?? 0) > 0 ? 'done' : 'todo';
@@ -262,7 +261,7 @@ export function planProgress(plan: MyPlan, ctx: ActivityContext): { done: number
 // ---------------------------------------------------------------- links
 
 const SKILL_HREF: Record<IELTSSkill, string> = {
-  listening: '/ielts/tests',
+  listening: '/ielts/listening',
   reading: '/ielts/reading',
   writing: '/ielts/tests/vb-practice-1/writing',
   speaking: '/ielts/tests/vb-practice-1/speaking',

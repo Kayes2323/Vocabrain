@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight, FileClock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Callout, PageHeader, Panel, ProgressBar, StatusChip, type Tone } from '@/components/ds';
+import { useProfile } from '@/components/providers/ProfileProvider';
+import { markActivityDone } from '@/lib/engine/daily-plan';
 import { AudioLessonPlayer } from './AudioLessonPlayer';
 import { STAGE_LABELS, findAudioAsset, type ContentStatus, type Lesson } from '@/lib/listening';
 
@@ -39,6 +41,7 @@ export function LessonStageRunner({
   onStageVisited: (stageId: string) => void;
   onLessonComplete: () => void;
 }) {
+  const { updateProfile } = useProfile();
   const [index, setIndex] = useState(0);
   const stage = lesson.stages[index];
   const asset = stage.audioAssetId ? findAudioAsset(stage.audioAssetId) : undefined;
@@ -73,7 +76,7 @@ export function LessonStageRunner({
           <StatusChip tone={STAGE_STATUS_TONE[stage.contentStatus]}>{STAGE_STATUS_LABEL[stage.contentStatus]}</StatusChip>
         </div>
 
-        {asset ? <AudioLessonPlayer asset={asset} /> : null}
+        {asset ? <AudioLessonPlayer key={stage.id} asset={asset} onComplete={() => updateProfile(p => markActivityDone(p, 'listening'))} /> : null}
 
         {stage.content?.instructions && <p className="text-sm text-muted-foreground">{stage.content.instructions}</p>}
 
