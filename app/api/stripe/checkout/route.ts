@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { PREMIUM_PLANS, isPremiumPlan } from '@/lib/premium-pricing';
 import { getStripe } from '@/lib/stripe-server';
 import { authenticate } from '@/lib/ai/server/auth';
 import { MinoError } from '@/lib/ai/server/errors';
@@ -20,19 +21,10 @@ export async function POST(request: NextRequest) {
 
     const { plan } = await request.json();
 
-    // Pricing
-    const prices: Record<string, { amount: number; interval: string }> = {
-      monthly: { amount: 499, interval: 'month' }, // $4.99
-      yearly: { amount: 3999, interval: 'year' },   // $39.99
-    };
-
-    const priceInfo = prices[plan];
-    if (!priceInfo) {
-      return NextResponse.json(
-        { error: 'Invalid plan' },
-        { status: 400 }
-      );
+    if (!isPremiumPlan(plan)) {
+      return NextResponse.json({ error: 'Invalid plan' }, { status: 400 });
     }
+    const priceInfo = PREMIUM_PLANS[plan];
 
     // Create or get Stripe customer
     let customer;
@@ -62,7 +54,7 @@ export async function POST(request: NextRequest) {
             currency: 'usd',
             product_data: {
               name: 'Mino Premium',
-              description: `Premium access to all IELTS vocabulary lessons and features (${plan})`,
+              description: `Premium vocabulary lessons and word banks (${plan})`,
               // The approved Mino logo, served from this app (omitted when the public app URL is not configured).
               ...(process.env.NEXT_PUBLIC_APP_URL ? { images: [`${process.env.NEXT_PUBLIC_APP_URL}/icon-512.png`] } : {}),
             },
