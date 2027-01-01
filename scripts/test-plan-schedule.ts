@@ -1,5 +1,7 @@
 // Unit tests: My IELTS Plan daily schedule — days, tasks, time, variety,
 // status from real activity, skip, and editing without losing history.
+import { heardClip } from '../lib/listening/playback-credit';
+import { buildDailyPlan, markActivityDone } from '../lib/engine/daily-plan';
 import assert from 'node:assert/strict';
 import {
   addDays, applyMyPlan, dayTasks, generateMyPlan, isStudyDay, planDates, planDay, planProgress, rebasePlan, scheduleTo, sectionsByDate, setDaySkipped, skillRotation,
@@ -37,6 +39,31 @@ const studyDaysFrom = (plan: NonNullable<UserProfile['ielts']['plan']>, from: st
   for (let d = from; out.length < n && d <= scheduleTo(plan); d = addDays(d, 1)) if (isStudyDay(plan, d)) out.push(d);
   return out;
 };
+
+test('daily credit requires activity, stays local to a day and never completes a mock', () => {
+  const p = emptyProfile('u');
+  const brain = { total: 5, due: 0 };
+  const status = (profile: UserProfile, kind: 'vocabulary' | 'listening' | 'mock') =>
+    taskStatus({ kind, minutes: 10, count: 1 }, TODAY, ctx(profile, { brain }));
+  const vocab = (profile: UserProfile) => buildDailyPlan(profile, brain, NOW).tasks.find(t => t.kind === 'vocabulary')?.done;
+  assert.equal(vocab(p), false);
+  assert.equal(status(p, 'vocabulary'), 'todo');
+  assert.equal(status(p, 'listening'), 'todo');
+  const reviewed = markActivityDone(p, 'vocabulary', NOW);
+  assert.equal(vocab(reviewed), true);
+  assert.equal(status(reviewed, 'vocabulary'), 'done');
+  const listened = markActivityDone(reviewed, 'listening', NOW);
+  assert.equal(status(listened, 'listening'), 'done');
+  assert.equal(status(listened, 'mock'), 'todo');
+  assert.equal(markActivityDone(listened, 'listening', NOW), listened);
+  assert.equal(status(markActivityDone(p, 'listening', new Date('2026-09-30T12:00:00')), 'listening'), 'todo');
+  const heard = (...pairs: number[][]) => heardClip(100, { length: pairs.length, start: i => pairs[i][0], end: i => pairs[i][1] });
+  assert.equal(heard(), false);
+  assert.equal(heard([99, 100]), false);
+  assert.equal(heard([0, 50], [60, 100]), false);
+  assert.equal(heard([0, 50], [55, 100]), true);
+  assert.equal(heard([0, 100]), true);
+});
 
 test('full mock requires timed sections of one paper on the same day', () => {
   const section = (skill: string) => ({ skill, id: 'test-' + skill, bookId: 'book', testId: 'one', status: 'submitted', submittedAt: NOW.toISOString() });

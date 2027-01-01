@@ -55,16 +55,15 @@ export function buildDailyPlan(profile: UserProfile, brain: BrainContext, now = 
   const reviewCount = Math.min(brain.due, reviewCap);
   const vocabulary: PlanTask =
     brain.total === 0
-      ? { kind: 'vocabulary', titleKey: 'plan.task.vocabulary', detailKey: 'plan.detail.noWords', minutes: 5, href: '/ielts/reading', done: false }
+      ? { kind: 'vocabulary', titleKey: 'plan.task.vocabulary', detailKey: 'plan.detail.noWords', minutes: 5, href: '/ielts/reading', done: done.has('vocabulary') }
       : {
           kind: 'vocabulary',
           titleKey: 'plan.task.vocabulary',
-          detailKey: reviewCount > 0 ? 'plan.detail.words' : 'plan.detail.allReviewed',
+          detailKey: reviewCount > 0 ? 'plan.detail.words' : done.has('vocabulary') ? 'plan.detail.allReviewed' : 'review.practiceAnyway',
           detailVars: { n: reviewCount },
           minutes: mode === 'minimum' ? 5 : Math.min(20, Math.max(5, reviewCount)),
           href: '/review',
-          // Nothing due counts as done: the student is up to date.
-          done: done.has('vocabulary') || brain.due === 0,
+          done: done.has('vocabulary'),
         };
 
   const reading: PlanTask = {

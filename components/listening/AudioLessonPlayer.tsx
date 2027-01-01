@@ -5,6 +5,7 @@ import { AlertCircle, Loader2, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { AudioAsset } from '@/lib/listening';
+import { heardClip } from '@/lib/listening/playback-credit';
 import { holdMinoCalm } from '@/lib/mino/living-bus';
 
 const SPEEDS = [0.75, 0.9, 1, 1.25] as const;
@@ -55,7 +56,7 @@ export function AudioLessonPlayer({ asset, onComplete, className }: { asset: Aud
     a.onended = () => {
       setPlaying(false);
       unhush();
-      if (!completedRef.current) {
+      if (!completedRef.current && heardClip(a.duration, a.played)) {
         completedRef.current = true;
         onComplete?.();
       }
