@@ -9,6 +9,14 @@ export type CambridgeTrack = {
 };
 
 export const recordings: Partial<Record<string, CambridgeTrack>> = {
+  'cambridge-16-test-1': { edition: 16, n: 1, parts: [408, 825, 1226], end: 1810, url: '/audio/c16/1.mp3' },
+  'cambridge-16-test-2': { edition: 16, n: 2, parts: [348, 744, 1137], end: 1599, url: '/audio/c16/2.mp3' },
+  'cambridge-16-test-3': { edition: 16, n: 3, parts: [493, 901, 1312], end: 1863, url: '/audio/c16/3.mp3' },
+  'cambridge-16-test-4': { edition: 16, n: 4, parts: [371, 720, 1130], end: 1676, url: '/audio/c16/4.mp3' },
+  'cambridge-17-test-1': { edition: 17, n: 1, parts: [356, 731, 1141], end: 1589, url: '/audio/c17/1.mp3' },
+  'cambridge-17-test-2': { edition: 17, n: 2, parts: [447, 861, 1222], end: 1652, url: '/audio/c17/2.mp3' },
+  'cambridge-17-test-3': { edition: 17, n: 3, parts: [361, 775, 1191], end: 1676, url: '/audio/c17/3.mp3' },
+  'cambridge-17-test-4': { edition: 17, n: 4, parts: [332, 757, 1141], end: 1652, url: '/audio/c17/4.mp3' },
   'cambridge-18-test-1': { edition: 18, n: 1, parts: [394, 792, 1192], end: 1680, url: '/audio/c18/1.mp3' },
   'cambridge-18-test-2': { edition: 18, n: 2, parts: [387, 794, 1184], end: 1593, url: '/audio/c18/2.mp3' },
   'cambridge-18-test-3': { edition: 18, n: 3, parts: [395, 825, 1162], end: 1607, url: '/audio/c18/3.mp3' },

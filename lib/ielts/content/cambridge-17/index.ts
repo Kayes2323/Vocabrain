@@ -6,7 +6,7 @@ import test4 from './test4.json';
 
 /** Cambridge 17 Academic, transcribed from the owner-provided scanned edition.
  * Exact cropped question sheets preserve layout and diagrams; the native engine
- * handles answer entry, marking, exam timing and sessions. Official MP3s were not provided.
+ * handles answer entry, marking, exam timing and sessions. Full user-supplied recordings are registered in cambridge-recordings.ts.
  */
 export const cambridge17Book: TestBook = {
   id: 'cambridge-17',
