@@ -23,7 +23,7 @@ function checkSection(section: ObjectiveSection, where: string, errors: string[]
     unique(part.id, 'part');
     const at = `${where} part ${part.number}`;
     if (section.skill === 'reading' && !part.passage) errors.push(`${at}: reading part needs a passage`);
-    if (section.skill === 'listening' && !part.audio?.src && !part.audio?.script?.length) errors.push(`${at}: listening part needs audio or a script`);
+    if (section.skill === 'listening' && !part.audio?.src && !part.audio?.script?.length && !part.audio?.externalRecording) errors.push(`${at}: listening part needs audio or a script`);
     const paragraphIds = new Set(part.passage?.paragraphs.map((p) => p.id));
 
     for (const group of part.groups) {

@@ -29,7 +29,7 @@ const TIME_SAVE_INTERVAL = 15;
 
 export function TestRunner({ test, skill }: { test: PracticeTest; skill: ObjectiveSkill }) {
   const section = test.sections[skill] as ObjectiveSection;
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { session, setSession, resumable, start, retry, save } = useTestSession(test, skill);
 
   const audio = skill === 'listening' ? recordings[test.id] : undefined;
@@ -45,7 +45,7 @@ export function TestRunner({ test, skill }: { test: PracticeTest; skill: Objecti
           [t(skill === 'reading' ? 'tests.passages' : 'tests.parts'), String(section.parts.length)],
           [t('tests.time'), t('common.minutes', { n: section.timeLimitMinutes })],
         ]}
-        bullets={skill === 'listening' ? [t('tests.listening.introOnce'), t('tests.listening.introHeadphones'), t('tests.introReview')] : undefined}
+        bullets={skill === 'listening' ? (!audio && section.parts.every(p => p.audio?.externalRecording) ? [locale === 'bn' ? 'অফিশিয়াল অডিও নেই। নিজের অডিও চালিয়ে প্রশ্নের উত্তর দিন।' : 'Official audio not included. Play your own recording while answering.', t('tests.introReview')] : [t('tests.listening.introOnce'), t('tests.listening.introHeadphones'), t('tests.introReview')]) : undefined}
         resumable={resumable}
         onStart={start}
       />
@@ -81,7 +81,7 @@ function ActiveTest({
   setSession: React.Dispatch<React.SetStateAction<TestSession | null>>;
   save: (s: TestSession) => Promise<void>;
 }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const router = useRouter();
   const { full, overviewHref } = useFullMock(test, section.skill);
   const slots = useMemo(() => questionSlots(section), [section]);
@@ -182,7 +182,9 @@ function ActiveTest({
       </header>
 
       {section.skill === 'listening' &&
-        (audio ? (
+        (!audio && section.parts.every(p => p.audio?.externalRecording) ? (
+          <ExternalRecordingPlayer bn={locale === 'bn'} />
+        ) : audio ? (
           <CambridgePlayer track={audio} elapsed={session.elapsedSeconds} practice={practice && !full} onClock={setClockRunning}
             onPart={p => { const first = slots.find(s => s.partId === section.parts[p]?.id); if (first) jump(first.number); }} />
         ) : practice && canPractiseByPart(section) ? (
@@ -232,7 +234,20 @@ function ActiveTest({
               <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t('tests.passageN', { n: part.number })}</p>
               <h2 className="text-xl font-semibold">{part.passage.title}</h2>
               <p className="text-xs text-muted-foreground" data-testid="annotate-hint">{t('tests.highlight.hint')}</p>
-              {part.passage.paragraphs.map((p) => (
+              {part.passage.sourcePages?.length ? (
+                <>
+                  {part.passage.sourcePages.map((src, i) => (
+                    <figure key={src} className="overflow-hidden rounded-xl border bg-white p-2">
+                      <img src={src} alt={`${part.passage!.title} — original page ${i + 1}`} className="h-auto w-full" />
+                      <a href={src} target="_blank" rel="noopener noreferrer" className="block p-2 text-center text-xs font-medium text-emerald-800 underline">Open original page</a>
+                    </figure>
+                  ))}
+                  <details className="space-y-4">
+                    <summary className="cursor-pointer text-sm font-medium">Selectable OCR text (check original for exact wording)</summary>
+                    {part.passage.paragraphs.map((p) => <p key={p.id} className="leading-7">{p.text}</p>)}
+                  </details>
+                </>
+              ) : part.passage.paragraphs.map((p) => (
                 <p key={p.id} className="flex gap-3 leading-7">
                   {p.labelled && <span className="w-5 shrink-0 font-semibold">{p.id}</span>}
                   <span>{p.text}</span>
@@ -334,6 +349,28 @@ function ActiveTest({
           </DialogFooter>
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+/** Student-supplied audio stays on the device; it is never uploaded or persisted. */
+function ExternalRecordingPlayer({ bn }: { bn: boolean }) {
+  const [file, setFile] = useState<File | null>(null);
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!file) { setUrl(null); return; }
+    const localUrl = URL.createObjectURL(file);
+    setUrl(localUrl);
+    return () => URL.revokeObjectURL(localUrl);
+  }, [file]);
+  return (
+    <div className="flex shrink-0 flex-wrap items-center gap-2 border-b bg-muted/40 px-4 py-2 text-sm">
+      <p className="flex-1 basis-48">{bn ? 'অফিশিয়াল অডিও নেই। নিজের রেকর্ডিং বেছে নাও বা অন্য ডিভাইসে চালাও।' : 'Official audio is not included. Select your own recording or play it on another device.'}</p>
+      <label className="cursor-pointer rounded-lg border bg-background px-3 py-2 text-sm font-medium">
+        {bn ? 'অডিও ফাইল বেছে নাও' : 'Choose audio file'}
+        <input type="file" accept="audio/*,.mp3,.m4a,.wav" className="sr-only" onChange={e => setFile(e.target.files?.[0] ?? null)} />
+      </label>
+      {url && <audio key={url} src={url} controls preload="metadata" className="h-9 max-w-full" aria-label={bn ? 'নিজের রেকর্ডিং' : 'Your recording'} />}
     </div>
   );
 }

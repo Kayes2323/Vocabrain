@@ -1,0 +1,1650 @@
+{
+  "id": "cambridge-18-test-1",
+  "bookId": "cambridge-18",
+  "number": 1,
+  "title": "Cambridge IELTS 18 · Test 1",
+  "module": "academic",
+  "source": "Cambridge IELTS 18 Academic",
+  "sourceType": "licensed-publisher",
+  "licenseStatus": "licensed",
+  "dateAdded": "2027-01-01",
+  "sections": {
+    "listening": {
+      "skill": "listening",
+      "timeLimitMinutes": 30,
+      "parts": [
+        {
+          "id": "cambridge-18-test-1-l1",
+          "number": 1,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-1-l1-q1-10",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p12-q1-10.webp",
+                "alt": "Cambridge IELTS 18, questions 1–10, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-l1-q1-10-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "DW30 7YZ"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l1-q1-10-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "24(th) April",
+                      "24 April",
+                      "24th April"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l1-q1-10-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "dentist"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l1-q1-10-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "parking"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l1-q1-10-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "Claxby"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l1-q1-10-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "late"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l1-q1-10-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "evening"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l1-q1-10-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "supermarket"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l1-q1-10-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "pollution"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l1-q1-10-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "storage"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-18-test-1-l2",
+          "number": 2,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-1-l2-q11-13",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p13-q11-13.webp",
+                "alt": "Cambridge IELTS 18, questions 11–13, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-l2-q11-13-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l2-q11-13-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l2-q11-13-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-1-l2-q14-15",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p13-q14-15.webp",
+                "alt": "Cambridge IELTS 18, questions 14–15, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-l2-q14-15-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l2-q14-15-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-18-test-1-l2-q16-20",
+              "type": "matching",
+              "instructions": "Select the correct letter or heading for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p14-q16-20.webp",
+                "alt": "Cambridge IELTS 18, questions 16–20, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-l2-q16-20-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l2-q16-20-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "G"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l2-q16-20-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l2-q16-20-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l2-q16-20-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-18-test-1-l3",
+          "number": 3,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-1-l3-q21-26",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p15-q21-26.webp",
+                "alt": "Cambridge IELTS 18, questions 21–26, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-l3-q21-26-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l3-q21-26-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l3-q21-26-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l3-q21-26-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l3-q21-26-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l3-q21-26-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-1-l3-q27-28",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p16-q27-28.webp",
+                "alt": "Cambridge IELTS 18, questions 27–28, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-l3-q27-28-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l3-q27-28-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-18-test-1-l3-q29-30",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p16-q29-30.webp",
+                "alt": "Cambridge IELTS 18, questions 29–30, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-l3-q29-30-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-l3-q29-30-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            }
+          ]
+        },
+        {
+          "id": "cambridge-18-test-1-l4",
+          "number": 4,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-1-l4-q31-40",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p17-q31-40.webp",
+                "alt": "Cambridge IELTS 18, questions 31–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-l4-q31-40-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "fences"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l4-q31-40-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "family"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l4-q31-40-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "helicopters"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l4-q31-40-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "stress"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l4-q31-40-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "sides"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l4-q31-40-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "breathing"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l4-q31-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "feet"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l4-q31-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "employment"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l4-q31-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "weapons"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-l4-q31-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "tourism"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "skill": "reading",
+      "timeLimitMinutes": 60,
+      "parts": [
+        {
+          "id": "cambridge-18-test-1-r1",
+          "number": 1,
+          "passage": {
+            "title": "Urban farming",
+            "subtitle": "In Paris, urban farmers are trying a soil-free approach to agriculture that uses less space and fewer resources. Could it help cities face the threats to our food supplies?",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "On top of a striking new exhibition hall in southern Paris, the world’s largest urban rooftop farm has started to bear fruit. Strawberries that are small, intensely flavoured and resplendently red sprout abundantly from large plastic tubes. Peer inside and you see the tubes are completely hollow, the roots of dozens of strawberry plants dangling down inside them. From identical vertical tubes nearby burst row upon row of lettuces; near those are aromatic herbs, such as basil, sage and peppermint. Opposite, in narrow, horizontal trays packed not with soil but with coconut fibre, grow cherry tomatoes, shiny aubergines and brightly coloured chards."
+              },
+              {
+                "id": "2",
+                "text": "Pascal Hardy, an engineer and sustainable development consultant, began experimenting with vertical farming and aeroponic growing towers — as the soil-free plastic tubes are known — on his Paris apartment block roof five years ago. The urban rooftop space above the exhibition hall is somewhat bigger: 14,000 square metres and almost exactly the size of a couple of football pitches. Already, the team of young urban farmers who tend it have picked, in one day, 3,000 lettuces and 150 punnets of strawberries. When the remaining two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 different varieties of fruit and vegetables, every day. ‘We’re not ever, obviously, going to feed the whole city this way,’ cautions Hardy. ‘In the urban environment you’re working with very significant practical constraints, clearly, on what you can do and where. But if enough unused space can be developed like this, there’s no reason why you shouldn’t eventually target maybe between 5% and 10%"
+              },
+              {
+                "id": "3",
+                "text": "of consumption.’"
+              },
+              {
+                "id": "4",
+                "text": "Perhaps most significantly, however, this is a real-life showcase for the work of Hardy’s flourishing urban agriculture consultancy, Agripolis, which is currently fielding enquiries from around the world to design, build and equip a new breed of soil-free inner-city farm. ‘The method’s advantages are many,” he says. ‘First, I don’t much like the fact that most of the fruit and vegetables we eat have been treated with something like 17 different pesticides, or that the intensive farming techniques that produced them are such huge generators of greenhouse"
+              },
+              {
+                "id": "5",
+                "text": "gases. I don’t much like the fact, either, that they’ve travelled an average of 2,000 refrigerated kilometres to my plate, that their quality is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and transport companies, not the producers.’"
+              },
+              {
+                "id": "6",
+                "text": "Produce grown using this soil-free method, on the other hand — which relies solely on a small quantity of water, enriched with organic nutrients, pumped around a closed circuit of pipes, towers and trays — is ‘produced up here, and sold locally, just down there. It barely travels at all,’ Hardy says. “You can select crop varieties for their flavour, not their resistance to the transport and storage chain, and you can pick them when they’re really at their best, and not before.’ No soil is exhausted, and the water that gently showers the plants’ roots every 12 minutes is recycled, so the method uses 90% less water than a classic intensive farm for the same yield."
+              },
+              {
+                "id": "7",
+                "text": "Urban farming is not, of course, a new phenomenon. Inner-city agriculture is booming from Shanghai to Detroit and Tokyo to Bangkok. Strawberries are being grown in disused shipping containers, mushrooms in underground carparks. Aeroponic farming, he says, is ‘virtuous’. The equipment weighs little, can be installed on almost any flat surface and is cheap to buy: roughly €100 to €150 per square metre. It is cheap to run, too, consuming a tiny fraction of the electricity used by some techniques."
+              },
+              {
+                "id": "8",
+                "text": "Produce grown this way typically sells at prices that, while generally higher than those of classic intensive agriculture, are lower than soil-based organic growers. There are limits to what farmers can grow this way, of course, and much of the produce is suited to the summer months. ‘Root vegetables we cannot do, at least not yet,” he says. ‘Radishes are OK, but carrots, potatoes, that kind of thing — the roots are simply too long. Fruit trees are obviously not an option. And beans tend to take up a lot of space for not much return.’ Nevertheless, urban farming of the kind being practised in Paris is one part of a bigger and fast-changing picture that is bringing food production closer to our lives."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-18/p18-passage.webp",
+              "/ielts/cambridge-18/p19-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-1-r1-q1-3",
+              "type": "sentence-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p20-q1-3.webp",
+                "alt": "Cambridge IELTS 18, questions 1–3, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-r1-q1-3-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "lettuces"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r1-q1-3-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "1,000 kg",
+                      "1000 kg"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r1-q1-3-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "(food) consumption"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-1-r1-q4-7",
+              "type": "table-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p20-q4-7.webp",
+                "alt": "Cambridge IELTS 18, questions 4–7, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-r1-q4-7-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "pesticides"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r1-q4-7-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "journeys"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r1-q4-7-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "producers"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r1-q4-7-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "flavour",
+                      "flavor"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            },
+            {
+              "id": "cambridge-18-test-1-r1-q8-13",
+              "type": "true-false-not-given",
+              "instructions": "Select TRUE, FALSE or NOT GIVEN.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p21-q8-13.webp",
+                "alt": "Cambridge IELTS 18, questions 8–13, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-r1-q8-13-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r1-q8-13-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r1-q8-13-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r1-q8-13-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r1-q8-13-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r1-q8-13-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-18-test-1-r2",
+          "number": 2,
+          "passage": {
+            "title": "Forest management in Pennsylvania, USA",
+            "subtitle": "How managing low-quality wood (also known as low-use wood) for bioenergy can encourage sustainable forest management",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "A tree’s ‘value’ depends on several factors including its species, size, form, condition, quality, function, and accessibility, and depends on the management goals for a given forest. The same tree can be valued very differently by each person who looks at it. A large, straight black cherry tree has high value as timber to be cut into logs or made into furniture, but for a landowner more interested in wildlife habitat, the real value of that stem (or trunk) may be the food it provides to animals. Likewise, if the tree suffers from black knot disease, its value for timber decreases, but to a woodworker interested in making bowls, it brings an opportunity for a unique and beautiful piece of art."
+              },
+              {
+                "id": "2",
+                "text": "In the past, Pennsylvania landowners were solely interested in the value of their trees as high-quality timber. The norm was to remove the stems of highest quality and leave behind poorly formed trees that were not as well suited to the site where they grew. This practice, called ‘high-grading’, has left a legacy of ‘low-use wood’ in the forests. Some people even call these ‘junk trees’, and they are abundant in Pennsylvania. These trees have lower economic value for traditional timber markets, compete for growth with higher-value"
+              },
+              {
+                "id": "3",
+                "text": "trees, shade out desirable regeneration and decrease the health of a stand” leaving it more vulnerable to poor weather and disease. Management that specifically targets low-use wood can help landowners manage these forest health issues, and wood energy markets help promote this."
+              },
+              {
+                "id": "4",
+                "text": "Wood energy markets can accept less expensive wood material of lower quality than would be suitable for traditional timber markets. Most wood used for energy in Pennsylvania is used to produce heat or electricity through combustion. Many schools and hospitals use wood boiler systems to heat and power their facilities, many homes are primarily heated with wood, and some coal plants incorporate wood into their coal streams to produce electricity. Wood can also be gasified for electrical generation and can even be made into liquid fuels like ethanol and gasoline for lorries and cars. All these products are made primarily from low-use wood. Several tree- and plant-cutting approaches, which could greatly improve the long-term quality of a forest, focus strongly or solely on the use of wood for those markets."
+              },
+              {
+                "id": "5",
+                "text": "* Stand — An area covered with trees that have common features (e.g. size)"
+              },
+              {
+                "id": "6",
+                "text": "One such approach is called a Timber Stand Improvement (TSI) Cut. In a TSI Cut, really poor-quality tree and plant material is cut down to allow more space, light, and other resources to the highest-valued stems that remain. Removing invasive plants might be another primary goal of a TSI Cut. The stems that are left behind might then grow in"
+              },
+              {
+                "id": "7",
+                "text": "size and develop more foliage and larger crowns or tops that produce more coverage for wildlife; they have a better chance to regenerate in a less crowded environment. TSI Cuts can be tailored to one farmer’s specific management goals for his or her land."
+              },
+              {
+                "id": "8",
+                "text": "Another approach that might yield a high amount of low-use wood is a Salvage Cut. With the many pests and pathogens visiting forests including hemlock wooly adelgid, Asian longhorned beetle, emerald ash borer, and gypsy moth, to name just a few, it is important"
+              },
+              {
+                "id": "9",
+                "text": "to remember that those working in the forests can help ease these issues through cutting procedures. These types of cut reduce the number of sick trees and seek to manage the future spread of a pest problem. They leave vigorous trees that have stayed healthy enough to survive the outbreak."
+              },
+              {
+                "id": "10",
+                "text": "A Shelterwood Cut, which only takes place in a mature forest that has already been thinned several times, involves removing all the mature trees when other seedlings have become established. This then allows the forester to decide which tree species are regenerated. It leaves a young forest where all trees are at a similar point in their growth. It can also be used to develop a two-tier forest so that there are two harvests and the money that comes in is spread out over a decade or more."
+              },
+              {
+                "id": "11",
+                "text": "Thinnings and dense and dead wood removal for fire prevention also center on the production of low-use wood. However, it is important to remember that some retention of what many would classify as low-use wood is very important. The tops of trees that have been cut down should be left on the site so that their nutrients cycle back into the soil. In addition, trees with many cavities are extremely important habitats for insect predators like woodpeckers, bats and small mammals. They help control problem insects and increase the health and resilience of the forest. It is also important to remember that not all small trees are low-use. For example, many species like hawthorn provide food for wildlife. Finally, rare species of trees in a forest should also stay behind as they add to its structural diversity."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-18/p22-passage.webp",
+              "/ielts/cambridge-18/p23-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-1-r2-q14-18",
+              "type": "matching-information",
+              "instructions": "Select the correct letter or heading for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p24-q14-18.webp",
+                "alt": "Cambridge IELTS 18, questions 14–18, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-r2-q14-18-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r2-q14-18-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r2-q14-18-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r2-q14-18-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r2-q14-18-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-1-r2-q19-21",
+              "type": "matching-features",
+              "instructions": "Select the correct letter or heading for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p25-q19-21.webp",
+                "alt": "Cambridge IELTS 18, questions 19–21, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-r2-q19-21-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r2-q19-21-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r2-q19-21-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-1-r2-q22-26",
+              "type": "sentence-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p26-q22-26.webp",
+                "alt": "Cambridge IELTS 18, questions 22–26, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-r2-q22-26-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "fire"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r2-q22-26-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "nutrients"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r2-q22-26-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "cavities"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r2-q22-26-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "hawthorn"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r2-q22-26-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "rare"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "cambridge-18-test-1-r3",
+          "number": 3,
+          "passage": {
+            "title": "Conquering Earth’s space junk problem",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "Satellites, rocket shards and collision debris are creating major traffic risks in orbit around the planet. Researchers are working to reduce these threats"
+              },
+              {
+                "id": "2",
+                "text": "Last year, commercial companies, military and civil departments and amateurs sent more than 400 satellites into orbit, over four times the yearly average in the previous decade. Numbers could rise even more sharply if leading space companies follow through on plans to deploy hundreds to thousands of large constellations of satellites to space in the next few years."
+              },
+              {
+                "id": "3",
+                "text": "All that traffic can lead to disaster. Ten years ago, a US commercial Iridium satellite smashed into an inactive Russian communications satellite called Cosmos-2251, creating thousands of new pieces of space shrapnel that now threaten other satellites in low Earth orbit — the zone stretching up to 2,000 kilometres in altitude. Altogether, there are roughly 20,000 human-made objects in orbit, from working satellites to small rocket pieces. And satellite operators can’t steer away from every potential crash, because each move consumes time and fuel that could otherwise be used for the spacecraft’s main job."
+              },
+              {
+                "id": "4",
+                "text": "Concern about space junk goes back to the beginning of the satellite era, but the number of objects in orbit is rising so rapidly that researchers are investigating"
+              },
+              {
+                "id": "5",
+                "text": "new ways of attacking the problem. Several teams are trying to improve methods for assessing what is in orbit, so that satellite operators can work more efficiently"
+              },
+              {
+                "id": "6",
+                "text": "in ever-more-crowded space. Some researchers are now starting to compile a massive data set that includes the best possible information on where everything is in orbit. Others are developing taxonomies of space debris — working on measuring properties such as the shape and size of an object, so that satellite operators know how much to worry about what’s coming their way."
+              },
+              {
+                "id": "7",
+                "text": "The alternative, many say, is unthinkable. Just a few uncontrolled space crashes could generate enough debris to set off a runaway cascade of fragments, rendering near-Earth space unusable. ‘If we go on like this, we will reach a point of no return,’ says Carolin Frueh, an astrodynamical researcher at Purdue University in West Lafayette, Indiana."
+              },
+              {
+                "id": "8",
+                "text": "Even as our ability to monitor space objects increases, so too does the total number of items in orbit. That means companies, governments and other players in space are collaborating in new ways to avoid a shared threat. International groups such as the Inter-Agency Space Debris Coordination Committee have developed guidelines on space sustainability. Those include inactivating satellites at the"
+              },
+              {
+                "id": "9",
+                "text": "end of their useful life by venting pressurised materials or leftover fuel that might"
+              },
+              {
+                "id": "10",
+                "text": "lead to explosions. The intergovernmental groups also advise lowering satellites deep enough into the atmosphere that they will burn up or disintegrate within 25 years. But so far, only about half of all missions have abided by this 25-year goal, says Holger Krag, head of the European Space Agency's space-debris office in Darmstadt, Germany. Operators of the planned large constellations of satellites say they will be responsible stewards in their enterprises in space, but Krag worries that problems could increase, despite their best intentions. ‘What happens to those that fail or go bankrupt?’ he asks. ‘They are probably not going to spend money to remove their satellites from space.’"
+              },
+              {
+                "id": "11",
+                "text": "In theory, given the vastness of space, satellite operators should have plenty of room for all these missions to fly safely without ever nearing another object. So some scientists are tackling the problem of space junk by trying to find out where all the debris is to a high degree of precision. That would alleviate the need for many of the unnecessary manoeuvres that are carried out to avoid potential collisions. ‘If you knew precisely where everything was, you would almost never have a problem,’ says Marlon Sorge, a space-debris specialist at the Aerospace Corporation in El Segundo, California."
+              },
+              {
+                "id": "12",
+                "text": "The field is called space traffic management, because it’s similar to managing traffic on the roads or in the air. Think about a busy day at an airport, says Moriba Jah,"
+              },
+              {
+                "id": "13",
+                "text": "an astrodynamicist at the University of Texas at Austin: planes line up in the sky, landing and taking off close to one another in a carefully choreographed routine. Air-traffic controllers know the location of the planes down to one metre in accuracy. The same can’t be said for space debris. Not all objects in orbit are known, and even those included in databases are not tracked consistently."
+              },
+              {
+                "id": "14",
+                "text": "An additional problem is that there is no authoritative catalogue that accurately lists the orbits of all known space debris. Jah illustrates this with a web-based database that he has developed. It draws on several sources, such as catalogues maintained by the US and Russian governments, to visualise where objects are in space. When he types in an identifier for a particular space object, the database draws a purple line to designate its orbit. Only this doesn’t quite work for a number of objects, such as a Russian rocket body designated in the database as object number 32280. When Jah enters that number, the database draws two purple lines: the US and Russian sources contain two completely different orbits for the same object. Jah says that it is almost impossible to tell which is correct, unless a third source of information made it possible to cross-correlate."
+              },
+              {
+                "id": "15",
+                "text": "Jah describes himself as a space environmentalist: ‘I want to make space a place that is safe to operate, that is free and useful for generations to come.’ Until that happens, he argues, the space community will continue devolving into a tragedy in which all spaceflight operators are polluting a common resource."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-18/p27-passage.webp",
+              "/ielts/cambridge-18/p28-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-1-r3-q27-31",
+              "type": "matching-information",
+              "instructions": "Select the correct letter or heading for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p29-q27-31.webp",
+                "alt": "Cambridge IELTS 18, questions 27–31, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-r3-q27-31-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r3-q27-31-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r3-q27-31-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r3-q27-31-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r3-q27-31-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-1-r3-q32-35",
+              "type": "summary-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p29-q32-35.webp",
+                "alt": "Cambridge IELTS 18, questions 32–35, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-r3-q32-35-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "sustainability"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r3-q32-35-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "fuel"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r3-q32-35-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "explosions"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-1-r3-q32-35-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "bankrupt"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            },
+            {
+              "id": "cambridge-18-test-1-r3-q36-40",
+              "type": "matching-features",
+              "instructions": "Select the correct letter or heading for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p30-q36-40.webp",
+                "alt": "Cambridge IELTS 18, questions 36–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-1-r3-q36-40-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r3-q36-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r3-q36-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r3-q36-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-1-r3-q36-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "skill": "writing",
+      "timeLimitMinutes": 60,
+      "tasks": [
+        {
+          "id": "cambridge-18-test-1-w1",
+          "task": 1,
+          "prompt": "The graph below gives information about the percentage of the population in four Asian countries living in cities from 1970 to 2020, with predictions for 2030 and 2040.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "image": {
+            "src": "/ielts/cambridge-18/p31-writing.webp",
+            "alt": "Original Writing Task 1 chart or diagram"
+          },
+          "minWords": 150,
+          "suggestedMinutes": 20
+        },
+        {
+          "id": "cambridge-18-test-1-w2",
+          "task": 2,
+          "prompt": "The most important aim of science should be to improve people’s lives.\n\nTo what extent do you agree or disagree with this statement?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+          "minWords": 250,
+          "suggestedMinutes": 40
+        }
+      ]
+    },
+    "speaking": {
+      "skill": "speaking",
+      "parts": [
+        {
+          "id": "cambridge-18-test-1-s1",
+          "part": 1,
+          "topic": "Paying bills",
+          "questions": [
+            "What kinds of bills do you have to pay?",
+            "How do you usually pay your bills — in cash or by another method? [Why?]",
+            "Have you ever forgotten to pay a bill? [Why/Why not?]",
+            "Is there anything you could do to make your bills cheaper? [Why/Why not?]"
+          ]
+        },
+        {
+          "id": "cambridge-18-test-1-s2",
+          "part": 2,
+          "topic": "Describe some food or drink that you learned to prepare.",
+          "questions": [],
+          "cueCard": {
+            "task": "Describe some food or drink that you learned to prepare.",
+            "points": [
+              "what food or drink you learned to prepare",
+              "when and where you learned to prepare this",
+              "how you learned to prepare this"
+            ],
+            "closing": "and explain how you felt about learning to prepare this food or drink."
+          },
+          "prepSeconds": 60,
+          "speakSeconds": 120
+        },
+        {
+          "id": "cambridge-18-test-1-s3",
+          "part": 3,
+          "topic": "Young people and cooking; Working as a chef",
+          "questions": [
+            "What kinds of things can children learn to cook?",
+            "Do you think it is important for children to learn to cook?",
+            "Do you think young people should learn to cook at home or at school?",
+            "How enjoyable do you think it would be to work as a professional chef?",
+            "What skills does a person need to be a great chef?",
+            "How much influence do celebrity/TV chefs have on what ordinary people cook?"
+          ]
+        }
+      ]
+    }
+  }
+}
