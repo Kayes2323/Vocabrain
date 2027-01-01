@@ -48,6 +48,7 @@ export function useCambridgeAudio(testId: string, listening: boolean) {
   const key = userId + ':' + n;
   const [saved, setSaved] = useState<{ key: string; data?: Recording }>();
   const [track, setTrack] = useState<LocalTrack & { key: string }>();
+  const [skip, setSkip] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   useEffect(() => {
@@ -94,10 +95,13 @@ export function useCambridgeAudio(testId: string, listening: boolean) {
       <input type="file" multiple accept=".mp3,audio/mpeg" className="max-w-full text-sm" aria-label="Cambridge 19 MP3" disabled={busy || saved?.key !== key}
         onChange={e => { const files = Array.from(e.target.files ?? []); e.target.value = ''; if (files.length) void select(files); }} />
       <p role="status">{busy ? (bn ? 'যাচাই করছি…' : 'Checking…') : message}</p>
+      {!audio && saved?.key === key && !saved.data && <button type="button" className="block text-sm underline" disabled={busy} onClick={() => setSkip(key)}>
+        {bn ? 'MP3 ছাড়াই প্রশ্ন দেখো' : 'Continue without MP3'}
+      </button>}
       {!audio && <a className="underline" href="/ielts/tests">{bn ? 'ফিরে যাও' : 'Back to tests'}</a>}
     </div>
   ) : null;
-  return { audio, picker, required: Boolean(n) };
+  return { audio, picker, required: Boolean(n) && skip !== key };
 }
 
 export function CambridgePlayer({ track, elapsed, practice, onClock, onPart }: {
@@ -121,7 +125,7 @@ export function CambridgePlayer({ track, elapsed, practice, onClock, onPart }: {
     <audio ref={ref} src={track.url} preload="auto" controls={practice} className="h-9 max-w-full"
       onLoadedMetadata={e => { if (!practice) e.currentTarget.currentTime = Math.min(initial.current, track.end); }}
       onPlaying={() => setState('playing')}
-      onWaiting={() => setState('ready')}
+      onWaiting={e => { if (e.currentTarget.currentTime < track.end) setState('ready'); }}
       onError={() => setState('error')}
       onPause={e => { if (e.currentTarget.currentTime < track.end) setState('ready'); }}
       onEnded={() => setState('review')}
