@@ -32,11 +32,12 @@ export function QuestionGroupView(props: GroupProps) {
 
       {group.image && (
         <figure className="overflow-hidden rounded-xl border bg-white p-3">
-          <img src={group.image.src} alt={group.image.alt} className="mx-auto max-h-[420px] w-auto object-contain" />
+          <img src={group.image.src} alt={group.image.alt} className={cn("mx-auto object-contain", group.sourceScan ? "h-auto w-full" : "max-h-[420px] w-auto")} />
+          {group.sourceScan && <a className="mt-2 block text-center text-xs font-medium text-emerald-800 underline" href={group.image.src} target="_blank" rel="noopener noreferrer">Open original question sheet</a>}
         </figure>
       )}
 
-      {mode === 'select' && group.options && <OptionList title={group.optionsTitle} options={group.options} />}
+      {mode === 'select' && group.options && !group.sourceScan && <OptionList title={group.optionsTitle} options={group.options} />}
 
       {mode === 'multi-choice' ? (
         <MultiChoice {...props} />
@@ -45,7 +46,7 @@ export function QuestionGroupView(props: GroupProps) {
       ) : mode === 'text' && group.table ? (
         <TableCompletion {...props} />
       ) : (
-        <ol className="space-y-5">
+        <ol className={cn(group.sourceScan ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" : "space-y-5")}>
           {group.questions.map((q, i) => (
             <li key={q.id} id={mode === 'text' ? undefined : `q-${q.number}`} className="scroll-mt-28">
               {mode === 'choice' && <SingleChoice {...props} question={q} options={optionsFor(group, i)} />}
@@ -92,7 +93,7 @@ type QuestionProps = GroupProps & { question: Question };
 
 function SingleChoice({ question, options, answers, onAnswer, onFocusQuestion, current, group }: QuestionProps & { options: Option[] }) {
   const value = answers[question.id];
-  const compact = group.type === 'true-false-not-given' || group.type === 'yes-no-not-given';
+  const compact = group.sourceScan || group.type === 'true-false-not-given' || group.type === 'yes-no-not-given';
   return (
     <fieldset className="space-y-2.5">
       <legend className="flex gap-2.5">
@@ -202,7 +203,7 @@ function MultiChoice({ group, answers, onAnswer, onFocusQuestion, current }: Gro
                 onFocus={() => onFocusQuestion(first)}
               />
               <span className="font-semibold">{o.id}</span>
-              <span>{o.text}</span>
+              {(!group.sourceScan || o.id !== o.text) && <span>{o.text}</span>}
             </label>
           );
         })}

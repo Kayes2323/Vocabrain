@@ -93,6 +93,8 @@ export interface QuestionGroup {
   template?: string;
   /** Completion table; cells may contain {{questionNumber}}. */
   table?: { headers: string[]; rows: string[][] };
+  /** Original scanned question sheet, displayed at readable width above native controls. */
+  sourceScan?: boolean;
   /** Diagram / map image for labelling tasks. */
   image?: { src: string; alt: string };
   questions: Question[];
@@ -115,6 +117,8 @@ export interface ScriptLine {
 }
 
 export interface ListeningAudio {
+  /** Printed question paper requires a separately supplied recording. */
+  externalRecording?: boolean;
   /** Recorded audio (preferred). */
   src?: string;
   /** Spoken script: used when there is no recording, and shown as the transcript after the test. */
@@ -141,7 +145,7 @@ export interface ObjectivePart {
   number: number;
   title?: string;
   /** Reading only. */
-  passage?: { title: string; subtitle?: string; paragraphs: Paragraph[] };
+  passage?: { title: string; subtitle?: string; paragraphs: Paragraph[]; sourcePages?: string[] };
   /** Listening only: a recorded file, or a script the browser reads aloud. */
   audio?: ListeningAudio;
   groups: QuestionGroup[];

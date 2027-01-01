@@ -1,0 +1,1806 @@
+{
+  "id": "cambridge-18-test-4",
+  "bookId": "cambridge-18",
+  "number": 4,
+  "title": "Cambridge IELTS 18 · Test 4",
+  "module": "academic",
+  "source": "Cambridge IELTS 18 Academic",
+  "sourceType": "licensed-publisher",
+  "licenseStatus": "licensed",
+  "dateAdded": "2027-01-01",
+  "sections": {
+    "listening": {
+      "skill": "listening",
+      "timeLimitMinutes": 30,
+      "parts": [
+        {
+          "id": "cambridge-18-test-4-l1",
+          "number": 1,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-4-l1-q1-10",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p80-q1-10.webp",
+                "alt": "Cambridge IELTS 18, questions 1–10, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-l1-q1-10-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "receptionist"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l1-q1-10-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "Medical"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l1-q1-10-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "Chastons"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l1-q1-10-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "appointments"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l1-q1-10-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "database"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l1-q1-10-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "experience"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l1-q1-10-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "confident"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l1-q1-10-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "temporary"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l1-q1-10-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "1.15"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l1-q1-10-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "parking"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1,
+                "number": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "cambridge-18-test-4-l2",
+          "number": 2,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-4-l2-q11-14",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p81-q11-14.webp",
+                "alt": "Cambridge IELTS 18, questions 11–14, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-l2-q11-14-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l2-q11-14-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l2-q11-14-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l2-q11-14-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-4-l2-q15-20",
+              "type": "matching",
+              "instructions": "Select the correct letter or heading for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p82-q15-20.webp",
+                "alt": "Cambridge IELTS 18, questions 15–20, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-l2-q15-20-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l2-q15-20-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "G"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l2-q15-20-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l2-q15-20-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l2-q15-20-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l2-q15-20-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                },
+                {
+                  "id": "H",
+                  "text": "H"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-18-test-4-l3",
+          "number": 3,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-4-l3-q21-22",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p83-q21-22.webp",
+                "alt": "Cambridge IELTS 18, questions 21–22, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-l3-q21-22-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l3-q21-22-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-18-test-4-l3-q23-27",
+              "type": "matching",
+              "instructions": "Select the correct letter or heading for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p83-q23-27.webp",
+                "alt": "Cambridge IELTS 18, questions 23–27, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-l3-q23-27-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l3-q23-27-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l3-q23-27-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l3-q23-27-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "G"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l3-q23-27-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-4-l3-q28-30",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p84-q28-30.webp",
+                "alt": "Cambridge IELTS 18, questions 28–30, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-l3-q28-30-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l3-q28-30-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-l3-q28-30-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ],
+                  "prompt": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-18-test-4-l4",
+          "number": 4,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-4-l4-q31-40",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p85-q31-40.webp",
+                "alt": "Cambridge IELTS 18, questions 31–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-l4-q31-40-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "plot"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l4-q31-40-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "poverty"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l4-q31-40-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "Europe"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l4-q31-40-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "poetry"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l4-q31-40-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "drawings"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l4-q31-40-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "furniture"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l4-q31-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "lamps"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l4-q31-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "harbour",
+                      "harbor"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l4-q31-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "children"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-l4-q31-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "relatives"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "skill": "reading",
+      "timeLimitMinutes": 60,
+      "parts": [
+        {
+          "id": "cambridge-18-test-4-r1",
+          "number": 1,
+          "passage": {
+            "title": "Green roofs",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "Rooftops covered with grass, vegetable gardens and lush foliage are now a common sight in many cities around the world. More and more private companies and city authorities"
+              },
+              {
+                "id": "2",
+                "text": "are investing in green roofs, drawn to their wide-ranging benefits. Among the benefits are saving on energy costs, mitigating the risk of floods, making habitats for urban wildlife, tackling air pollution and even growing food. These increasingly radical urban designs can help cities adapt to the monumental problems they face, such as access to resources and a lack of green space due to development. But the involvement of city authorities, businesses and other institutions is crucial to ensuring their success — as is research investigating different options to suit the variety of rooftop spaces found in cities. The UK is relatively new to developing green roofs, and local governments and institutions are playing a major role in spreading the practice. London is home to much of the UK’s green roof market, mainly due to forward-thinking policies such as the London Plan, which has paved the way to more than doubling the area of green roofs in the capital."
+              },
+              {
+                "id": "3",
+                "text": "Ongoing research is showcasing how green roofs in cities can integrate with ‘living walls’: environmentally friendly walls which are partially or completely covered with greenery, including a growing medium, such as soil or water. Research also indicates that green"
+              },
+              {
+                "id": "4",
+                "text": "roofs can be integrated with drainage systems on the ground, such as street trees, so that the water is managed better and the built environment is made more sustainable. There"
+              },
+              {
+                "id": "5",
+                "text": "is also evidence to demonstrate the social value of green roofs. Doctors are increasingly prescribing time spent gardening outdoors for patients dealing with anxiety and depression. And research has found that access to even the most basic green spaces can provide a better quality of life for dementia sufferers and help people avoid obesity."
+              },
+              {
+                "id": "6",
+                "text": "In North America, green roofs have become mainstream, with a wide array of expansive, accessible and food-producing roofs installed in buildings. Again, city leaders and authorities have helped push the movement forward — only recently, San Francisco, USA, created a policy requiring new buildings to have green roofs. Toronto, Canada, has policies dating from the 1990s, encouraging the development of urban farms on rooftops. These countries also benefit from having newer buildings than in many parts of the world, which makes it easier to install green roofs. Being able to keep enough water at roof height and distribute it right across the rooftop is crucial to maintaining the plants on any green roof — especially on ‘edible roofs’ where fruit and vegetables are farmed. And it’s much easier to do this in newer buildings, which can typically hold greater weight, than to retro-fit old ones. Having a stronger roof also makes it easier to grow a greater variety of plants, since the soil can be deeper."
+              },
+              {
+                "id": "7",
+                "text": "For green roofs to become the norm for new developments, there needs to be support from public authorities and private investors. Those responsible for maintaining buildings may have to acquire new skills, such as landscaping, and in some cases, volunteers may be needed to help out. Other considerations include installing drainage paths, meeting health and safety requirements and perhaps allowing access for the public, as well as planning restrictions and disruption from regular activities in and around the buildings during installation. To convince investors and developers that installing green roofs is worthwhile, economic arguments are still the most important. The term ‘natural capital’ has been developed to explain the economic value of nature; for example, measuring the money saved by installing natural solutions to protect against flood damage, adapt to climate change or help people lead healthier and happier lives."
+              },
+              {
+                "id": "8",
+                "text": "As the expertise about green roofs grows, official standards have been developed to"
+              },
+              {
+                "id": "9",
+                "text": "ensure that they are designed, constructed and maintained properly, and function well. Improvements in the science and technology underpinning green roof development have also led to new variations in the concept. For example, ‘blue roofs’ enable buildings to hold water over longer periods of time, rather than draining it away quickly — crucial in times of heavier rainfall. There are also combinations of green roofs with solar panels, and ‘brown roofs’ which are wilder in nature and maximise biodiversity. If the trend continues, it could create new jobs and a more vibrant and sustainable local food economy — alongside many other benefits. There are still barriers to overcome, but the evidence so far indicates that green roofs have the potential to transform cities and help them function sustainably long into the future. The success stories need to be studied and replicated elsewhere, to make green, blue, brown and food-producing roofs the norm in cities around the world."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-18/p86-passage.webp",
+              "/ielts/cambridge-18/p87-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-4-r1-q1-5",
+              "type": "matching-information",
+              "instructions": "Select the correct letter or heading for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p88-q1-5.webp",
+                "alt": "Cambridge IELTS 18, questions 1–5, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-r1-q1-5-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r1-q1-5-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r1-q1-5-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r1-q1-5-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r1-q1-5-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-4-r1-q6-9",
+              "type": "summary-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p88-q6-9.webp",
+                "alt": "Cambridge IELTS 18, questions 6–9, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-r1-q6-9-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "energy"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-r1-q6-9-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "food"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-r1-q6-9-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "gardening"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-18-test-4-r1-q6-9-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "obesity"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            },
+            {
+              "id": "cambridge-18-test-4-r1-q10-11",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p89-q10-11.webp",
+                "alt": "Cambridge IELTS 18, questions 10–11, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-r1-q10-11-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r1-q10-11-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-18-test-4-r1-q12-13",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p89-q12-13.webp",
+                "alt": "Cambridge IELTS 18, questions 12–13, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-r1-q12-13-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r1-q12-13-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            }
+          ]
+        },
+        {
+          "id": "cambridge-18-test-4-r2",
+          "number": 2,
+          "passage": {
+            "title": "The growth mindset",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "Over the past century, a powerful idea has taken root in the educational landscape. The concept of intelligence as something innate has been supplanted by the idea that intelligence is not fixed, and that, with the right training, we can be the authors of our own cognitive capabilities. Psychologist Alfred Binet, the developer of the first intelligence tests, was one of many 19th-century scientists who held that earlier view and sought to quantify cognitive ability. Then, in the early 20th century, progressive thinkers revolted against the notion that inherent ability is destiny. Instead, educators such as John Dewey argued that every child’s intelligence could be developed, given the right environment."
+              },
+              {
+                "id": "2",
+                "text": "‘Growth mindset theory’ is a relatively new — and extremely popular — version of this idea. In many schools today you will see hallways covered in motivational posters and hear speeches"
+              },
+              {
+                "id": "3",
+                "text": "on the mindset of great sporting heroes who simply believed their way to the top. A major focus of the growth mindset in schools is coaxing students away from seeing failure as an indication of their ability, and towards seeing it as a chance to improve that ability. As educationalist Jeff Howard noted several decades ago: ‘Smart is not something that you just are, smart is something that you can get.’"
+              },
+              {
+                "id": "4",
+                "text": "The idea of the growth mindset is based on the work of psychologist Carol Dweck in California in the 1990s. In one key experiment, Dweck divided a group of 10- to 12-year-olds into two groups. All were told that they had achieved a high score on a test but the first group were praised for their intelligence in achieving this, while the others were praised for their effort. The second group — those who had been instilled with a ‘growth mindset’ — were subsequently far more likely to put effort into future tasks. Meanwhile, the former took on only those tasks that would not"
+              },
+              {
+                "id": "5",
+                "text": "risk their sense of worth. This group had inferred that success or failure is due to innate ability, and this ‘fixed mindset’ had led them to fear of failure and lack of effort. Praising ability actually made the students perform worse, while praising effort emphasised that change was possible."
+              },
+              {
+                "id": "6",
+                "text": "One of the greatest impediments to successfully implementing a growth mindset, however,"
+              },
+              {
+                "id": "7",
+                "text": "is the education system itself: in many parts of the world, the school climate is obsessed"
+              },
+              {
+                "id": "8",
+                "text": "with performance in the form of constant testing, analysing and ranking of students — a key characteristic of the fixed mindset. Nor is it unusual for schools to create a certain cognitive dissonance, when they applaud the benefits of a growth mindset but then hand out fixed target grades in lessons based on performance."
+              },
+              {
+                "id": "9",
+                "text": "Aside from the implementation problem, the original growth mindset research has also received"
+              },
+              {
+                "id": "10",
+                "text": "harsh criticism. The statistician Andrew Gelman claims that ‘their research designs have enough degrees of freedom that they could take their data to support just about any theory"
+              },
+              {
+                "id": "11",
+                "text": "at all’. Professor of Psychology Timothy Bates, who has been trying to replicate Dweck’s work, is finding that the results are repeatedly null. He notes that: ‘People with a growth mindset don’t cope any better with failure ... Kids with the growth mindset aren’t getting better grades, either before or after our intervention study.’"
+              },
+              {
+                "id": "12",
+                "text": "Much of this criticism is not lost on Dweck, and she deserves great credit for responding to it and adapting her work accordingly. In fact, she argues that her work has been misunderstood"
+              },
+              {
+                "id": "13",
+                "text": "and misapplied in a range of ways. She has also expressed concers that her theories are being misappropriated in schools by being conflated with the self-esteem movement: ‘For me the growth mindset is a tool for learning and improvement. It’s not just a vehicle for making children feel good.’"
+              },
+              {
+                "id": "14",
+                "text": "But there is another factor at work here. The failure to translate the growth mindset into the classroom might reflect a misunderstanding of the nature of teaching and learning itself. Growth mindset supporters David Yeager and Gregory Walton claim that interventions should be-delivered in a subtle way to maximise their effectiveness. They say that if adolescents perceive a teacher’s intervention as conveying that they are in need of help, this could undo its intended effects."
+              },
+              {
+                "id": "15",
+                "text": "A lot of what drives students is their innate beliefs and how they perceive themselves. There is a strong correlation between self-perception and achievement, but there is evidence to suggest that the actual effect of achievement on self-perception is stronger than the other way round. To stand up in a classroom and successfully deliver a good speech is a genuine achievement, and that is likely to be more powerfully motivating than vague notions of ‘motivation’ itself."
+              },
+              {
+                "id": "16",
+                "text": "Recent evidence would suggest that growth mindset interventions are not the elixir of student learning that its proponents claim it to be. The growth mindset appears to be a viable construct in the lab, which, when administered in the classroom via targeted interventions, doesn’t seem to work. It is hard to dispute that having faith in the capacity to change is a good attribute for students. Paradoxically, however, that aspiration is not well served by direct interventions that try to instil it."
+              },
+              {
+                "id": "17",
+                "text": "Motivational posters and talks are often a waste of time, and might well give students a deluded notion of what success actually means. Teaching concrete skills such as how to write an effective introduction to an essay then praising students’ effort in getting there is probably a far better way of improving confidence than telling them how unique they are, or indeed how capable they are of changing their own brains. Perhaps growth mindset works best as a philosophy and not"
+              },
+              {
+                "id": "18",
+                "text": "an intervention."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-18/p90-passage.webp",
+              "/ielts/cambridge-18/p91-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-4-r2-q14-16",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p92-q14-16.webp",
+                "alt": "Cambridge IELTS 18, questions 14–16, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-r2-q14-16-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r2-q14-16-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r2-q14-16-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ],
+                  "prompt": ""
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-4-r2-q17-22",
+              "type": "matching-features",
+              "instructions": "Select the correct letter or heading for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p93-q17-22.webp",
+                "alt": "Cambridge IELTS 18, questions 17–22, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-r2-q17-22-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r2-q17-22-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r2-q17-22-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r2-q17-22-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r2-q17-22-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r2-q17-22-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-4-r2-q23-26",
+              "type": "yes-no-not-given",
+              "instructions": "Select YES, NO or NOT GIVEN.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p93-q23-26.webp",
+                "alt": "Cambridge IELTS 18, questions 23–26, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-r2-q23-26-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "YES"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r2-q23-26-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "NO"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r2-q23-26-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r2-q23-26-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "YES"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-18-test-4-r3",
+          "number": 3,
+          "passage": {
+            "title": "Alfred Wegener: science, exploration and the theory of continental drift",
+            "subtitle": "by Mott T Greene",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "Introduction"
+              },
+              {
+                "id": "2",
+                "text": "This is a book about the life and scientific work of Alfred Wegener, whose reputation today rests with his theory of continental displacements, better known as ‘continental drift’. Wegener proposed this theory in 1912 and developed it extensively for nearly 20 years. His book on the subject, The Origin of Continents and Oceans, went through four editions and was the focus of an international controversy in his lifetime and for some years after his death."
+              },
+              {
+                "id": "3",
+                "text": "Wegener's basic idea was that many mysteries about the Earth’s history could be solved if one supposed that the continents moved laterally, rather than supposing that they remained fixed in place. Wegener showed in great detail how such continental movements were plausible and how they worked, using evidence from a large number of sciences including geology, geophysics, paleontology, and climatology. Wegener’s idea — that the continents move — is at the heart of the theory that guides Earth sciences today: namely plate tectonics. Plate tectonics is in many respects quite different from Wegener’s proposal, in the same way that modern evolutionary theory is very different from the ideas Charles Darwin proposed in the 1850s about biological evolution. Yet plate tectonics is a descendant of Alfred Wegener’s theory of continental drift, in quite the same way that modern evolutionary theory is a descendant of Darwin’s theory of natural selection."
+              },
+              {
+                "id": "4",
+                "text": "When I started writing about Wegener’s life and work, one of the most intriguing things about him for me was that, although he came up with a theory on continental drift, he was not a geologist. He trained as an astronomer and pursued a career in atmospheric physics. When he proposed the theory of continental displacements in 1912, he"
+              },
+              {
+                "id": "5",
+                "text": "was a lecturer in physics and astronomy at the University of Marburg, in southern Germany. However, he was not an ‘unknown’. In 1906 he had set a world record (with his brother Kurt) for time aloft in a hot-air balloon: 52 hours. Between 1906 and 1908 he had taken part in a highly publicized and extremely dangerous expedition to the coast of northeast Greenland. He had also made a name for himself amongst a small circle of meteorologists and atmospheric physicists in Germany as the author of a textbook, Thermodynamics of the Atmosphere (1911), and of a number of interesting scientific papers."
+              },
+              {
+                "id": "6",
+                "text": "As important as Wegener's work on continental drift has turned out to be, it was largely a sideline to his interest in atmospheric physics, geophysics, and paleoclimatology’, and thus I have been at great pains to put Wegener’s work on continental drift in the larger context of his other scientific work, and in the even larger context of atmospheric sciences in his lifetime. This is a ‘continental drift book’ only to the extent that Wegener was interested in that topic and later became famous for it. My treatment of his other scientific work is no less detailed, though I certainly have devoted more attention"
+              },
+              {
+                "id": "7",
+                "text": "to the reception of his ideas on continental displacement, as they were much more controversial than his other work."
+              },
+              {
+                "id": "8",
+                "text": "Readers interested in the specific detail of Wegener’s career will see that he often stopped pursuing a given line of investigation (sometimes for years on end), only to"
+              },
+              {
+                "id": "9",
+                "text": "pick it up later. I have tried to provide guideposts to his rapidly shifting interests by characterizing different phases of his life as careers in different sciences, which is reflected in the titles of the chapters. Thus, the index should be a sufficient guide for those interested in a particular aspect of Wegener's life but perhaps not all of it. My own feeling, however, is that the parts do not make as much sense on their own as do all of his activities taken together. In this respect I urge readers to try to experience Wegener’s life as he lived it, with all the interruptions, changes of mind, and renewed efforts"
+              },
+              {
+                "id": "10",
+                "text": "this entailed."
+              },
+              {
+                "id": "11",
+                "text": "Wegener left behind a few published works but, as was standard practice, these reported the results of his work — not the journey he took to reach that point. Only a few hundred of the many thousands of letters he wrote and received in his lifetime have survived and he didn’t keep notebooks or diaries that recorded his life and activities. He was not active (with a few exceptions) in scientific societies, and did not seek to find influence or advance his ideas through professional contacts and politics, spending most of his time at home in his study reading and writing, or in the field collecting observations."
+              },
+              {
+                "id": "12",
+                "text": "Some famous scientists, such as Newton, Darwin, and Einstein, left mountains of written material behind, hundreds of notebooks and letters numbering in the tens of thousands. Others, like Michael Faraday, left extensive journals of their thoughts and speculations, parallel to their scientific notebooks. The more such material a scientist leaves behind, the better chance a biographer has of forming an accurate picture of how a scientist’s ideas took shape and evolved."
+              },
+              {
+                "id": "13",
+                "text": "| am firmly of the opinion that most of us, Wegener included, are not in any real sense the authors of our own lives. We plan, think, and act, often with apparent freedom,"
+              },
+              {
+                "id": "14",
+                "text": "but most of the time our lives ‘happen to us’, and we only retrospectively turn this happenstance into a coherent narrative of fulfilled intentions. This book, therefore, is a story both of the life and scientific work that Alfred Wegener planned and intended and of the life and scientific work that actually ‘happened to him’. These are, as I think you will soon see, not always the same thing."
+              },
+              {
+                "id": "15",
+                "text": "* Paleoclimatology — The study of past climates"
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-18/p94-passage.webp",
+              "/ielts/cambridge-18/p95-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-18-test-4-r3-q27-30",
+              "type": "yes-no-not-given",
+              "instructions": "Select YES, NO or NOT GIVEN.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p96-q27-30.webp",
+                "alt": "Cambridge IELTS 18, questions 27–30, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-r3-q27-30-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "YES"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r3-q27-30-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r3-q27-30-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "NO"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r3-q27-30-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "NO"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-4-r3-q31-36",
+              "type": "summary-completion",
+              "instructions": "Select the correct letter or heading for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p96-q31-36.webp",
+                "alt": "Cambridge IELTS 18, questions 31–36, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-r3-q31-36-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "I"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r3-q31-36-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r3-q31-36-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r3-q31-36-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r3-q31-36-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "H"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r3-q31-36-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                },
+                {
+                  "id": "H",
+                  "text": "H"
+                },
+                {
+                  "id": "I",
+                  "text": "I"
+                },
+                {
+                  "id": "J",
+                  "text": "J"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-18-test-4-r3-q37-40",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-18/p97-q37-40.webp",
+                "alt": "Cambridge IELTS 18, questions 37–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-18-test-4-r3-q37-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r3-q37-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r3-q37-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ],
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-18-test-4-r3-q37-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ],
+                  "prompt": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "skill": "writing",
+      "timeLimitMinutes": 60,
+      "tasks": [
+        {
+          "id": "cambridge-18-test-4-w1",
+          "task": 1,
+          "prompt": "The graph below shows the average monthly change in the prices of three metals during 2014.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "image": {
+            "src": "/ielts/cambridge-18/p98-writing.webp",
+            "alt": "Original Writing Task 1 chart or diagram"
+          },
+          "minWords": 150,
+          "suggestedMinutes": 20
+        },
+        {
+          "id": "cambridge-18-test-4-w2",
+          "task": 2,
+          "prompt": "In many countries, people are now living longer than ever before. Some people say an ageing population creates problems for governments. Other people think there are benefits if society has more elderly people.\n\nTo what extent do the advantages of having an ageing population outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+          "minWords": 250,
+          "suggestedMinutes": 40
+        }
+      ]
+    },
+    "speaking": {
+      "skill": "speaking",
+      "parts": [
+        {
+          "id": "cambridge-18-test-4-s1",
+          "part": 1,
+          "topic": "Sleep",
+          "questions": [
+            "How many hours do you usually sleep at night?",
+            "Do you sometimes sleep during the day? [Why/Why not?]",
+            "What do you do if you can’t get to sleep at night? [Why?]",
+            "Do you ever remember the dreams you’ve had while you were asleep?"
+          ]
+        },
+        {
+          "id": "cambridge-18-test-4-s2",
+          "part": 2,
+          "topic": "Describe a time when you met someone who you became good friends with.",
+          "questions": [],
+          "cueCard": {
+            "task": "Describe a time when you met someone who you became good friends with.",
+            "points": [
+              "who you met",
+              "when and where you met this person",
+              "what you thought about this person when you first met"
+            ],
+            "closing": "and explain why you think you became good friends with this person."
+          },
+          "prepSeconds": 60,
+          "speakSeconds": 120
+        },
+        {
+          "id": "cambridge-18-test-4-s3",
+          "part": 3,
+          "topic": "Friends at school; Making new friends",
+          "questions": [
+            "How important is it for children to have lots of friends at school?",
+            "Do you think it is wrong for parents to influence which friends their children have?",
+            "Why do you think children often choose different friends as they get older?",
+            "If a person is moving to a new town, what is a good way for them to make friends?",
+            "Can you think of any disadvantages of making new friends online?",
+            "Would you say it is harder for people to make new friends as they get older?"
+          ]
+        }
+      ]
+    }
+  }
+}
