@@ -115,7 +115,7 @@ export function checkRevisionAnswer(correction: string, typed: string): 'success
   const want = normText(correction);
   const got = normText(typed);
   if (!want || !got) return 'unsure';
-  return got === want || got.includes(want) ? 'success' : 'unsure';
+  return got === want ? 'success' : 'unsure';
 }
 
 /** The learner's own earlier mistakes for one error code, newest first, each with Mino's correction. */
