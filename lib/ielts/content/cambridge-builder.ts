@@ -13,6 +13,7 @@ import type {
   WritingSection,
   WritingTask,
 } from '../model';
+import { recordings } from '../cambridge-recordings';
 
 export interface RawOption {
   key: string;
@@ -317,11 +318,11 @@ function buildCambridgeTest(
   const listening: ObjectiveSection | undefined = raw.sections.listening
     ? {
         skill: 'listening',
-        timeLimitMinutes: raw.sections.listening.minutes,
+        timeLimitMinutes: Math.max(raw.sections.listening.minutes, Math.ceil((recordings[id]?.end ?? 0) / 60)),
         parts: raw.sections.listening.listeningParts.map((lp): ObjectivePart => ({
           id: lp.id,
           number: lp.part,
-          audio: {
+          audio: recordings[id] ? { externalRecording: true } : {
             intro: `Cambridge IELTS ${edition} Academic, Test ${testNumber}, Listening Part ${lp.part}. Official MP3 tracks are not bundled yet.`,
             noun: 'recording',
             script: [
