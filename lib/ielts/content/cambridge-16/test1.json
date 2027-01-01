@@ -1,0 +1,1713 @@
+{
+  "id": "cambridge-16-test-1",
+  "bookId": "cambridge-16",
+  "number": 1,
+  "title": "Cambridge IELTS 16 · Test 1",
+  "module": "academic",
+  "source": "Cambridge IELTS 16 Academic",
+  "sourceType": "licensed-publisher",
+  "licenseStatus": "licensed",
+  "dateAdded": "2027-01-01",
+  "sections": {
+    "listening": {
+      "skill": "listening",
+      "timeLimitMinutes": 30,
+      "parts": [
+        {
+          "id": "cambridge-16-test-1-l1",
+          "number": 1,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-1-l1-q1-10",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p11-q1-10.webp",
+                "alt": "Cambridge IELTS 16, questions 1–10, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-l1-q1-10-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "egg"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l1-q1-10-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "tower"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l1-q1-10-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "car"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l1-q1-10-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "animals"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l1-q1-10-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "bridge"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l1-q1-10-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "movie",
+                      "film"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l1-q1-10-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "decorate"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l1-q1-10-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "Wednesdays"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l1-q1-10-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "Fradstone"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l1-q1-10-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "parking"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1,
+                "number": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "cambridge-16-test-1-l2",
+          "number": 2,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-1-l2-q11-14",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p12-q11-14.webp",
+                "alt": "Cambridge IELTS 16, questions 11–14, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-l2-q11-14-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-1-l2-q11-14-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-1-l2-q11-14-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-1-l2-q11-14-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-1-l2-q15-20",
+              "type": "plan-map-diagram-labelling",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p13-q15-20.webp",
+                "alt": "Cambridge IELTS 16, questions 15–20, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-l2-q15-20-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "H"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l2-q15-20-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l2-q15-20-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "G"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l2-q15-20-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l2-q15-20-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "I"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l2-q15-20-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                },
+                {
+                  "id": "H",
+                  "text": "H"
+                },
+                {
+                  "id": "I",
+                  "text": "I"
+                },
+                {
+                  "id": "J",
+                  "text": "J"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-16-test-1-l3",
+          "number": 3,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-1-l3-q21-22",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p14-q21-22.webp",
+                "alt": "Cambridge IELTS 16, questions 21–22, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-l3-q21-22-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l3-q21-22-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-16-test-1-l3-q23-24",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p14-q23-24.webp",
+                "alt": "Cambridge IELTS 16, questions 23–24, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-l3-q23-24-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l3-q23-24-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-16-test-1-l3-q25-30",
+              "type": "matching",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p15-q25-30.webp",
+                "alt": "Cambridge IELTS 16, questions 25–30, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-l3-q25-30-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l3-q25-30-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l3-q25-30-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l3-q25-30-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "H"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l3-q25-30-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-l3-q25-30-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "G"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                },
+                {
+                  "id": "H",
+                  "text": "H"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-16-test-1-l4",
+          "number": 4,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-1-l4-q31-40",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p16-q31-40.webp",
+                "alt": "Cambridge IELTS 16, questions 31–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-l4-q31-40-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "practical"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l4-q31-40-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "publication"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l4-q31-40-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "choices"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l4-q31-40-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "negative"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l4-q31-40-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "play"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l4-q31-40-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "capitalism"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l4-q31-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "depression"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l4-q31-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "logic"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l4-q31-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "opportunity"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-l4-q31-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "practice",
+                      "practise"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "skill": "reading",
+      "timeLimitMinutes": 60,
+      "parts": [
+        {
+          "id": "cambridge-16-test-1-r1",
+          "number": 1,
+          "passage": {
+            "title": "Why we need to protect polar bears",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "Why we need to protect polar bears"
+              },
+              {
+                "id": "2",
+                "text": "Polar bears are being increasingly threatened by the effects of climate change, but their disappearance could have far-reaching consequences. They are uniquely adapted to the extreme conditions of"
+              },
+              {
+                "id": "3",
+                "text": "the Arctic Circle, where temperatures can reach —40°C. One reason for this is that they have up to"
+              },
+              {
+                "id": "4",
+                "text": "11 centimetres of fat underneath their skin. Humans with comparative levels of adipose tissue would be considered obese and would be likely to suffer from diabetes and heart disease. Yet the polar bear experiences no such consequences."
+              },
+              {
+                "id": "5",
+                "text": "A 2014 study by Shi Ping Liu and colleagues sheds light on this mystery. They compared the genetic structure of polar bears with that of their closest relatives from a warmer climate, the brown bears. This allowed them to determine the genes that have allowed polar bears to survive in one of the toughest environments on Earth. Liu and his colleagues found the polar bears had a gene known as APoB, which reduces levels of low-density lipoproteins (LDLs) — a form of ‘bad’ cholesterol. In humans, mutations of this gene are associated with increased risk of heart disease. Polar bears may therefore be an important study model to understand heart disease in humans."
+              },
+              {
+                "id": "6",
+                "text": "The genome of the polar bear may also provide the solution for another condition, one that particularly affects our older generation: osteoporosis. This is a disease where bones show reduced density, usually caused by insufficient exercise, reduced calcium intake or food starvation. Bone tissue is constantly being remodelled, meaning that bone is added or removed, depending on nutrient availability and the stress that the bone is under. Female polar bears, however, undergo extreme conditions during every pregnancy. Once autumn comes around, these females will dig maternity dens in the snow and will remain there throughout the winter, both before and after the birth of their cubs. This process results in about six months of fasting, where the female bears have to keep themselves and their cubs alive, depleting their own calcium and calorie reserves. Despite this, their bones remain strong and dense."
+              },
+              {
+                "id": "7",
+                "text": "Physiologists Alanda Lennox and Allen Goodship found an explanation for this paradox in 2008. They discovered that pregnant bears were able to increase the density of their bones before they started to build their dens. In addition, six months later, when they finally emerged from the den with their cubs, there was no evidence of significant loss of bone density. Hibernating brown bears do not have this capacity and must therefore resort to major bone reformation in the following spring. If the mechanism of bone remodelling in polar bears can be understood, many bedridden humans, and even astronauts, could potentially benefit."
+              },
+              {
+                "id": "8",
+                "text": "16 © @thompson_english"
+              },
+              {
+                "id": "9",
+                "text": "The medical benefits of the polar bear for humanity certainly have their importance in our conservation efforts, but these should not be the only factors taken into consideration. We tend to ‘want to protect animals we think are intelligent and possess emotions, such as elephants and primates. Bears, on the other hand, seem to be perceived as stupid and in many cases violent. And yet anecdotal evidence from the field challenges those assumptions, suggesting for example that polar bears have good problem-solving abilities. A male bear called GoGo in Tennoji Zoo, Osaka, has even been observed making use of a tool to manipulate his environment. The bear used a tree branch on multiple occasions to dislodge a piece of meat hung out of his reach. Problem-solving ability has also been witnessed in wild polar bears, although not as obviously as with GoGo. A calculated move by a male bear involved running and jumping onto barrels in an attempt to get to a photographer standing on a platform four metres high."
+              },
+              {
+                "id": "10",
+                "text": "In other studies, such as one by Alison Ames in 2008, polar bears showed deliberate and focussed manipulation. For example, Ames observed bears putting objects in piles and then knocking them over in what appeared to be a game. The study demonstrates that bears are capable of agile and thought-out behaviours. These examples suggest bears have greater creativity and problem-solving abilities than previously thought."
+              },
+              {
+                "id": "11",
+                "text": "As for emotions, while the evidence is once again anecdotal, many bears have been seen to hit out at ice and snow — seemingly out of frustration — when they have just missed out on a kill. Moreover, polar bears can form unusual relationships with other species, including playing with the dogs used to pull sleds in the Arctic. Remarkably, one hand-raised polar bear called Agee has formed a close relationship with her owner Mark Dumas to the point where they even swim together. This is even more astonishing since polar bears are known to actively hunt humans in the wild."
+              },
+              {
+                "id": "12",
+                "text": "If climate change were to lead to their extinction, this would mean not only the loss of potential"
+              },
+              {
+                "id": "13",
+                "text": "breakthroughs in human medicine, but more importantly, the disappearance of an intelligent, majestic animal."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-16/p17-passage.webp",
+              "/ielts/cambridge-16/p18-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-1-r1-q1-7",
+              "type": "true-false-not-given",
+              "instructions": "Select TRUE, FALSE or NOT GIVEN.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p19-q1-7.webp",
+                "alt": "Cambridge IELTS 16, questions 1–7, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-r1-q1-7-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r1-q1-7-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r1-q1-7-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r1-q1-7-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r1-q1-7-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r1-q1-7-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "FALSE"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r1-q1-7-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "TRUE"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-1-r1-q8-13",
+              "type": "table-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p20-q8-13.webp",
+                "alt": "Cambridge IELTS 16, questions 8–13, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-r1-q8-13-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "violent"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-r1-q8-13-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "tool"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-r1-q8-13-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "meat"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-r1-q8-13-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "photographer"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-r1-q8-13-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "game"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-r1-q8-13-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "frustration"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "cambridge-16-test-1-r2",
+          "number": 2,
+          "passage": {
+            "title": "The Step Pyramid of Djoser",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "The Step Pyramid of Djoser"
+              },
+              {
+                "id": "2",
+                "text": "The pyramids are the most famous monuments of ancient Egypt and still hold enormous interest for people in the present day. These grand, impressive tributes to the memory of the Egyptian kings have become linked with the country even though other cultures, such as the Chinese and Mayan, also built pyramids. The evolution of the pyramid form has been written and argued about for centuries. However, there"
+              },
+              {
+                "id": "3",
+                "text": "is no question that, as far as Egypt is concerned, it began with one monument to one king designed by one brilliant architect: the Step Pyramid of Djoser at Saqqara."
+              },
+              {
+                "id": "4",
+                "text": "Djoser was the first king of the Third Dynasty of Egypt and the first to build in stone. Prior to Djoser’s reign, tombs were rectangular monuments made of dried clay brick, which covered underground passages where the deceased person was buried. For reasons which remain unclear, Djoser’s main official, whose name was Imhotep, conceived of building a taller, more impressive tomb for his king by stacking stone slabs on top of one another, progressively making them smaller, to form the shape now known as the Step Pyramid. Djoser is thought to have reigned for 19 years, but some historians and scholars attribute a much longer time for his rule, owing to the number and size of the monuments he built."
+              },
+              {
+                "id": "5",
+                "text": "The Step Pyramid has been thoroughly examined and investigated over the"
+              },
+              {
+                "id": "6",
+                "text": "last century, and it is now known that the building process went through many different stages. Historian Marc Van de Mieroop comments on this, writing ‘Much experimentation was involved, which is especially clear in the construction of the pyramid in the center of the complex. It had several plans ... before it became the first Step Pyramid in history, piling six levels on top of one another ... The weight of the enormous mass was a challenge for the builders, who placed the stones at an inward incline in order to prevent the monument breaking up.’"
+              },
+              {
+                "id": "7",
+                "text": "When finally completed, the Step Pyramid rose 62 meters high and was the tallest structure of its time. The complex in which it was built was the size of a city in ancient Egypt and included a temple, courtyards, shrines, and living quarters for the priests. It covered a region of 16 hectares and was surrounded by a wall 10.5 meters high. The wall had 13 false doors cut into it with only one true entrance cut into the south-east corner; the entire wall was then ringed by a trench 750 meters long and 40 meters wide. The false doors and the trench were incorporated into the complex to discourage unwanted visitors. If someone wished to enter, he or she would have needed to know in advance how to find the location of the true opening in the wall. Djoser was so proud of his accomplishment that he broke the tradition of having only his own name on the monument and had Imhotep’s name carved on it as well."
+              },
+              {
+                "id": "8",
+                "text": "E"
+              },
+              {
+                "id": "9",
+                "text": "The burial chamber of the tomb, where the king’s body was laid to rest, was dug beneath the base of the pyramid, surrounded by a vast maze of long tunnels that"
+              },
+              {
+                "id": "10",
+                "text": "had rooms off them to discourage robbers. One of the most mysterious discoveries found inside the pyramid was a large number of stone vessels. Over 40,000 of"
+              },
+              {
+                "id": "11",
+                "text": "these vessels, of various forms and shapes, were discovered in storerooms off the pyramid’s underground passages. They are inscribed with the names of rulers from the First and Second Dynasties of Egypt and made from different kinds of stone. There is no agreement among scholars and archaeologists on why the vessels"
+              },
+              {
+                "id": "12",
+                "text": "were placed in the tomb of Djoser or what they were supposed to represent. The archaeologist Jean-Philippe Lauer, who excavated most of the pyramid and complex, believes they were originally stored and then given a ‘proper burial’ by Djoser in his pyramid to honor his predecessors. There are other historians, however, who claim the vessels were dumped into the shafts as yet another attempt to prevent grave robbers from getting to the king’s burial chamber."
+              },
+              {
+                "id": "13",
+                "text": "Unfortunately, all of the precautions and intricate design of the underground network did not prevent ancient robbers from finding a way in. Djoser’s grave goods, and even his body, were stolen at some point in the past and all archaeologists found were a small number of his valuables overlooked by the thieves. There was enough left throughout the pyramid and its complex, however, to astonish and amaze the archaeologists who excavated it."
+              },
+              {
+                "id": "14",
+                "text": "Egyptologist Miroslav Verner writes, “Few monuments hold a place in human history as significant as that of the Step Pyramid in Saqqara ... It can be said without exaggeration that this pyramid complex constitutes a milestone in the evolution of monumental stone architecture in Egypt and in the world as a whole.’ The Step Pyramid was a revolutionary advance in architecture and became the archetype which all the other great pyramid builders of Egypt would follow."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-16/p22-passage.webp",
+              "/ielts/cambridge-16/p23-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-1-r2-q14-20",
+              "type": "matching-headings",
+              "instructions": "Select the correct heading for each section.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p21-q14-20.webp",
+                "alt": "Cambridge IELTS 16, questions 14–20, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-r2-q14-20-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "iv"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r2-q14-20-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "vii"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r2-q14-20-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "ii"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r2-q14-20-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "v"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r2-q14-20-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "i"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r2-q14-20-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "viii"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r2-q14-20-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "vi"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "i",
+                  "text": "i"
+                },
+                {
+                  "id": "ii",
+                  "text": "ii"
+                },
+                {
+                  "id": "iii",
+                  "text": "iii"
+                },
+                {
+                  "id": "iv",
+                  "text": "iv"
+                },
+                {
+                  "id": "v",
+                  "text": "v"
+                },
+                {
+                  "id": "vi",
+                  "text": "vi"
+                },
+                {
+                  "id": "vii",
+                  "text": "vii"
+                },
+                {
+                  "id": "viii",
+                  "text": "viii"
+                },
+                {
+                  "id": "ix",
+                  "text": "ix"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-1-r2-q21-24",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p24-q21-24.webp",
+                "alt": "Cambridge IELTS 16, questions 21–24, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-r2-q21-24-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "city"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-r2-q21-24-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "priests"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-r2-q21-24-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "trench"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-16-test-1-r2-q21-24-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "location"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            },
+            {
+              "id": "cambridge-16-test-1-r2-q25-26",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p24-q25-26.webp",
+                "alt": "Cambridge IELTS 16, questions 25–26, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-r2-q25-26-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r2-q25-26-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            }
+          ]
+        },
+        {
+          "id": "cambridge-16-test-1-r3",
+          "number": 3,
+          "passage": {
+            "title": "The future of work",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "The future of work"
+              },
+              {
+                "id": "2",
+                "text": "According to a leading business consultancy, 3-14% of the global workforce will need to switch to a different occupation within the next 10-15 years, and all workers will need to adapt as"
+              },
+              {
+                "id": "3",
+                "text": "their occupations evolve alongside increasingly capable machines. Automation — or “embodied artificial intelligence’ (Al) — is one aspect of the disruptive effects of technology on the labour market. ‘Disembodied AI’, like the algorithms running in our smartphones, is another."
+              },
+              {
+                "id": "4",
+                "text": "Dr Stella Pachidi from Cambridge Judge Business School believes that some of the most fundamental changes are happening as a result of the ‘algorithmication’ of jobs that are dependent on data rather than on production — the so-called knowledge economy. Algorithms are capable of learning from data to undertake tasks that previously needed human judgement, such as reading legal contracts, analysing medical scans and gathering market intelligence."
+              },
+              {
+                "id": "5",
+                "text": "“In many cases, they can outperform humans,’ says Pachidi. ‘Organisations are attracted to using algorithms because they want to make choices based on what they consider is “perfect information”, as well as to reduce costs and enhance productivity.’"
+              },
+              {
+                "id": "6",
+                "text": "“But these enhancements are not without consequences,’ says Pachidi. ‘If routine cognitive tasks are taken over by AI, how do professions develop their future experts?” she asks. ‘One way of learning about a job is “legitimate peripheral participation” — a novice stands next to experts and learns by observation. If this isn’t happening, then you need to find new ways to learn.”"
+              },
+              {
+                "id": "7",
+                "text": "Another issue is the extent to which the technology influences or even controls the workforce. For over two years, Pachidi monitored a telecommunications company. ‘The way telecoms salespeople work is through personal and frequent contact with clients, using the benefit of experience to assess a situation and reach a decision. However, the company had started using a(n] ... algorithm that defined when account managers should contact certain customers about which kinds of campaigns and what to offer them.”"
+              },
+              {
+                "id": "8",
+                "text": "The algorithm — usually built by external designers — often becomes the keeper of knowledge, she explains. In cases like this, Pachidi believes, a short-sighted view begins to creep into working practices whereby workers learn through the ‘algorithm’s eyes’ and become dependent on its instructions. Alternative explorations — where experimentation and human instinct lead to progress and new ideas ~ are effectively discouraged."
+              },
+              {
+                "id": "9",
+                "text": "Pachidi and colleagues even observed people developing strategies to make the algorithm work"
+              },
+              {
+                "id": "10",
+                "text": "to their own advantage. “We are seeing cases where workers feed the algorithm with false data to reach their targets,’ she reports."
+              },
+              {
+                "id": "11",
+                "text": "It’s scenarios like these that many researchers are working to avoid. Their objective is to make AI technologies more trustworthy and transparent, so that organisations and individuals understand how AI decisions are made. In the meantime, says Pachidi, ‘We need to make sure we fully understand the dilemmas that this new world raises regarding expertise, occupational boundaries and control.”"
+              },
+              {
+                "id": "12",
+                "text": "Economist Professor Hamish Low believes that the future of work will involve major transitions across the whole life course for everyone: ‘The traditional trajectory of full-time education followed by full-time work followed by a pensioned retirement is a thing of the past, says Low. Instead, he envisages a multistage employment life: one where retraining happens across the life course, and where multiple jobs and no job happen by choice at different stages."
+              },
+              {
+                "id": "13",
+                "text": "On the subject of job losses, Low believes the predictions are founded on a fallacy: ‘It assumes that the number of jobs is fixed. If in 30 years, half of 100 jobs are being carried out by robots, that doesn’t mean we are left with just 50 jobs for humans. The number of jobs will increase: we would expect there to be 150 jobs.”"
+              },
+              {
+                "id": "14",
+                "text": "Dr Ewan McGaughey, at Cambridge’s Centre for Business Research and King’s College London, agrees that ‘apocalyptic’ views about the future of work are misguided. ‘It’s the laws that"
+              },
+              {
+                "id": "15",
+                "text": "restrict the supply of capital to the job market, not the advent of new technologies that causes unemployment.”"
+              },
+              {
+                "id": "16",
+                "text": "His recently published research answers the question of whether automation, AI and robotics will mean a ‘jobless future’ by looking at the causes of unemployment. ‘History is clear that change can mean redundancies. But social policies can tackle this through retraining and redeployment.”"
+              },
+              {
+                "id": "17",
+                "text": "He adds: ‘If there is going to be change to jobs as a result of AI and robotics then I’d like to see governments seizing the opportunity to improve policy to enforce good job security. We can “reprogramme” the law to prepare for a fairer future of work and leisure.’ McGaughey’s findings are a call to arms to leaders of organisations, governments and banks to pre-empt the coming changes with bold new policies that guarantee full employment, fair incomes and a thriving economic democracy."
+              },
+              {
+                "id": "18",
+                "text": "“The promises of these new technologies are astounding. They deliver humankind the capacity to live in a way that nobody could have once imagined,’ he adds. ‘Just as the industrial revolution brought people past subsistence agriculture, and the corporate revolution enabled mass production, a third revolution has been pronounced. But it will not only be one of technology. The next revolution will be social.”"
+              },
+              {
+                "id": "19",
+                "text": "© @thompson_english 25"
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-16/p25-passage.webp",
+              "/ielts/cambridge-16/p26-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-16-test-1-r3-q27-30",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p27-q27-30.webp",
+                "alt": "Cambridge IELTS 16, questions 27–30, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-r3-q27-30-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-1-r3-q27-30-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-1-r3-q27-30-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-16-test-1-r3-q27-30-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-1-r3-q31-34",
+              "type": "summary-completion",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p28-q31-34.webp",
+                "alt": "Cambridge IELTS 16, questions 31–34, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-r3-q31-34-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "G"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r3-q31-34-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r3-q31-34-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r3-q31-34-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-16-test-1-r3-q35-40",
+              "type": "matching-features",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-16/p29-q35-40.webp",
+                "alt": "Cambridge IELTS 16, questions 35–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-16-test-1-r3-q35-40-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r3-q35-40-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r3-q35-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r3-q35-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r3-q35-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-16-test-1-r3-q35-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "skill": "writing",
+      "timeLimitMinutes": 60,
+      "tasks": [
+        {
+          "id": "cambridge-16-test-1-w1",
+          "task": 1,
+          "prompt": "The charts below show the changes in ownership of electrical appliances and amount of time spent doing housework in households in one country between 1920 and 2019.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "image": {
+            "src": "/ielts/cambridge-16/p30-writing.webp",
+            "alt": "Original Writing Task 1 chart or diagram"
+          },
+          "minWords": 150,
+          "suggestedMinutes": 20
+        },
+        {
+          "id": "cambridge-16-test-1-w2",
+          "task": 2,
+          "prompt": "In some countries, more and more people are becoming interested in finding out about the history of the house or building they live in.\n\nWhat are the reasons for this?\n\nHow can people research this?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+          "minWords": 250,
+          "suggestedMinutes": 40
+        }
+      ]
+    },
+    "speaking": {
+      "skill": "speaking",
+      "parts": [
+        {
+          "id": "cambridge-16-test-1-s1",
+          "part": 1,
+          "topic": "People you study/work with",
+          "questions": [
+            "Who do you spend most time studying/working with? [Why?]",
+            "What kinds of things do you study/work on with other people? [Why?]",
+            "Are there times when you study/work better by yourself? [Why/Why not?]",
+            "Is it important to like the people you study/work with? [Why/Why not?]"
+          ]
+        },
+        {
+          "id": "cambridge-16-test-1-s2",
+          "part": 2,
+          "topic": "Describe a tourist attraction you enjoyed visiting.",
+          "questions": [],
+          "cueCard": {
+            "task": "Describe a tourist attraction you enjoyed visiting.",
+            "points": [
+              "what this tourist attraction is",
+              "when and why you visited it",
+              "what you did there"
+            ],
+            "closing": "and explain why you enjoyed visiting this tourist attraction."
+          },
+          "prepSeconds": 60,
+          "speakSeconds": 120
+        },
+        {
+          "id": "cambridge-16-test-1-s3",
+          "part": 3,
+          "topic": "Different kinds of tourist attractions; The importance of international tourism",
+          "questions": [
+            "What are the most popular tourist attractions in your country?",
+            "How do the types of tourist attractions that younger people like to visit compare with those that older people like to visit?",
+            "Do you agree that some tourist attractions (e.g. national museums/galleries) should be free to visit?",
+            "Why is tourism important to a country?",
+            "What are the benefits to individuals of visiting another country as tourists?",
+            "How necessary is it for tourists to learn the language of the country they’re visiting?"
+          ]
+        }
+      ]
+    }
+  }
+}

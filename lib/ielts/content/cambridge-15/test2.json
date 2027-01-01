@@ -1,0 +1,1682 @@
+{
+  "id": "cambridge-15-test-2",
+  "bookId": "cambridge-15",
+  "number": 2,
+  "title": "Cambridge IELTS 15 · Test 2",
+  "module": "academic",
+  "source": "Cambridge IELTS 15 Academic",
+  "sourceType": "licensed-publisher",
+  "licenseStatus": "licensed",
+  "dateAdded": "2027-01-01",
+  "sections": {
+    "listening": {
+      "skill": "listening",
+      "timeLimitMinutes": 30,
+      "parts": [
+        {
+          "id": "cambridge-15-test-2-l1",
+          "number": 1,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-2-l1-q1-4",
+              "type": "table-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p31-q1-4.webp",
+                "alt": "Cambridge IELTS 15, questions 1–4, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-l1-q1-4-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "Eustatis"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l1-q1-4-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "review"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l1-q1-4-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "dance"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l1-q1-4-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "chat"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            },
+            {
+              "id": "cambridge-15-test-2-l1-q5-10",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p31-q5-10.webp",
+                "alt": "Cambridge IELTS 15, questions 5–10, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-l1-q5-10-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "healthy"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l1-q5-10-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "posters"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l1-q5-10-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "wood"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l1-q5-10-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "lake"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l1-q5-10-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "insects"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l1-q5-10-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "blog"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "cambridge-15-test-2-l2",
+          "number": 2,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-2-l2-q11-14",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p32-q11-14.webp",
+                "alt": "Cambridge IELTS 15, questions 11–14, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-l2-q11-14-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-2-l2-q11-14-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-2-l2-q11-14-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-2-l2-q11-14-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cambridge-15-test-2-l2-q15-20",
+              "type": "plan-map-diagram-labelling",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p33-q15-20.webp",
+                "alt": "Cambridge IELTS 15, questions 15–20, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-l2-q15-20-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l2-q15-20-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l2-q15-20-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l2-q15-20-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l2-q15-20-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "G"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l2-q15-20-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                },
+                {
+                  "id": "H",
+                  "text": "H"
+                },
+                {
+                  "id": "I",
+                  "text": "I"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-15-test-2-l3",
+          "number": 3,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-2-l3-q21-22",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p34-q21-22.webp",
+                "alt": "Cambridge IELTS 15, questions 21–22, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-l3-q21-22-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l3-q21-22-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-15-test-2-l3-q23-24",
+              "type": "multiple-choice-multi",
+              "instructions": "Choose two answers. Either order is accepted.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p34-q23-24.webp",
+                "alt": "Cambridge IELTS 15, questions 23–24, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-l3-q23-24-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l3-q23-24-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                }
+              ],
+              "choose": 2,
+              "stem": "Select the two letters from the original question."
+            },
+            {
+              "id": "cambridge-15-test-2-l3-q25-30",
+              "type": "matching",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p35-q25-30.webp",
+                "alt": "Cambridge IELTS 15, questions 25–30, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-l3-q25-30-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "G"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l3-q25-30-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l3-q25-30-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l3-q25-30-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l3-q25-30-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "H"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-l3-q25-30-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                },
+                {
+                  "id": "H",
+                  "text": "H"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-15-test-2-l4",
+          "number": 4,
+          "audio": {
+            "externalRecording": true
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-2-l4-q31-40",
+              "type": "note-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p36-q31-40.webp",
+                "alt": "Cambridge IELTS 15, questions 31–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-l4-q31-40-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "irrigation"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l4-q31-40-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "women"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l4-q31-40-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "wire",
+                      "wires"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l4-q31-40-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "seed",
+                      "seeds"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l4-q31-40-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "posts"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l4-q31-40-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "transport"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l4-q31-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "preservation"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l4-q31-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "fish",
+                      "fishes"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l4-q31-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "bees"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-l4-q31-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "design"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "skill": "reading",
+      "timeLimitMinutes": 60,
+      "parts": [
+        {
+          "id": "cambridge-15-test-2-r1",
+          "number": 1,
+          "passage": {
+            "title": "Could urban engineers learn from dance?",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "Could urban engineers learn from dance?"
+              },
+              {
+                "id": "2",
+                "text": "A The way we travel around cities has a major impact on whether they are sustainable. Transportation is estimated to account for 30% of energy consumption in most of the world’s most developed nations, so lowering the need for energy-using vehicles is essential for decreasing the environmental impact of mobility. But as more and more people move to cities, it is important to think about other kinds of sustainable travel too. The ways we travel affect our physical and mental health, our social lives, our access to work and culture, and the air we breathe. Engineers are tasked with changing how we travel round cities through urban design, but the engineering industry still works on the assumptions that led to the creation of the energy-consuming transport systems we have now: the emphasis placed solely on efficiency, speed, and quantitative data. We need radical changes, to make it healthier, more enjoyable, and less environmentally damaging to travel around cities."
+              },
+              {
+                "id": "3",
+                "text": "B Dance might hold some of the answers. That is not to suggest everyone should dance their way to work, however healthy and happy it might make us, but rather that the techniques used by choreographers to experiment with and design movement in dance could provide engineers with tools to stimulate new ideas in city-making. Richard Sennett, an influential urbanist and sociologist who has transformed ideas about the way cities are made, argues that urban design has suffered from a separation between mind and body since the introduction of the architectural blueprint."
+              },
+              {
+                "id": "4",
+                "text": "C Whereas medieval builders improvised and adapted construction through their intimate knowledge of materials and personal experience of the conditions on a site, building designs are now conceived and stored in media technologies that detach the designer from the physical and social realities they are creating. While the design practices created by these new technologies are essential for managing the technical complexity of the modern city, they have the drawback of simplifying reality in the process."
+              },
+              {
+                "id": "5",
+                "text": "D To illustrate, Sennett discusses the Peachtree Center in Atlanta, USA, a development typical of the modernist approach to urban planning prevalent in the 1970s. Peachtree created a grid of streets and towers intended as a new pedestrian-friendly downtown for Atlanta. According to Sennett, this failed because its designers had invested too much faith in computer-aided design to tell them how it would operate. They failed to take into account that purpose-built street cafés could not operate in the hot sun without the protective awnings common in older buildings, and would need energy-consuming air conditioning instead, or that its giant car park would feel so unwelcoming that it would put people off getting out of their cars. What seems entirely predictable and controllable on screen has unexpected results when translated into reality."
+              },
+              {
+                "id": "6",
+                "text": "‘The same is true in transport engineering, which uses models to predict and shape the way people move through the city. Again, these models are necessary, but they are built ‘on specific world views in which certain forms of efficiency and safety are considered and other experiences of the city ignored. Designs that seem logical in models appear counter-intuitive in the actual experience of their users. The guard rails that will be familiar to anyone who has attempted to cross a British road, for example, were an engineering solution to pedestrian safety based on models that prioritise the smooth flow of traffic. On wide major roads, they often guide pedestrians to specific crossing points and slow down their progress across the road by using staggered access points to divide the crossing into two — one for each carriageway. In doing so they make crossings feel longer, introducing psychological barriers greatly impacting those that are the least mobile, and encouraging others to make dangerous crossings to get around the guard rails. These barriers don’t just make it harder to cross the road: they divide communities and decrease opportunities for healthy transport. Asa result, many are now being removed, causing disruption, cost, and waste."
+              },
+              {
+                "id": "7",
+                "text": "If their designers had had the tools to think with their bodies — like dancers — and imagine how these barriers would feel, there might have been a better solution. In order to bring about fundamental changes to the ways we use our cities, engineering will need to develop aricher understanding of why people move in certain ways, and how this movement affects them. Choreography may not seem an obvious choice for tackling this problem. Yet it shares with engineering the aim of designing patterns of movement within limitations of space."
+              },
+              {
+                "id": "8",
+                "text": "It is an art form developed almost entirely by trying out ideas with the body, and gaining instant feedback on how the results feel. Choreographers have deep understanding of the psychological, aesthetic, and physical implications of different ways of moving."
+              },
+              {
+                "id": "9",
+                "text": "Observing the choreographer Wayne McGregor, cognitive scientist David Kirsh described how he ‘thinks with the body’. Kirsh argues that by using the body to simulate outcomes, McGregor is able to imagine solutions that would not be possible using purely abstract thought. This kind of physical knowledge is valued in many areas of expertise, but currently has no place in formal engineering design processes. A suggested method for transport engineers is to improvise design solutions and get instant feedback about how they"
+              },
+              {
+                "id": "10",
+                "text": "would work from their own experience of them, or model designs at full scale in the way choreographers experiment with groups of dancers. Above all, perhaps, they might learn to design for emotional as well as functional effects."
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-15/p37-passage.webp",
+              "/ielts/cambridge-15/p38-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-2-r1-q1-6",
+              "type": "matching-information",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p39-q1-6.webp",
+                "alt": "Cambridge IELTS 15, questions 1–6, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-r1-q1-6-1",
+                  "number": 1,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r1-q1-6-2",
+                  "number": 2,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r1-q1-6-3",
+                  "number": 3,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r1-q1-6-4",
+                  "number": 4,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r1-q1-6-5",
+                  "number": 5,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r1-q1-6-6",
+                  "number": 6,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-15-test-2-r1-q7-13",
+              "type": "summary-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p39-q7-13.webp",
+                "alt": "Cambridge IELTS 15, questions 7–13, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-r1-q7-13-7",
+                  "number": 7,
+                  "answer": {
+                    "accepted": [
+                      "safety"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-r1-q7-13-8",
+                  "number": 8,
+                  "answer": {
+                    "accepted": [
+                      "traffic"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-r1-q7-13-9",
+                  "number": 9,
+                  "answer": {
+                    "accepted": [
+                      "carriageway"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-r1-q7-13-10",
+                  "number": 10,
+                  "answer": {
+                    "accepted": [
+                      "mobile"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-r1-q7-13-11",
+                  "number": 11,
+                  "answer": {
+                    "accepted": [
+                      "dangerous"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-r1-q7-13-12",
+                  "number": 12,
+                  "answer": {
+                    "accepted": [
+                      "communities"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-r1-q7-13-13",
+                  "number": 13,
+                  "answer": {
+                    "accepted": [
+                      "healthy"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "cambridge-15-test-2-r2",
+          "number": 2,
+          "passage": {
+            "title": "Should we try to bring extinct species back to life?",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "Should we try to bring extinct species back to life?"
+              },
+              {
+                "id": "2",
+                "text": "The passenger pigeon was a legendary species. Flying in vast numbers across North America, with potentially many millions within a single flock, their migration was once one of nature’s great spectacles. Sadly, the passenger pigeon’s existence came to an end on 1 September 1914, when the last living specimen died at Cincinnati Zoo. Geneticist Ben Novak is lead researcher on an ambitious project which now aims to bring the bird back to life through a process known as ‘de- extinction’. The basic premise involves using cloning technology to turn the DNA of extinct animals into a fertilised embryo, which is carried by the nearest relative still in existence — in this case, the abundant band-tailed pigeon — before being born as a living, breathing animal. Passenger pigeons are one of the pioneering species in this field, but they are far from the only ones on which this cutting-edge technology is being trialled."
+              },
+              {
+                "id": "3",
+                "text": "In Australia, the thylacine, more commonly known as the Tasmanian tiger, is another extinct creature which genetic scientists are striving to bring back to life. ‘There is no carnivore now in Tasmania that fills the niche which thylacines once occupied,’ explains Michael Archer of the University of New South Wales. He points out that in the decades since the thylacine went extinct, there has been a spread in a ‘dangerously debilitating’ facial tumour syndrome which threatens the existence of the Tasmanian devils, the island’s other notorious resident. Thylacines would have prevented this spread because they would have killed significant numbers"
+              },
+              {
+                "id": "4",
+                "text": "of Tasmanian devils. ‘If that contagious cancer had popped up previously, it would have bumed out in whatever region it started. The return of thylacines to Tasmania could help to ensure that devils are never again subjected to risks of this kind.’"
+              },
+              {
+                "id": "5",
+                "text": "If extinct species can be brought back to life, can humanity begin to correct the damage it has caused to the natural world over the past few millennia? ‘The idea of de-extinction is that we can reverse this process, bringing species that no longer exist back to life,’ says Beth Shapiro of University of California Santa Cruz's Genomics Institute. ‘I don’t think that we can do this. There is no way to bring back something that is 100 per cent identical to a species that went extinct a long time ago.’ A more practical approach for long-extinct species is to take the DNA of existing species as a template, ready for the insertion of strands of extinct animal DNA to create something new; a hybrid, based on the living species, but which looks and/or acts like the animal which died out."
+              },
+              {
+                "id": "6",
+                "text": "This complicated process and questionable outcome begs the question: what is the actual point of this technology? ‘For us, the goal has always been replacing the extinct species with a suitable replacement,’ explains Novak. ‘When it comes to breeding, band-tailed pigeons scatter and make maybe one or two nests per hectare, whereas passenger pigeons were very social and would make 10,000 or more nests in one hectare.’ Since the disappearance of this key species, ecosystems in the eastern US have suffered, as the lack of disturbance caused by thousands of passenger pigeons wrecking trees and branches means there has been minimal need for regrowth. This has left forests stagnant and therefore unwelcoming to the plants and animals which evolved to help regenerate the forest after a disturbance. According to Novak, a hybridised band-tailed pigeon, with the added nesting habits of a passenger pigeon, could, in theory, re-establish that forest disturbance, thereby creating a habitat necessary for a great many other native species to thrive."
+              },
+              {
+                "id": "7",
+                "text": "Another popular candidate for this technology is the woolly mammoth. George Church, professor at Harvard Medical School and leader of the Woolly Mammoth Revival Project, has been focusing on cold resistance, the main way in which the extinct woolly mammoth and its nearest living relative, the Asian elephant, differ. By pinpointing which genetic traits made it possible for mammoths to survive the icy climate of the tundra, the project's goal is to return mammoths, or a mammoth- like species, to the area. ‘My highest priority would be preserving the endangered Asian elephant,’ says Church, ‘expanding their range to the huge ecosystem of the tundra. Necessary adaptations would include smaller ears, thicker hair, and extra insulating fat, all for the purpose of reducing heat loss in the tundra, and all traits found in the now extinct woolly mammoth.’ This repopulation of the tundra and boreal forests of Eurasia and North America with large mammals could also be a useful factor in reducing carbon emissions — elephants punch holes through snow and knock down trees, which encourages grass growth. This grass growth would reduce temperatures, and mitigate emissions from melting permafrost."
+              },
+              {
+                "id": "8",
+                "text": "While the prospect of bringing extinct animals back to life might capture imaginations, it is, of course, far easier to try to save an existing species which is merely threatened with extinction. ‘Many of the technologies that people have in mind when they think about de-extinction can be used as a form of “genetic rescue”, explains Shapiro. She prefers to focus the debate on how this emerging technology could be used to fully understand why various species went extinct in the first place, and therefore how we could use it to make genetic modifications which could prevent mass extinctions in the future. ‘I would also say there's an incredible moral hazard to not do anything at all,’ she continues. ‘We know that what we are doing today is not enough, and we have to be willing to take some calculated and measured risks.’"
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-15/p40-passage.webp",
+              "/ielts/cambridge-15/p41-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-2-r2-q14-17",
+              "type": "matching-information",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p42-q14-17.webp",
+                "alt": "Cambridge IELTS 15, questions 14–17, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-r2-q14-17-14",
+                  "number": 14,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r2-q14-17-15",
+                  "number": 15,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r2-q14-17-16",
+                  "number": 16,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r2-q14-17-17",
+                  "number": 17,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-15-test-2-r2-q18-22",
+              "type": "summary-completion",
+              "instructions": "Enter the answer for each numbered gap. Follow the word limit in the question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p42-q18-22.webp",
+                "alt": "Cambridge IELTS 15, questions 18–22, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-r2-q18-22-18",
+                  "number": 18,
+                  "answer": {
+                    "accepted": [
+                      "genetic traits"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-r2-q18-22-19",
+                  "number": 19,
+                  "answer": {
+                    "accepted": [
+                      "heat loss"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-r2-q18-22-20",
+                  "number": 20,
+                  "answer": {
+                    "accepted": [
+                      "ears"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-r2-q18-22-21",
+                  "number": 21,
+                  "answer": {
+                    "accepted": [
+                      "fat",
+                      "insulating fat"
+                    ]
+                  },
+                  "prompt": "___"
+                },
+                {
+                  "id": "cambridge-15-test-2-r2-q18-22-22",
+                  "number": 22,
+                  "answer": {
+                    "accepted": [
+                      "emissions",
+                      "carbon emissions"
+                    ]
+                  },
+                  "prompt": "___"
+                }
+              ],
+              "wordLimit": {
+                "words": 2
+              }
+            },
+            {
+              "id": "cambridge-15-test-2-r2-q23-26",
+              "type": "matching-features",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p43-q23-26.webp",
+                "alt": "Cambridge IELTS 15, questions 23–26, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-r2-q23-26-23",
+                  "number": 23,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r2-q23-26-24",
+                  "number": 24,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r2-q23-26-25",
+                  "number": 25,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r2-q23-26-26",
+                  "number": 26,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cambridge-15-test-2-r3",
+          "number": 3,
+          "passage": {
+            "title": "Having a laugh",
+            "paragraphs": [
+              {
+                "id": "1",
+                "text": "Having a laugh The findings of psychological scientists reveal the importance of humour"
+              },
+              {
+                "id": "2",
+                "text": "Humans start developing a sense of humour as early as six weeks old, when babies begin to laugh and smile in response to stimuli. Laughter is universal across all human cultures and even exists in some form in rats, chimps, and bonobos. Like other human emotions and expressions, laughter and humour provide psychological scientists with rich resources for studying human psychology, ranging from the development of language to the neuroscience of social perception."
+              },
+              {
+                "id": "3",
+                "text": "Theories focusing on the evolution of laughter point to it as an important adaptation for social communication. Take, for example, the recorded laughter in TV comedy shows. Back in 1950, US sound engineer Charley Douglass hated dealing with the unpredictable laughter of live audiences, so started recording his own ‘laugh tracks’, These were intended to help people at home feel like they were in a social situation, such as a crowded theatre. Douglass even recorded various types of laughter, as well as mixtures of laughter from men, women, and children. In doing so, he picked up on a quality of laughter that is now interesting researchers: a simple ‘haha’ communicates a remarkable amount of socially relevant information."
+              },
+              {
+                "id": "4",
+                "text": "In one study conducted in 2016, samples of laughter from pairs of English-speaking students were recorded at the University of California, Santa Cruz. A team made up of more than 30 psychological scientists, anthropologists, and biologists then played these recordings to listeners from 24 diverse societies, from indigenous tribes in New Guinea to city-dwellers in India and Europe. Participants were asked whether they thought the people laughing were friends or strangers. On average, the results were remarkably consistent: worldwide, people’s guesses were correct approximately 60% of the time."
+              },
+              {
+                "id": "5",
+                "text": "Researchers have also found that different types of laughter serve as codes to complex human social hierarchies. A team led by Christopher Oveis from the University of California, San Diego, found that high-status individuals had different laughs from low-status individuals, and that strangers’ judgements of an individual’s social status were influenced by the dominant or submissive quality of their laughter. In their study, 48 male college students were randomly assigned to groups of four, with each group composed of two low-status members, who had just joined their college fraternity group, and two high-status members, older students who had been active in the fraternity for at least two years. Laughter was recorded as each student took a turn. at being teased by the others, involving the use of mildly insulting nicknames. Analysis revealed that, as expected, high-status individuals produced more dominant laughs and fewer submissive laughs relative to the low-status individuals. Meanwhile, low-status individuals were more likely to change their laughter based on their position of power; that is, the newcomers produced more"
+              },
+              {
+                "id": "6",
+                "text": "dominant laughs when they were in the ‘powerful’ role of teasers. Dominant laughter was higher in pitch, louder, and more variable in tone than submissive laughter."
+              },
+              {
+                "id": "7",
+                "text": "A random group of volunteers then listened to an equal number of dominant and submissive laughs from both the high- and low-status individuals, and were asked to estimate the social status of the laugher. In line with predictions, laughers producing dominant laughs were perceived to be significantly higher in status than laughers producing submissive laughs. ‘This was particularly true for low-status individuals, who were rated as significantly higher in status when displaying a dominant versus submissive laugh,’ Oveis and colleagues note. ‘Thus, by strategically displaying more dominant laughter when the context allows, low-status individuals may achieve higher status in the eyes of others.’ However, high-status individuals were rated as high-status whether they produced their natural dominant laugh or tried to do a submissive one."
+              },
+              {
+                "id": "8",
+                "text": "Another study, conducted by David Cheng and Lu Wang of Australian National University,"
+              },
+              {
+                "id": "9",
+                "text": "was based on the hypothesis that humour might provide a respite from tedious situations in the workplace. This ‘mental break’ might facilitate the replenishment of mental resources. To test this theory, the researchers recruited 74 business students, ostensibly for an experiment on perception. First, the students performed a tedious task in which they had to cross out every instance of the letter ‘e’ over two pages of text. The students then were randomly assigned to watch a video"
+              },
+              {
+                "id": "10",
+                "text": "clip eliciting either humour, contentment, or neutral feelings. Some watched a clip of the BBC comedy Mr. Bean, others a relaxing scene with dolphins swimming in the ocean, and others a factual video about the management profession."
+              },
+              {
+                "id": "11",
+                "text": "The students then completed a task requiring persistence in which they were asked to guess the potential performance of employees based on provided profiles, and were told that making 10 correct assessments in a row would lead to a win. However, the software was programmed such that it was nearly impossible to achieve 10 consecutive correct answers. Participants were allowed to quit the task at any point. Students who had watched the Mr. Bean video ended up spending significantly more time working on the task, making twice as many predictions as the other two groups."
+              },
+              {
+                "id": "12",
+                "text": "Cheng and Wang then replicated these results in a second study, during which they had participants complete long multiplication questions by hand. Again, participants who watched the humorous video spent significantly more time working on this tedious task and completed more questions correctly than did the students in either of the other groups."
+              },
+              {
+                "id": "13",
+                "text": "‘Although humour has been found to help relieve stress and facilitate social relationships, the traditional view of task performance implies that individuals should avoid things such as humour that may distract them from the accomplishment of task goals,’ Cheng and Wang conclude. ‘We suggest that humour is not only enjoyable but more importantly, energising.”"
+              }
+            ],
+            "sourcePages": [
+              "/ielts/cambridge-15/p44-passage.webp",
+              "/ielts/cambridge-15/p45-passage.webp"
+            ]
+          },
+          "groups": [
+            {
+              "id": "cambridge-15-test-2-r3-q27-31",
+              "type": "multiple-choice",
+              "instructions": "Choose the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p46-q27-31.webp",
+                "alt": "Cambridge IELTS 15, questions 27–31, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-r3-q27-31-27",
+                  "number": 27,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-2-r3-q27-31-28",
+                  "number": 28,
+                  "answer": {
+                    "accepted": [
+                      "A"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-2-r3-q27-31-29",
+                  "number": 29,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-2-r3-q27-31-30",
+                  "number": 30,
+                  "answer": {
+                    "accepted": [
+                      "B"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                },
+                {
+                  "id": "cambridge-15-test-2-r3-q27-31-31",
+                  "number": 31,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": "",
+                  "options": [
+                    {
+                      "id": "A",
+                      "text": "A"
+                    },
+                    {
+                      "id": "B",
+                      "text": "B"
+                    },
+                    {
+                      "id": "C",
+                      "text": "C"
+                    },
+                    {
+                      "id": "D",
+                      "text": "D"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cambridge-15-test-2-r3-q32-36",
+              "type": "summary-completion",
+              "instructions": "Select the correct letter for each question.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p47-q32-36.webp",
+                "alt": "Cambridge IELTS 15, questions 32–36, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-r3-q32-36-32",
+                  "number": 32,
+                  "answer": {
+                    "accepted": [
+                      "F"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r3-q32-36-33",
+                  "number": 33,
+                  "answer": {
+                    "accepted": [
+                      "H"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r3-q32-36-34",
+                  "number": 34,
+                  "answer": {
+                    "accepted": [
+                      "C"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r3-q32-36-35",
+                  "number": 35,
+                  "answer": {
+                    "accepted": [
+                      "D"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r3-q32-36-36",
+                  "number": 36,
+                  "answer": {
+                    "accepted": [
+                      "E"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ],
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A"
+                },
+                {
+                  "id": "B",
+                  "text": "B"
+                },
+                {
+                  "id": "C",
+                  "text": "C"
+                },
+                {
+                  "id": "D",
+                  "text": "D"
+                },
+                {
+                  "id": "E",
+                  "text": "E"
+                },
+                {
+                  "id": "F",
+                  "text": "F"
+                },
+                {
+                  "id": "G",
+                  "text": "G"
+                },
+                {
+                  "id": "H",
+                  "text": "H"
+                }
+              ]
+            },
+            {
+              "id": "cambridge-15-test-2-r3-q37-40",
+              "type": "yes-no-not-given",
+              "instructions": "Select YES, NO or NOT GIVEN.",
+              "sourceScan": true,
+              "image": {
+                "src": "/ielts/cambridge-15/p48-q37-40.webp",
+                "alt": "Cambridge IELTS 15, questions 37–40, original question sheet"
+              },
+              "questions": [
+                {
+                  "id": "cambridge-15-test-2-r3-q37-40-37",
+                  "number": 37,
+                  "answer": {
+                    "accepted": [
+                      "NOT GIVEN"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r3-q37-40-38",
+                  "number": 38,
+                  "answer": {
+                    "accepted": [
+                      "YES"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r3-q37-40-39",
+                  "number": 39,
+                  "answer": {
+                    "accepted": [
+                      "NO"
+                    ]
+                  },
+                  "prompt": ""
+                },
+                {
+                  "id": "cambridge-15-test-2-r3-q37-40-40",
+                  "number": 40,
+                  "answer": {
+                    "accepted": [
+                      "NO"
+                    ]
+                  },
+                  "prompt": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "skill": "writing",
+      "timeLimitMinutes": 60,
+      "tasks": [
+        {
+          "id": "cambridge-15-test-2-w1",
+          "task": 1,
+          "prompt": "The graph below shows the number of tourists visiting a particular Caribbean island between 2010 and 2017.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "image": {
+            "src": "/ielts/cambridge-15/p49-writing.webp",
+            "alt": "Original Writing Task 1 chart or diagram"
+          },
+          "minWords": 150,
+          "suggestedMinutes": 20
+        },
+        {
+          "id": "cambridge-15-test-2-w2",
+          "task": 2,
+          "prompt": "In the future, nobody will buy printed newspapers or books because they will be able to read everything they want online without paying.\n\nTo what extent do you agree or disagree with this statement?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+          "minWords": 250,
+          "suggestedMinutes": 40
+        }
+      ]
+    },
+    "speaking": {
+      "skill": "speaking",
+      "parts": [
+        {
+          "id": "cambridge-15-test-2-s1",
+          "part": 1,
+          "topic": "Languages",
+          "questions": [
+            "How many languages can you speak? [Why/Why not?]",
+            "How useful will English be to you in your future? [Why/Why not?]",
+            "What do you remember about learning languages at school? [Why/Why not?]",
+            "What do you think would be the hardest language for you to learn? [Why?]"
+          ]
+        },
+        {
+          "id": "cambridge-15-test-2-s2",
+          "part": 2,
+          "topic": "Describe a website that you bought something from.",
+          "questions": [],
+          "cueCard": {
+            "task": "Describe a website that you bought something from.",
+            "points": [
+              "what the website is",
+              "what you bought from this website",
+              "how satisfied you were with what you bought"
+            ],
+            "closing": "and explain what you liked or disliked about using this website."
+          },
+          "prepSeconds": 60,
+          "speakSeconds": 120
+        },
+        {
+          "id": "cambridge-15-test-2-s3",
+          "part": 3,
+          "topic": "Shopping online; The culture of consumerism",
+          "questions": [
+            "What kinds of things do people in your country often buy from online shops?",
+            "Why do you think online shopping has become so popular nowadays?",
+            "What are some possible disadvantages of buying things from online shops?",
+            "Why do many people today keep buying things which they do not need?",
+            "Do you believe the benefits of a consumer society outweigh the disadvantages?",
+            "How possible is it to avoid the culture of consumerism?"
+          ]
+        }
+      ]
+    }
+  }
+}
