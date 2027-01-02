@@ -1,3 +1,4 @@
+import { matchesCancellation } from './subscription-events';
 import { FieldValue } from 'firebase-admin/firestore';
 import { getAdminFirestore } from './firebase-admin';
 
@@ -39,4 +40,24 @@ export async function findUidByStripeCustomerId(stripeCustomerId: string): Promi
   const snapshot = await db.collection('subscriptions').where('stripeCustomerId', '==', stripeCustomerId).limit(1).get();
   if (snapshot.empty) return null;
   return snapshot.docs[0].id;
+}
+
+/** Only the currently stored subscription can end this account's paid access.
+ * Re-check inside the transaction so a concurrent checkout cannot be revoked
+ * by a stale cancellation.
+ */
+export async function cancelMatchingSubscription(customerId: string, subscriptionId: string): Promise<boolean> {
+  const db = getAdminFirestore();
+  const snapshot = await db.collection('subscriptions').where('stripeSubscriptionId', '==', subscriptionId).get();
+  let changed = false;
+  for (const doc of snapshot.docs) {
+    const revoked = await db.runTransaction(async tx => {
+      const current = await tx.get(doc.ref);
+      if (!matchesCancellation(current.data(), customerId, subscriptionId)) return false;
+      tx.update(doc.ref, { plan: 'free', updatedAt: FieldValue.serverTimestamp() });
+      return true;
+    });
+    changed = changed || revoked;
+  }
+  return changed;
 }

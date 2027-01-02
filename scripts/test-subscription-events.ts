@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { paidCheckout, canGrantPaidSubscription, matchesCancellation } from '../lib/server/subscription-events';
+const session = { mode: 'subscription', payment_status: 'paid', metadata: { firebaseUserId: 'student' }, customer_details: { email: 'student@example.test' }, customer: 'cus_a', subscription: 'sub_a' };
+const checkout = paidCheckout(session)!;
+assert.deepEqual(checkout, {uid:'student', email:'student@example.test', stripeCustomerId:'cus_a', stripeSubscriptionId:'sub_a'});
+for (const patch of [{payment_status:'unpaid'}, {payment_status:'no_payment_required'}, {mode:'payment'}, {metadata:null}, {metadata:{firebaseUserId:'a/b'}}, {customer:null}, {subscription:null}, {customer_details:null}]) assert.equal(paidCheckout({...session,...patch}),null);
+assert.deepEqual(paidCheckout({...session, customer:{id:'cus_a'},subscription:{id:'sub_a'}}),checkout);
+const sub={id:'sub_a',customer:'cus_a',status:'active'};
+assert.equal(canGrantPaidSubscription(checkout,sub),true);
+for(const patch of [{status:'canceled'},{status:'incomplete'},{status:'unpaid'},{customer:'cus_b'},{id:'sub_b'}]) assert.equal(canGrantPaidSubscription(checkout,{...sub,...patch}),false);
+const current={plan:'premium',stripeCustomerId:'cus_a',stripeSubscriptionId:'sub_a'};
+assert.equal(matchesCancellation(current,'cus_a','sub_a'),true);
+assert.equal(matchesCancellation(current,'cus_a','sub_b'),false);
+assert.equal(matchesCancellation(current,'cus_b','sub_a'),false);
+assert.equal(matchesCancellation({...current,plan:'free'},'cus_a','sub_a'),false);
+assert.equal(matchesCancellation(undefined,'cus_a','sub_a'),false);
+console.log('21 subscription lifecycle checks passed');

@@ -1,37 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStripe } from '@/lib/stripe-server';
-import { downgradeToFree, findUidByStripeCustomerId, upgradeToPremium } from '@/lib/server/subscription-admin';
+import type Stripe from 'stripe';
+import { paidCheckout, canGrantPaidSubscription, stripeId } from '@/lib/server/subscription-events';
+import { cancelMatchingSubscription, upgradeToPremium } from '@/lib/server/subscription-admin';
 
 // This is an API route, not a page - don't try to generate static HTML
 export const dynamic = 'force-dynamic';
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
 
-async function handleCheckoutComplete(session: any) {
-  const userId = session.metadata?.firebaseUserId;
-  const userEmail = session.customer_details?.email;
-
-  if (!userId || !userEmail) {
-    console.error('[stripe-webhook] Missing firebaseUserId or email on checkout session', session.id);
-    return;
-  }
-
-  const stripeCustomerId = session.customer;
-  const stripeSubscriptionId = session.subscription;
-
-  await upgradeToPremium(userId, { email: userEmail, stripeCustomerId, stripeSubscriptionId });
-  console.log('[stripe-webhook] Upgraded to premium:', userId, stripeSubscriptionId);
+async function handleCheckoutComplete(session: Stripe.Checkout.Session) {
+  const checkout = paidCheckout(session);
+  if (!checkout) return;
+  // A delayed/replayed checkout event must not grant access to a subscription
+  // already ended at Stripe. Read the current status before granting.
+  const subscription = await getStripe().subscriptions.retrieve(checkout.stripeSubscriptionId);
+  if (!canGrantPaidSubscription(checkout, subscription)) return;
+  const { uid, email, stripeCustomerId, stripeSubscriptionId } = checkout;
+  await upgradeToPremium(uid, { email, stripeCustomerId, stripeSubscriptionId });
 }
 
-async function handleSubscriptionDeleted(subscription: any) {
-  const stripeCustomerId = subscription.customer as string;
-  const uid = await findUidByStripeCustomerId(stripeCustomerId);
-  if (!uid) {
-    console.error('[stripe-webhook] No subscription doc found for Stripe customer', stripeCustomerId);
-    return;
-  }
-  await downgradeToFree(uid);
-  console.log('[stripe-webhook] Downgraded to free:', uid, subscription.id);
+async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
+  const customerId = stripeId(subscription.customer);
+  if (!customerId || !subscription.id) return;
+  await cancelMatchingSubscription(customerId, subscription.id);
 }
 
 export async function POST(request: NextRequest) {
@@ -60,6 +52,7 @@ export async function POST(request: NextRequest) {
   try {
     switch (event.type) {
       case 'checkout.session.completed':
+      case 'checkout.session.async_payment_succeeded':
         await handleCheckoutComplete(event.data.object);
         break;
       case 'customer.subscription.deleted':
